@@ -98,8 +98,6 @@ inline void Cell(const ItemStack* item, int source, int slot, ImTextureID textur
             }
             if (IsWeapon(item->type) && item->magazineInserted && ImGui::MenuItem("탄창 분리"))
                 command={Action::Eject,{source,item->id}};
-            if ((source == 1 && showPrice) || source >= 10)
-                if (ImGui::MenuItem("판매")) command = {Action::Sell,{source,item->id}};
             if ((source == 0 || (source == 1 && showPrice) || source >= 10) &&
                 item->quantity > 1 && GetItemDefinition(item->type).maxStack > 1 &&
                 ImGui::MenuItem("분할 (절반)"))

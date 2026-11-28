@@ -15,11 +15,6 @@ void Hideout::ApplyInventoryCommand(const InventoryCommands::Command& command, i
         if (furnitureTransfer) {
             hideout.TransferFurnitureItem(storageRoom,furnitureKind,command.item.id,
                 command.item.source==0,command.slot);
-        } else if (command.action==InventoryCommands::Action::Sell) {
-            if (furnitureMode && command.item.source==furnitureSource)
-                hideout.SellFurnitureItem(storageRoom,furnitureKind,command.item.id);
-            else
-                hideout.SellStashItem(command.item.id);
         } else {
             auto before=hideout;
             bool executed=false;

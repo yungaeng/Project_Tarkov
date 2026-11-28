@@ -5,7 +5,6 @@ namespace InventoryCommands {
 bool Execute(Command command, Inventory& carried, Inventory* external, std::uint32_t& clothing, PlayerVitals& vitals, bool male)
 {
     if (command.action == Action::None) return true;
-    if (command.action == Action::Sell) return false;
     if (command.item.source == 2) {
         if (command.action != Action::Move || command.item.id < 1 || command.item.id > ClothingSlotCount) return false;
         const auto type = ClothingType(static_cast<int>(command.item.id)-1,male);

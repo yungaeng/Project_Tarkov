@@ -75,7 +75,6 @@ public:
     bool ConsolidateEquipmentStorage();
     bool DropToFloor(const InventoryCommands::Command& command, const glm::vec3& position, const CollisionWorld& world);
     bool TakeFromFloor(const InventoryCommands::Command& command, Player& player, const CollisionWorld& world);
-    bool SellFurnitureItem(int room, HideoutFurniture furniture, StackId id);
     bool DrinkWater(StackId id = 0, bool fromStash = true);
     void RefreshWeapons();
     bool rifle = true;
@@ -97,7 +96,6 @@ public:
     void ApplyInventoryCommand(const InventoryCommands::Command& command, int storageRoom = -1, int storageFurniture = -1);
     bool HealBodyPart(BodyPart part, bool fromStash = true);
     bool AutoArrangeStash(int room = -1, int furniture = -1);
-    bool SellStashItem(StackId id);
     bool Depart();
     bool SelectScav(int index);
     bool Recover(const Inventory& items, bool weapon, int rounds, std::uint32_t clothing,

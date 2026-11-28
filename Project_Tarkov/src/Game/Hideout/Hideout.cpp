@@ -33,27 +33,6 @@ bool Hideout::AutoArrangeStash(int room, int furniture)
     return true;
 }
 
-bool Hideout::SellStashItem(StackId id)
-{
-    if (!ready) return false;
-    const auto* item = storage.Find(id);
-    if (!item) { message = "판매할 창고 아이템이 없습니다."; return false; }
-    const auto proceeds = static_cast<std::int64_t>(GetItemDefinition(item->type).price) * item->quantity;
-    if (proceeds <= 0 || rubles > (std::numeric_limits<std::int64_t>::max)() - proceeds) {
-        message = "판매 금액을 처리할 수 없습니다.";
-        return false;
-    }
-    auto before = *this;
-    if (!storage.Remove(id, item->quantity)) {
-        message = "창고 아이템 판매에 실패했습니다.";
-        return false;
-    }
-    rubles += proceeds;
-    if (!Save()) { const auto failure = message; *this = std::move(before); message = failure; return false; }
-    message = "판매 완료: +" + std::to_string(proceeds) + " RUB";
-    return true;
-}
-
 bool Hideout::TransferFurnitureItem(int room, HideoutFurniture furniture, StackId id, bool store, int slot)
 {
     if (!ready) return false;
@@ -74,33 +53,6 @@ bool Hideout::TransferFurnitureItem(int room, HideoutFurniture furniture, StackI
     }
     if (!updated.Save()) { message = updated.message; return false; }
     *this = std::move(updated);
-    return true;
-}
-
-bool Hideout::SellFurnitureItem(int room, HideoutFurniture furniture, StackId id)
-{
-    if (!ready || room < 0 || room >= HideoutRoomCount ||
-        static_cast<int>(furniture) < 0 || furniture >= HideoutFurniture::Count) {
-        message = "가구 보관함을 찾을 수 없습니다.";
-        return false;
-    }
-    auto updated = *this;
-    auto& inventory = updated.FurnitureStorageAt(room, furniture);
-    const auto* item = inventory.Find(id);
-    if (!item) { message = "판매할 가구 보관함 아이템이 없습니다."; return false; }
-    const auto proceeds = static_cast<std::int64_t>(GetItemDefinition(item->type).price) * item->quantity;
-    if (proceeds <= 0 || updated.rubles > (std::numeric_limits<std::int64_t>::max)() - proceeds) {
-        message = "판매 금액을 처리할 수 없습니다.";
-        return false;
-    }
-    if (!inventory.Remove(id, item->quantity)) {
-        message = "가구 보관함 아이템 판매에 실패했습니다.";
-        return false;
-    }
-    updated.rubles += proceeds;
-    if (!updated.Save()) { message = updated.message; return false; }
-    *this = std::move(updated);
-    message = "판매 완료: +" + std::to_string(proceeds) + " RUB";
     return true;
 }
 
