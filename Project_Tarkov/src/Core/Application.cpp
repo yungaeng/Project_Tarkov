@@ -64,6 +64,14 @@ void Application::Run()
     while (running &&
         !window.ShouldClose())
     {
+        // Retire the preceding GPU frame before polling. A wait after Input::Update
+        // would age this frame's movement and camera input before it is rendered.
+        if (!window.WaitForFrame()) {
+            // Keep the window responsive without submitting more GPU work.
+            // Input callbacks retain presses until the next simulation update.
+            window.PollEvents();
+            continue;
+        }
         time.Update();
 
         window.PollEvents();

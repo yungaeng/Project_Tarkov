@@ -88,19 +88,17 @@ void Renderer::Draw(Shader& shader, Mesh& mesh, Camera&, glm::mat4 model,
         glBindTexture(GL_TEXTURE_2D, texture);
         shader.SetInt("diffuseTexture", 0);
     }
-    const GLboolean wasBlending = glIsEnabled(GL_BLEND);
-    GLboolean wasDepthWrite = GL_TRUE;
-    glGetBooleanv(GL_DEPTH_WRITEMASK, &wasDepthWrite);
     if (opacity < 1.0f) {
+        const GLboolean wasBlending = glIsEnabled(GL_BLEND);
+        GLboolean wasDepthWrite = GL_TRUE;
+        glGetBooleanv(GL_DEPTH_WRITEMASK, &wasDepthWrite);
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         glDepthMask(GL_FALSE);
-    }
-    mesh.Draw();
-    if (opacity < 1.0f) {
+        mesh.Draw();
         if (!wasBlending) glDisable(GL_BLEND);
         glDepthMask(wasDepthWrite);
-    }
+    } else mesh.Draw();
 }
 
 void Renderer::DrawCube(Shader& shader, Mesh& mesh, Camera& camera, glm::mat4 model,

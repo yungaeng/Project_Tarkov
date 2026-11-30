@@ -11,9 +11,17 @@ private:
     inline static GLFWwindow* window = nullptr;
     inline static bool current[GLFW_KEY_LAST + 1] = {};
     inline static bool previous[GLFW_KEY_LAST + 1] = {};
+    inline static bool pendingPress[GLFW_KEY_LAST + 1] = {};
+    inline static bool pendingRelease[GLFW_KEY_LAST + 1] = {};
+    inline static bool pressed[GLFW_KEY_LAST + 1] = {};
+    inline static bool released[GLFW_KEY_LAST + 1] = {};
+    inline static GLFWkeyfun previousKeyCallback = nullptr;
+    inline static GLFWmousebuttonfun previousMouseCallback = nullptr;
     inline static bool focused = false;
     inline static bool buttons[GLFW_MOUSE_BUTTON_LAST + 1] = {};
     inline static bool oldButtons[GLFW_MOUSE_BUTTON_LAST + 1] = {};
+    inline static bool pendingMousePress[GLFW_MOUSE_BUTTON_LAST + 1] = {};
+    inline static bool mousePressed[GLFW_MOUSE_BUTTON_LAST + 1] = {};
     inline static unsigned focusGeneration = 0;
     inline static bool mouseReady = false;
     inline static bool cursorCaptured = true;
@@ -23,6 +31,13 @@ private:
     static bool ValidKey(int key)
     {
         return key >= GLFW_KEY_SPACE && key <= GLFW_KEY_LAST;
+    }
+    static void ClearPending()
+    {
+        for (int i = 0; i <= GLFW_KEY_LAST; ++i)
+            pendingPress[i] = pendingRelease[i] = pressed[i] = released[i] = false;
+        for (int i = 0; i <= GLFW_MOUSE_BUTTON_LAST; ++i)
+            pendingMousePress[i] = mousePressed[i] = false;
     }
 
 public:
@@ -35,18 +50,39 @@ public:
     {
         Shutdown();
         window = w;
-        if (window)
+        if (window) {
+            previousKeyCallback = glfwSetKeyCallback(window, [](GLFWwindow* w, int key, int scan, int action, int mods) {
+                if (ValidKey(key) && glfwGetWindowAttrib(w, GLFW_FOCUSED) == GLFW_TRUE) {
+                    if (action == GLFW_PRESS) pendingPress[key] = true;
+                    if (action == GLFW_RELEASE) pendingRelease[key] = true;
+                }
+                if (previousKeyCallback) previousKeyCallback(w, key, scan, action, mods);
+            });
+            previousMouseCallback = glfwSetMouseButtonCallback(window, [](GLFWwindow* w, int button, int action, int mods) {
+                if (button >= 0 && button <= GLFW_MOUSE_BUTTON_LAST && action == GLFW_PRESS &&
+                    glfwGetWindowAttrib(w, GLFW_FOCUSED) == GLFW_TRUE) pendingMousePress[button] = true;
+                if (previousMouseCallback) previousMouseCallback(w, button, action, mods);
+            });
             glfwSetWindowFocusCallback(window, [](GLFWwindow*, int)
             {
                 // Also handle a loss and regain occurring within one event poll.
                 focused = false;
+                ClearPending();
                 ++focusGeneration;
                 ResetMouse();
             });
+        }
     }
     static void Shutdown()
     {
-        if (window) glfwSetWindowFocusCallback(window, nullptr);
+        if (window) {
+            glfwSetWindowFocusCallback(window, nullptr);
+            glfwSetKeyCallback(window, previousKeyCallback);
+            glfwSetMouseButtonCallback(window, previousMouseCallback);
+        }
+        previousKeyCallback = nullptr;
+        previousMouseCallback = nullptr;
+        ClearPending();
         window = nullptr;
         focused = false;
         for (int i = 0; i <= GLFW_KEY_LAST; ++i)
@@ -78,6 +114,7 @@ public:
             glfwGetWindowAttrib(window, GLFW_FOCUSED) == GLFW_TRUE;
         const bool regainedFocus = nowFocused && !focused;
         focused = nowFocused;
+        if (!focused || regainedFocus) ClearPending();
         if (regainedFocus) RestoreCursorMode();
         for (int i = GLFW_KEY_SPACE; i <= GLFW_KEY_LAST; ++i)
         {
@@ -85,12 +122,17 @@ public:
             current[i] = focused && glfwGetKey(window, i) == GLFW_PRESS;
             // Held keys on focus restoration must not trigger toggles.
             if (regainedFocus) previous[i] = current[i];
+            pressed[i] = pendingPress[i];
+            released[i] = pendingRelease[i];
+            pendingPress[i] = pendingRelease[i] = false;
         }
         for (int i = 0; i <= GLFW_MOUSE_BUTTON_LAST; ++i)
         {
             oldButtons[i] = buttons[i];
             buttons[i] = focused && glfwGetMouseButton(window, i) == GLFW_PRESS;
             if (regainedFocus) oldButtons[i] = buttons[i];
+            mousePressed[i] = pendingMousePress[i];
+            pendingMousePress[i] = false;
         }
         mouseDelta = { 0, 0 };
         if (!focused || glfwGetInputMode(window, GLFW_CURSOR) != GLFW_CURSOR_DISABLED)
@@ -108,16 +150,17 @@ public:
     }
     static unsigned FocusGeneration() { return focusGeneration; }
     static bool Mouse(int button) { return button >= 0 && button <= GLFW_MOUSE_BUTTON_LAST && buttons[button]; }
-    static bool MouseDown(int button) { return Mouse(button) && !oldButtons[button]; }
+    static bool MouseDown(int button) { return button >= 0 && button <= GLFW_MOUSE_BUTTON_LAST &&
+        (mousePressed[button] || (Mouse(button) && !oldButtons[button])); }
     static bool IsFocused() { return focused; }
     static glm::vec2 GetMouseDelta() { return mouseDelta; }
     static bool GetKey(int key) { return ValidKey(key) && current[key]; }
     static bool GetKeyDown(int key)
     {
-        return ValidKey(key) && current[key] && !previous[key];
+        return ValidKey(key) && (pressed[key] || (current[key] && !previous[key]));
     }
     static bool GetKeyUp(int key)
     {
-        return ValidKey(key) && !current[key] && previous[key];
+        return ValidKey(key) && (released[key] || (!current[key] && previous[key]));
     }
 };

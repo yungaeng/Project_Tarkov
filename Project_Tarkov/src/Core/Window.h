@@ -9,6 +9,7 @@ class Window
 private:
     GLFWwindow* handle = nullptr;
     bool initialized = false;
+    GLsync frameFence = nullptr;
 
     int width = 1600;
     int height = 900;
@@ -157,7 +158,26 @@ public:
 
     void SwapBuffers()
     {
+        // Mark the submitted scene before presentation. Wait for it before
+        // sampling the next frame's input, rather than queuing stale frames.
+        if (frameFence) glDeleteSync(frameFence); // Loading can present outside Run().
+        frameFence = glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0);
+        glFlush();
         glfwSwapBuffers(handle);
+    }
+
+    bool WaitForFrame()
+    {
+        if (!frameFence) return true;
+        // Bound a single wait so a stalled driver cannot freeze event handling.
+        // Normal frames retire here; very slow frames get another chance next time.
+        const GLenum result = glClientWaitSync(frameFence, 0, 50000000);
+        if (result == GL_TIMEOUT_EXPIRED) return false;
+        if (result == GL_WAIT_FAILED)
+            Logger::Error("Frame fence wait failed");
+        glDeleteSync(frameFence);
+        frameFence = nullptr;
+        return true;
     }
 
     GLFWwindow* GetNative()
@@ -177,6 +197,10 @@ public:
 
     void Destroy()
     {
+        if (frameFence) {
+            glDeleteSync(frameFence);
+            frameFence = nullptr;
+        }
         if (handle) glfwDestroyWindow(handle);
         handle = nullptr;
         if (initialized) glfwTerminate();
