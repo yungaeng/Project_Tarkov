@@ -134,6 +134,7 @@ private:
     bool equipmentInitialized = false, previousEquipped = false, previousProne = false;
     bool weaponAttachmentValid = false;
     glm::mat4 weaponHandAttachment{1};
+    std::array<glm::mat4, 2> neutralWeaponAttachments{glm::mat4(1), glm::mat4(1)};
     float handlingTime = 100, postureTime = 100, hitTime = 100;
     std::string postureClip, deathAnimation;
 };

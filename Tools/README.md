@@ -22,6 +22,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\SetupWorkspace.ps1 -
 
 ## 애니메이션 도구
 
+`node Tools/Animations/audit_character_compatibility.mjs`는 외부 패키지 없이 현재 5종 TKCHAR08/공통 리그·내보내기 해시, Mixamo 51개 FBX의 몸체 관절/채널, Quaternius 사용 take·리타깃 관절, 카탈로그 보조 `.anim` 형식을 정적으로 읽는다. `.build/character-compatibility-20261201/static-assets.json`에 결과를 기록하며 모델·Blender 원본·세이브를 수정하지 않는다. Assimp 로더·C++ 빌드·게임·전체 자세/IK 품질 검증을 실행하지 않는다. 보고서 날짜는 현재 점검 기준일이며 나중에 재사용할 때 기준일과 출력 경로를 함께 갱신한다.
+
 `Tools/Animations/`의 기존 모션 취득·목록·정적 경로 확인 도구는 유지한다. 게임 사용본은 [Imported 안내](../Assets/Animations/Characters/Imported/README.md), 출처와 조건은 `Assets/Licenses/ANIMATION_NOTICES.txt`에 있다. 이번 정리에서는 사용 모션과 취득 ZIP/FBX를 삭제하지 않았다.
 
-`Tools/Validation/`의 기존 C++ 도구는 별도 빌드 대상이다. 프로젝트 방침에 따라 이번에는 빌드·테스트·게임 실행 없이 에셋 정적 확인과 Blender 렌더만 수행했다.
+`Tools/Validation/`의 기존 C++ 도구는 별도 빌드 대상이다. 초기 캐릭터 교체 단계에서는 프로젝트 방침에 따라 빌드·테스트·게임 실행 없이 에셋 정적 확인과 Blender 렌더만 수행했다. 이후 사용자가 요청한 실행 범위는 아래와 같다.
+
+2026-12-01 후속 사용자 요청으로 `Validation/validate_six_head_weapons.cmd`를 추가·실행했다. 먼저 현재 Debug x64 게임을 빌드한 뒤 호출한다. 최신 게임 객체 파일에 진단 소스를 연결해 실제 OpenGL/캐릭터/무장 코드를 실행하고 `.build/character-compatibility-20261201/runtime/`에 CSV·PNG·결과 JSON을 기록한다. 선택 인자 0~3은 해당 캐릭터만 점검한다. 일반 파지/서서 장전·ADS는 손목 3cm, 조준선 2mm를 확인하며, 전체 장면은 지면 침범 2cm를 검사한다. 가져온 포복 장전·전환의 손 위치와 보조손을 떼는 포복 이동은 별도 시각 판단이 필요하다. 수치 실패가 있으면 종료 코드 1이다. 세이브를 로드/저장하지 않으며 메인 게임의 입력·AI·Release·전체 레이드 검증을 대신하지 않는다. 최종 실행의 판단·제약은 [실행 기록](../docs/IMPLEMENTED.md#six-head-runtime-validation)을 따른다.

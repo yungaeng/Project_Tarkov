@@ -53,6 +53,8 @@ public:
     glm::vec3 BoundsMax() const;
     // Conservative support height from bone envelopes, without CPU vertex skinning.
     float MinimumHeight(const glm::mat4& model) const;
+    // Fit a grounded pose to the actor's support plane using bone envelopes.
+    void RaiseAboveGround(const glm::vec3& modelScale);
     void CreateMesh(Mesh& mesh) const;
     glm::vec3 NodePosition(const std::string& name) const;
     // Static body-surface queries exclude clothing and rigid equipment.

@@ -244,19 +244,27 @@ void CharacterVisual::Init(PlayerAppearance appearance, const std::string& model
     weapon.Init();
     animation.Update(0.15f, "idle", true, false);
     animation.RefreshPose();
-    // Calibrate a neutral rifle socket even when the actor starts unarmed.
-    // Deriving it from the first frame of a draw would bake a large hand offset.
+    // Calibrate both weapon sockets against the same neutral body pose.
+    // A weapon switch may begin inside a draw/holster clip; never derive its
+    // attachment from that frame or reuse a rifle socket for the pistol.
     const glm::vec3 referenceScale(CharacterSettings{}.modelScale);
-    const auto shoulder=animation.NodePosition("RightArm")*referenceScale+glm::vec3(.035f,-.035f,.08f);
-    weaponModel=weapon.ModelMatrix(glm::translate(glm::mat4(1),shoulder),true);
-    const auto rightGrip=glm::vec3(weaponModel*glm::vec4(weapon.FiringGrip(),1))/referenceScale;
-    const auto leftGrip=glm::vec3(weaponModel*glm::vec4(weapon.SupportGrip(),1))/referenceScale;
-    animation.SolveArm("Right",rightGrip,(shoulder+glm::vec3(-.18f,-.36f,.08f))/referenceScale,
-        glm::vec3(weaponModel*glm::vec4(1,0,.4f,0))/referenceScale,1);
-    animation.SolveArm("Left",leftGrip,(shoulder+glm::vec3(.30f,-.34f,.16f))/referenceScale,
-        glm::vec3(weaponModel*glm::vec4(-.3f,0,1,0))/referenceScale,1);
-    animation.RefreshPose();
-    weaponHandAttachment=glm::inverse(glm::scale(glm::mat4(1),referenceScale)*animation.NodeTransform("RightHand"))*weaponModel;
+    const auto neutralPose=animation.LocalPose();
+    for (int type=0;type<2;++type) {
+        animation.RestoreLocalPose(neutralPose);
+        weapon.SetPistol(type==1);
+        const auto shoulder=animation.NodePosition("RightArm")*referenceScale+glm::vec3(.035f,-.035f,.08f);
+        weaponModel=weapon.ModelMatrix(glm::translate(glm::mat4(1),shoulder),true);
+        const auto rightGrip=glm::vec3(weaponModel*glm::vec4(weapon.FiringGrip(),1))/referenceScale;
+        const auto leftGrip=glm::vec3(weaponModel*glm::vec4(weapon.SupportGrip(),1))/referenceScale;
+        animation.SolveArm("Right",rightGrip,(shoulder+glm::vec3(-.18f,-.36f,.08f))/referenceScale,
+            glm::vec3(weaponModel*glm::vec4(1,0,.4f,0))/referenceScale,1);
+        animation.SolveArm("Left",leftGrip,(shoulder+glm::vec3(.30f,-.34f,.16f))/referenceScale,
+            glm::vec3(weaponModel*glm::vec4(-.3f,0,1,0))/referenceScale,1);
+        animation.RefreshPose();
+        neutralWeaponAttachments[type]=glm::inverse(glm::scale(glm::mat4(1),referenceScale)*animation.NodeTransform("RightHand"))*weaponModel;
+    }
+    weapon.SetPistol(false);
+    weaponHandAttachment=neutralWeaponAttachments[0];
     weaponAttachmentValid=true;
     animation.ResetToBindPose();
     animation.Update(.15f,"unarmed_idle",true,false);
@@ -327,7 +335,8 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
     }
     for (auto& contact : skinContacts) contact.Advance(std::isfinite(dt) ? dt : 0.f);
     if (state.pistol != next.pistol) {
-        weaponAttachmentValid = false;
+        weaponHandAttachment = neutralWeaponAttachments[next.pistol ? 1 : 0];
+        weaponAttachmentValid = true;
         handlingTime = 0;
     }
     state = next;
@@ -621,6 +630,10 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
             animation.RefreshPose();
         }
     }
+    // New body proportions can put a reference prone/transition take below
+    // the physics support plane. Lift the fitted skeleton before camera/grip IK.
+    if (character.IsGrounded())
+        animation.RaiseAboveGround(character.scale * character.GetSettings().modelScale);
     // Both empty hands support the body; no rifle socket or grip IK is used.
     if(unarmed&&proneWeight>.001f) {
         const auto scale=character.scale*character.GetSettings().modelScale;
@@ -657,6 +670,26 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
             const auto to=glm::normalize(glm::quat_cast(glm::mat3(aligned)/weapon.Scale()));
             weaponModel=glm::translate(glm::mat4(1),glm::mix(glm::vec3(weaponModel[3]),glm::vec3(aligned[3]),blend))*
                 glm::mat4_cast(glm::slerp(from,to,blend))*glm::scale(glm::mat4(1),glm::vec3(weapon.Scale()));
+        }
+        if (!authoredArms && firstPersonAimWeight < .001f) {
+            // Keep both authored grips reachable on shorter fitted arms. Moving
+            // the weapon during a reload is preferable to leaving the wrist
+            // behind a magazine it cannot reach. ADS retains its sight alignment.
+            const float support = crawlWeight * proneWeight * (1.f - aimWeight);
+            for (int iteration=0;iteration<8;++iteration) {
+                for (const std::string side : {"Right","Left"}) {
+                    if (side=="Left" && support>.001f && state.reloadRemaining<=0 && recoilTime>=.15f) continue;
+                    const auto shoulderPoint=animation.NodePosition(side+"Arm")*scale;
+                    const auto elbowPoint=animation.NodePosition(side+"ForeArm")*scale;
+                    const auto handPoint=animation.NodePosition(side+"Hand")*scale;
+                    const float reach=glm::length(elbowPoint-shoulderPoint)+glm::length(handPoint-elbowPoint)-.002f;
+                    const auto gripPoint=side=="Right"?weapon.FiringGrip():weapon.SupportGrip();
+                    const auto delta=glm::vec3(weaponModel*glm::vec4(gripPoint,1))-shoulderPoint;
+                    const float distance=glm::length(delta);
+                    if (reach>0.f && distance>reach)
+                        weaponModel[3]+=glm::vec4(delta*(reach/distance-1.f),0);
+                }
+            }
         }
         const auto right = glm::vec3(weaponModel * glm::vec4(weapon.FiringGrip(), 1)) / scale;
         auto left = glm::vec3(weaponModel * glm::vec4(weapon.SupportGrip(), 1)) / scale;
@@ -1209,6 +1242,7 @@ void CharacterVisual::Reset()
     hitPending=false;
     equipmentInitialized=previousEquipped=previousProne=weaponAttachmentValid=false;
     weaponHandAttachment=glm::mat4(1);
+    neutralWeaponAttachments={glm::mat4(1),glm::mat4(1)};
     handlingTime=postureTime=hitTime=100;
     postureClip.clear();deathAnimation.clear();
     deathTime = holdWeight = motionClock = aimWeight = 0;

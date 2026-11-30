@@ -548,8 +548,8 @@
   "canvasPath": "C:/Users/kys10/.cursor/projects/f-Git-Repository-Project-Tarkov-Project-Tarkov/canvases/demo-plan-2026-12-25.canvas.tsx",
   "implementationProgress": {
     "date": "2026-12-01",
-    "headCommit": "625bb82",
-    "state": "code-integrated-with-prior-partial-validation",
+    "headCommit": "b94bd18",
+    "state": "debug-built-runtime-fixture-executed-quality-failed",
     "saveVersion": "HIDEOUT 27",
     "tradingVersion": "TRADING 2",
     "scope": [
@@ -557,16 +557,19 @@
       "CharacterId·개인 장비/HP·구조3종·임무 잠금",
       "K2/권총과 기계식 조준",
       "중첩 가방·가방 착탈/바닥·거래판",
-      "아파트·환경/지형·주야·AI 5~10명·로딩 복원"
+      "아파트·환경/지형·주야·AI 5~10명·로딩 복원",
+      "사용자 확정 6등신 플레이어블 4종+상인과 humanoid.rig/TKCHAR08 교체",
+      "GPU 프레임 제출 제한·최신 입력 적용·키/클릭 보존·불투명 draw 조회 감소"
     ],
-    "validationEvidence": "docs/IMPLEMENTED.md와 .build/apartment-merge-20261130/result.json, asset-audit.json에 아파트·저장·충돌/Debug 부분 검증 기록이 존재. 최종 4종 및 Release 전체 수락을 대신하지 않음.",
+    "validationEvidence": "docs/IMPLEMENTED.md와 .build/apartment-merge-20261130/result.json, asset-audit.json에 아파트·저장·충돌/Debug 부분 검증 기록이 존재. 최종 4종 및 Release 전체 수락을 대신하지 않음. 후속 12/1 Debug 빌드 및 OpenGL 진단 112개 캡처, 수치 실패 19개. docs/IMPLEMENTED.md#six-head-runtime-validation 참조.",
     "notVerified": [
-      "최종 4종 목표 외형·리그·모션 수락",
-      "최종 모델과 현행 v27·중첩 수납·정산/임무 전체 회귀",
+      "새 캐릭터 실제 게임 로딩·전체 모션·무장 IK·1인칭/ADS·게임 내 외형 수락",
+      "레이드 이동·시점 지연 개선과 FPS/CPU/GPU 비교",
+      "현행 v27·중첩 수납·정산/구조/거래/임무 회귀",
       "최종 Release·배포 환경 수락"
     ],
     "source": "docs/IMPLEMENTED.md",
-    "executionThisRevision": "읽기·계획/문서 수정·정적 확인만. 빌드·테스트·게임 실행 없음."
+    "executionThisRevision": "사용자의 후속 명시 요청으로 Debug x64 빌드·OpenGL 진단 실행·캡처/측정. 전체 게임 플레이·Release 검증은 미수행."
   },
   "scheduleHistory": [
     {
@@ -830,12 +833,12 @@
     }
   ],
   "lastPlannedAtCommit": "625bb82",
-  "revision": 2,
+  "revision": 3,
   "currentSnapshot": {
     "date": "2026-12-01",
     "repo": "F:/Git Repository/Project_Tarkov",
     "branch": "main",
-    "headCommit": "625bb82",
+    "headCommit": "b94bd18",
     "nature": "현재 소스·자원·문서·기존 검사 기록을 읽어 재계획. 신규 게임 빌드·테스트·실행 없음.",
     "saveVersion": "HIDEOUT 27",
     "tradingVersion": "TRADING 2",
@@ -844,20 +847,128 @@
       "CharacterId·개인 장비/HP·구조3종·임무 잠금",
       "K2/권총과 기계식 조준",
       "중첩 가방·가방 착탈/바닥·거래판",
-      "아파트·환경/지형·주야·AI 5~10명·로딩 복원"
+      "아파트·환경/지형·주야·AI 5~10명·로딩 복원",
+      "사용자 확정 6등신 플레이어블 4종+상인과 humanoid.rig/TKCHAR08 교체",
+      "GPU 프레임 제출 제한·최신 입력 적용·키/클릭 보존·불투명 draw 조회 감소"
     ],
-    "modelState": "ID0/1은 Male/여캐, ID2/3은 FacilitiesEngineer/FitnessTrainer 복원 패키지를 사용. 공통 Ch22 리그 필수. 최종 목표 외형 4종 수락 미확인.",
-    "untrackedWork": "cute 저폴리 생성/미리보기 스크립트와 output/character-previews. 임의 수정하거나 최종 플레이어블로 채택하지 않음.",
-    "previewEvidence": "cute-reference-v5 검증 JSON은 재실행 중복·피부/의상 전환·9개 렌더 시점 기록이며, 리깅/게임 적용/4종 목표 외형 승인 증거는 아님.",
+    "modelState": "확정 6등신 플레이어블 4종+상인 제작·교체. KoreanSurvivor/CombatMedic/FacilitiesEngineer/FitnessTrainer/GoldenMerchant와 humanoid.rig/TKCHAR08. 정적 감사·오프라인 대기 렌더 기록 존재, 게임 내 수락 대기.",
+    "untrackedWork": "이전 cute/Fresh/Animated 후보는 사용자 요청으로 정리됨. 현행 제작 원본 SixHead/characters.blend를 사용.",
+    "previewEvidence": "Assets/ArtSource/Characters/SixHead/static-audit.json 및 runtime-idle-preview.png. 실제 게임 파일 재읽기·오프라인 대기 렌더이며 게임 실행 아님.",
     "previousValidation": "docs/IMPLEMENTED.md와 .build/apartment-merge-20261130/result.json, asset-audit.json에 아파트·저장·충돌/Debug 부분 검증 기록이 존재. 최종 4종 및 Release 전체 수락을 대신하지 않음.",
     "sources": [
-      "Project_Tarkov/src/Game/Hideout/Hideout.cpp:214",
-      "Project_Tarkov/src/Game/Trading/TradingSystem.cpp",
-      "Project_Tarkov/src/Animation/CharacterVisual.cpp:117",
-      "Project_Tarkov/src/Animation/WeaponVisual.h",
-      "Project_Tarkov/src/Game/Config/RaidConfig.h",
       "docs/IMPLEMENTED.md",
-      "output/character-previews/cute-reference-v5/validation.json"
+      "Assets/ArtSource/Characters/SixHead/README.md",
+      "Assets/ArtSource/Characters/SixHead/static-audit.json",
+      "Project_Tarkov/src/Animation/CharacterVisual.cpp",
+      "Project_Tarkov/src/Core/Application.cpp",
+      "Project_Tarkov/src/Core/Input.h",
+      "Project_Tarkov/src/Core/Window.h",
+      "Project_Tarkov/src/Graphics/Renderer.cpp"
+    ]
+  },
+  "progressHistory": {
+    "date": "2026-12-01",
+    "reason": "b94bd18 기준 캐릭터 교체 및 입력 지연 보완 반영",
+    "implementationProgress": {
+      "date": "2026-12-01",
+      "headCommit": "625bb82",
+      "state": "code-integrated-with-prior-partial-validation",
+      "saveVersion": "HIDEOUT 27",
+      "tradingVersion": "TRADING 2",
+      "scope": [
+        "저장 실패 재시도·복귀/종료 차단",
+        "CharacterId·개인 장비/HP·구조3종·임무 잠금",
+        "K2/권총과 기계식 조준",
+        "중첩 가방·가방 착탈/바닥·거래판",
+        "아파트·환경/지형·주야·AI 5~10명·로딩 복원"
+      ],
+      "validationEvidence": "docs/IMPLEMENTED.md와 .build/apartment-merge-20261130/result.json, asset-audit.json에 아파트·저장·충돌/Debug 부분 검증 기록이 존재. 최종 4종 및 Release 전체 수락을 대신하지 않음.",
+      "notVerified": [
+        "최종 4종 목표 외형·리그·모션 수락",
+        "최종 모델과 현행 v27·중첩 수납·정산/임무 전체 회귀",
+        "최종 Release·배포 환경 수락"
+      ],
+      "source": "docs/IMPLEMENTED.md",
+      "executionThisRevision": "읽기·계획/문서 수정·정적 확인만. 빌드·테스트·게임 실행 없음."
+    },
+    "currentSnapshot": {
+      "date": "2026-12-01",
+      "repo": "F:/Git Repository/Project_Tarkov",
+      "branch": "main",
+      "headCommit": "625bb82",
+      "nature": "현재 소스·자원·문서·기존 검사 기록을 읽어 재계획. 신규 게임 빌드·테스트·실행 없음.",
+      "saveVersion": "HIDEOUT 27",
+      "tradingVersion": "TRADING 2",
+      "codeIntegrated": [
+        "저장 실패 재시도·복귀/종료 차단",
+        "CharacterId·개인 장비/HP·구조3종·임무 잠금",
+        "K2/권총과 기계식 조준",
+        "중첩 가방·가방 착탈/바닥·거래판",
+        "아파트·환경/지형·주야·AI 5~10명·로딩 복원"
+      ],
+      "modelState": "ID0/1은 Male/여캐, ID2/3은 FacilitiesEngineer/FitnessTrainer 복원 패키지를 사용. 공통 Ch22 리그 필수. 최종 목표 외형 4종 수락 미확인.",
+      "untrackedWork": "cute 저폴리 생성/미리보기 스크립트와 output/character-previews. 임의 수정하거나 최종 플레이어블로 채택하지 않음.",
+      "previewEvidence": "cute-reference-v5 검증 JSON은 재실행 중복·피부/의상 전환·9개 렌더 시점 기록이며, 리깅/게임 적용/4종 목표 외형 승인 증거는 아님.",
+      "previousValidation": "docs/IMPLEMENTED.md와 .build/apartment-merge-20261130/result.json, asset-audit.json에 아파트·저장·충돌/Debug 부분 검증 기록이 존재. 최종 4종 및 Release 전체 수락을 대신하지 않음.",
+      "sources": [
+        "Project_Tarkov/src/Game/Hideout/Hideout.cpp:214",
+        "Project_Tarkov/src/Game/Trading/TradingSystem.cpp",
+        "Project_Tarkov/src/Animation/CharacterVisual.cpp:117",
+        "Project_Tarkov/src/Animation/WeaponVisual.h",
+        "Project_Tarkov/src/Game/Config/RaidConfig.h",
+        "docs/IMPLEMENTED.md",
+        "output/character-previews/cute-reference-v5/validation.json"
+      ]
+    }
+  },
+  "progressUpdate": {
+    "date": "2026-12-01",
+    "commit": "b94bd18",
+    "next": [
+      "ADS 손 도달 및 포복 접촉/전환 결함 수정",
+      "해당 조합 재검증 후 전체 레이드·입력 지연·Release로 확대"
+    ],
+    "releaseTarget": "2026-12-25",
+    "runtimeVerified": false,
+    "dailyPlanNote": "원래 날짜별 제작 배정을 보존. 선행 완료한 모델 제작·채택·내보내기를 반복하지 않고 호환·오류 수정으로 진행. 검증 기간 유지."
+  },
+  "compatibilityInspection": {
+    "date": "2026-12-01",
+    "sourceCommit": "b94bd18",
+    "workingTreeChange": "소총/권총 중립 소켓 개별 사전 계산 및 전환 시 선택",
+    "status": "static-audit-passed-debug-runtime-quality-failed",
+    "models": 5,
+    "mixamoFiles": 51,
+    "quaterniusTakes": 11,
+    "additiveFiles": 26,
+    "report": ".build/character-compatibility-20261201/static-assets.json",
+    "method": "정적 바이너리/메타데이터/관절·키·해시 대조. C++/게임/IK 자세 평가 미실행",
+    "remaining": [
+      "실제 게임 로딩과 전체 자세·무장 파지·전환/장전/포복·ADS",
+      "입력 지연/FPS 비교",
+      "최종 저장·진행 회귀와 Release 수락"
+    ]
+  },
+  "runtimeInspection": {
+    "date": "2026-12-01",
+    "authorization": "실제 파지·장전·포복·1인칭 조준 품질 실행 검증 시작",
+    "baseCommit": "b94bd18",
+    "workingTreeFixes": [
+      "접지한 포즈의 본별 경계 기반 Hips 높이 보정",
+      "ADS·가져온 팔 동작을 제외한 무기 파지 도달 위치 보정"
+    ],
+    "build": "Debug x64 passed; no-link-pdb.targets",
+    "scope": "실제 게임 애니메이션/무장/셰이더를 연결한 OpenGL 평면 진단. 상태 직접 주입",
+    "captures": 112,
+    "numericalFailures": 19,
+    "verdict": "failed-quality-acceptance",
+    "report": ".build/character-compatibility-20261201/runtime/result.json",
+    "remaining": [
+      "ADS 손 도달 오류 최대 약 14.5cm",
+      "소총 포복 이동 지면 침범 최대 약 2.35cm와 일부 뜸",
+      "포복 장전 탄창 접촉·긴 머리 간섭",
+      "자세/무장 동시 전환 별도 재현",
+      "메인 루프 조작·전체 레이드·입력 지연/FPS·Release"
     ]
   }
 }

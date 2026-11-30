@@ -14,6 +14,7 @@
 #include <fstream>
 #include <filesystem>
 #include <cstdint>
+#include <glm/gtc/matrix_transform.hpp>
 
 namespace
 {
@@ -1230,6 +1231,24 @@ float SkeletalAnimation::MinimumHeight(const glm::mat4& model) const
     }
     return minimum;
 }
+void SkeletalAnimation::RaiseAboveGround(const glm::vec3& modelScale)
+{
+    if (modelScale.y <= 0.f) return;
+    const auto hips = data->asset->nodeIds.find("Hips");
+    if (hips == data->asset->nodeIds.end()) return;
+    const float minimum = MinimumHeight(glm::scale(glm::mat4(1), modelScale));
+    if (!std::isfinite(minimum) || minimum >= 0.f) return;
+    auto root = data->asset->inverseRoot;
+    root.Inverse();
+    const int parent = data->asset->nodes[hips->second].parent;
+    auto inverseParent = parent < 0 ? aiMatrix4x4() : data->globals[parent];
+    inverseParent.Inverse();
+    const auto toLocal = inverseParent * root;
+    const aiVector3D lift(0, (-minimum + .001f) / modelScale.y, 0);
+    data->pose[hips->second].position += toLocal * lift - toLocal * aiVector3D();
+    data->RefreshPose();
+}
+
 void SkeletalAnimation::CreateMesh(Mesh& mesh) const
 {
     std::vector<SkinVertex> vertices;

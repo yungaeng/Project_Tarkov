@@ -100,6 +100,10 @@ Project_Tarkov/                     저장소 루트
 
 실제 외부 모션은 `Assets/Animations/Characters/Imported/`의 Mixamo FBX 51개와 Quaternius GLB 1개다. 카탈로그와 상태 선택 코드가 이 경로를 사용한다. 기존 `Locomotion/` FBX 4종과 대체된 보조 `.anim` 9종은 `Assets/_Archive/LegacyAssets/`로 이동했다. 취득 팩·미사용 모션과 출처 기록은 `Assets/_Archive/Animations/ThirdParty/`에 보관한다. [사용/취득 구분](../Assets/Animations/Characters/Imported/README.md)을 참고한다.
 
+`Tools/Animations/audit_character_compatibility.mjs`는 현행 메시·리그·모션의 정적 파일/관절/채널 대조 도구다. 외부 패키지 없이 Node로 실행하며 `.build/character-compatibility-20261201/`에 생성 보고서를 둔다. 런타임 배포 파일이나 C++ 게임 실행 경로에는 포함하지 않는다.
+
+`Tools/Validation/validate_six_head_weapons.cpp/.cmd`는 Debug 게임 객체 파일과 연결되는 별도 OpenGL 진단 실행 파일이다. 테스트 소스에서만 CharacterVisual의 내부 포즈/총기 행렬을 읽어 파지·조준·지면 오차와 캡처를 기록한다. 게임 프로젝트의 컴파일 목록과 런타임 배포에는 추가하지 않는다. 출력과 격리 세이브 경로는 `.build/character-compatibility-20261201/runtime/` 아래다.
+
 ## 세이브 선택
 
 `HIDEOUT 24`는 캐릭터별 개인 인벤토리·HP·수분·스태미나와 활성 체형을 추가한다. 활성 소지품은 본문에 한 번만 기록하고 `CHARACTERS 1`에는 비활성 캐릭터 상태를 기록한다. 구조 대상의 고유 ID·외형·소지품은 CombatSystem → Hideout::Recover → 프로필 → 선택 플레이어/주민/결과 화면으로 전달한다. 신규 게임의 SCAV 모집 3명과 추가 방 개방 2개를 구분한다. v23 이하 이관은 원본의 버전별 백업을 만든 뒤 게임 로딩·저장 경로에서 수행하며 개발 도구로 직접 수정하지 않는다. 이관·재시도·4종 전환은 실행 확인 전이다.
