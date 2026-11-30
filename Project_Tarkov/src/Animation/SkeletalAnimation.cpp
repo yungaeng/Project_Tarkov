@@ -1,3 +1,4 @@
+#include "../Core/AssetLifetime.h"
 #include "../Core/RuntimePaths.h"
 #include "SkeletalAnimation.h"
 #include <assimp/Importer.hpp>
@@ -61,6 +62,8 @@ namespace
         // These FBXs contain large embedded textures; animation does not need them.
         importer.SetPropertyInteger(AI_CONFIG_PP_RVC_FLAGS, aiComponent_TEXTURES | aiComponent_MATERIALS);
         importer.SetPropertyBool(AI_CONFIG_IMPORT_FBX_PRESERVE_PIVOTS, false);
+        importer.SetPropertyBool(AI_CONFIG_IMPORT_FBX_READ_TEXTURES, false);
+        importer.SetPropertyBool(AI_CONFIG_IMPORT_FBX_READ_MATERIALS, false);
     }
 }
 
@@ -69,7 +72,7 @@ struct SkeletalAnimation::Data
     struct Node { std::string name; int parent; Pose bind; };
     struct Bone { size_t node; aiMatrix4x4 offset; };
     struct Weight { size_t bone; float value; };
-    struct Source { AnimatedVertex vertex; size_t node; std::vector<Weight> weights; int garment = 0; };
+    struct Source { AnimatedVertex vertex; size_t node; std::vector<Weight> weights; int garment = 0; glm::vec4 surface{0}; };
     struct Track
     {
         std::vector<aiVectorKey> positions, scales;
@@ -86,6 +89,8 @@ struct SkeletalAnimation::Data
         std::unordered_map<std::string, Clip> clips;
         std::unordered_map<std::string, std::string> clipPaths;
         std::vector<aiVector3D> animationBindPositions;
+        bool detachableClothing = false;
+        std::unordered_map<std::string,float> bodyRadii;
         aiMatrix4x4 inverseRoot;
         std::vector<glm::vec3> boundsMin, boundsMax;
     };
@@ -247,6 +252,155 @@ void SkeletalAnimation::ApplyMotion(const MotionClip& clip, float time, float we
     if (skin) data->Skin();
 }
 
+void SkeletalAnimation::ApplyWaistMotion(const MotionClip& clip, float time)
+{
+    if (data->captured.size() != data->pose.size()) return;
+    data->pose = data->captured;
+    data->RefreshGlobals();
+    // Save the full transforms: undoing only the thigh rotations would still let
+    // a rotating pelvis move the hip joints and drag the knees across the bed.
+    std::vector<std::pair<size_t, aiMatrix4x4>> legs;
+    for (const char* name : {"LeftUpLeg", "RightUpLeg"}) {
+        const auto node = data->asset->nodeIds.find(name);
+        if (node != data->asset->nodeIds.end()) legs.emplace_back(node->second, data->globals[node->second]);
+    }
+    for (const char* name : {"Hips", "Spine"}) {
+        const auto node = data->asset->nodeIds.find(name);
+        if (node == data->asset->nodeIds.end()) continue;
+        const auto r = glm::radians(clip.Sample(name, time).rotation);
+        auto& pose = data->pose[node->second];
+        pose.rotation = pose.rotation * aiQuaternion(aiVector3D(0,0,1),r.z) *
+            aiQuaternion(aiVector3D(0,1,0),r.y) * aiQuaternion(aiVector3D(1,0,0),r.x);
+        pose.rotation.Normalize();
+    }
+    data->RefreshGlobals();
+    for (const auto& leg : legs) {
+        const int parent = data->asset->nodes[leg.first].parent;
+        auto inverseParent = parent < 0 ? aiMatrix4x4() : data->globals[parent];
+        inverseParent.Inverse();
+        const auto local = inverseParent * leg.second;
+        auto& pose = data->pose[leg.first];
+        local.Decompose(pose.scale, pose.rotation, pose.position);
+    }
+    data->RefreshPose();
+}
+
+void SkeletalAnimation::ApplyModelSpaceMotion(const MotionClip& clip, float time)
+{
+    const auto& nodes = data->asset->nodes;
+    auto sceneRoot = data->asset->inverseRoot;
+    sceneRoot.Inverse();
+    std::vector<aiMatrix4x4> bind(nodes.size()), posed(nodes.size());
+    for (size_t i = 0; i < nodes.size(); ++i) {
+        const auto& node = nodes[i];
+        const auto& base = node.bind;
+        const aiMatrix4x4 localBind(base.scale, base.rotation, base.position);
+        bind[i] = node.parent < 0 ? localBind : bind[node.parent] * localBind;
+        const aiMatrix4x4 parent = node.parent < 0 ? aiMatrix4x4() : posed[node.parent];
+        auto local = localBind;
+        if (clip.Tracks().find(node.name) != clip.Tracks().end()) {
+            const auto modelDelta = clip.Sample(node.name, time).Matrix();
+            aiMatrix4x4 delta;
+            for (int row = 0; row < 4; ++row)
+                for (int col = 0; col < 4; ++col) delta[row][col] = modelDelta[col][row];
+            auto inverseParent = parent;
+            inverseParent.Inverse();
+            local = inverseParent * sceneRoot * delta * data->asset->inverseRoot * bind[i];
+        }
+        auto& pose = data->pose[i];
+        local.Decompose(pose.scale, pose.rotation, pose.position);
+        posed[i] = parent * aiMatrix4x4(pose.scale, pose.rotation, pose.position);
+    }
+    data->RefreshPose();
+}
+
+std::vector<aiMatrix4x4> SkeletalAnimation::LocalPose() const
+{
+    std::vector<aiMatrix4x4> result;
+    result.reserve(data->pose.size());
+    for (const auto& p : data->pose) result.emplace_back(p.scale,p.rotation,p.position);
+    return result;
+}
+
+void SkeletalAnimation::RestoreLocalPose(const std::vector<aiMatrix4x4>& pose)
+{
+    if (pose.size() != data->pose.size()) return;
+    for (size_t i = 0; i < pose.size(); ++i)
+        pose[i].Decompose(data->pose[i].scale,data->pose[i].rotation,data->pose[i].position);
+    data->RefreshPose();
+}
+
+float SkeletalAnimation::BodyRadius(const std::string& joint, const std::string& child, float fallback) const
+{
+    const auto key = joint+"|"+child;
+    if (const auto cached = data->asset->bodyRadii.find(key); cached != data->asset->bodyRadii.end()) return cached->second;
+    const auto a = data->asset->nodeIds.find(joint), b = data->asset->nodeIds.find(child);
+    if (a == data->asset->nodeIds.end() || b == data->asset->nodeIds.end()) return fallback;
+    std::vector<aiMatrix4x4> bind(data->asset->nodes.size());
+    for (size_t i = 0; i < bind.size(); ++i) {
+        const auto& node = data->asset->nodes[i];
+        const auto& p = node.bind;
+        const aiMatrix4x4 local(p.scale,p.rotation,p.position);
+        bind[i] = node.parent < 0 ? local : bind[node.parent]*local;
+    }
+    auto point = [&](size_t id) {
+        const auto p = (data->asset->inverseRoot*bind[id])*aiVector3D();
+        return glm::vec3(p.x,p.y,p.z);
+    };
+    const auto origin = point(a->second), axis = point(b->second)-origin;
+    const float length2 = glm::dot(axis,axis);
+    std::unordered_set<size_t> segment{a->second,b->second};
+    for (int id = static_cast<int>(b->second); id >= 0 && id != static_cast<int>(a->second); id = data->asset->nodes[id].parent)
+        segment.insert(static_cast<size_t>(id));
+    std::vector<float> distances;
+    for (const auto& source : data->asset->sources) {
+        if (source.garment != 0 && source.garment != 5) continue;
+        float weight = 0;
+        for (const auto& influence : source.weights)
+            if (segment.count(data->asset->bones[influence.bone].node)) weight += influence.value;
+        if (weight < .35f) continue;
+        const glm::vec3 p(source.vertex.position.x,source.vertex.position.y,source.vertex.position.z);
+        const float t = length2 > .001f ? glm::dot(p-origin,axis)/length2 : 0;
+        if (t < -.08f || t > 1.08f) continue;
+        distances.push_back(glm::length(p-origin-axis*std::clamp(t,0.f,1.f)));
+    }
+    float result = fallback;
+    if (distances.size() >= 16) {
+        const auto index = distances.size()*9/10;
+        std::nth_element(distances.begin(),distances.begin()+index,distances.end());
+        result = std::clamp(distances[index],fallback*.65f,fallback*1.45f);
+    }
+    data->asset->bodyRadii.emplace(key,result);
+    return result;
+}
+
+bool SkeletalAnimation::NearestBodySurface(const glm::vec3& point, glm::vec3& surface, glm::vec3& normal, bool torsoOnly) const
+{
+    const auto& vertices = Vertices();
+    float best = (std::numeric_limits<float>::max)();
+    bool found = false;
+    for (size_t i = 0; i < vertices.size(); ++i) {
+        const auto& source = data->asset->sources[i];
+        if (source.garment != 0 && source.garment != 5) continue;
+        if (torsoOnly) {
+            float torso = 0;
+            for (const auto& w : source.weights) {
+                const auto& name = data->asset->nodes[data->asset->bones[w.bone].node].name;
+                if (name == "Hips" || name == "Spine" || name == "Spine1" || name == "Spine2") torso += w.value;
+            }
+            if (torso < .45f) continue;
+        }
+        const auto& vertex = vertices[i];
+        const glm::vec3 p(vertex.position.x,vertex.position.y,vertex.position.z);
+        const float distance = glm::dot(p-point,p-point);
+        if (distance >= best) continue;
+        best = distance; surface = p;
+        normal = glm::vec3(vertex.normal.x,vertex.normal.y,vertex.normal.z);
+        found = true;
+    }
+    return found;
+}
+
 glm::vec3 SkeletalAnimation::NodePosition(const std::string& name) const
 {
     const auto node = data->asset->nodeIds.find(name);
@@ -361,6 +515,31 @@ void SkeletalAnimation::SolveArm(const std::string& side, const glm::vec3& targe
             if (glm::length(blended) > 0.001f) align(hand->second, finger->second, position(hand->second) + blended);
         }
     }
+}
+
+void SkeletalAnimation::CurlGrip(const std::string& side, const glm::vec3& outwardNormal)
+{
+    if (glm::length(outwardNormal) < .001f) return;
+    // Restore the finger rotations before constraining them, so the grip cannot
+    // curl further every frame or inherit a gesture from a previous animation.
+    for (const std::string finger : {"Thumb","Index","Middle","Ring","Pinky"})
+        for (int joint = 1; joint <= 3; ++joint) {
+            const auto node = data->asset->nodeIds.find(side+"Hand"+finger+std::to_string(joint));
+            if (node != data->asset->nodeIds.end()) data->pose[node->second].rotation = data->asset->nodes[node->second].bind.rotation;
+        }
+    data->RefreshGlobals();
+    const auto inward = -glm::normalize(outwardNormal);
+    for (const std::string finger : {"Thumb","Index","Middle","Ring","Pinky"})
+        for (int joint = 1; joint <= 2; ++joint) {
+            const auto a = side+"Hand"+finger+std::to_string(joint);
+            const auto b = side+"Hand"+finger+std::to_string(joint+1);
+            if (!data->asset->nodeIds.count(a) || !data->asset->nodeIds.count(b)) continue;
+            const auto direction = NodePosition(b)-NodePosition(a);
+            if (glm::length(direction) < .001f) continue;
+            const float curl = (joint == 1 ? .20f : .35f)*(finger == "Thumb" ? .45f : 1.f);
+            AimBoneDirection(a,b,glm::normalize(direction)+inward*curl);
+        }
+    data->RefreshPose();
 }
 
 bool SkeletalAnimation::GroundLootSupports(const glm::mat4& model, float ground)
@@ -503,6 +682,7 @@ bool SkeletalAnimation::LoadModel(const std::string& path)
     }
     data->RefreshPose();
     cache[path] = data->asset;
+    AssetLifetime::Retain(data->asset);
     return true;
 }
 
@@ -527,13 +707,18 @@ bool SkeletalAnimation::LoadAppearance(const std::string& path)
     read(jointCount); read(vertexCount); read(indexCount);
     auto fail = [&]() { data->error = "Invalid character appearance: " + path; return false; };
     const bool legacyGarments = std::string(magic, 8) == "TKCHAR02";
-    const bool coveredSkin = std::string(magic, 8) == "TKCHAR06";
+    const bool wardrobeGarments = std::string(magic, 8) == "TKCHAR07";
+    const bool coveredSkin = wardrobeGarments || std::string(magic, 8) == "TKCHAR06";
     const bool footwearGarments = coveredSkin || std::string(magic, 8) == "TKCHAR05";
     const bool tacticalGarments = std::string(magic, 8) == "TKCHAR04" || footwearGarments;
     const bool garmentData = legacyGarments || std::string(magic, 8) == "TKCHAR03" || tacticalGarments;
     if (!in || (!garmentData && std::string(magic, 8) != "TKCHAR01") || jointCount == 0 || jointCount > 256 ||
         vertexCount == 0 || vertexCount > 1000000 || indexCount == 0 || indexCount > 6000000 || indexCount % 3) return fail();
-    auto next = std::make_shared<Data::Asset>(*data->asset);
+    // Appearance replaces the geometry; copy only the reference skeleton.
+    auto next = std::make_shared<Data::Asset>();
+    next->nodes = data->asset->nodes;
+    next->nodeIds = data->asset->nodeIds;
+    next->inverseRoot = data->asset->inverseRoot;
     std::unordered_map<size_t, aiVector3D> positions;
     std::vector<size_t> joints;
     auto root = next->inverseRoot;
@@ -566,29 +751,37 @@ bool SkeletalAnimation::LoadAppearance(const std::string& path)
         globals[i] = parent * aiMatrix4x4(node.bind.scale, node.bind.rotation, node.bind.position);
     }
     next->bones.clear(); next->sources.clear(); next->indices.clear();
+    next->detachableClothing = false;
     for (const auto node : joints) {
         auto inverse = globals[node];
         inverse.Inverse();
         next->bones.push_back({node, inverse * root});
     }
     next->sources.reserve(vertexCount);
-    for (std::uint32_t i = 0; i < vertexCount; ++i) {
-        float values[8]{};
-        std::uint32_t bone[4]{};
-        float weights[4]{};
-        for (auto& v : values) read(v);
-        for (auto& b : bone) read(b);
-        for (auto& w : weights) read(w);
+    struct VertexRecord {
+        float values[8];
+        std::uint32_t bone[4];
+        float weights[4];
         std::uint32_t garment = 0;
-        if (garmentData) read(garment);
-        if (garment > (coveredSkin ? 9u : footwearGarments ? 8u : tacticalGarments ? 7u : 5u)) return fail();
+    };
+    static_assert(sizeof(VertexRecord) == 68, "Character file vertex layout");
+    for (std::uint32_t i = 0; i < vertexCount; ++i) {
+        VertexRecord record{};
+        in.read(reinterpret_cast<char*>(&record), garmentData ? 68 : 64);
+        const auto& values = record.values;
+        const auto& bone = record.bone;
+        const auto& weights = record.weights;
+        auto garment = record.garment;
+        if (garment > (wardrobeGarments ? 10u : coveredSkin ? 9u : footwearGarments ? 8u : tacticalGarments ? 7u : 5u)) return fail();
         if (legacyGarments && (garment == 3 || garment == 4)) garment = 0;
         if (!in) return fail();
         for (auto v : values) if (!std::isfinite(v)) return fail();
         Data::Source source{{{values[0], values[1], values[2]}, {values[3], values[4], values[5]},
             {values[6], values[7], 0}}, joints.front(), {}};
         source.garment = static_cast<int>(garment);
+        next->detachableClothing |= (garment >= 1 && garment <= 4) || (garment >= 6 && garment <= 8) || garment == 10;
         float total = 0;
+        source.weights.reserve(4);
         for (int j = 0; j < 4; ++j) {
             if (bone[j] >= jointCount || !std::isfinite(weights[j]) || weights[j] < 0) return fail();
             if (weights[j] > 0) source.weights.push_back({bone[j], weights[j]});
@@ -597,12 +790,30 @@ bool SkeletalAnimation::LoadAppearance(const std::string& path)
         if (std::abs(total - 1.f) > 0.001f) return fail();
         next->sources.push_back(std::move(source));
     }
-    for (std::uint32_t i = 0; i < indexCount; ++i) {
-        std::uint32_t index = 0; read(index);
-        if (!in || index >= vertexCount) return fail();
-        next->indices.push_back(index);
-    }
+    next->indices.resize(indexCount);
+    in.read(reinterpret_cast<char*>(next->indices.data()), indexCount * sizeof(std::uint32_t));
+    if (!in || std::any_of(next->indices.begin(), next->indices.end(),
+        [vertexCount](auto index) { return index >= vertexCount; })) return fail();
     if (in.peek() != std::char_traits<char>::eof()) return fail();
+    std::ifstream surface(RuntimePaths::Asset(path).parent_path() / "appearance.mask", std::ios::binary);
+    if (surface) {
+        std::ifstream bytes(RuntimePaths::Asset(path), std::ios::binary);
+        std::uint32_t checksum=2166136261u; char value;
+        while(bytes.get(value)) checksum=(checksum^static_cast<unsigned char>(value))*16777619u;
+        char header[8]{}; std::uint32_t count=0, expected=0;
+        surface.read(header,8);surface.read(reinterpret_cast<char*>(&count),4);surface.read(reinterpret_cast<char*>(&expected),4);
+        if(!surface || std::string(header,8)!="TKLOOK02" || count!=vertexCount || expected!=checksum) return fail();
+        for(auto& source:next->sources) {
+            for(int k=0;k<4;++k) {
+                float v=0;surface.read(reinterpret_cast<char*>(&v),4);
+                if(!surface || !std::isfinite(v) || (k<3 && (v<0 || v>1)) || (k==3 && (v<-.1f || v>0)))return fail();
+                source.surface[k]=v;
+            }
+            if(source.surface.y>0 && source.surface.x<.9999f)return fail();
+            if(source.garment!=0 && glm::dot(source.surface,source.surface)>0)return fail();
+        }
+        if(surface.peek()!=std::char_traits<char>::eof())return fail();
+    }
     const size_t count = next->bones.size() + next->nodes.size();
     next->boundsMin.assign(count, glm::vec3((std::numeric_limits<float>::max)()));
     next->boundsMax.assign(count, glm::vec3(-(std::numeric_limits<float>::max)()));
@@ -618,6 +829,7 @@ bool SkeletalAnimation::LoadAppearance(const std::string& path)
     for (const auto& node : next->nodes) data->pose.push_back(node.bind);
     data->RefreshPose();
     cache[path] = next;
+    AssetLifetime::Retain(next);
     return true;
 }
 
@@ -629,12 +841,26 @@ bool SkeletalAnimation::LoadClip(const std::string& name, const std::string& pat
     if (cached != data->asset->clipPaths.end() && cached->second == sourceKey) return true;
     if (cached != data->asset->clipPaths.end())
     { data->error = "Clip name already loaded from a different path"; return false; }
-    Assimp::Importer importer;
-    Configure(importer);
-    const auto* scene = importer.ReadFile(RuntimePaths::Asset(path).u8string(), aiProcess_RemoveComponent);
+    // Share source animation/hierarchy across takes and character appearances.
+    // Remove geometry before retaining the scene; retargeting needs no meshes.
+    static std::unordered_map<std::string, std::weak_ptr<Assimp::Importer>> sources;
+    const auto resolved = RuntimePaths::Asset(path).u8string();
+    auto importer = sources[resolved].lock();
+    if (!importer) {
+        importer = std::make_shared<Assimp::Importer>();
+        Configure(*importer);
+        importer->SetPropertyInteger(AI_CONFIG_PP_RVC_FLAGS,
+            aiComponent_MESHES | aiComponent_TEXTURES | aiComponent_MATERIALS);
+        importer->ReadFile(resolved, aiProcess_RemoveComponent);
+        if (importer->GetScene() && importer->GetScene()->HasAnimations()) {
+            sources[resolved] = importer;
+            AssetLifetime::Retain(importer);
+        }
+    }
+    const auto* scene = importer->GetScene();
     if (!scene || !scene->HasAnimations())
     {
-        data->error = "Animation load failed: " + path + ": " + importer.GetErrorString();
+        data->error = "Animation load failed: " + path + ": " + importer->GetErrorString();
         return false;
     }
     // FBX files may contain an empty authoring take before the actual Mixamo take.
@@ -734,6 +960,16 @@ bool SkeletalAnimation::LoadClip(const std::string& name, const std::string& pat
             targetBind[j]=n.parent<0?local:targetBind[n.parent]*local;
         }
         aiMatrix4x4 sourceInverse=scene->mRootNode->mTransformation;sourceInverse.Inverse();
+        const auto sourceHipBind=(sourceInverse*sources[mapping.at(hips->second)].bindGlobal)*aiVector3D();
+        const auto targetHipBind=(data->asset->inverseRoot*targetBind[hips->second])*aiVector3D();
+        const float heightRatio=std::abs(sourceHipBind.y)>.00001f?
+            std::abs(targetHipBind.y/sourceHipBind.y):1.f;
+        aiMatrix4x4 hipParentInverse=data->asset->inverseRoot;
+        if(data->asset->nodes[hips->second].parent>=0)
+            hipParentInverse=hipParentInverse*targetBind[data->asset->nodes[hips->second].parent];
+        hipParentInverse.Inverse();
+        // Keep crouch, landing compression and death lowering. Jump altitude is physics-owned.
+        const bool retargetHipHeight=take.rfind("Crouch_",0)==0||take=="Jump_Land"||take=="Death01";
         auto rotation=[](const aiMatrix4x4& m){aiVector3D s,p;aiQuaternion q;m.Decompose(s,q,p);return q.Normalize();};
         std::vector<aiQuaternion> sourceRest(sources.size()),targetRest(targetBind.size());
         for(size_t j=0;j<sources.size();++j) sourceRest[j]=rotation(sourceInverse*sources[j].bindGlobal);
@@ -788,8 +1024,14 @@ bool SkeletalAnimation::LoadClip(const std::string& name, const std::string& pat
                     auto inverseParent=parent;inverseParent.Conjugate();
                     local=(inverseParent*desired).Normalize();
                     clip.tracks[j].rotations.push_back(aiQuatKey(t,local));
-                    // Target proportions and planted hips belong to the game rig.
-                    clip.tracks[j].positions.push_back(aiVectorKey(t,n.bind.position));
+                    auto position=n.bind.position;
+                    if(j==hips->second&&retargetHipHeight) {
+                        const auto sourceHip=(sourceInverse*sourceGlobal[it->second])*aiVector3D();
+                        const aiVector3D offset(0,(sourceHip.y-sourceHipBind.y)*heightRatio,0);
+                        position+=hipParentInverse*offset-hipParentInverse*aiVector3D();
+                    }
+                    // Bone lengths stay fitted to the target; only pelvis height is transferred.
+                    clip.tracks[j].positions.push_back(aiVectorKey(t,position));
                 }
                 targetGlobal[j]=(parent*local).Normalize();
             }
@@ -908,6 +1150,7 @@ void SkeletalAnimation::Update(float dt, const std::string& name, bool playing, 
 }
 
 void SkeletalAnimation::RefreshPose() { data->RefreshPose(); }
+bool SkeletalAnimation::HasDetachableClothing() const { return data->asset->detachableClothing; }
 const std::vector<glm::mat4>& SkeletalAnimation::Palette() const { return data->gpuPalette; }
 glm::vec3 SkeletalAnimation::BoundsMin() const { return data->boundsMin; }
 glm::vec3 SkeletalAnimation::BoundsMax() const { return data->boundsMax; }
@@ -942,6 +1185,7 @@ void SkeletalAnimation::CreateMesh(Mesh& mesh) const
         vertex.normal = {source.vertex.normal.x, source.vertex.normal.y, source.vertex.normal.z};
         vertex.uv = {source.vertex.uv.x, source.vertex.uv.y};
         vertex.garment = source.garment;
+        vertex.surface = source.surface;
         vertex.influences.x = static_cast<int>(weights.size());
         if (source.weights.empty())
             weights.emplace_back(static_cast<float>(data->asset->bones.size() + source.node), 1.0f);

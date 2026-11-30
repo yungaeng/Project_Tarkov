@@ -29,6 +29,7 @@ namespace
         const float length = glm::length(delta);
         if (length < 0.001f) return true;
         float hit;
+        if (world.RayGround(from, delta / length, length, hit)) return false;
         for (const auto& box : world.GetBoxes())
             if (RayBox(from, delta / length, box.min, box.max, length, hit)) return false;
         return true;
@@ -81,14 +82,15 @@ void CombatSystem::Init(const CollisionWorld& world)
     message.clear();
 }
 
-bool CombatSystem::SpawnRescueSurvivor(const glm::vec3& playerSpawn, const CollisionWorld& world)
+bool CombatSystem::SpawnRescueSurvivor(const glm::vec3& playerSpawn, const CollisionWorld& world, int profileIndex)
 {
+    if (profileIndex<0 || profileIndex>=3) return false;
     static std::mt19937 randomEngine(std::random_device{}());
     std::uniform_real_distribution<float> coordinate(-220.f,220.f);
     for (int attempt=0;attempt<256;++attempt) {
         const glm::vec3 candidate{coordinate(randomEngine),0,coordinate(randomEngine)};
         if (glm::length(glm::vec2(candidate.x-playerSpawn.x,candidate.z-playerSpawn.z))<35.f ||
-            !world.CanOccupy(candidate,.35f,1.8f))
+            !world.CanWalkTo(candidate,.35f,1.8f))
             continue;
         bool nearEnemy=false;
         for (const auto& enemy : enemies)
@@ -96,12 +98,15 @@ bool CombatSystem::SpawnRescueSurvivor(const glm::vec3& playerSpawn, const Colli
                 candidate.z-enemy.body.position.z))<26.f) { nearEnemy=true; break; }
         if (nearEnemy) continue;
         rescue = RescueSurvivor{};
+        rescue.profileIndex=profileIndex;
         rescue.available = true;
         rescue.body.SetCollisionWorld(&world);
         rescue.body.position = rescue.target = candidate;
         rescue.body.clothingMask = 0;
+        // These are the survivor's actual carried items, transferred on rescue.
+        rescue.inventory.TryAdd({ItemType::Bandage,1});
         rescue.visual = std::make_unique<CharacterVisual>();
-        rescue.visual->Init(rescue.appearance);
+        rescue.visual->Init(ScavCharacterId(profileIndex),rescue.appearance);
         rescue.visual->Update(0,rescue.body,{false,false,false,false,0,0,false});
         rescue.moveTimer = 1.f;
         return true;
@@ -214,6 +219,7 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
             // Camera selects an aim point; the second ray starts at the player's eye,
             // so the third-person camera cannot shoot around intervening cover.
             float nearest = 100, hit = 0;
+            if (world.RayGround(camera.position, camera.front, nearest, hit)) nearest = hit;
             for (const auto& box : world.GetBoxes())
                 if (RayBox(camera.position, camera.front, box.min, box.max, nearest, hit)) nearest = hit;
             for (const auto& enemy : enemies)
@@ -229,6 +235,7 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
             {
                 const auto direction = delta / length;
                 nearest = length + 0.01f;
+                if (world.RayGround(origin, direction, nearest, hit)) nearest = hit;
                 for (const auto& box : world.GetBoxes())
                     if (RayBox(origin, direction, box.min, box.max, nearest, hit)) nearest = hit;
                 if (rescue.available && rescue.health>0 &&
@@ -275,7 +282,7 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
                     const float heading=angle(randomEngine),distance=radius(randomEngine);
                     const glm::vec3 candidate=rescue.body.position+
                         glm::vec3(std::sin(heading)*distance,0,std::cos(heading)*distance);
-                    if (world.CanOccupy(candidate,.35f,rescue.body.GetBodyHeight())) {
+                    if (world.CanWalkTo(candidate,.35f,rescue.body.GetBodyHeight())) {
                         rescue.target=candidate;
                         break;
                     }
@@ -288,10 +295,10 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
             direction=glm::normalize(direction);
             rescue.body.rotation.y=glm::degrees(std::atan2(direction.x,direction.z));
             const float step=.8f;
-            if (!world.CanOccupy(rescue.body.position+direction*step,.35f,rescue.body.GetBodyHeight())) {
+            if (!world.CanWalkTo(rescue.body.position+direction*step,.35f,rescue.body.GetBodyHeight())) {
                 const glm::vec3 side(-direction.z,0,direction.x);
-                if (world.CanOccupy(rescue.body.position+side*step,.35f,rescue.body.GetBodyHeight())) direction=side;
-                else if (world.CanOccupy(rescue.body.position-side*step,.35f,rescue.body.GetBodyHeight())) direction=-side;
+                if (world.CanWalkTo(rescue.body.position+side*step,.35f,rescue.body.GetBodyHeight())) direction=side;
+                else if (world.CanWalkTo(rescue.body.position-side*step,.35f,rescue.body.GetBodyHeight())) direction=-side;
                 else direction=glm::vec3(0);
             }
             rescue.body.SetMovement(direction,rescue.recruited?2.8f:1.35f);
@@ -389,11 +396,11 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
                 direction = glm::normalize(direction);
                 // Local avoidance chooses a clear short step along either side of cover.
                 const float step = 0.8f;
-                if (!world.CanOccupy(enemy.body.position + direction * step, 0.35f, enemy.body.GetBodyHeight()))
+                if (!world.CanWalkTo(enemy.body.position + direction * step, 0.35f, enemy.body.GetBodyHeight()))
                 {
                     const glm::vec3 side(-direction.z, 0, direction.x);
-                    if (world.CanOccupy(enemy.body.position + side * step, 0.35f, enemy.body.GetBodyHeight())) direction = side;
-                    else if (world.CanOccupy(enemy.body.position - side * step, 0.35f, enemy.body.GetBodyHeight())) direction = -side;
+                    if (world.CanWalkTo(enemy.body.position + side * step, 0.35f, enemy.body.GetBodyHeight())) direction = side;
+                    else if (world.CanWalkTo(enemy.body.position - side * step, 0.35f, enemy.body.GetBodyHeight())) direction = -side;
                     else direction = glm::vec3(0);
                 }
                 enemy.body.SetMovement(direction, enemy.state == EnemyState::Patrol ? 1.4f : 2.8f);
@@ -423,7 +430,7 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
         if (distance >= gap) return;
         const glm::vec2 normal = distance > .001f ? horizontal / distance : glm::vec2(1, 0);
         const auto next = moving.position + glm::vec3(normal.x, 0, normal.y) * (gap - distance + .01f);
-        if (world.CanOccupy(next, moving.GetSettings().bodyRadius, moving.GetBodyHeight())) {
+        if (world.CanWalkTo(next, moving.GetSettings().bodyRadius, moving.GetBodyHeight())) {
             moving.position = next;
             moving.StopMovement();
         }

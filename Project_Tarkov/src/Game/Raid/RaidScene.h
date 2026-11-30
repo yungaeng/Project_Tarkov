@@ -14,6 +14,10 @@
 #include "../../Graphics/Camera.h"
 #include <memory>
 #include "../../Graphics/WorldGeometry.h"
+#include "../World/RaidMapResources.h"
+#include "../../Graphics/WorldMaterials.h"
+#include "../../Graphics/Sky.h"
+#include "../../Graphics/FireEffects.h"
 #include "RaidStatus.h"
 #include "../Hideout/Hideout.h"
 #include "RaidSummary.h"
@@ -40,6 +44,8 @@ private:
     CharacterVisual playerVisual;
     Character hideoutSwitchNpc;
     CharacterVisual hideoutSwitchNpcVisual;
+    Character hideoutMerchant;
+    CharacterVisual hideoutMerchantVisual;
     std::vector<std::unique_ptr<Character>> hideoutResidentNpcs;
     std::vector<std::unique_ptr<CharacterVisual>> hideoutResidentVisuals;
     std::vector<int> hideoutResidentRooms;
@@ -59,7 +65,11 @@ private:
     InventoryActions actions;
     CombatSystem combat;
     unsigned focusGeneration = 0;
-    std::vector<WorldGeometry::Batch> mapBatches;
+    std::vector<WorldGeometry::Batch> mapBatches; // Current hideout geometry.
+    std::shared_ptr<RaidMapResources> raidMap;
+    WorldMaterials worldMaterials;
+    Sky sky;
+    FireEffects fireEffects;
     RaidStatus raid;
     Hideout hideout;
     bool deployRequested = false;
@@ -82,7 +92,9 @@ private:
     Camera beforeLootCamera;
     void CloseCorpseLoot();
     void StartRaid();
+    void LoadRaid();
     void EnterHideout();
+    void LoadHideout();
     void ConfigureHideoutSwitchNpc();
     std::vector<int> HideoutBedScavProfiles() const;
     Character* HideoutBedTarget();
@@ -116,6 +128,7 @@ private:
     glm::vec3 hideoutBedBeforeScavPosition{0};
     float hideoutBedBeforeScavRotation = 0.f;
     Camera hideoutBedBeforeCamera;
+    std::string raidDoorMessage;
     int hideoutPrompt = 0;
     int hideoutPromptRoom = -1;
     int hideoutPromptProfile = -1;

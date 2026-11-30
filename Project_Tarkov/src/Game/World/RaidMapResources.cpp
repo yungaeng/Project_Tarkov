@@ -1,0 +1,22 @@
+#include "RaidMapResources.h"
+#include "IndustrialDetails.h"
+#include "../../Core/AssetLifetime.h"
+#include "../../Core/LoadingTimer.h"
+
+std::shared_ptr<RaidMapResources> RaidMapResources::Acquire()
+{
+    static std::weak_ptr<RaidMapResources> cache;
+    if (auto shared = cache.lock()) return shared;
+
+    LoadingTimer loadingTimer("Shared raid map geometry and collision");
+    auto shared = std::make_shared<RaidMapResources>();
+    std::vector<WorldGeometry::Block> blocks;
+    IndustrialZone::Build(shared->collision, blocks);
+    const bool importedPlants = shared->vegetation.Init();
+    IndustrialZone::AddDetails(shared->collision, blocks, importedPlants);
+    WorldGeometry::Bake(blocks, shared->batches);
+    shared->vegetation.Build(blocks);
+    cache = shared;
+    AssetLifetime::Retain(shared);
+    return shared;
+}

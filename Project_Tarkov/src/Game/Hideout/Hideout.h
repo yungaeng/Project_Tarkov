@@ -25,6 +25,8 @@ public:
     std::array<int, ItemTypeCount> stash{{10, 3, 0, 0, 0, 0, 0, 0, 0, 1, 0}};
     PlayerAppearance appearance = PlayerAppearance::Male;
     PlayerVitals vitals;
+    glm::vec3 activeScale{1.f};
+    Trading::PmcProfile pmcProfile;
     std::int64_t rubles = 0;
     std::uint32_t clothingMask = DefaultClothingMask;
     int rifles = 0;
@@ -33,6 +35,7 @@ public:
     LootSystem floorLoot;
     static constexpr int HideoutRoomCount = 4;
     static constexpr int InitialRoomCount = 2;
+    // Additional unlockable rooms; recruitment capacity is scavProfiles.size().
     static constexpr int MaxRescuedSurvivors = HideoutRoomCount-InitialRoomCount;
     int rescuedSurvivors = 0;
     std::uint32_t rescuedRoomMask = 0;
@@ -81,15 +84,21 @@ public:
     int magazine = 30;
     int spawn = 0;
     bool ready = false;
-    // Current prototype has one playable SCAV appearance. The value is saved so
-    // that a restart cannot bypass its one PMC-deployment cooldown.
+    // The selected SCAV's cooldown is mirrored here for existing HUD callers.
     bool scavDeployLocked = false;
     Trading::TradingSystem trading;
     std::array<Trading::ScavProfile, 3> scavProfiles{{
-        {"서윤", true, false, 1}, {"지아", false, false, -1}, {"나린", false, false, -1}
+        {"서윤", false, false, -1}, {"지아", false, false, -1}, {"나린", false, false, -1}
     }};
     int activeScav = 0;
     std::string message;
+    // Runtime only: a failed write must not cause Recover to grant items twice.
+    bool recoveryPendingSave = false;
+    CharacterId ActiveCharacterId() const {
+        return appearance == PlayerAppearance::Male ? CharacterId::KoreanSurvivor : ScavCharacterId(activeScav);
+    }
+    void CaptureActiveProfile();
+    void RestoreActiveProfile();
     void Load();
     bool ChangeAppearance(PlayerAppearance next, int releasedSurvivorRoom = -1);
     bool Save(bool requireStashSpace = false);
@@ -100,7 +109,8 @@ public:
     bool SelectScav(int index);
     bool Recover(const Inventory& items, bool weapon, int rounds, std::uint32_t clothing,
         bool rescuedSurvivor = false, const Character* rescuedBody = nullptr,
-        PlayerAppearance rescuedAppearance = PlayerAppearance::Female);
+        PlayerAppearance rescuedAppearance = PlayerAppearance::Female,
+        int rescuedProfile = -1, const Inventory* rescuedInventory = nullptr);
 private:
     static bool SeedStarterSupplies(Hideout& hideout);
     static bool SeedRoomSupplies(Hideout& hideout, int room);

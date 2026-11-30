@@ -5,6 +5,8 @@ namespace RaidConfig
     constexpr float MapWidth = 500.0f;
     constexpr float MapLength = 500.0f;
     constexpr float RaidDuration = 1500.0f;
+    constexpr float DayNightCycleSeconds = 1440.0f;
+    constexpr float RaidStartHour = 15.0f;
     constexpr int MinPlayers = 6, MaxPlayers = 8;
     constexpr int InitialAICount = 10, MaxActiveAI = 12, MaxTotalAISpawns = 20;
     constexpr int SpawnCandidateCount = 16;

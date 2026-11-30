@@ -1,0 +1,32 @@
+{
+  "file": "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\Review\\characters-five-local-repairs.blend",
+  "hair_shapes": [
+    {
+      "hair": "생존자 머리카락",
+      "original_vertex_coordinates_preserved": true
+    },
+    {
+      "hair": "전투 의무병 머리카락",
+      "original_vertex_coordinates_preserved": true
+    },
+    {
+      "hair": "피트니스 트레이너 머리카락",
+      "original_vertex_coordinates_preserved": true
+    },
+    {
+      "hair": "황금 상인 머리카락",
+      "original_vertex_coordinates_preserved": true
+    },
+    {
+      "hair": "시설 엔지니어 헤어",
+      "original_vertex_coordinates_preserved": true
+    }
+  ],
+  "bra_owners": [
+    "전투 의무병.001",
+    "피트니스 트레이너.001",
+    "시설 엔지니어 몸"
+  ],
+  "visible_glasses_parts": 9,
+  "reviewed": "All three bras front and side, engineer glasses front, female hair front."
+}

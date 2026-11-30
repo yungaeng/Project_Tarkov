@@ -149,7 +149,7 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Import Project="$(VcpkgRoot)\scripts\buildsystems\msbuild\vcpkg.targets" />
   <ItemGroup>
-    <RuntimeAsset Include="$(MSBuildThisFileDirectory)..\..\Assets\Shaders\*.vs;$(MSBuildThisFileDirectory)..\..\Assets\Shaders\*.fs;$(MSBuildThisFileDirectory)..\..\Assets\Animations\**\*.anim;$(MSBuildThisFileDirectory)..\..\Assets\Animations\**\*.fbx;$(MSBuildThisFileDirectory)..\..\Assets\Animations\**\*.glb;$(MSBuildThisFileDirectory)..\..\Assets\Maps\**\*.layout;$(MSBuildThisFileDirectory)..\..\Assets\Maps\**\*.parts;$(MSBuildThisFileDirectory)..\..\Assets\Licenses\**\*;$(MSBuildThisFileDirectory)..\..\Assets\UI\*.png;$(MSBuildThisFileDirectory)..\..\Assets\Models\Weapons\*.obj;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\Ch22_nonPBR.fbx;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\*\character.mesh;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\*\character.png">
+    <RuntimeAsset Include="$(MSBuildThisFileDirectory)..\..\Assets\Shaders\*.vs;$(MSBuildThisFileDirectory)..\..\Assets\Shaders\*.fs;$(MSBuildThisFileDirectory)..\..\Assets\Animations\**\*.anim;$(MSBuildThisFileDirectory)..\..\Assets\Animations\**\*.fbx;$(MSBuildThisFileDirectory)..\..\Assets\Animations\**\*.glb;$(MSBuildThisFileDirectory)..\..\Assets\Maps\**\*.layout;$(MSBuildThisFileDirectory)..\..\Assets\Maps\**\*.parts;$(MSBuildThisFileDirectory)..\..\Assets\Licenses\**\*;$(MSBuildThisFileDirectory)..\..\Assets\UI\*.png;$(MSBuildThisFileDirectory)..\..\Assets\Models\Vegetation\**\*.bin;$(MSBuildThisFileDirectory)..\..\Assets\Models\Vegetation\**\*.txt;$(MSBuildThisFileDirectory)..\..\Assets\Models\Vegetation\**\*.png;$(MSBuildThisFileDirectory)..\..\Assets\Textures\Environment\**\*.jpg;$(MSBuildThisFileDirectory)..\..\Assets\Models\Weapons\*.obj;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\Ch22_nonPBR.fbx;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\*\character.mesh;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\*\*.material;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\*\appearance.cfg;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\*\appearance.mask;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\*\appearance.png;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\*\equipment.png;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\*\character.png;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\*\rig.fbx">
       <AssetRelativePath>$([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)..\..\Assets', '%(FullPath)'))</AssetRelativePath>
     </RuntimeAsset>
     <None Include="@(RuntimeAsset)"><Link>Assets\%(AssetRelativePath)</Link></None>
@@ -157,7 +157,33 @@
   <Target Name="CopyRuntimeAssets" AfterTargets="Build">
     <Copy SourceFiles="@(RuntimeAsset)" DestinationFiles="@(RuntimeAsset->'$(OutDir)Assets\%(AssetRelativePath)')" SkipUnchangedFiles="true" />
   </Target>
+  <ItemGroup>
+    <RuntimeDll Include="$(VcpkgInstalledDir)$(VcpkgTriplet)\debug\bin\*.dll" Condition="'$(Configuration)'=='Debug'" />
+    <RuntimeDll Include="$(VcpkgInstalledDir)$(VcpkgTriplet)\bin\*.dll" Condition="'$(Configuration)'!='Debug'" />
+  </ItemGroup>
+  <Target Name="CopyRuntimeDlls" AfterTargets="Build">
+    <Copy SourceFiles="@(RuntimeDll)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
   <ItemGroup Label="Sources">
+    <ClInclude Include="Game\Hideout\LegacySave25.h" />
+    <ClCompile Include="Animation\CharacterFarmingContact.cpp" />
+    <ClInclude Include="Animation\FarmingContact.h" />
+    <ClInclude Include="Core\AssetLifetime.h" />
+    <ClInclude Include="Core\LoadingTimer.h" />
+    <ClInclude Include="Core\WorldClock.h" />
+    <ClInclude Include="Graphics\EnvironmentLighting.h" />
+    <ClInclude Include="Graphics\FireEffects.h" />
+    <ClInclude Include="Graphics\Sky.h" />
+    <ClInclude Include="Graphics\Vegetation.h" />
+    <ClInclude Include="Graphics\WorldMaterials.h" />
+    <ClInclude Include="Game\World\CampLocations.h" />
+    <ClInclude Include="Game\World\RaidTerrain.h" />
+    <ClInclude Include="Game\World\TreeRootSupport.h" />
+    <ClInclude Include="Game\World\SceneLights.h" />
+    <ClCompile Include="Game\UI\LoadingIndicator.cpp" />
+    <ClInclude Include="Game\UI\LoadingIndicator.h" />
+    <ClCompile Include="Game\World\RaidMapResources.cpp" />
+    <ClInclude Include="Game\World\RaidMapResources.h" />
     <ClCompile Include="Animation\CharacterVisual.cpp" />
     <ClInclude Include="Animation\CharacterVisual.h" />
     <ClCompile Include="Animation\MotionClip.cpp" />
@@ -262,5 +288,9 @@
     <ClCompile Include="Scene\SceneManager.cpp" />
     <ClInclude Include="Scene\SceneManager.h" />
     <ClCompile Include="main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Game\World\HideoutEmergencyExit.h" />
+    <ClInclude Include="Game\World\HideoutStairGuards.h" />
   </ItemGroup>
 </Project>

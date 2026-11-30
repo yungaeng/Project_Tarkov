@@ -3,41 +3,66 @@
 #include <cmath>
 
 #include "IndustrialDetails.h"
+#include "CampLocations.h"
+#include "RaidTerrain.h"
+#include "TreeRootSupport.h"
 namespace IndustrialZone
 {
-    void AddDetails(CollisionWorld& world, std::vector<Block>& blocks)
+    void AddDetails(CollisionWorld& world, std::vector<Block>& blocks, bool texturedVegetation)
     {
         const glm::vec3 steel(.24f,.29f,.30f), rust(.46f,.25f,.15f), wood(.46f,.34f,.20f);
         const glm::vec3 dark(.09f,.12f,.13f), concrete(.48f,.47f,.42f), yellow(.78f,.60f,.14f);
         auto part = [&](glm::vec3 p, glm::vec3 s, glm::vec3 c, Shape shape = Shape::Box,
-            glm::vec3 rotation = glm::vec3(0)) { blocks.push_back({p,s,c,shape,rotation}); };
+            glm::vec3 rotation = glm::vec3(0)) { blocks.push_back({p,s,c,shape,rotation,WorldGeometry::Material::Auto}); };
+        auto plant = [&](glm::vec3 p, float height, Shape type, float yaw) {
+            p.y=RaidTerrain::Height(p.x,p.z);
+            if(type==Shape::Pine || type==Shape::Broadleaf)
+                p.y=TreeRootSupport::Base(p,height,type==Shape::Pine,yaw);
+            part(p,glm::vec3(height),glm::vec3(1),type,{0,yaw,0});
+        };
         // Deliberately separate broad collision proxies from small visible trim.
         auto solid = [&](glm::vec3 p, glm::vec3 s, glm::vec3 c) {
             part(p,s,c); world.AddBox({p-s*.5f,p+s*.5f});
         };
         auto drum = [&](glm::vec3 p) {
-            part(p+glm::vec3(0,.6f,0), { .85f,1.2f,.85f }, rust, Shape::Cylinder);
-            for (float y : {.12f, .95f}) part(p+glm::vec3(0,y,0), {.9f,.09f,.9f}, steel, Shape::Cylinder);
+            part(p+glm::vec3(0,.6f,0), { .85f,1.2f,.85f }, rust, Shape::DrumShell);
+            part(p+glm::vec3(0,.95f,0),{.74f,.025f,.74f},dark,Shape::Cylinder);
+            blocks.back().material=WorldGeometry::Material::None;
+            for(int hole=0;hole<8;++hole) {
+                const float a=hole*6.2831853f/8;
+                part(p+glm::vec3(std::cos(a)*.425f,.13f,std::sin(a)*.425f),{.055f,.055f,.055f},dark,Shape::Cylinder,{90,0,float(hole*45)});
+                blocks.back().material=WorldGeometry::Material::None;
+            }
             world.AddBox({p-glm::vec3(.43f,0,.43f),p+glm::vec3(.43f,1.2f,.43f)});
         };
         auto burningDrum = [&](glm::vec3 p) {
             drum(p);
-            part(p+glm::vec3(0,1.28f,0), {.42f,.16f,.42f}, {1.0f,.22f,.025f}, Shape::Cylinder);
-            part(p+glm::vec3(0,1.7f,0), {.5f,.9f,.5f}, {1.0f,.24f,.025f}, Shape::Cone);
-            part(p+glm::vec3(.08f,1.56f,0), {.25f,.55f,.25f}, {1.0f,.72f,.08f}, Shape::Cone);
+            for(int log=0;log<4;++log)
+                part(p+glm::vec3((log%2?1.f:-1.f)*.12f,1.02f+(log/2)*.07f,0),{.13f,.6f,.13f},wood,Shape::Cylinder,{0,float(log*41),90});
+            blocks.push_back({p+glm::vec3(0,1.10f,0),{.55f,.025f,.55f},{1,.16f,.015f},Shape::Cylinder,glm::vec3(0),WorldGeometry::Material::Emissive});
         };
         auto tent = [&](glm::vec3 p, float yaw) {
             const float angle = glm::radians(yaw);
             const glm::vec3 right(std::cos(angle),0,-std::sin(angle));
-            const glm::vec3 side = right * .62f;
             const glm::vec3 khaki(.39f,.39f,.26f), canvas(.31f,.34f,.23f);
             part(p+glm::vec3(0,.035f,0), {2.5f,.07f,4.0f}, dark);
-            part(p+side+glm::vec3(0,.78f,0), {1.75f,.12f,4.0f}, khaki, Shape::Box, {0,yaw,48});
-            part(p-side+glm::vec3(0,.78f,0), {1.75f,.12f,4.0f}, canvas, Shape::Box, {0,yaw,-48});
-            part(p+glm::vec3(0,1.39f,0), {.12f,.12f,4.1f}, steel, Shape::Box, {0,yaw,0});
-            for (float z : {-1.85f,1.85f}) {
-                const glm::vec3 end(std::sin(angle)*z,0,std::cos(angle)*z);
-                part(p+glm::vec3(0,.69f,0)+end, {1.9f,.08f,.08f}, wood,Shape::Box,{0,yaw,0});
+            blocks.back().material=WorldGeometry::Material::Canvas;
+            blocks.push_back({p+glm::vec3(0,.8f,0),{2.5f,1.5f,4},khaki,Shape::TentFabric,{0,yaw,0},WorldGeometry::Material::Canvas});
+            auto local=[&](glm::vec3 v){return p+glm::vec3(std::cos(angle)*v.x+std::sin(angle)*v.z,v.y,-std::sin(angle)*v.x+std::cos(angle)*v.z);};
+            auto line=[&](glm::vec3 a,glm::vec3 b,float width,glm::vec3 color) {
+                a=local(a);b=local(b);auto delta=b-a;float length=glm::length(delta);
+                const float pitch=glm::degrees(std::atan2(delta.z,delta.y));
+                const float roll=-glm::degrees(std::asin(std::clamp(delta.x/length,-1.f,1.f)));
+                part((a+b)*.5f,{width,length,width},color,Shape::Cylinder,{pitch,0,roll});
+            };
+            line({0,1.56f,-2.05f},{0,1.56f,2.05f},.045f,steel);
+            for(float z:{-2.01f,2.01f}) {
+                line({0,.07f,z},{0,1.55f,z},.035f,steel);
+                for(float side:{-1.f,1.f}) {
+                    line({side*1.24f,.07f,z},{0,1.55f,z},.018f,{.55f,.48f,.3f});
+                    line({side*.7f,.74f,z},{side*1.72f,.05f,z*1.12f},.012f,{.52f,.48f,.34f});
+                    line({side*1.72f,0,z*1.12f},{side*1.72f,.16f,z*1.12f},.025f,steel);
+                }
             }
             const glm::vec3 half(
                 1.05f*std::abs(std::cos(angle))+1.8f*std::abs(std::sin(angle)),
@@ -45,19 +70,8 @@ namespace IndustrialZone
                 1.05f*std::abs(std::sin(angle))+1.8f*std::abs(std::cos(angle)));
             world.AddBox({p-half,p+half});
         };
-        const std::array<std::vector<glm::vec3>,7> trails{{
-            {{-197,0,-193},{-190,0,-179},{-197,0,-157},{-181,0,-143},{-190,0,-124},{-166,0,-103}},
-            {{-198,0,-76},{-179,0,-58},{-192,0,-37},{-173,0,-19},{-187,0,1},{-166,0,22},{-176,0,44}},
-            {{-194,0,179},{-174,0,161},{-189,0,141},{-169,0,123},{-179,0,101}},
-            {{166,0,-184},{184,0,-163},{168,0,-142},{187,0,-121},{170,0,-101},{184,0,-80},{166,0,-60},{180,0,-39}},
-            {{-81,0,-188},{-63,0,-174},{-78,0,-158},{-60,0,-143}},
-            {{-87,0,177},{-68,0,165},{-83,0,150},{-65,0,136},{-79,0,120}},
-            {{169,0,48},{184,0,29},{168,0,10},{186,0,-10},{171,0,-31}}
-        }};
-        const std::array<glm::vec3,7> camps{{
-            {-174,0,-145},{-174,0,-31},{-170,0,145},{174,0,-112},
-            {-94,0,-159},{-56,0,157},{194,0,1}
-        }};
+        const auto& trails=RaidTerrain::Trails();
+        const auto& camps=CampLocations::camps;
         auto nearTrail = [&](glm::vec3 p, float clearance) {
             for (const auto& trail : trails) for (std::size_t i=1;i<trail.size();++i) {
                 const glm::vec2 a(trail[i-1].x,trail[i-1].z), b(trail[i].x,trail[i].z);
@@ -178,9 +192,29 @@ namespace IndustrialZone
                 solid(p+glm::vec3(-2+bag*1.1f+(layer%2)*.25f,.2f+layer*.38f,7), {1.05f,.36f,.65f},{.44f,.42f,.28f});
         }
         // Dense growth in the interior blocks, with reproducible placement.
+        auto nearRoad = [](glm::vec3 p,float margin) {
+            for(float side:{-1.f,1.f}) {
+                if(std::abs(p.x-side*210.f)<6.f+margin && std::abs(p.z)<240.f+margin)return true;
+                if(std::abs(p.z-side*210.f)<6.f+margin && std::abs(p.x)<216.f+margin)return true;
+            }
+            return (std::abs(p.x-70.f)<6.f+margin && std::abs(p.z)<210.f+margin) ||
+                (std::abs(p.z-70.f)<6.f+margin && std::abs(p.x)<210.f+margin);
+        };
+        auto treeClearance = [&](glm::vec3 p,float radius) {
+            // Reserve canopy width as well as the trunk; leave maintained verges and yards.
+            if(nearRoad(p,4.f+radius))return false;
+            for(std::size_t i=0;i<Buildings().size();++i) {
+                const auto d=p-Buildings()[i];
+                const float w=i==2?32.f:20.f,depth=i==2?27.f:15.f;
+                if(std::abs(d.x)<w+8.f+radius && std::abs(d.z)<depth+8.f+radius)return false;
+            }
+            return true;
+        };
         auto plantingSpace = [&](glm::vec3 p, float radius) {
+            p.y=RaidTerrain::Height(p.x,p.z);
             if (std::abs(p.x)>198-radius || std::abs(p.z)>198-radius) return false;
-            if (std::abs(p.x-70)<8+radius || std::abs(p.z-70)<8+radius) return false;
+            if (nearRoad(p,.7f+radius)) return false;
+            if (radius>=2.8f && !treeClearance(p,radius)) return false;
             if (nearTrail(p,3.8f+radius)) return false;
             for (const auto camp : camps)
                 if (glm::length(glm::vec2(p.x-camp.x,p.z-camp.z))<9.0f+radius) return false;
@@ -199,12 +233,19 @@ namespace IndustrialZone
         };
         const glm::vec3 pine(.13f,.25f,.12f), leaf(.19f,.30f,.13f);
         const glm::vec3 shrubGreen(.23f,.31f,.14f), grassGreen(.30f,.36f,.17f);
-        for (int row=0;row<27;++row) for (int col=0;col<27;++col) {
+        // Close, irregular canopy spacing creates continuous woodland between managed areas.
+        for (int row=0;row<93;++row) for (int col=0;col<93;++col) {
             const int seed=row*97+col*53;
-            const glm::vec3 p(-190.f+col*14.5f+std::sin(float(seed))*3.8f,0,
-                -190.f+row*14.5f+std::cos(float(seed*3))*3.8f);
-            if (seed%5==0 || !plantingSpace(p,3.5f)) continue;
-            const float height=6.5f+(seed%7)*.65f;
+            glm::vec3 p(-193.f+col*4.2f+std::sin(float(seed))*.2f,0,
+                -193.f+row*4.2f+std::cos(float(seed*3))*.2f);
+            p.y=RaidTerrain::Height(p.x,p.z);
+            if (seed%100<38 || !plantingSpace(p,3.5f)) continue;
+            const float height=9.f+(seed%8)*.8f;
+            if (texturedVegetation) {
+                plant(p,height,seed%3?Shape::Pine:Shape::Broadleaf,float(seed));
+                world.AddBox({p-glm::vec3(.325f,0,.325f),p+glm::vec3(.325f,height*.7f,.325f)});
+                continue;
+            }
             part(p+glm::vec3(0,height*.35f,0), {.65f,height*.7f,.65f},wood,Shape::Cylinder);
             world.AddBox({p-glm::vec3(.325f,0,.325f),p+glm::vec3(.325f,height*.7f,.325f)});
             if (seed%3) {
@@ -218,11 +259,22 @@ namespace IndustrialZone
             }
         }
         // Low growth is visual only, allowing movement through shrubs and grass.
-        for (int row=0;row<55;++row) for (int col=0;col<55;++col) {
+        for (int row=0;row<151;++row) for (int col=0;col<151;++col) {
             const int seed=row*71+col*43;
-            const glm::vec3 p(-194.f+col*7.2f+std::sin(float(seed))*2.2f,0,
-                -194.f+row*7.2f+std::cos(float(seed*2))*2.2f);
-            if (seed%6==0 || !plantingSpace(p,1.6f)) continue;
+            glm::vec3 p(-194.f+col*2.6f+std::sin(float(seed))*.8f,0,
+                -194.f+row*2.6f+std::cos(float(seed*2))*.8f);
+            p.y=RaidTerrain::Height(p.x,p.z);
+            if (seed%11==0 || !plantingSpace(p,.65f)) continue;
+            if (texturedVegetation) {
+                // Irregular thickets rise to waist height; gaps retain low ground cover.
+                const bool thicket=std::sin(p.x*.079f+std::cos(p.z*.043f)*2.f)*std::cos(p.z*.085f)>.32f;
+                if(seed%3==0)plant(p,thicket?1.05f+float(seed%3)*.12f:.65f+float(seed%3)*.09f,Shape::Fern,float(seed));
+                else for(int tuft=0;tuft<3;++tuft) {
+                    const glm::vec3 at=p+glm::vec3(std::sin(float(seed+tuft*19))*.75f,0,std::cos(float(seed+tuft*13))*.75f);
+                    if(plantingSpace(at,.4f))plant(at,thicket?.95f+float((seed+tuft)%3)*.14f:.4f+float((seed+tuft)%4)*.1f,Shape::Grass,float(seed+tuft*67));
+                }
+                continue;
+            }
             if (seed%3==0) {
                 for (int clump=0;clump<3;++clump)
                     part(p+glm::vec3((clump-1)*.65f,.5f,clump%2*.45f),
@@ -241,10 +293,16 @@ namespace IndustrialZone
             const float endX=field==2 ? 198.f : -48.f;
             const float startZ=field==0 ? -195.f : field==1 ? 82.f : -55.f;
             const float endZ=field==0 ? -145.f : field==1 ? 195.f : 55.f;
-            for (float z=startZ;z<=endZ;z+=4.6f) for (float x=startX;x<=endX;x+=4.6f) {
+            for (float z=startZ;z<=endZ;z+=3.2f) for (float x=startX;x<=endX;x+=3.2f) {
                 const int seed=static_cast<int>((x+250)*31+(z+250)*17)+field*193;
                 const glm::vec3 p(x+std::sin(float(seed))*1.1f,0,z+std::cos(float(seed*3))*1.1f);
                 if (seed%5==0 || !plantingSpace(p,.55f)) continue;
+                if (texturedVegetation) {
+                    for (int tuft=0;tuft<5;++tuft)
+                        plant(p+glm::vec3(std::sin(float(seed+tuft*3))*1.25f,0,std::cos(float(seed+tuft*7))*1.25f),
+                            .42f+float((seed+tuft*7)%5)*.1f,Shape::Grass,float(seed+tuft*43));
+                    continue;
+                }
                 const glm::vec3 color=seed%3==0 ? glm::vec3(.33f,.39f,.18f) :
                     seed%3==1 ? glm::vec3(.27f,.35f,.16f) : grassGreen;
                 for (int tuft=0;tuft<5;++tuft) {
@@ -259,9 +317,15 @@ namespace IndustrialZone
             const float signX=sapling%2 ? 1.0f : -1.0f;
             const float signZ=sapling<2 || (sapling>=4&&sapling%2==0) ? 1.0f : -1.0f;
             const float offset=sapling<4 ? 12.0f+(i%2)*2.0f : 16.0f;
-            const glm::vec3 p=camps[i]+glm::vec3(signX*offset,0,signZ*(sapling<4?11.0f:4.0f));
+            glm::vec3 p=camps[i]+glm::vec3(signX*offset,0,signZ*(sapling<4?11.0f:4.0f));
+            p.y=RaidTerrain::Height(p.x,p.z);
             if (!plantingSpace(p,2.8f)) continue;
             const float height=4.2f+float((i*3+sapling)%4)*.45f;
+            if (texturedVegetation) {
+                plant(p,height,Shape::Broadleaf,float(i*67+sapling*31));
+                world.AddBox({p-glm::vec3(.21f,0,.21f),p+glm::vec3(.21f,height*.76f,.21f)});
+                continue;
+            }
             part(p+glm::vec3(0,height*.38f,0), {.42f,height*.76f,.42f},wood,Shape::Cylinder);
             world.AddBox({p-glm::vec3(.21f,0,.21f),p+glm::vec3(.21f,height*.76f,.21f)});
             const glm::vec3 crownColor=sapling%2 ? glm::vec3(.20f,.32f,.15f) : glm::vec3(.25f,.34f,.16f);
@@ -279,8 +343,13 @@ namespace IndustrialZone
             const float along=-230+i*17.f;
             const float across=228.f+(i%3)*5;
             glm::vec3 p=edge<2?glm::vec3(edge?across:-across,0,along):glm::vec3(along,0,edge==2?-across:across);
-            if (!clear(p)) continue;
+            p.y=RaidTerrain::Height(p.x,p.z);
+            if (!clear(p) || !treeClearance(p,3.5f)) continue;
             const float height=6+(i%5)*.8f;
+            if (texturedVegetation) {
+                plant(p,height,i%3?Shape::Pine:Shape::Broadleaf,float(i*23+edge*79));
+                world.AddBox({p-glm::vec3(.35f,0,.35f),p+glm::vec3(.35f,height*.7f,.35f)});
+            } else {
             part(p+glm::vec3(0,height*.35f,0), {.7f,height*.7f,.7f},wood,Shape::Cylinder);
             world.AddBox({p-glm::vec3(.35f,0,.35f),p+glm::vec3(.35f,height*.7f,.35f)});
             if (i%3) {
@@ -292,7 +361,10 @@ namespace IndustrialZone
                     part(p+glm::vec3((crown-1)*1.3f,height-.7f+std::sin(float(i+crown)),crown%2),
                         {4.5f,4,4.5f},{.19f,.30f,.13f},Shape::Rock,{0,float(i*23+crown*47),0});
             }
+            }
             const glm::vec3 shrub=p+glm::vec3(3,0,2);
+            if (texturedVegetation) plant(shrub,.95f,Shape::Fern,float(i*37));
+            else
             for (int clump=0;clump<3;++clump)
                 part(shrub+glm::vec3(clump*.65f,.55f,clump%2*.5f), {1.8f,1.4f,1.7f},{.23f,.31f,.14f},Shape::Rock);
             if (i%4==0) {
@@ -318,10 +390,16 @@ namespace IndustrialZone
                     const glm::vec3 midpoint=(points[i]+points[i-1])*.5f;
                     const glm::vec3 offset(side*std::cos(glm::radians(yaw))*2.5f,0,
                         -side*std::sin(glm::radians(yaw))*2.5f);
-                    for (int tuft=0;tuft<3;++tuft)
+                    for (int tuft=0;tuft<3;++tuft) {
+                        if (texturedVegetation) {
+                            plant(midpoint+offset+glm::vec3((tuft-1)*.55f,0,tuft%2*.3f),.6f,
+                                tuft%2?Shape::Fern:Shape::Grass,float(route*37+i*19+tuft*41));
+                            continue;
+                        }
                         part(midpoint+offset+glm::vec3((tuft-1)*.55f,.32f,tuft%2*.3f),
                             {.8f,.7f,.8f},tuft%2 ? shrubGreen : grassGreen,Shape::Rock,
                             {0,float(route*37+i*19+tuft*41),0});
+                    }
                 }
             }
         }
@@ -333,10 +411,11 @@ namespace IndustrialZone
             for (int log=0;log<3;++log) {
                 const float angle=glm::radians(float(log*60+i*23));
                 const glm::vec3 offset(std::cos(angle)*4.3f,0,std::sin(angle)*4.3f);
-                part(camps[i]+offset+glm::vec3(0,.16f,0), {1.5f,.28f,.28f},wood,
+                part(camps[i]+offset+glm::vec3(0,.16f,0), {.28f,1.5f,.28f},wood,
                     Shape::Cylinder,{0,float(log*60+i*23),90});
             }
             const glm::vec3 shrub=camps[i]+glm::vec3(-3,0,-2.7f);
+            if (texturedVegetation) { plant(shrub,1.0f,Shape::Fern,float(i*53)); continue; }
             for (int clump=0;clump<4;++clump)
                 part(shrub+glm::vec3((clump%2)*.8f,.48f,(clump/2)*.75f),
                     {1.4f,1.1f,1.3f},shrubGreen,Shape::Rock,{0,float(i*53+clump*29),0});

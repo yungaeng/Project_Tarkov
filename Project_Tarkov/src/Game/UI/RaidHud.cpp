@@ -74,16 +74,18 @@ void RaidHud::Init(GLFWwindow* window)
 
 void RaidHud::Render(Player& player, LootSystem& loot, CombatSystem& combat, InventoryActions& actions, bool inventoryOpen, RaidStatus& raid,
     const CollisionWorld& world, Shader& shader, Enemy* corpse, int corpseTarget, StackId* takeStack,
-    bool* takeWeapon, bool* closeLoot, bool* rescuePromptOpen, bool* rescueRequested)
+    bool* takeWeapon, bool* closeLoot, bool* rescuePromptOpen, bool* rescueRequested, bool firstPerson)
 {
     if (!rendererReady) return;
     auto& inventory = player.GetInventory();
-    if (!inventoryPreviewVisual) {
+    if (!inventoryPreviewVisual || inventoryPreviewCharacter!=static_cast<int>(player.characterId)) {
         inventoryPreviewVisual=std::make_unique<CharacterVisual>();
-        inventoryPreviewVisual->Init(player.appearance);
+        inventoryPreviewVisual->Init(player.characterId,player.appearance);
+        inventoryPreviewCharacter=static_cast<int>(player.characterId);
     }
     Player inventoryCharacter;
     inventoryCharacter.clothingMask=player.clothingMask;
+    inventoryCharacter.scale=player.scale;
     inventoryCharacter.SetLooting(corpse!=nullptr);
     CharacterPreview inventoryPreview{inventoryPreviewVisual.get(),&inventoryCharacter,&shader,{}, {}, {}, ImGui::GetIO().DisplayFramebufferScale,combat.HasWeapon()};
     inventoryPreview.camera.position={0,1.f,3.4f};
@@ -207,7 +209,7 @@ void RaidHud::Render(Player& player, LootSystem& loot, CombatSystem& combat, Inv
     if (raid.phase == RaidPhase::Active && !inventoryOpen && !corpse)
     {
         const ImVec2 center(io.DisplaySize.x * 0.5f, io.DisplaySize.y * 0.5f);
-        if (combat.Aiming() && player.vitals.Alive() && Input::IsFocused()) {
+        if (!firstPerson && combat.Aiming() && player.vitals.Alive() && Input::IsFocused()) {
             auto* draw = ImGui::GetForegroundDrawList();
             const ImU32 color = loot.Target() ? IM_COL32(255, 220, 60, 255) : IM_COL32(255, 255, 255, 220);
             draw->AddLine(ImVec2(center.x - 5, center.y), ImVec2(center.x + 5, center.y), color);

@@ -33,6 +33,7 @@ const ItemDefinition& GetItemDefinition(ItemType type)
     case ItemType::PistolMagazine: return pistolMagazine;
     case ItemType::Shirt: return shirt;
     case ItemType::Trousers: return trousers;
+    case ItemType::Hotpants: { static const ItemDefinition hotpants{"멀티캠 핫팬츠",1,.3f,14000}; return hotpants; }
     case ItemType::Vest: return vest;
     case ItemType::Helmet: return helmet;
     case ItemType::Backpack: return backpack;
@@ -153,7 +154,7 @@ bool Inventory::EquipClothing(StackId id, std::uint32_t& equipped)
     if (equipped & bit) return false;
     auto next = *this;
     if (!next.Remove(id, 1)) return false;
-    const auto updated = equipped | bit;
+    const auto updated = WearClothingMask(equipped,stack->type);
     if (!next.ConfigureGear(updated)) return false;
     *this = std::move(next);
     equipped = updated;
@@ -164,7 +165,9 @@ bool Inventory::UnequipClothing(ItemType type, std::uint32_t& equipped)
 {
     const auto bit = ClothingBit(type);
     if (!bit || !(equipped & bit)) return false;
-    const auto next = equipped & ~bit;
+    if (ClothingSlot(type)==ClothingSlot(ItemType::Trousers))
+        type=ClothingType(ClothingSlot(type),false,equipped);
+    const auto next = RemoveClothingMask(equipped,type);
     auto candidate = *this;
     if (!candidate.ConfigureGear(next) || !candidate.TryAdd({type, 1})) return false;
     *this = std::move(candidate);

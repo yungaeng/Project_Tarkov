@@ -1,0 +1,18 @@
+설비 엔지니어 / 편집 가능한 모듈형 의상
+
+engineer-modular-v1.blend를 Blender에서 열어 편집합니다.
+Engineer_Control 선택 > Object Properties > Custom Properties:
+show_jacket_hoodie: 작업복 상의와 후드
+show_cargo_pants: 카고 바지
+show_boots: 부츠
+show_belt_tools: 벨트, 공구, 장갑
+show_glasses: 안경
+각 체크를 끄면 해당 부품만 숨겨집니다. 렌더에도 반영됩니다.
+Outliner의 번호별 컬렉션으로도 분리되어 있습니다.
+몸체와 기본 속옷은 의상 아래에 보존되어 있습니다.
+의상은 별도 메시와 수정 가능한 Subdivision / Solidify 모디파이어로 구성했습니다.
+
+기존 프로젝트의 설비 엔지니어 메시를 복제해 작업했습니다.
+원본 5인 캐릭터 파일은 덮어쓰지 않았습니다.
+리깅, 애니메이션, 물리 시뮬레이션은 포함하지 않습니다.
+이미지 생성 결과와 완전히 동일한 자동 복원 모델은 아니며, 기존 메시 기반의 카툰 제작본입니다.

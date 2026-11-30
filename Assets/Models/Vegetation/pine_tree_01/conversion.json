@@ -1,0 +1,82 @@
+{
+  "source": "Assets\\ArtSource\\Vegetation\\PolyHaven\\pine_tree_01\\pine_tree_01_1k.blend",
+  "license": "CC0-1.0",
+  "lods": [
+    {
+      "parts": [
+        [
+          "lod0_0.bin",
+          "pine_tree_01_twig.png"
+        ],
+        [
+          "lod0_1.bin",
+          "pine_tree_01_trunk_b.png"
+        ],
+        [
+          "lod0_2.bin",
+          "pine_tree_01_bark.png"
+        ],
+        [
+          "lod0_3.bin",
+          "pine_tree_01_dead_branches.png"
+        ]
+      ],
+      "triangles": 82342,
+      "source_objects": [
+        "pine_tree_01_b_LOD2"
+      ]
+    },
+    {
+      "parts": [
+        [
+          "lod1_0.bin",
+          "pine_tree_01_twig.png"
+        ],
+        [
+          "lod1_1.bin",
+          "pine_tree_01_trunk_b.png"
+        ],
+        [
+          "lod1_2.bin",
+          "pine_tree_01_bark.png"
+        ],
+        [
+          "lod1_3.bin",
+          "pine_tree_01_dead_branches.png"
+        ]
+      ],
+      "triangles": 22998,
+      "source_objects": [
+        "pine_tree_01_b_LOD2"
+      ]
+    }
+  ],
+  "bounds": [
+    [
+      -0.2452033907175064,
+      0.00013285165186971426,
+      -0.24228358268737793
+    ],
+    [
+      0.24033473432064056,
+      1.0003855228424072,
+      0.26948925852775574
+    ]
+  ],
+  "files": {
+    "lod0.txt": "616daed3c2ba92ab360e5f91e4bdcc8c853cbefb2bae0d1323cef39cc4331087",
+    "lod0_0.bin": "051625818287c6ad95c24485f77d5b5562a7e4e007942cdfbe5041021d3e405e",
+    "lod0_1.bin": "4842e856cc9129340001db3064c99a00f21eb85bbcd8d1285a82c2db0094dcca",
+    "lod0_2.bin": "771a804e8f922b8bdf969dc19a62ade265ce9560790e10e5030efb8442285159",
+    "lod0_3.bin": "780a6bf199d2dd55bac0d6902ecb13759f1f6987ac2f82f53258a06945929fd3",
+    "lod1.txt": "ffe9fe5e854e158eaf3cc9be34598bbbc1ea257379cd5b75445d0bc9c7ba10a4",
+    "lod1_0.bin": "2d6c1ad4e5f5af0c15c76c57385ef81826e04046447593045254df338822e628",
+    "lod1_1.bin": "ab4b650087106a8e22284dab3f4c3abaaf03d024fa5c2763b0fac85c7cf68ca7",
+    "lod1_2.bin": "80661061fd94a05d9c90df1b748c3bed6e4c18dfe428ebe2bbe4c875a0660f2c",
+    "lod1_3.bin": "5b4acb7795d27cc57f641c5b1c1a4c42374660f7f855ff65906d08bd2ed401f6",
+    "pine_tree_01_bark.png": "23407a59b93affadb9d9114c71328b969cf94ecbab1311a88ff352e516a55935",
+    "pine_tree_01_dead_branches.png": "23407a59b93affadb9d9114c71328b969cf94ecbab1311a88ff352e516a55935",
+    "pine_tree_01_trunk_b.png": "3c944c8920b4f342179eda30424a5f8f6153d121aa1d9659df9448510c5b0198",
+    "pine_tree_01_twig.png": "db88041ff529b543785d8ca9e73011fbeca1580b4592d4e6b671e3c1399e298c"
+  }
+}

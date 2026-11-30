@@ -18,6 +18,7 @@ public:
     void Update(float dt) override;
     void Render() override;
     void Shutdown() override;
+    bool RequestClose() override;
 
 private:
     SceneManager& sceneManager;
@@ -30,4 +31,5 @@ private:
     Shader shader;
     RaidHud hud;
     bool returnRequested = false;
+    bool retrySaveRequested = false;
 };

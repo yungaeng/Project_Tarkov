@@ -123,4 +123,30 @@
     <ClInclude Include="Scene\SceneManager.h"><Filter>Scene</Filter></ClInclude>
     <ClCompile Include="main.cpp"></ClCompile>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Core\AssetLifetime.h"><Filter>Core</Filter></ClInclude>
+    <ClInclude Include="Core\LoadingTimer.h"><Filter>Core</Filter></ClInclude>
+    <ClInclude Include="Core\WorldClock.h"><Filter>Core</Filter></ClInclude>
+    <ClInclude Include="Graphics\EnvironmentLighting.h"><Filter>Graphics</Filter></ClInclude>
+    <ClInclude Include="Graphics\FireEffects.h"><Filter>Graphics</Filter></ClInclude>
+    <ClInclude Include="Graphics\Sky.h"><Filter>Graphics</Filter></ClInclude>
+    <ClInclude Include="Graphics\Vegetation.h"><Filter>Graphics</Filter></ClInclude>
+    <ClInclude Include="Graphics\WorldMaterials.h"><Filter>Graphics</Filter></ClInclude>
+    <ClInclude Include="Game\UI\LoadingIndicator.h"><Filter>Game\UI</Filter></ClInclude>
+    <ClCompile Include="Game\UI\LoadingIndicator.cpp"><Filter>Game\UI</Filter></ClCompile>
+    <ClInclude Include="Game\World\CampLocations.h"><Filter>Game\World</Filter></ClInclude>
+    <ClInclude Include="Game\World\RaidTerrain.h"><Filter>Game\World</Filter></ClInclude>
+    <ClInclude Include="Game\World\TreeRootSupport.h"><Filter>Game\World</Filter></ClInclude>
+    <ClInclude Include="Game\World\SceneLights.h"><Filter>Game\World</Filter></ClInclude>
+    <ClInclude Include="Game\World\RaidMapResources.h"><Filter>Game\World</Filter></ClInclude>
+    <ClCompile Include="Game\World\RaidMapResources.cpp"><Filter>Game\World</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Animation\CharacterFarmingContact.cpp"><Filter>Animation</Filter></ClCompile>
+    <ClInclude Include="Animation\FarmingContact.h"><Filter>Animation</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Game\World\HideoutEmergencyExit.h"><Filter>Game\World</Filter></ClInclude>
+    <ClInclude Include="Game\World\HideoutStairGuards.h"><Filter>Game\World</Filter></ClInclude>
+  </ItemGroup>
 </Project>

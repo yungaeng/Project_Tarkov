@@ -1,0 +1,48 @@
+{
+  "bones": 26,
+  "deform_bones": 25,
+  "bound_meshes": 119,
+  "original_shapes_preserved": true,
+  "rest_shape_max_sample_error_m": 3.576472706796822e-07,
+  "rest_shape_top_errors": [
+    [
+      3.576472706796822e-07,
+      "Jacket - torso"
+    ],
+    [
+      2.384476811558792e-07,
+      "Hood - folded rear fabric"
+    ],
+    [
+      2.384185791015625e-07,
+      "시설 엔지니어 몸 헤어 내부 보완.002"
+    ],
+    [
+      1.850685827191803e-07,
+      "시설 엔지니어 눈꺼풀 1True.002"
+    ],
+    [
+      1.850685827191803e-07,
+      "시설 엔지니어 눈꺼풀 1False.002"
+    ]
+  ],
+  "normalized_weights": true,
+  "weight_failures": [],
+  "pose_test_movement_m": {
+    "Boot sole 1": 0.269782894232987,
+    "Drawstring tip 1": 0.10970804294419166,
+    "Chest pocket 1": 0.0,
+    "Rolled grey cuff 1": 0.17297945705991724
+  },
+  "hood_chain_deforms": true,
+  "wardrobe_toggles": {
+    "show_jacket_hoodie": true,
+    "show_cargo_pants": true,
+    "show_boots": true,
+    "show_belt_tools": true,
+    "show_glasses": true
+  },
+  "default_pose": "rest T-pose",
+  "rig_type": "FK",
+  "no_legacy_shrinkwrap_targets": true
+}

@@ -1,0 +1,49 @@
+{
+  "source": "Assets\\ArtSource\\Vegetation\\PolyHaven\\fern_02\\fern_02_1k.blend",
+  "license": "CC0-1.0",
+  "lods": [
+    {
+      "parts": [
+        [
+          "lod0_0.bin",
+          "fern_02.png"
+        ]
+      ],
+      "triangles": 2384,
+      "source_objects": [
+        "fern_02_b"
+      ]
+    },
+    {
+      "parts": [
+        [
+          "lod1_0.bin",
+          "fern_02.png"
+        ]
+      ],
+      "triangles": 763,
+      "source_objects": [
+        "fern_02_b"
+      ]
+    }
+  ],
+  "bounds": [
+    [
+      -0.5877917408943176,
+      -0.0005245042266324162,
+      -1.0810458660125732
+    ],
+    [
+      1.7276909351348877,
+      1.0,
+      1.0109813213348389
+    ]
+  ],
+  "files": {
+    "fern_02.png": "ac29e447a12dc3af11affa0c31d0f91a4ea6876a54d706a0ab8bc55f8b65cc43",
+    "lod0.txt": "79c328ac97057790f9c561fe6313ccd65c1b5741079167aba299af47fc566bf4",
+    "lod0_0.bin": "695d2e18c994d87af91e0b32e3bc109439cd11bbf24f386ea9f25c72c2543326",
+    "lod1.txt": "14d55927d362920bb1047ad0a27a84addc779d0dfa38962683396c3d09cbba11",
+    "lod1_0.bin": "7e850d47d8967b3669de66fbc95d802f9e60128ca8ee87ebd765cc998877359f"
+  }
+}

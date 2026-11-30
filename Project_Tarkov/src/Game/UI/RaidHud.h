@@ -31,7 +31,7 @@ public:
     void Render(Player& player, LootSystem& loot, CombatSystem& combat, InventoryActions& actions, bool inventoryOpen, RaidStatus& raid,
         const CollisionWorld& world, Shader& shader, Enemy* corpse = nullptr, int corpseTarget = -1, StackId* takeStack = nullptr,
         bool* takeWeapon = nullptr, bool* closeLoot = nullptr, bool* rescuePromptOpen = nullptr,
-        bool* rescueRequested = nullptr);
+        bool* rescueRequested = nullptr, bool firstPerson = false);
     void ResetAmmoIndicator();
     static float LootPanelWidth(float screenWidth) { return screenWidth * .42f < 520.f ? screenWidth * .42f : 520.f; }
     void RenderHideout(Hideout& hideout, Player& character, CharacterVisual& visual, Shader& shader,
@@ -44,7 +44,7 @@ public:
     void RenderScavDialogue(Hideout& hideout, int profileIndex, bool& panelOpen);
     void SetHideoutHealthTab(bool health) { hideoutHealthTab = health; }
     bool RenderExtractionSummary(const RaidSummary& summary, Player& character, CharacterVisual& visual, Shader& shader,
-        Character* rescuedCharacter = nullptr, CharacterVisual* rescuedVisual = nullptr);
+        Character* rescuedCharacter = nullptr, CharacterVisual* rescuedVisual = nullptr, bool* retrySave = nullptr);
     void Shutdown();
 private:
     void RenderInventoryPanel(Player&, LootSystem&, InventoryActions&, const CollisionWorld&, Enemy*,
@@ -52,6 +52,7 @@ private:
     Texture itemImages;
     std::array<Texture, Trading::TraderCount> traderPortraits;
     std::unique_ptr<CharacterVisual> inventoryPreviewVisual;
+    int inventoryPreviewCharacter = -1;
     float inventoryPreviewRotation = 0.f;
     float enemyPreviewRotation = 0.f;
     bool contextReady = false;

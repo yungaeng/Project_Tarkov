@@ -1,4 +1,5 @@
 #include "Hideout.h"
+#include "LegacySave25.h"
 #include "../Inventory/InventoryCommands.h"
 #include "../Character/Player.h"
 #include <cmath>
@@ -7,6 +8,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iomanip>
+#include <iterator>
 #include <limits>
 #include <random>
 #include <utility>
@@ -15,7 +17,59 @@
 #endif
 #include <Windows.h>
 
-namespace { constexpr int MaxStored = 1000000; }
+namespace {
+constexpr int MaxStored = 1000000;
+bool BackupLegacySave(int version) {
+    std::error_code error;
+    const auto name="hideout.v" + std::to_string(version) + ".backup";
+    auto backup=RuntimePaths::Save(name+".txt");
+    // Never trust a leftover partial copy from an earlier failed migration and
+    // never overwrite a user's prior backup. Allocate a fresh backup name.
+    int suffix=0;
+    while (std::filesystem::exists(backup,error)) {
+        if (error || ++suffix>1000) return false;
+        backup=RuntimePaths::Save(name+"."+std::to_string(suffix)+".txt");
+    }
+    if (error) return false;
+    return std::filesystem::copy_file(RuntimePaths::Save("hideout.txt"), backup,
+        std::filesystem::copy_options::none, error) && !error;
+}
+}
+
+void Hideout::CaptureActiveProfile()
+{
+    if (appearance == PlayerAppearance::Male) {
+        pmcProfile.inventory = loadout;
+        pmcProfile.vitals = vitals;
+        pmcProfile.clothingMask = clothingMask;
+        pmcProfile.scale = activeScale;
+    } else if (activeScav >= 0 && activeScav < static_cast<int>(scavProfiles.size())) {
+        auto& profile = scavProfiles[activeScav];
+        profile.inventory = loadout;
+        profile.vitals = vitals;
+        profile.clothingMask = clothingMask;
+        profile.scale = activeScale;
+    }
+}
+
+void Hideout::RestoreActiveProfile()
+{
+    if (appearance == PlayerAppearance::Male) {
+        loadout = pmcProfile.inventory;
+        vitals = pmcProfile.vitals;
+        clothingMask = pmcProfile.clothingMask;
+        activeScale = pmcProfile.scale;
+    } else {
+        const auto& profile = scavProfiles[activeScav];
+        loadout = profile.inventory;
+        vitals = profile.vitals;
+        clothingMask = profile.clothingMask;
+        activeScale = profile.scale;
+    }
+    loadout.ConfigureGear(clothingMask);
+    scavDeployLocked = appearance == PlayerAppearance::Female && scavProfiles[activeScav].deployLocked;
+    RefreshWeapons();
+}
 
 bool Hideout::AutoArrangeStash(int room, int furniture)
 {
@@ -130,14 +184,30 @@ bool Hideout::TakeFromFloor(const InventoryCommands::Command& command, Player& p
 bool Hideout::Save(bool requireStashSpace)
 {
     if (!ready) { message = "프로필을 사용할 수 없습니다. 저장 파일을 복구한 뒤 다시 실행하세요."; return false; }
+    if (activeScav<0 || activeScav>=static_cast<int>(scavProfiles.size()) ||
+        !std::isfinite(activeScale.x) || !std::isfinite(activeScale.y) || !std::isfinite(activeScale.z) ||
+        activeScale.x<=0 || activeScale.x>10 || activeScale.y<=0 || activeScale.y>10 || activeScale.z<=0 || activeScale.z>10) {
+        message="캐릭터 선택 또는 체형 정보가 올바르지 않습니다."; return false;
+    }
     if (!ConsolidateEquipmentStorage()) { message="기존 장비를 케이스 창고로 옮길 수 없습니다."; return false; }
+    if (!loadout.ConfigureGear(clothingMask)) {
+        message="현재 장비와 휴대 공간 구성이 올바르지 않습니다."; return false;
+    }
     RefreshWeapons();
+    CaptureActiveProfile();
+    if (!pmcProfile.inventory.ConfigureGear(pmcProfile.clothingMask)) {
+        message="PMC 개인 장비 구성이 올바르지 않습니다."; return false;
+    }
+    for (auto& profile : scavProfiles)
+        if (!profile.inventory.ConfigureGear(profile.clothingMask)) {
+            message="SCAV 개인 장비 구성이 올바르지 않습니다."; return false;
+        }
     (void)requireStashSpace;
     std::error_code error;
     std::filesystem::create_directories(RuntimePaths::SaveRoot(), error);
     if (error) { message = "저장 폴더를 만들 수 없습니다. 변경 사항이 저장되지 않았습니다."; return false; }
     std::ofstream out(RuntimePaths::Save("hideout.tmp"), std::ios::trunc);
-    out << "HIDEOUT 23\n" << static_cast<int>(appearance) << ' ' << clothingMask << ' '
+    out << "HIDEOUT 26\n" << static_cast<int>(appearance) << ' ' << clothingMask << ' '
         << rubles << ' ' << rescuedSurvivors << ' ' << rescuedRoomMask << ' '
         << scavDeployLocked << '\n';
     auto writeInventory = [&](const Inventory& inventory) {
@@ -165,6 +235,21 @@ bool Hideout::Save(bool requireStashSpace)
         out << profile.unlocked << ' ' << profile.deployLocked << ' ' << profile.assignedRoom << ' '
             << static_cast<int>(profile.appearance) << ' ' << profile.clothingMask << ' '
             << profile.scale.x << ' ' << profile.scale.y << ' ' << profile.scale.z << '\n';
+    // The active inventory/HP are already written above. Only inactive states
+    // are appended, so the save cannot materialize a second copy of active gear.
+    out << "CHARACTERS 1 " << static_cast<int>(ActiveCharacterId()) << ' '
+        << activeScale.x << ' ' << activeScale.y << ' ' << activeScale.z << '\n';
+    for (int id = 0; id < 4; ++id) {
+        if (id == static_cast<int>(ActiveCharacterId())) continue;
+        const bool pmc = id == 0;
+        const auto mask = pmc ? pmcProfile.clothingMask : scavProfiles[id-1].clothingMask;
+        const auto scale = pmc ? pmcProfile.scale : scavProfiles[id-1].scale;
+        const auto& health = pmc ? pmcProfile.vitals : scavProfiles[id-1].vitals;
+        out << id << ' ' << mask << ' ' << scale.x << ' ' << scale.y << ' ' << scale.z << '\n';
+        writeInventory(pmc ? pmcProfile.inventory : scavProfiles[id-1].inventory);
+        for (float value : health.BodyHealth()) out << value << ' ';
+        out << health.Hydration() << ' ' << health.Stamina() << '\n';
+    }
     out << "END\n";
     out.flush();
     const bool written = static_cast<bool>(out);
@@ -175,6 +260,7 @@ bool Hideout::Save(bool requireStashSpace)
         return false;
     }
     message = "은신처를 저장했습니다.";
+    recoveryPendingSave = false;
     return true;
 }
 
@@ -216,6 +302,7 @@ bool Hideout::SeedRoomSupplies(Hideout& hideout, int room)
 }
 bool Hideout::ChangeAppearance(PlayerAppearance next, int releasedSurvivorRoom)
 {
+    if (!ready || recoveryPendingSave) return false;
     if (releasedSurvivorRoom >= 0 &&
         (releasedSurvivorRoom < InitialRoomCount ||
          !HasRescuedSurvivor(releasedSurvivorRoom))) {
@@ -223,19 +310,34 @@ bool Hideout::ChangeAppearance(PlayerAppearance next, int releasedSurvivorRoom)
         return false;
     }
     auto updated = *this;
-    bool male = appearance == PlayerAppearance::Male;
-    if (male != (next == PlayerAppearance::Male)) {
-        for (auto type : {ItemType::UnderShirt, male ? ItemType::Trunks : ItemType::Underpants}) {
-            if (!(updated.clothingMask & ClothingBit(type))) continue;
-            if (!StoreGarment(updated.storage,type)) return false;
-            updated.clothingMask &= ~ClothingBit(type);
-        }
+    updated.CaptureActiveProfile();
+    if (next == PlayerAppearance::Female && !updated.scavProfiles[updated.activeScav].unlocked) {
+        message = "먼저 레이드에서 SCAV를 구조하세요.";
+        return false;
     }
     updated.appearance = next;
     if (releasedSurvivorRoom >= 0) {
         updated.rescuedRoomMask &= ~(1u << (releasedSurvivorRoom-InitialRoomCount));
         --updated.rescuedSurvivors;
+        for (auto& profile : updated.scavProfiles) {
+            if (profile.assignedRoom != releasedSurvivorRoom) continue;
+            for (auto item : profile.inventory.Items()) {
+                item.slot = -100;
+                while (!updated.storage.TryAdd(item))
+                    if (!updated.storage.SetSlotCapacity(updated.storage.SlotCapacity()+10)) return false;
+            }
+            for (int slot=0; slot<ClothingSlotCount; ++slot)
+                if ((profile.clothingMask & (1u<<slot)) &&
+                    !StoreGarment(updated.storage,ClothingType(slot,profile.appearance==PlayerAppearance::Male,profile.clothingMask))) return false;
+            profile.inventory = Inventory{};
+            profile.clothingMask = 0;
+            profile.unlocked = false;
+            profile.assignedRoom = -1;
+        }
+        if (updated.appearance == PlayerAppearance::Female && !updated.scavProfiles[updated.activeScav].unlocked)
+            updated.appearance = PlayerAppearance::Male;
     }
+    updated.RestoreActiveProfile();
     if (!updated.Save()) { message=updated.message; return false; }
     *this=std::move(updated);
     return true;
@@ -243,6 +345,7 @@ bool Hideout::ChangeAppearance(PlayerAppearance next, int releasedSurvivorRoom)
 
 void Hideout::Load()
 {
+    ready=false;
     std::error_code error;
     const bool exists = std::filesystem::exists(RuntimePaths::Save("hideout.txt"), error);
     if (error) { message = "은신처 저장 폴더를 읽을 수 없습니다."; return; }
@@ -266,16 +369,48 @@ void Hideout::Load()
         Save();
         return;
     }
-    std::ifstream in(RuntimePaths::Save("hideout.txt"));
+    // Binary mode keeps seek positions exact for either LF or CRLF profiles.
+    // Formatted extraction still treats both line endings as whitespace.
+    std::ifstream file(RuntimePaths::Save("hideout.txt"),std::ios::binary);
     std::string header;
     int savedVersion=0;
-    in >> header >> savedVersion;
-    if (header=="HIDEOUT" && (savedVersion>=10 && savedVersion<=23)) {
+    file >> header >> savedVersion;
+    const int sourceVersion=savedVersion;
+    if (header=="HIDEOUT" && savedVersion>26) {
+        message="현재 게임에서 지원하지 않는 저장 버전입니다. 원본을 보존했습니다.";
+        return;
+    }
+    std::istringstream normalized;
+    std::istream* source=&file;
+    bool legacyEquipmentFormat=header=="HIDEOUT" && savedVersion==25;
+    if(header=="HIDEOUT" && savedVersion==24) {
+        const auto position=file.tellg();
+        const std::string payload{std::istreambuf_iterator<char>(file),{}};
+        file.clear();file.seekg(position);
+        // Both historical branches used 24. Distinguish their explicit section
+        // markers instead of guessing from item counts or discarding records.
+        legacyEquipmentFormat=payload.find("TRADING 2")!=std::string::npos &&
+            payload.find("CHARACTERS")==std::string::npos;
+    }
+    if (legacyEquipmentFormat) {
+        std::string converted,error;
+        if (!LegacySave25::Normalize(file,converted,error)) {
+            message="이전 저장 호환 처리 실패: "+error;
+            return;
+        }
+        normalized.str(converted);
+        source=&normalized;
+        savedVersion=26;
+    }
+    std::istream& in=*source;
+    if (header=="HIDEOUT" && (savedVersion>=10 && savedVersion<=26)) {
         Hideout next;
         int appearanceId = 0;
         bool valid = savedVersion < 12 || ((in >> appearanceId) && appearanceId >= 0 && appearanceId <= static_cast<int>(PlayerAppearance::Male));
         // Retired appearance ID 1 uses the default character and its compatible equipment. 
         next.appearance = appearanceId == static_cast<int>(PlayerAppearance::Male) ? PlayerAppearance::Male : PlayerAppearance::Female;
+        if (savedVersion>=24) valid=valid &&
+            (appearanceId==static_cast<int>(PlayerAppearance::Male) || appearanceId==static_cast<int>(PlayerAppearance::Female));
         valid=valid && static_cast<bool>(in >> next.clothingMask) && !(next.clothingMask & ~AllClothingMask);
         if (savedVersion>=14)
             valid=valid && static_cast<bool>(in >> next.rubles) && next.rubles>=0;
@@ -298,11 +433,12 @@ void Hideout::Load()
             valid=valid && static_cast<bool>(in >> locked) && (locked==0 || locked==1);
             next.scavDeployLocked=locked!=0;
         }
-        auto readInventory=[&](Inventory& inventory,bool isStorage) {
+        auto readInventory=[&](Inventory& inventory,bool isStorage,std::uint32_t gearMask=AllClothingMask+1u) {
+            if (gearMask == AllClothingMask+1u) gearMask = next.clothingMask;
             int capacity=0,count=0;
             if (!(in >> capacity >> count) || count<0 || count>1000000) return false;
             if (isStorage) { if (capacity<80 || !inventory.SetSlotCapacity(capacity)) return false; }
-            else if (capacity!=InventorySlotsForGear(next.clothingMask) || !inventory.ConfigureGear(next.clothingMask)) return false;
+            else if (capacity!=InventorySlotsForGear(gearMask) || !inventory.ConfigureGear(gearMask)) return false;
             for (int i=0;i<count;++i) {
                 int type=-1,inserted=0,mode=0;
                 ItemStack item{ItemType::Bandage,0};
@@ -399,7 +535,7 @@ void Hideout::Load()
             valid=next.trading.Read(in);
             int selected=0;
             valid=valid && static_cast<bool>(in >> selected) && selected>=0 && selected<3;
-            next.activeScav=selected;
+            next.activeScav=valid ? selected : 0;
             for (auto& profile:next.scavProfiles) {
                 int unlocked=0,locked=0;
                 valid=valid && static_cast<bool>(in >> unlocked >> locked >> profile.assignedRoom) &&
@@ -427,7 +563,6 @@ void Hideout::Load()
                 next.scavProfiles[0].deployLocked=next.scavDeployLocked;
             }
         }
-        const bool defaultScavUpdated=!next.scavProfiles[0].unlocked || next.scavProfiles[0].assignedRoom!=1;
         if(savedVersion<23) {
             // Older saves did not retain rescue looks. Their spawned rescue was
             // the female character with no clothing; keep the initial resident
@@ -439,13 +574,58 @@ void Hideout::Load()
                 next.scavProfiles[i].scale=glm::vec3(1.f);
             }
         }
-        next.scavProfiles[0].unlocked=true;
-        next.scavProfiles[0].assignedRoom=1;
+        if (savedVersion < 24) {
+            next.scavProfiles[0].unlocked=true;
+            next.scavProfiles[0].assignedRoom=1;
+        }
+        if (valid && savedVersion >= 24) {
+            std::string section;
+            int sectionVersion=0,activeId=-1;
+            valid=static_cast<bool>(in >> section >> sectionVersion >> activeId
+                >> next.activeScale.x >> next.activeScale.y >> next.activeScale.z) &&
+                section=="CHARACTERS" && sectionVersion==1 && IsCharacterId(activeId) &&
+                activeId==static_cast<int>(next.ActiveCharacterId());
+            const auto validScale=[](const glm::vec3& value) {
+                return std::isfinite(value.x)&&std::isfinite(value.y)&&std::isfinite(value.z)&&
+                    value.x>0&&value.x<=10&&value.y>0&&value.y<=10&&value.z>0&&value.z<=10;
+            };
+            valid=valid && validScale(next.activeScale);
+            for (int id=0;valid && id<4;++id) {
+                if (id==activeId) continue;
+                const bool pmc=id==0;
+                auto& mask=pmc?next.pmcProfile.clothingMask:next.scavProfiles[id-1].clothingMask;
+                auto& scale=pmc?next.pmcProfile.scale:next.scavProfiles[id-1].scale;
+                auto& inventory=pmc?next.pmcProfile.inventory:next.scavProfiles[id-1].inventory;
+                auto& health=pmc?next.pmcProfile.vitals:next.scavProfiles[id-1].vitals;
+                int storedId=-1;
+                valid=static_cast<bool>(in >> storedId >> mask >> scale.x >> scale.y >> scale.z) &&
+                    storedId==id && !(mask & ~AllClothingMask) && validScale(scale) &&
+                    readInventory(inventory,false,mask);
+                std::array<float,BodyPartCount> personalBody{};
+                float water=0,energy=0;
+                for (float& value:personalBody) valid=static_cast<bool>(in >> value) && valid;
+                valid=static_cast<bool>(in >> water >> energy) && valid;
+                valid=valid && health.Restore(personalBody,water,energy);
+            }
+            bool rooms[HideoutRoomCount]{};
+            rooms[0]=true;
+            for (const auto& profile:next.scavProfiles) {
+                if (!profile.unlocked) { valid=valid && profile.assignedRoom==-1; continue; }
+                if (profile.assignedRoom<1 || profile.assignedRoom>=HideoutRoomCount) { valid=false; continue; }
+                valid=valid && !rooms[profile.assignedRoom] &&
+                    (profile.assignedRoom<InitialRoomCount || next.HasRescuedSurvivor(profile.assignedRoom));
+                rooms[profile.assignedRoom]=true;
+            }
+            valid=valid && (next.appearance==PlayerAppearance::Male || next.scavProfiles[next.activeScav].unlocked);
+        }
         std::string end,extra;
         valid=valid && next.vitals.Restore(body,hydration,stamina) && static_cast<bool>(in >> end) && end=="END";
         if (in >> extra) valid=false;
         if (!valid) { ready=false; message="저장 파일이 손상되었습니다. 원본을 보존했습니다."; return; }
         next.ready=true; next.RefreshWeapons(); next.message="은신처를 불러왔습니다.";
+        if (savedVersion < 24 && next.appearance == PlayerAppearance::Female)
+            next.activeScale=next.scavProfiles[next.activeScav].scale;
+        next.CaptureActiveProfile();
         if (savedVersion<13) {
             if (!StoreGarment(next.storage,ItemType::Trunks)) return;
             if (next.appearance==PlayerAppearance::Male && (next.clothingMask & ClothingBit(ItemType::UnderShirt))) {
@@ -466,8 +646,12 @@ void Hideout::Load()
             message="은신처 기본 물자를 보관함에 배치하지 못했습니다. 저장 파일은 보존했습니다.";
             return;
         }
-        in.close();
-        if ((savedVersion < 23 || defaultScavUpdated) && !next.Save()) {
+        file.close();
+        if (sourceVersion < 26 && !BackupLegacySave(sourceVersion)) {
+            message="기존 프로필 백업을 만들 수 없습니다. 원본 저장은 보존했습니다.";
+            return;
+        }
+        if (sourceVersion < 26 && !next.Save()) {
             message=next.message;
             return;
         }
@@ -571,9 +755,12 @@ void Hideout::Load()
     if (!SeedStarterSupplies(next)) {
         ready=false; message="은신처 기본 물자를 보관함에 배치하지 못했습니다. 저장 파일은 보존했습니다."; return;
     }
+    file.close();
+    if (!BackupLegacySave(version) || !next.Save()) {
+        message="기존 프로필을 백업·이관하지 못했습니다. 원본 저장은 보존했습니다.";
+        return;
+    }
     *this = std::move(next);
-    in.close();
-    Save();
 }
 
 void Hideout::RefreshWeapons()
@@ -624,7 +811,7 @@ bool Hideout::HealBodyPart(BodyPart part, bool fromStash)
 
 bool Hideout::Depart()
 {
-    if (!ready) return false;
+    if (!ready || recoveryPendingSave) return false;
     const bool isScav = appearance == PlayerAppearance::Female;
     if (isScav && (scavDeployLocked || !scavProfiles[activeScav].unlocked || scavProfiles[activeScav].deployLocked)) {
         if (!scavProfiles[activeScav].unlocked) message = "아직 해금하지 않은 SCAV입니다.";
@@ -646,7 +833,7 @@ bool Hideout::Depart()
         // Worn clothes are represented by bits, not loadout stacks.
         for (int slot = 0; slot < ClothingSlotCount; ++slot) {
             if (!(clothingMask & (1u << slot))) continue;
-            if (!departing.storage.TryAdd({ClothingType(slot), 1})) {
+            if (!departing.storage.TryAdd({ClothingType(slot,appearance==PlayerAppearance::Male,clothingMask), 1})) {
                 message = "SCAV 출격 취소: 착용 의류를 보관할 창고 공간이 부족합니다. 창고를 정리하세요.";
                 return false;
             }
@@ -689,9 +876,17 @@ bool Hideout::Depart()
     return true;
 }
 bool Hideout::Recover(const Inventory& items, bool weapon, int rounds, std::uint32_t clothing,
-    bool rescuedSurvivor, const Character* rescuedBody, PlayerAppearance rescuedAppearance)
+    bool rescuedSurvivor, const Character* rescuedBody, PlayerAppearance rescuedAppearance,
+    int rescuedProfile, const Inventory* rescuedInventory)
 {
     (void)weapon; (void)rounds;
+    if (recoveryPendingSave) {
+        message="이미 반영한 정산이 저장 대기 중입니다. 결과 화면에서 저장을 다시 시도하세요.";
+        return false;
+    }
+    if (!ready || (clothing & ~AllClothingMask)) {
+        message="정산할 프로필 또는 장비 정보가 올바르지 않습니다."; return false;
+    }
     if(rescuedSurvivor && ((rescuedAppearance!=PlayerAppearance::Female&&rescuedAppearance!=PlayerAppearance::Male)||
         (rescuedBody && ((rescuedBody->clothingMask&~AllClothingMask)||
             !std::isfinite(rescuedBody->scale.x)||!std::isfinite(rescuedBody->scale.y)||!std::isfinite(rescuedBody->scale.z)||
@@ -702,56 +897,65 @@ bool Hideout::Recover(const Inventory& items, bool weapon, int rounds, std::uint
     }
     auto updated=*this;
     updated.loadout=items;
-    updated.clothingMask=clothing&AllClothingMask;
-    updated.loadout.ConfigureGear(updated.clothingMask);
-    int newlyUnlocked=-1;
+    updated.clothingMask=clothing;
+    if (!updated.loadout.ConfigureGear(clothing)) {
+        message="회수한 장비를 휴대 공간에 배치할 수 없습니다."; return false;
+    }
     if (rescuedSurvivor) {
-        for (int i=0;i<static_cast<int>(updated.scavProfiles.size());++i) {
-            auto& profile=updated.scavProfiles[i];
-            if (profile.unlocked) continue;
-            profile.unlocked = true;
-            profile.appearance=rescuedAppearance;
-            profile.clothingMask=rescuedBody?rescuedBody->clothingMask:0;
-            profile.scale=rescuedBody?rescuedBody->scale:glm::vec3(1.f);
-            newlyUnlocked=i;
-            break;
+        if (rescuedProfile < 0) {
+            for (int i=0;i<static_cast<int>(updated.scavProfiles.size());++i)
+                if (!updated.scavProfiles[i].unlocked) { rescuedProfile=i; break; }
+        }
+        if (rescuedProfile<0 || rescuedProfile>=static_cast<int>(updated.scavProfiles.size()) ||
+            updated.scavProfiles[rescuedProfile].unlocked) {
+            message="이미 합류했거나 유효하지 않은 구조 대상입니다."; return false;
+        }
+        int room=1;
+        for (;room<HideoutRoomCount;++room) {
+            bool occupied=false;
+            for (const auto& profile:updated.scavProfiles)
+                occupied |= profile.unlocked && profile.assignedRoom==room;
+            if (!occupied) break;
+        }
+        if (room==HideoutRoomCount) { message="구조 인원이 사용할 빈 방이 없습니다."; return false; }
+        auto& profile=updated.scavProfiles[rescuedProfile];
+        profile.appearance=rescuedAppearance;
+        profile.clothingMask=rescuedBody?rescuedBody->clothingMask:0;
+        profile.scale=rescuedBody?rescuedBody->scale:glm::vec3(1.f);
+        profile.inventory=rescuedInventory?*rescuedInventory:Inventory{};
+        if (!profile.inventory.ConfigureGear(profile.clothingMask)) {
+            message="구조 대상의 장비 구성이 올바르지 않습니다."; return false;
+        }
+        profile.vitals=PlayerVitals{};
+        profile.unlocked=true;
+        profile.assignedRoom=room;
+        if (room>=InitialRoomCount && !updated.HasRescuedSurvivor(room)) {
+            if (!SeedRoomSupplies(updated,room)) {
+                message="새 방의 기본 물자를 배치하지 못했습니다."; return false;
+            }
+            updated.rescuedRoomMask|=1u<<(room-InitialRoomCount);
+            ++updated.rescuedSurvivors; // Extra rooms, not total recruited profiles.
         }
     }
-    if (rescuedSurvivor && updated.rescuedSurvivors<MaxRescuedSurvivors) {
-        int room=InitialRoomCount;
-        while (room<HideoutRoomCount && updated.HasRescuedSurvivor(room)) ++room;
-        if (room>=HideoutRoomCount) {
-            message="새 은신처 방을 찾을 수 없습니다.";
-            return false;
-        }
-        if (!SeedRoomSupplies(updated,room)) {
-            message="새 은신처 방의 기본 물자를 배치하지 못했습니다.";
-            return false;
-        }
-        updated.rescuedRoomMask|=1u<<(room-InitialRoomCount);
-        ++updated.rescuedSurvivors;
-        if(newlyUnlocked>=0)updated.scavProfiles[newlyUnlocked].assignedRoom=room;
-    }
-    if (!updated.Save()) {
-        const auto failure=updated.message;
-        *this=std::move(updated);
-        message=failure;
-        return false;
-    }
+    // Apply once, then retry only the file write on the result screen.
+    updated.recoveryPendingSave=true;
+    const bool saved=updated.Save();
     *this=std::move(updated);
-    return true;
+    return saved;
 }
 
 bool Hideout::SelectScav(int index)
 {
-    if (!ready || index<0 || index>=static_cast<int>(scavProfiles.size()) || !scavProfiles[index].unlocked) {
+    if (!ready || recoveryPendingSave || index<0 || index>=static_cast<int>(scavProfiles.size()) || !scavProfiles[index].unlocked) {
         message="선택할 수 없는 SCAV입니다.";
         return false;
     }
     auto updated=*this;
+    updated.CaptureActiveProfile();
     updated.activeScav=index;
-    updated.scavDeployLocked=updated.scavProfiles[index].deployLocked;
-    if (!updated.ChangeAppearance(PlayerAppearance::Female)) { message=updated.message; return false; }
+    updated.appearance=PlayerAppearance::Female;
+    updated.RestoreActiveProfile();
+    if (!updated.Save()) { message=updated.message; return false; }
     *this=std::move(updated);
     return true;
 }

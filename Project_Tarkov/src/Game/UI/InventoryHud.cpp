@@ -159,7 +159,7 @@ void RaidHud::RenderInventoryPanel(Player& player, LootSystem& loot, InventoryAc
                 const ImVec2 p=ImGui::GetCursorScreenPos();
                 const bool male = !enemyPanel && player.appearance == PlayerAppearance::Male;
                 if (male && types[i] == ItemType::UnderShirt) continue;
-                const auto type = ClothingType(ClothingSlot(types[i]),male);
+                const auto type = ClothingType(ClothingSlot(types[i]),male,panelClothing);
                 equipmentCard(620+i,GetItemDefinition(type).name,static_cast<int>(type),p,{width,76});
             }
         }

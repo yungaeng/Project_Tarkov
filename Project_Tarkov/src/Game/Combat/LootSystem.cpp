@@ -15,6 +15,7 @@ namespace
     bool Blocked(const CollisionWorld& world, glm::vec3 origin, glm::vec3 direction, float limit)
     {
         float distance = 0;
+        if (world.RayGround(origin, direction, limit, distance)) return true;
         for (const auto& box : world.GetBoxes())
             if (RayBox(origin, direction, box.min, box.max, limit, distance)) return true;
         return false;
@@ -121,6 +122,8 @@ bool LootSystem::DropNear(glm::vec3 position, ItemStack stack, const CollisionWo
     for (const auto& offset : offsets) {
         auto center = position + offset;
         float top = -1.0e30f;
+        const float terrain = world.GroundHeight(center.x, center.z);
+        if (terrain <= position.y+.5f && terrain >= position.y-1.5f) top = terrain;
         for (const auto& box : world.GetBoxes())
             if (center.x-half >= box.min.x && center.x+half <= box.max.x &&
                 center.z-half >= box.min.z && center.z+half <= box.max.z &&
@@ -156,6 +159,8 @@ bool LootSystem::Drop(Player& player, StackId id, bool all, const Camera& camera
     {
         glm::vec3 center = player.position + direction;
         float top = -1.0e30f;
+        const float terrain = world.GroundHeight(center.x, center.z);
+        if (terrain <= player.position.y+.5f && terrain >= player.position.y-1.5f) top = terrain;
         for (const auto& box : world.GetBoxes())
             if (center.x - half >= box.min.x && center.x + half <= box.max.x &&
                 center.z - half >= box.min.z && center.z + half <= box.max.z &&
@@ -238,7 +243,7 @@ bool LootSystem::EquipNearby(StackId id, Player& player, const CollisionWorld& w
         // Preserve existing equipment; replacements require removing it first.
         if (player.clothingMask & bit) return false;
         auto next = player.GetInventory();
-        const auto mask = player.clothingMask | bit;
+        const auto mask = WearClothingMask(player.clothingMask,type);
         if (!next.ConfigureGear(mask)) return false;
         player.GetInventory() = std::move(next);
         player.clothingMask = mask;

@@ -1,8 +1,11 @@
 #pragma once
 #include <glm/vec3.hpp>
+#include <glm/geometric.hpp>
+#include "Raycast.h"
 #include <vector>
 #include <cmath>
 #include <algorithm>
+#include <limits>
 
 struct StaticBox
 {
@@ -15,6 +18,7 @@ class CollisionWorld
 {
 private:
     std::vector<StaticBox> boxes;
+    float (*groundSampler)(float,float)=nullptr;
     static float Component(const glm::vec3& v, int axis)
     {
         return axis == 0 ? v.x : axis == 1 ? v.y : v.z;
@@ -46,22 +50,69 @@ public:
                 return;
         boxes.push_back(box);
     }
-    void Clear() { boxes.clear(); }
+    void Clear() { boxes.clear();groundSampler=nullptr; }
+    void SetGroundSampler(float (*sample)(float,float)) {groundSampler=sample;}
+    float GroundHeight(float x,float z) const {return groundSampler?groundSampler(x,z):-std::numeric_limits<float>::infinity();}
+    bool RayGround(glm::vec3 origin,glm::vec3 direction,float limit,float& hit) const {
+        if(!groundSampler || limit<=0)return false;
+        const int count=(std::min)(4096,int(std::ceil(limit/.5f)));
+        float previous=0;
+        for(int i=0;i<=count;++i) {
+            float t=limit*i/count;auto p=origin+direction*t;
+            if(p.y<=GroundHeight(p.x,p.z)) {
+                float lo=previous,hi=t;
+                for(int n=0;n<12;++n){float mid=(lo+hi)*.5f;auto q=origin+direction*mid;if(q.y<=GroundHeight(q.x,q.z))hi=mid;else lo=mid;}
+                hit=hi;return true;
+            }
+            previous=t;
+        }
+        return false;
+    }
     const std::vector<StaticBox>& GetBoxes() const { return boxes; }
+
+    // Sweep a padded camera from its focus to the desired orbit position.
+    // Expanding the boxes also keeps the near plane clear at wall corners.
+    glm::vec3 ConstrainCamera(const glm::vec3& focus, const glm::vec3& desired,
+        float radius = .25f) const
+    {
+        const auto offset = desired - focus;
+        float distance = glm::length(offset);
+        if (distance < .000001f) return focus;
+        const auto direction = offset / distance;
+        const glm::vec3 padding((std::max)(0.f, radius));
+        for (const auto& box : boxes) {
+            float hit = 0.f;
+            if (RayBox(focus, direction, box.min - padding, box.max + padding, distance, hit))
+                distance = (std::min)(distance, (std::max)(0.f, hit - .01f));
+        }
+        float terrainHit=0;
+        if(RayGround(focus,direction,distance,terrainHit))distance=(std::min)(distance,(std::max)(0.f,terrainHit-radius));
+        return focus + direction * distance;
+    }
 
     // Touching a surface is allowed; only positive-volume intersections block a pose.
     bool CanOccupy(const glm::vec3& feet, float radius, float height) const
     {
+        if(feet.y<GroundHeight(feet.x,feet.z)-.002f)return false;
         const auto body = Bounds(feet, radius, height);
         for (const auto& box : boxes)
             if (Overlaps(body, box, 0) && Overlaps(body, box, 1) && Overlaps(body, box, 2))
                 return false;
         return true;
     }
+    // Local AI probes evaluate the slope's support instead of testing below its surface.
+    bool CanWalkTo(glm::vec3 feet,float radius,float height) const {
+        const float ground=GroundHeight(feet.x,feet.z);
+        if(ground-feet.y>.8f)return false;
+        feet.y=(std::max)(feet.y,ground);
+        return CanOccupy(feet,radius,height);
+    }
 
     // Sweep the full distance on one axis, so thin walls cannot be skipped.
     bool MoveAxis(glm::vec3& feet, float radius, float height, int axis, float distance) const
     {
+        const auto original=feet;
+        const float oldGround=GroundHeight(feet.x,feet.z);
         const StaticBox body = Bounds(feet, radius, height);
         float allowed = distance;
         for (const auto& box : boxes)
@@ -75,11 +126,25 @@ public:
                 allowed = (std::max)(allowed, Component(box.max, axis) - Component(body.min, axis));
         }
         Translate(feet, axis, allowed);
+        const float ground=GroundHeight(feet.x,feet.z);
+        if(axis==1 && distance<=0 && feet.y<ground) {
+            feet.y=ground;return true;
+        }
+        if(axis!=1 && groundSampler) {
+            const bool following=std::abs(original.y-oldGround)<.01f;
+            if(ground>feet.y || (following && original.y-ground<=.35f)) {
+                if(ground-original.y>.35f) {feet=original;return true;}
+                auto adjusted=feet;adjusted.y=ground;
+                if(!CanOccupy(adjusted,radius,height)){feet=original;return true;}
+                feet=adjusted;
+            }
+        }
         return allowed != distance;
     }
 
     bool IsSupported(const glm::vec3& feet, float radius, float height) const
     {
+        if(std::abs(feet.y-GroundHeight(feet.x,feet.z))<=.0001f)return true;
         const auto body = Bounds(feet, radius, height);
         for (const auto& box : boxes)
             if (Overlaps(body, box, 0) && Overlaps(body, box, 2) &&
@@ -91,6 +156,7 @@ public:
     // Recover small spawn/teleport overlaps. Invalid enclosed spawns should be avoided.
     void ResolveOverlap(glm::vec3& feet, float radius, float height) const
     {
+        feet.y=(std::max)(feet.y,GroundHeight(feet.x,feet.z));
         for (int pass = 0; pass < 8; ++pass)
         {
             bool resolved = false;

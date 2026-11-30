@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-23",
+  "mode": "built-in image_gen",
+  "assets": [
+    {
+      "asset": "mainPrompt",
+      "prompt": "Use case: stylized-concept. Asset type: full-screen main menu background for Project_Tarkov, a realistic Korean tactical survival PC game. Create a cinematic 16:9 wide landscape illustration of a deserted rain-soaked industrial evacuation zone at blue hour, abandoned warehouse, distant cranes and forest edge in fog, wet concrete reflections, a weathered tactical backpack and unbranded rifle resting on supply crates at the RIGHT side foreground. Left 55 percent is subdued dark negative space reserved for live title and menu buttons. Muted charcoal, desaturated olive, cold grey, small warm amber bunker light. Premium realistic game key art, restrained film grain, exquisite material detail. No people, no text, no letters, no logos, no watermark, no UI drawn into the artwork. Landscape 1536x864 or equivalent 16:9."
+    },
+    {
+      "asset": "loadingPrompt",
+      "prompt": "Use case: stylized-concept. Asset type: full-screen loading background for Project_Tarkov realistic Korean tactical survival PC game. Cinematic wide 16:9 illustration, inside an abandoned concrete bunker hideout, scarred workbench to the right with folded field map, compass, radio, ammunition tin and olive backpack; a heavy ajar steel exit door in the background casts a narrow warm amber light through fine haze, damp concrete floor. Restrained desaturated olive, charcoal and steel grey palette, photoreal AAA survival game environmental key art. Keep lower quarter dark, quiet and uncluttered for live loading text and animated indicator; strong environmental composition without characters. No text, no lettering, no logos, no watermark, no drawn UI or progress bars. 1536x864 landscape or equivalent 16:9."
+    },
+    {
+      "asset": "buttonPrompt",
+      "prompt": "Use case: stylized-concept. Asset type: game launch button texture for a realistic military survival PC game. One single wide horizontal rectangular button plate, centered on a truly transparent canvas, aspect ratio 3:1. Flat front orthographic view, no perspective. Weathered dark olive painted steel, restrained thin brushed brass rim, subtle scratches and worn bevel edges, small recessed screws near four corners, dim warm highlights. Elegant and readable, not ornate. Broad empty dark olive center reserved for live Korean label. Plate fills almost the full width with small transparent margins. NO text, NO letters, NO symbols, NO icons, NO watermark, NO shadow extending far beyond plate. Output with actual alpha transparency. 1536x512 or equivalent 3:1."
+    }
+  ]
+}

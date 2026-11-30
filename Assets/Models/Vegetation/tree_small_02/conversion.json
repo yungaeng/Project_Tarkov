@@ -1,0 +1,71 @@
+{
+  "source": "Assets\\ArtSource\\Vegetation\\PolyHaven\\tree_small_02\\tree_small_02_1k.blend",
+  "license": "CC0-1.0",
+  "lods": [
+    {
+      "parts": [
+        [
+          "lod0_0.bin",
+          "tree_small_02_branches.png"
+        ],
+        [
+          "lod0_1.bin",
+          "tree_small_02_leaves.png"
+        ],
+        [
+          "lod0_2.bin",
+          "tree_small_02_trunk.png"
+        ]
+      ],
+      "triangles": 92902,
+      "source_objects": [
+        "tree_small_02_LOD1"
+      ]
+    },
+    {
+      "parts": [
+        [
+          "lod1_0.bin",
+          "tree_small_02_branches.png"
+        ],
+        [
+          "lod1_1.bin",
+          "tree_small_02_leaves.png"
+        ],
+        [
+          "lod1_2.bin",
+          "tree_small_02_trunk.png"
+        ]
+      ],
+      "triangles": 24991,
+      "source_objects": [
+        "tree_small_02_LOD1"
+      ]
+    }
+  ],
+  "bounds": [
+    [
+      -0.28666219115257263,
+      -0.00027683767257258296,
+      -0.30361810326576233
+    ],
+    [
+      0.3514280617237091,
+      1.002587914466858,
+      0.6324806809425354
+    ]
+  ],
+  "files": {
+    "lod0.txt": "25dee67103d415dbe2ebe984eb30b47075187b2707932fb93e13a8d36e0b1d9c",
+    "lod0_0.bin": "1116786e5cb7d049245b336ceb420fccb8bc1627d23d8e64db724a64cca2cf0b",
+    "lod0_1.bin": "436816dc76127814b72341420dab1513fa652d2328e4278d0f3fdae5600ac8e3",
+    "lod0_2.bin": "120a2f7b48ba1dee1e7f57109b9de8319a1a72f9a8b4e638fceb9ea336b05e98",
+    "lod1.txt": "6a84d9e3f667145c39b7c1e2bde9a7b80c082fb298d0cf5af3e64099f2fc9144",
+    "lod1_0.bin": "e5f5e91a866c3f4496df8388320c44c76591d89cb4e0482cf93eab2b0171d3b6",
+    "lod1_1.bin": "6530e2e806fc9ddf07fc0f959961bdeb3b3d7315e7c3ffb52e72418c83d4a231",
+    "lod1_2.bin": "8524797968a8759c93f60e9d1a58a4bd71b81bae36b33bd37cd3234c9d6c2853",
+    "tree_small_02_branches.png": "5ff39da363ccda7301fdf3c125f89c78050653103c24dd04028d85bdc0b00b37",
+    "tree_small_02_leaves.png": "fb16ae2d55878277643b50679eda4188f0e65d2b40858879d727b46e125ed37d",
+    "tree_small_02_trunk.png": "8ce75332a92bb91d9324e58a66dc4cbf1d90149c37bb1781805de6749788ae45"
+  }
+}

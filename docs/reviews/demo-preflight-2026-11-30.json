@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "repo": "F:/Git Repository/Project_Tarkov",
+  "headCommit": "86524da",
+  "purpose": "11/30 제작 준비의 정적 파일 목록과 다음 작업 후보",
+  "method": "파일·현재 GLB JSON·기존 검사 기록·소스·제작 스크립트 대조. Blender 내부 및 시각 품질은 이번에 검사하지 않음.",
+  "characters": [
+    {
+      "id": "korean-survivor",
+      "name": "한국 생존자",
+      "role": "PMC",
+      "referenceCandidate": {
+        "path": "docs/img/한국 생존자 주인공 레퍼런스 시트.png",
+        "bytes": 2682614,
+        "modified": "2026-11-07 00:47:41",
+        "sha256": "7533E62D8C66316BFA50AD8866CBEEDC0983F6D2D987B0E51644AA3E781751C7"
+      },
+      "sourceGlb": {
+        "path": "Assets/ArtSource/Characters/KoreanSurvivor/Meshy/korean-survivor-meshy6lite-untextured.glb",
+        "bytes": 2801148,
+        "modified": "2026-11-28 02:01:58",
+        "sha256": "5E692C6F5579BC3B48963F6651E2100B213CD21946DCDFA63D4E2AEDB1170D92"
+      },
+      "sourceSummary": {
+        "version": 2,
+        "declaredBytes": 2801148,
+        "meshes": 1,
+        "skins": 0,
+        "animations": 0,
+        "textures": 0,
+        "images": 0,
+        "method": "Current GLB header and JSON chunk read directly; no model conversion or execution"
+      },
+      "provenanceRecord": "Assets/ArtSource/Characters/KoreanSurvivor/Meshy/README.md",
+      "visualApproval": "pending; original sheet is the candidate baseline, not an approved new choice"
+    },
+    {
+      "id": "combat-medic",
+      "name": "전투 의무병",
+      "role": "SCAV",
+      "referenceCandidate": {
+        "path": "docs/img/전투 의무병 게임 캐릭터 시트.png",
+        "bytes": 2487549,
+        "modified": "2026-11-07 01:20:21",
+        "sha256": "6733C94044DD9953D9B6C12DCF2A87D510DA06DEBC346E7C0FB5BFAAE661BE86"
+      },
+      "sourceGlb": {
+        "path": "Assets/ArtSource/Characters/CombatMedic/Meshy/combat-medic-meshy6lite-untextured.glb",
+        "bytes": 2372076,
+        "modified": "2026-11-28 02:01:58",
+        "sha256": "4392FD5E431C365134F1453CDA2C8FE370E0755BBE2A21B6CAEF7BCECBB3DC5C"
+      },
+      "sourceSummary": {
+        "version": 2,
+        "declaredBytes": 2372076,
+        "meshes": 1,
+        "skins": 0,
+        "animations": 0,
+        "textures": 0,
+        "images": 0,
+        "method": "Current GLB header and JSON chunk read directly; no model conversion or execution"
+      },
+      "provenanceRecord": "Assets/ArtSource/Characters/CombatMedic/Meshy/README.md",
+      "visualApproval": "pending; original sheet is the candidate baseline, not an approved new choice"
+    },
+    {
+      "id": "facilities-engineer",
+      "name": "설비 엔지니어",
+      "role": "SCAV",
+      "referenceCandidate": {
+        "path": "docs/img/둥근 안경의 설비 공대생.png",
+        "bytes": 2823684,
+        "modified": "2026-11-28 02:01:59",
+        "sha256": "28CC5DD6F9A9BB2481FB4139DC5108BAEF9D22EF305FF919B86D11AA2D309414"
+      },
+      "sourceGlb": {
+        "path": "Assets/ArtSource/Characters/FacilitiesEngineer/Meshy/facilities-engineer-meshy6lite-untextured.glb",
+        "bytes": 3002524,
+        "modified": "2026-11-28 02:01:58",
+        "sha256": "64B9428C26EA98B51D869F7BD68DE98E0A70EF2FB427F22D0CF27178DB212E56"
+      },
+      "sourceSummary": {
+        "version": 2,
+        "declaredBytes": 3002524,
+        "meshes": 1,
+        "skins": 0,
+        "animations": 0,
+        "textures": 0,
+        "images": 0,
+        "method": "Current GLB header and JSON chunk read directly; no model conversion or execution"
+      },
+      "provenanceRecord": "Assets/ArtSource/Characters/FacilitiesEngineer/Meshy/README.md",
+      "visualApproval": "pending; original sheet is the candidate baseline, not an approved new choice"
+    },
+    {
+      "id": "fitness-trainer",
+      "name": "헬스 트레이너",
+      "role": "SCAV",
+      "referenceCandidate": {
+        "path": "docs/img/도시 생존 헬스 트레이너 콘셉트 시트.png",
+        "bytes": 2682612,
+        "modified": "2026-11-28 02:01:59",
+        "sha256": "94484FCF71695D9A17A787B54302FB5E631D5EBC88CE7EEE073848F96B160E52"
+      },
+      "sourceGlb": {
+        "path": "Assets/ArtSource/Characters/FitnessTrainer/Meshy/fitness-trainer-meshy6lite-untextured.glb",
+        "bytes": 2006372,
+        "modified": "2026-11-28 02:01:58",
+        "sha256": "11AF5B95D83E9A63C3D45C315C8842FAF240CAD7F3ACC564A2AD9F9AA2F95CB3"
+      },
+      "sourceSummary": {
+        "version": 2,
+        "declaredBytes": 2006372,
+        "meshes": 1,
+        "skins": 0,
+        "animations": 0,
+        "textures": 0,
+        "images": 0,
+        "method": "Current GLB header and JSON chunk read directly; no model conversion or execution"
+      },
+      "provenanceRecord": "Assets/ArtSource/Characters/FitnessTrainer/Meshy/README.md",
+      "visualApproval": "pending; original sheet is the candidate baseline, not an approved new choice"
+    }
+  ],
+  "blendInventory": [
+    {
+      "path": "Assets/ArtSource/Characters/FacilitiesEngineer/BaseBody/engineer-base-apose-v1.blend",
+      "bytes": 990953,
+      "modified": "2026-11-29 17:40:40"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/FacilitiesEngineer/BaseBody/engineer-base-apose-v2.blend",
+      "bytes": 1330542,
+      "modified": "2026-11-29 17:46:32"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/FacilitiesEngineer/BaseBody/engineer-base-reference-v3.blend",
+      "bytes": 4365922,
+      "modified": "2026-11-29 18:01:53"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/FacilitiesEngineer/BodyFit/engineer-bodyfit-v1.blend",
+      "bytes": 4817325,
+      "modified": "2026-11-29 18:58:06"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/FacilitiesEngineer/BodyFit/engineer-refined-v2.blend",
+      "bytes": 4836424,
+      "modified": "2026-11-29 18:58:08"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/FacilitiesEngineer/FaceMakeup/engineer-face-makeup-v1.blend",
+      "bytes": 5433130,
+      "modified": "2026-11-29 19:05:07"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/FacilitiesEngineer/HairStudy/engineer-hair-study-v1.blend",
+      "bytes": 4365922,
+      "modified": "2026-11-29 18:03:59"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/FacilitiesEngineer/HairStudy/engineer-hair-study-v2.blend",
+      "bytes": 4450739,
+      "modified": "2026-11-29 18:13:01"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/FacilitiesEngineer/Modular/engineer-modular-rigged-v1.blend",
+      "bytes": 191929003,
+      "modified": "2026-11-29 17:28:35"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/FacilitiesEngineer/Modular/engineer-modular-v1.blend",
+      "bytes": 83964349,
+      "modified": "2026-11-29 17:20:27"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/before-bra-glasses-hair-rebuild.blend",
+      "bytes": 58724331,
+      "modified": "2026-11-29 01:03:38"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/before-eyelashes.blend",
+      "bytes": 67122574,
+      "modified": "2026-11-29 01:43:18"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-anime-eyes-hairline.blend",
+      "bytes": 70844553,
+      "modified": "2026-11-29 10:59:20"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-anime-game-review.blend",
+      "bytes": 3067552,
+      "modified": "2026-11-29 10:57:29"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-anime-local.blend",
+      "bytes": 67949020,
+      "modified": "2026-11-29 10:55:54"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-eye-expression.blend",
+      "bytes": 71369119,
+      "modified": "2026-11-29 11:13:01"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-fit-review.blend",
+      "bytes": 58726759,
+      "modified": "2026-11-29 01:01:58"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-forehead-join-game.blend",
+      "bytes": 3155424,
+      "modified": "2026-11-29 17:02:05"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-forehead-join.blend",
+      "bytes": 71472423,
+      "modified": "2026-11-29 17:01:10"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-forehead-material.blend",
+      "bytes": 71415540,
+      "modified": "2026-11-29 16:38:05"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-forehead-surface.blend",
+      "bytes": 71400183,
+      "modified": "2026-11-29 16:47:28"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-fringe-expression.blend",
+      "bytes": 71396547,
+      "modified": "2026-11-29 11:16:15"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-fringe-game.blend",
+      "bytes": 3078844,
+      "modified": "2026-11-29 11:16:59"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-game-mesh.blend",
+      "bytes": 2404389,
+      "modified": "2026-11-29 05:09:42"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-hair-lining-fit.blend",
+      "bytes": 71377662,
+      "modified": "2026-11-29 11:23:39"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-highwaist.blend",
+      "bytes": 67693877,
+      "modified": "2026-11-29 04:47:35"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-lid-fit.blend",
+      "bytes": 71398713,
+      "modified": "2026-11-29 11:18:00"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-lid-game.blend",
+      "bytes": 3081005,
+      "modified": "2026-11-29 11:20:39"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-lining-game.blend",
+      "bytes": 3085530,
+      "modified": "2026-11-29 11:24:14"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-local-eye-fit.blend",
+      "bytes": 67878915,
+      "modified": "2026-11-29 05:16:02"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-local-repairs.blend",
+      "bytes": 67657232,
+      "modified": "2026-11-29 01:44:36"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-medic-local-repair.blend",
+      "bytes": 67810879,
+      "modified": "2026-11-29 05:23:37"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-merchant-brow-fit.blend",
+      "bytes": 71417854,
+      "modified": "2026-11-29 16:35:06"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-original-refinement.blend",
+      "bytes": 67767098,
+      "modified": "2026-11-29 05:15:31"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-original-surface-review.blend",
+      "bytes": 71406922,
+      "modified": "2026-11-29 16:50:29"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-portrait-study.blend",
+      "bytes": 108187372,
+      "modified": "2026-11-29 05:04:00"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-reference-detail.blend",
+      "bytes": 71368278,
+      "modified": "2026-11-29 11:07:37"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-reference-game.blend",
+      "bytes": 3074949,
+      "modified": "2026-11-29 11:09:28"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-scalp-fit.blend",
+      "bytes": 71467958,
+      "modified": "2026-11-29 16:59:10"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-scalp-game.blend",
+      "bytes": 3152257,
+      "modified": "2026-11-29 16:59:48"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-skin-hair-separated.blend",
+      "bytes": 71404297,
+      "modified": "2026-11-29 16:44:34"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-survivor-forehead.blend",
+      "bytes": 71411965,
+      "modified": "2026-11-29 16:36:42"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-swept-game.blend",
+      "bytes": 3116634,
+      "modified": "2026-11-29 11:27:14"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-swept-locks.blend",
+      "bytes": 71413923,
+      "modified": "2026-11-29 12:07:24"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-tail-iris-game.blend",
+      "bytes": 3121833,
+      "modified": "2026-11-29 16:41:52"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-tail-iris.blend",
+      "bytes": 71403609,
+      "modified": "2026-11-29 16:42:34"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-temple-fit.blend",
+      "bytes": 71471302,
+      "modified": "2026-11-29 17:03:43"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-toon.blend",
+      "bytes": 67748487,
+      "modified": "2026-11-29 04:58:09"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-trainer-lock-cleanup.blend",
+      "bytes": 71454066,
+      "modified": "2026-11-29 17:05:58"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-trainer-scalp.blend",
+      "bytes": 71407301,
+      "modified": "2026-11-29 16:48:03"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-trainer-side-locks.blend",
+      "bytes": 71446732,
+      "modified": "2026-11-29 17:07:36"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-trainer-simple-locks.blend",
+      "bytes": 71211956,
+      "modified": "2026-11-29 17:10:06"
+    }
+  ],
+  "engineerCandidates": [
+    {
+      "path": "Assets/ArtSource/Characters/FacilitiesEngineer/FaceMakeup/engineer-face-makeup-v1.blend",
+      "bytes": 5433130,
+      "modified": "2026-11-29 19:05:07",
+      "sha256": "9A4C442F1AD6F00ABABFCB08858744AF8D497F747807E02C62961540F061AFE7"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/FacilitiesEngineer/BodyFit/engineer-refined-v2.blend",
+      "bytes": 4836424,
+      "modified": "2026-11-29 18:58:08",
+      "sha256": "707BDC4428310B45C85DC82D8F862141FFC9D97E7F43D823E82AB4337FFD0B0D"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/FacilitiesEngineer/Modular/engineer-modular-rigged-v1.blend",
+      "bytes": 191929003,
+      "modified": "2026-11-29 17:28:35",
+      "sha256": "A87975A8BC9A86BA4B9D511E745DCC2C45F0D21239D68C03B057656F2B40E3A8"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/FacilitiesEngineer/HairStudy/engineer-hair-study-v2.blend",
+      "bytes": 4450739,
+      "modified": "2026-11-29 18:13:01",
+      "sha256": "3786CFCD89BA9013A3CB4E80028F54426F06481AFB9FAE894C83BE3DD7111D5A"
+    }
+  ],
+  "sharedSceneCandidates": [
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-trainer-simple-locks.blend",
+      "bytes": 71211956,
+      "modified": "2026-11-29 17:10:06",
+      "sha256": "A164367B23B51D74CD3E702BF1BA377AA5AC969609305B1C3010CC03478EBB5B"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-trainer-side-locks.blend",
+      "bytes": 71446732,
+      "modified": "2026-11-29 17:07:36",
+      "sha256": "3B3E724DBA2BAE2EE1FAF5CCC0DFC15CA371B9F7CE697F1244DA7A844AD6C58A"
+    },
+    {
+      "path": "Assets/ArtSource/Characters/Review/characters-five-trainer-lock-cleanup.blend",
+      "bytes": 71454066,
+      "modified": "2026-11-29 17:05:58",
+      "sha256": "F2359C4367670BE131DC49C6846443EA0FCBCFD40C6FB571A2B4A5126229ED93"
+    }
+  ],
+  "findings": [
+    {
+      "finding": "4종 기준 시트와 Meshy 원본 파일이 존재하며 현재 GLB JSON의 skins/animations/textures/images는 모두 0",
+      "id": "P1",
+      "action": "Review 제작 장면의 개선분을 보존하고 원본 GLB를 완성 모델로 사용하지 않음",
+      "status": "confirmed-static"
+    },
+    {
+      "evidence": [
+        "Assets/ArtSource/Characters/FacilitiesEngineer/BodyFit/validation-final.json",
+        "Assets/ArtSource/Characters/FacilitiesEngineer/Modular/rig-validation.json"
+      ],
+      "finding": "엔지니어 BodyFit 최종 검사 rigged=false, Modular 검사 bones=26, bound_meshes=119",
+      "id": "P2",
+      "action": "FaceMakeup·BodyFit·Modular·HairStudy를 서로 다른 작업 갈래로 취급. 의상·리그를 승인된 최종 체형에 결합할 후보로 정리",
+      "status": "confirmed-existing-record"
+    },
+    {
+      "finding": "FaceMakeup 파일이 엔지니어 후보 중 최신이지만 최종 리그·의상 포함 여부는 파일 수정시각으로 증명할 수 없음",
+      "id": "P3",
+      "action": "기존 파일을 덮어쓰지 않고 Blender 내부에서 몸체·머리·의상·아마추어 포함 여부를 확인한 뒤 작업 기반 선정",
+      "status": "pending-blend-inspection"
+    },
+    {
+      "evidence": [
+        "Project_Tarkov/src/Animation/CharacterVisual.cpp:90",
+        "Project_Tarkov/src/Animation/CharacterVisual.cpp:123",
+        "Project_Tarkov/src/Core/AssetCatalog.h:10"
+      ],
+      "finding": "CharacterVisual이 Ch22 리그를 필수 로딩하고 비주얼 캐시는 성별 키 사용",
+      "id": "P4",
+      "action": "CharacterId 기반 경로·캐시와 본 매핑·내보내기를 함께 정리",
+      "status": "confirmed-source"
+    },
+    {
+      "evidence": [
+        "Project_Tarkov/src/Project_Tarkov.vcxproj:152"
+      ],
+      "finding": "빌드 자원 목록이 Ch22 파일과 남녀 character.mesh/png를 명시 복사",
+      "id": "P5",
+      "action": "리그 의존성 제거/교체와 실제 배포 자원 목록 변경을 한 묶음으로 관리",
+      "status": "confirmed-source"
+    },
+    {
+      "evidence": [
+        "docs/licenses/README.md",
+        "Assets/_Archive/Characters/BaseBodies/BlenderStudio/README.md"
+      ],
+      "finding": "Meshy 취득·Blender Studio 몸체 기록은 존재하나 현재 최종 조합 전체의 부품 출처를 확인한 상태는 아님. Ch22 사용 근거는 기존 문서에서 미완료",
+      "id": "P6",
+      "action": "모델/리그/머리/의상/텍스처별 계보를 기록하고 미확인 요소를 명확히 구분",
+      "status": "existing-provenance-records-only"
+    }
+  ],
+  "completed": [
+    "4종 기준 이미지·원본 경로 존재 확인",
+    "현재 원본 GLB 구조 직접 읽기",
+    "제작 blend 파일 목록과 후보 SHA256 기록",
+    "엔지니어 리그/몸체 검사 갈래 대조",
+    "런타임 로더·캐시·배포 복사 의존성 확인"
+  ],
+  "pending": [
+    "사용자의 얼굴·체형·의상 목표와 기준 제작본 최종 선택",
+    "Blend 내부의 최신 조합·리그·의상 상태 확인",
+    "공통 리그 사용 근거 또는 대체 리그 확정",
+    "4종별 시각 수락과 인게임 검증"
+  ],
+  "untouched": [
+    "기존 모델·이미지·제작 스크립트",
+    "사용자 세이브",
+    "게임 소스·런타임 Assets"
+  ],
+  "execution": "게임 빌드·테스트·게임/Blender 실행·모델 변형을 수행하지 않음",
+  "blendInspectionAttempt": {
+    "status": "connection-unavailable",
+    "endpoint": "127.0.0.1:9876",
+    "operation": "Read .blend library names without assigning data or opening a scene",
+    "result": "Blender MCP connection failed before Python execution. No Blender data was inspected or changed."
+  }
+}

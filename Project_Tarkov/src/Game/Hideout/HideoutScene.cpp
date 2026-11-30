@@ -1,4 +1,7 @@
 #include "../Raid/RaidScene.h"
+#include "../../Core/LoadingTimer.h"
+#include "../World/SceneLights.h"
+#include "../../Core/WorldClock.h"
 #include "../Raid/RaidResultScene.h"
 #include "../World/IndustrialDetails.h"
 #include "../World/HideoutMap.h"
@@ -31,6 +34,12 @@ constexpr float BedPoseCameraFieldOfView = 40.f;
 
 void RaidScene::EnterHideout()
 {
+    sceneManager.RunLoading([this] { LoadHideout(); }, [this] { Render(); });
+}
+
+void RaidScene::LoadHideout()
+{
+    LoadingTimer loadingTimer("Enter hideout");
     // Recover legacy zero-water incapacitated profiles without clearing ordinary injuries.
     if (hideout.vitals.Hydration() <= 0.f && !hideout.vitals.Alive()) {
         auto body=hideout.vitals.BodyHealth();
@@ -39,16 +48,25 @@ void RaidScene::EnterHideout()
     }
     hideout.vitals.RefillHydration();
     HideoutMap::Build(collisionWorld,mapBatches,
-        hideout.AvailableRoomCount(),hideout.rescuedRoomMask);
+        hideout.AvailableRoomCount(),hideout.rescuedRoomMask,-1,false);
     player = std::make_unique<Player>();
     player->SetCollisionWorld(&collisionWorld);
     player->position = {3,0,2};
     player->appearance = hideout.appearance;
+    player->characterId = hideout.ActiveCharacterId();
+    player->scale = hideout.activeScale;
     player->clothingMask = hideout.clothingMask;
     // Allow walking to medical care even when the saved profile needs healing.
     playerVisual.Reset();
-    playerVisual.Init(hideout.appearance);
+    playerVisual.Init(hideout.ActiveCharacterId(),hideout.appearance);
     ConfigureHideoutSwitchNpc();
+    hideoutMerchant.position={28.5f,0.f,2.7f};
+    hideoutMerchant.rotation.y=-90.f;
+    hideoutMerchant.clothingMask=ClothingBit(ItemType::Shirt)|ClothingBit(ItemType::Trousers)|ClothingBit(ItemType::Boots);
+    hideoutMerchantVisual.Init(PlayerAppearance::Male,"Models/Player/GoldenMerchant/");
+    CharacterVisualState merchantState;
+    merchantState.hasWeapon=false;
+    hideoutMerchantVisual.Update(0,hideoutMerchant,merchantState);
     playerController.Reset();
     firstPerson = false;
     freeLook = false;
@@ -73,6 +91,7 @@ void RaidScene::EnterHideout()
     hideoutCameraModelHidden = false;
     hideoutCameraBlend = 0.f;
     deployRequested = false;
+    raidDoorMessage.clear();
     playerVisual.Update(0, *player, {false,false,false,false,0,0,false});
     FollowCamera(camera);
 }
@@ -85,7 +104,10 @@ void RaidScene::ConfigureHideoutSwitchNpc()
         hideoutSwitchNpcAppearance == PlayerAppearance::Female ? 9.f : 3.f, 0.f, -4.5f
     };
     hideoutSwitchNpcVisual.Reset();
-    hideoutSwitchNpcVisual.Init(hideoutSwitchNpcAppearance);
+    const bool switchingToPmc=hideoutSwitchNpcAppearance==PlayerAppearance::Male;
+    hideoutSwitchNpc.clothingMask=switchingToPmc ? hideout.pmcProfile.clothingMask : hideout.scavProfiles[0].clothingMask;
+    hideoutSwitchNpc.scale=switchingToPmc ? hideout.pmcProfile.scale : hideout.scavProfiles[0].scale;
+    hideoutSwitchNpcVisual.Init(switchingToPmc ? CharacterId::KoreanSurvivor : CharacterId::CombatMedic,hideoutSwitchNpcAppearance);
     CharacterVisualState npcState;
     npcState.hasWeapon = false;
     hideoutSwitchNpcVisual.Update(0, hideoutSwitchNpc, npcState);
@@ -103,7 +125,7 @@ void RaidScene::ConfigureHideoutSwitchNpc()
         resident->position=room>=0 ? glm::vec3(room*6.f+3.f,0.f,-4.5f)
             : glm::vec3(20.f+profile*.8f,0.f,-2.2f);
         auto visual=std::make_unique<CharacterVisual>();
-        visual->Init(state.appearance);
+        visual->Init(ScavCharacterId(profile),state.appearance);
         visual->Update(0,*resident,npcState);
         hideoutResidentNpcs.push_back(std::move(resident));
         hideoutResidentVisuals.push_back(std::move(visual));
@@ -213,7 +235,7 @@ void RaidScene::BeginHideoutBedPoseTest(int room, int scavProfile)
     hideoutCameraBlend=0.f;
     hideoutBedPoseActive=true;
     HideoutMap::Build(collisionWorld,mapBatches,
-        hideout.AvailableRoomCount(),hideout.rescuedRoomMask,room);
+        hideout.AvailableRoomCount(),hideout.rescuedRoomMask,room,false);
     BeginHideoutBedLooting();
     hideoutBedTestPrompt=false;
     Input::SetCursorCaptured(true);
@@ -296,7 +318,7 @@ void RaidScene::EndHideoutBedPoseTest()
         }
         if (auto* visual=HideoutBedTargetVisual()) {
             visual->Reset();
-            visual->Init(hideout.scavProfiles[hideoutBedScavProfile].appearance);
+            visual->Init(ScavCharacterId(hideoutBedScavProfile),hideout.scavProfiles[hideoutBedScavProfile].appearance);
             CharacterVisualState scavState;
             scavState.hasWeapon=false;
             if (auto* target=HideoutBedTarget()) visual->Update(0,*target,scavState);
@@ -319,7 +341,7 @@ void RaidScene::EndHideoutBedPoseTest()
     hideoutCameraModelHidden=false;
     hideoutCameraBlend=0.f;
     HideoutMap::Build(collisionWorld,mapBatches,
-        hideout.AvailableRoomCount(),hideout.rescuedRoomMask);
+        hideout.AvailableRoomCount(),hideout.rescuedRoomMask,-1,false);
     camera=hideoutBedBeforeCamera;
     Input::SetCursorCaptured(true);
 }
@@ -362,7 +384,12 @@ void RaidScene::UpdateHideout(float dt)
         camera.fieldOfView=BedPoseCameraFieldOfView;
         return;
     }
-    if (deployRequested) { deployRequested = false; StartRaid(); return; }
+    if (deployRequested) {
+        deployRequested=false;
+        StartRaid();
+        if (raid.phase==RaidPhase::Hideout) raidDoorMessage=hideout.message;
+        return;
+    }
     if (hideoutExitMenu) {
         if (Input::GetKeyDown(GLFW_KEY_ESCAPE)) {
             hideoutExitMenu = false;
@@ -418,7 +445,7 @@ void RaidScene::UpdateHideout(float dt)
         hideout.HasRescuedSurvivor(Hideout::InitialRoomCount) &&
         hideout.ChangeAppearance(hideout.appearance,Hideout::InitialRoomCount)) {
         HideoutMap::Build(collisionWorld,mapBatches,
-            hideout.AvailableRoomCount(),hideout.rescuedRoomMask);
+            hideout.AvailableRoomCount(),hideout.rescuedRoomMask,-1,false);
         ConfigureHideoutSwitchNpc();
         return;
     }
@@ -429,6 +456,7 @@ void RaidScene::UpdateHideout(float dt)
     CharacterVisualState npcState;
     npcState.hasWeapon = false;
     hideoutSwitchNpcVisual.Update(dt, hideoutSwitchNpc, npcState);
+    hideoutMerchantVisual.Update(dt,hideoutMerchant,npcState);
     for (std::size_t i=0;i<hideoutResidentNpcs.size();++i)
         hideoutResidentVisuals[i]->Update(dt,*hideoutResidentNpcs[i],npcState);
     const auto p = player->position;
@@ -465,14 +493,18 @@ void RaidScene::UpdateHideout(float dt)
         hideout.TakeFromFloor({InventoryCommands::Action::Move,{3,id},0},*player,collisionWorld);
         return;
     }
-    int zone = 0;
-    if (p.x < -.4f && p.z > .3f) zone = 1;
-    if (zone && zone != hideoutZone) {
-        hideoutPrompt = zone;
+    const int zone=HideoutMap::AtRaidDoor(p)?1:0;
+    if (Input::IsFocused() && ((zone && zone!=hideoutZone) ||
+        (HideoutMap::NearRaidDoor(p) && Input::GetKeyDown(GLFW_KEY_F)))) {
+        hideoutZone=zone;
         player->StopMovement();
+        player->SetSprinting(false);
+        hideoutPrompt=1;
+        raidDoorMessage.clear();
         Input::SetCursorCaptured(false);
+        return;
     }
-    hideoutZone = zone;
+    hideoutZone=zone;
     constexpr float npcInteractionRadius=1.2f;
     float nearestNpcDistance=npcInteractionRadius*npcInteractionRadius;
     bool nearSwitchNpc=false;
@@ -550,11 +582,16 @@ void RaidScene::UpdateHideout(float dt)
 void RaidScene::RenderHideoutMap(int width, int height)
 {
     glViewport(0,0,width,height);
+    const float time = static_cast<float>(WorldClock::elapsed);
+    EnvironmentLighting::current = EnvironmentLighting::AtHour(WorldClock::Hour(),time);
+    SceneLights::Hideout(hideout.rescuedRoomMask,hideout.AvailableRoomCount());
+    SceneLights::Camps(time,CampLocations::raidToHideout,true);
+    sky.Render(camera,float(width),float(height));
     Renderer::PrepareFrame(shader,camera,float(width),float(height));
-    for (auto& batch : mapBatches) {
-        if (!Renderer::IsVisible(batch.low,batch.high,glm::mat4(1))) continue;
-        Renderer::Draw(shader,batch.mesh,camera,glm::mat4(1),float(width),float(height),batch.color);
-    }
+    worldMaterials.Render(raidMap->batches,shader,camera,float(width),float(height),CampLocations::raidToHideout);
+    raidMap->vegetation.Render(camera,float(width),float(height),CampLocations::raidToHideout);
+    worldMaterials.Render(mapBatches,shader,camera,float(width),float(height));
+    shader.Bind();
     hideout.floorLoot.Render(shader,cubeMesh,camera,float(width),float(height));
     if (!hideoutCameraModelHidden)
         playerVisual.Render(*player,shader,camera,float(width),float(height),glm::vec3(1),false);
@@ -563,13 +600,19 @@ void RaidScene::RenderHideoutMap(int width, int height)
     const bool defaultScavBedTest=defaultScavIsResident && hideoutBedPoseActive &&
         hideoutBedScavProfile<0;
     const bool selectedScavBedTest=hideoutBedPoseActive && hideoutBedScavProfile>=0;
-    if(!selectedScavBedTest && (!defaultScavIsResident || defaultScavBedTest))
+    if((hideoutSwitchNpcAppearance==PlayerAppearance::Male || hideout.scavProfiles[0].unlocked) &&
+        !selectedScavBedTest && (!defaultScavIsResident || defaultScavBedTest))
         hideoutSwitchNpcVisual.Render(hideoutSwitchNpc,shader,camera,float(width),float(height),glm::vec3(1),false);
     for (std::size_t i=0;i<hideoutResidentNpcs.size();++i) {
         if(defaultScavBedTest && hideoutResidentProfiles[i]==0) continue;
         hideoutResidentVisuals[i]->Render(*hideoutResidentNpcs[i],shader,camera,
             float(width),float(height),glm::vec3(1),false);
     }
+    hideoutMerchantVisual.Render(hideoutMerchant,shader,camera,float(width),float(height),glm::vec3(1),false);
+    fireEffects.Render(camera,float(width),float(height),time,CampLocations::Fires(CampLocations::raidToHideout));
+    shader.Bind();
+    EnvironmentLighting::current=EnvironmentLighting::State{};
+    EnvironmentLighting::ClearPoints();
     if (hideoutTradingPanel) {
         hud.RenderTrading(hideout,tradeSession,hideoutTradingPanel);
         if (!hideoutTradingPanel) {
@@ -630,13 +673,18 @@ void RaidScene::RenderHideoutMap(int width, int height)
         const auto* floorItem=hideout.floorLoot.Target();
         const bool nearTradingStairwell=player && HideoutMap::NearTradingStairwell(
             player->position.x,player->position.z,hideout.AvailableRoomCount());
+        const bool nearRaidDoor=player && HideoutMap::NearRaidDoor(player->position);
         const bool showInteractionHint=floorItem || hideoutFurniture==Hideout::PelicanStorage ||
-            hideoutFurniture>=0 || hideoutNearbyScav>=0 || nearTradingStairwell;
+            hideoutFurniture>=0 || hideoutNearbyScav>=0 || nearTradingStairwell || nearRaidDoor;
         if (showInteractionHint) {
             ImGui::SetNextWindowPos({width*.5f,height*.86f},ImGuiCond_Always,{.5f,0.f});
             ImGui::Begin("은신처 보관함 안내",nullptr,ImGuiWindowFlags_NoDecoration|
                 ImGuiWindowFlags_NoSavedSettings|ImGuiWindowFlags_NoInputs|ImGuiWindowFlags_AlwaysAutoResize);
-            if (floorItem)
+            if (nearRaidDoor) {
+                ImGui::TextUnformatted("[F] 비상구 · 출격 확인");
+                if (!raidDoorMessage.empty()) ImGui::TextColored({1,.65f,.35f,1},"%s",raidDoorMessage.c_str());
+            }
+            else if (floorItem)
                 ImGui::Text("[F] %s 회수",GetItemDefinition(floorItem->stack.type).name);
             else if (hideoutFurniture==Hideout::PelicanStorage)
                 ImGui::TextUnformatted("[F] 펠리컨 케이스 열기 · 창고");
@@ -681,12 +729,14 @@ void RaidScene::RenderHideoutMap(int width, int height)
     if (hideoutPrompt) {
         if (hideoutPrompt==3) {
             bool dialogueOpen=true;
-            const auto priorAppearance=hideout.appearance;
+            const auto priorCharacter=hideout.ActiveCharacterId();
             hud.RenderScavDialogue(hideout,hideoutPromptProfile,dialogueOpen);
-            if (hideout.appearance!=priorAppearance) {
+            if (hideout.ActiveCharacterId()!=priorCharacter) {
                 player->appearance=hideout.appearance;
+                player->characterId=hideout.ActiveCharacterId();
+                player->scale=hideout.activeScale;
                 player->clothingMask=hideout.clothingMask;
-                playerVisual.Reset();playerVisual.Init(hideout.appearance);
+                playerVisual.Reset();playerVisual.Init(hideout.ActiveCharacterId(),hideout.appearance);
                 ConfigureHideoutSwitchNpc();
             }
             if (!dialogueOpen) {
@@ -717,12 +767,14 @@ void RaidScene::RenderHideoutMap(int width, int height)
             }
             else if(hideout.ChangeAppearance(nextAppearance,hideoutPromptRoom)) {
                 player->appearance=hideout.appearance;
+                player->characterId=hideout.ActiveCharacterId();
+                player->scale=hideout.activeScale;
                 player->clothingMask=hideout.clothingMask;
                 playerVisual.Reset();
-                playerVisual.Init(hideout.appearance);
+                playerVisual.Init(hideout.ActiveCharacterId(),hideout.appearance);
                 if (hideoutPromptRoom>=Hideout::InitialRoomCount) {
                     HideoutMap::Build(collisionWorld,mapBatches,
-                        hideout.AvailableRoomCount(),hideout.rescuedRoomMask);
+                        hideout.AvailableRoomCount(),hideout.rescuedRoomMask,-1,false);
                 }
                 ConfigureHideoutSwitchNpc();
             }

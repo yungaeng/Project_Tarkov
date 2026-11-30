@@ -1,0 +1,52 @@
+{
+  "source": "Assets\\ArtSource\\Vegetation\\PolyHaven\\grass_medium_01\\grass_medium_01_1k.blend",
+  "license": "CC0-1.0",
+  "lods": [
+    {
+      "parts": [
+        [
+          "lod0_0.bin",
+          "grass_medium_01.png"
+        ]
+      ],
+      "triangles": 845,
+      "source_objects": [
+        "grass_medium_01_geonodes_tall_a_LOD1",
+        "grass_medium_01_geonodes_mid_b_LOD2",
+        "grass_medium_01_geonodes_mid_c_LOD2"
+      ]
+    },
+    {
+      "parts": [
+        [
+          "lod1_0.bin",
+          "grass_medium_01.png"
+        ]
+      ],
+      "triangles": 455,
+      "source_objects": [
+        "grass_medium_01_geonodes_tall_a_LOD2",
+        "grass_medium_01_geonodes_mid_b_LOD2"
+      ]
+    }
+  ],
+  "bounds": [
+    [
+      -0.4302929639816284,
+      -0.006694154813885689,
+      -0.45501410961151123
+    ],
+    [
+      0.5233886241912842,
+      1.0072081089019775,
+      0.447360634803772
+    ]
+  ],
+  "files": {
+    "grass_medium_01.png": "9b2327803a49dcc50ba5d6e38b570c5b4deb9b9a8e7969f0968649ac50435fb8",
+    "lod0.txt": "37845f81c5478f5ee254a8dac2a12765cd7c9360322e5c7b29a0b338be6b753b",
+    "lod0_0.bin": "df482c726d387ad5e3dc18ac9360ba6c8bb2eb8c005469831fcb9e467bc2759a",
+    "lod1.txt": "297def11274372091cda1c7ee28ad748f148776841fab0d405c341b515b366b1",
+    "lod1_0.bin": "3955d333f752e043424df17e3bbf56a6e433830e3aeff0b1eb259d151138c14f"
+  }
+}

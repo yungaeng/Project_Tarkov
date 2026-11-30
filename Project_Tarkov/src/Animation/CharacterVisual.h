@@ -3,9 +3,12 @@
 #include "../Graphics/Mesh.h"
 #include "SkeletalAnimation.h"
 #include "WeaponVisual.h"
+#include "FarmingContact.h"
 #include <memory>
 #include <array>
 #include <functional>
+#include <string>
+#include <vector>
 
 class Character;
 class Camera;
@@ -20,6 +23,8 @@ struct CharacterVisualState
     bool hit = false;
     float meleeRemaining = 0;
     bool scriptedCorpsePose = false; // Fixed farming scene; independent of combat death selection.
+    bool firstPerson = false;
+    bool pistol = false;
 };
 
 class CharacterVisual
@@ -31,7 +36,9 @@ public:
     ~CharacterVisual();
     CharacterVisual(const CharacterVisual&) = delete;
     CharacterVisual& operator=(const CharacterVisual&) = delete;
-    void Init(PlayerAppearance appearance = PlayerAppearance::Female);
+    void Init(PlayerAppearance appearance = PlayerAppearance::Female, const std::string& modelFolder = {});
+    static std::string RoomModelFolder(int room);
+    void Init(CharacterId id, PlayerAppearance legacyAppearance);
     void Update(float dt, const Character& character, const CharacterVisualState& state = {}, float poseInterval = 0.0f);
     void Render(const Character& character, Shader& shader, Camera& camera, float width, float height,
         const glm::vec3& color = glm::vec3(0.3f, 0.8f, 0.4f), bool firstPerson = false);
@@ -42,10 +49,16 @@ public:
         const glm::vec3& bedCenter = glm::vec3(0));
     float HideoutBedYaw() const { return hideoutBedYaw; }
     void SetHideoutKneelPose(bool enabled);
-    // Bed pose preview: 0=off, 1=room 2 enemy, 2=room 2 searcher, 3/4=room 3/4 unique searcher.
+    // Bed preview: 0=off, 1/2=room 2 target/searcher, 3/4=room 3/4 searcher, 5/6=room 3/4 target.
     void SetRoomTwoLootPose(int role);
     void FitRoomTwoLootHands(const Character& character, const Character& target,
         const CharacterVisual& targetVisual);
+    void SetFarmingPresentation(bool enabled);
+    // Best-effort fit before playback; proxy overlaps never veto or cancel the pose.
+    bool BeginFarmingPair(Character& character, const Character& target, CharacterVisual& targetVisual,
+        const std::function<bool(const glm::vec3&)>& placementClear = {});
+    bool UpdateFarmingPair(const Character& character, const Character& target, CharacterVisual& targetVisual);
+    std::array<glm::vec3,4> FarmingSupports(const Character& character) const;
     glm::vec3 FirstPersonCameraPosition(const Character& character) const;
     bool MeleeStrikeSegment(const Character& character,glm::vec3& torso,glm::vec3& fist,float& radius) const;
     glm::vec3 FitLootPose(const Character& character, const Character& corpse,
@@ -65,14 +78,27 @@ private:
     void UploadPalette();
     void AnimateLootSearch(float dt);
     glm::mat4 CorpseRootMatrix() const;
+    glm::mat4 ActorMatrix(const Character& character) const;
+    glm::mat4 ModelMatrix(const Character& character) const;
+    std::vector<FarmingContact::Capsule> FarmingCapsules(const Character& character) const;
+    void ConstrainFarmingHands(const Character& character, const Character& target, const CharacterVisual& targetVisual);
+    void SampleFarmingMotion(float fraction);
     struct Assets;
     std::shared_ptr<Assets> assets;
     GLuint paletteBuffer = 0, paletteTexture = 0;
     float poseElapsed = 0;
+    glm::vec2 hairOffset{0}, hairVelocity{0}, hairPreviousVelocity{0};
+    glm::vec3 hairPreviousPosition{0};
+    float hairPreviousYaw=0;
+    bool hairInitialized=false;
     float backpackClock = 0, backpackMotion = 0;
     float bedLootMotionTime = 0;
+    bool bedLootPoseInitialized = false;
     int roomTwoLootRole = 0;
     glm::mat4 roomTwoLootRoot{1};
+    bool farmingPresentation = false, farmingGripValid = false;
+    std::array<glm::vec3,2> farmingGrips{}, farmingGripNormals{};
+    std::array<FarmingContact::SkinContact,16> skinContacts{};
     bool lootPoseValid = false;
     bool lootCorpseFlipped = false;
     glm::mat4 flippedDeathRoot{1};
@@ -97,8 +123,9 @@ private:
     MotionPose deathRoot;
     CharacterVisualState state;
     float deathTime = 0, holdWeight = 0;
+    float firstPersonAimWeight = 0;
     float motionClock = 0, aimWeight = 0, recoilTime = 1;
-    float jumpWeight = 0, jumpPhase = 0, landingTime = 1;
+    float jumpWeight = 0, jumpPhase = 0, landingTime = 100;
     bool wasAirborne = false;
     float proneWeight = 0, crawlClock = 0, crawlWeight = 0;
     bool dying = false;

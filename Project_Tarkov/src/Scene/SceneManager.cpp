@@ -1,16 +1,44 @@
 #include "SceneManager.h"
 #include <utility>
+#include "../Core/Time.h"
+#include <chrono>
+#include <iostream>
 
 void SceneManager::Load(std::unique_ptr<Scene> newScene)
 {
-    if (currentScene)
-    {
-        currentScene->Shutdown();
-        currentScene.reset();
-    }
+    RunLoading([&] {
+        if (currentScene) {
+            currentScene->Shutdown();
+            currentScene.reset();
+        }
+        currentScene = std::move(newScene);
+        if (currentScene) currentScene->Init();
+    }, [this] { if (currentScene) currentScene->Render(); });
+}
 
-    currentScene = std::move(newScene);
-    if (currentScene) currentScene->Init();
+void SceneManager::RunLoading(const std::function<void()>& load, const std::function<void()>& warmup)
+{
+    // Init may itself enter the hideout. Nested preparation belongs to one gate.
+    if (loading) { load(); return; }
+    loading = true;
+    const auto started = std::chrono::steady_clock::now();
+    try {
+        if (beforeLoad) beforeLoad();
+        load();
+        if (warmup) warmup();
+        std::cout << "[Loading] Scene init: "
+            << std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - started).count()
+            << " ms\n";
+        if (afterLoad) afterLoad(true);
+    } catch (...) {
+        if (afterLoad) afterLoad(false);
+        loading = false;
+        Time::Init();
+        throw;
+    }
+    loading = false;
+    Time::deltaTime = 0.f;
+    Time::Init(); // Neither preparation nor waiting for confirmation is gameplay time.
 }
 
 void SceneManager::RequestLoad(std::unique_ptr<Scene> newScene)
@@ -47,4 +75,11 @@ void SceneManager::Shutdown()
         currentScene->Shutdown();
         currentScene.reset();
     }
+}
+
+bool SceneManager::RequestClose()
+{
+    // A pending result scene already owns the unsaved settlement.
+    if (pendingScene && !pendingScene->RequestClose()) return false;
+    return !currentScene || currentScene->RequestClose();
 }

@@ -16,6 +16,7 @@ private:
     inline static bool oldButtons[GLFW_MOUSE_BUTTON_LAST + 1] = {};
     inline static unsigned focusGeneration = 0;
     inline static bool mouseReady = false;
+    inline static bool cursorCaptured = true;
     inline static double lastX = 0, lastY = 0;
     inline static glm::vec2 mouseDelta = { 0, 0 };
 
@@ -55,10 +56,21 @@ public:
     }
     static void SetCursorCaptured(bool captured)
     {
-        if (window)
-            glfwSetInputMode(window, GLFW_CURSOR,
-                captured ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL);
+        cursorCaptured = captured;
+        if (window) {
+            glfwSetInputMode(window, GLFW_CURSOR, captured ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL);
+            if (glfwRawMouseMotionSupported())
+                glfwSetInputMode(window, GLFW_RAW_MOUSE_MOTION, captured ? GLFW_TRUE : GLFW_FALSE);
+        }
         ResetMouse();
+    }
+    static void RestoreCursorMode()
+    {
+        if (!window) return;
+        // A monitor switch/focus change can release Win32 cursor clipping even
+        // though GLFW still reports DISABLED. Re-enter the requested mode.
+        glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
+        SetCursorCaptured(cursorCaptured);
     }
     static void Update()
     {
@@ -66,6 +78,7 @@ public:
             glfwGetWindowAttrib(window, GLFW_FOCUSED) == GLFW_TRUE;
         const bool regainedFocus = nowFocused && !focused;
         focused = nowFocused;
+        if (regainedFocus) RestoreCursorMode();
         for (int i = GLFW_KEY_SPACE; i <= GLFW_KEY_LAST; ++i)
         {
             previous[i] = current[i];

@@ -19,6 +19,7 @@ struct Vertex
 
 struct SkinVertex
 {
+    glm::vec4 surface{0}; // hair colour, flexibility, eye mask, d(flex)/dy
     glm::vec3 pos{0}, normal{0};
     glm::vec2 uv{0};
     int garment = 0;
@@ -183,6 +184,8 @@ public:
 
         glEnableVertexAttribArray(0);
         glEnableVertexAttribArray(1);
+        glVertexAttribPointer(3,2,GL_FLOAT,GL_FALSE,sizeof(Vertex),(void*)offsetof(Vertex,uv));
+        glEnableVertexAttribArray(3);
     }
     bool UpdateVertices(const std::vector<Vertex>& vertices)
     {
@@ -213,6 +216,8 @@ public:
         glVertexAttribIPointer(2, 2, GL_INT, sizeof(SkinVertex), (void*)offsetof(SkinVertex, influences));
         glVertexAttribPointer(3, 2, GL_FLOAT, GL_FALSE, sizeof(SkinVertex), (void*)offsetof(SkinVertex, uv));
         glVertexAttribIPointer(4, 1, GL_INT, sizeof(SkinVertex), (void*)offsetof(SkinVertex, garment));
+        glVertexAttribPointer(5, 4, GL_FLOAT, GL_FALSE, sizeof(SkinVertex), (void*)offsetof(SkinVertex, surface));
+        glEnableVertexAttribArray(5);
         glEnableVertexAttribArray(0);
         glEnableVertexAttribArray(1);
         glEnableVertexAttribArray(2);

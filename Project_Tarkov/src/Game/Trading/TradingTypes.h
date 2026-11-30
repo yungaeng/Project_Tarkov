@@ -2,6 +2,7 @@
 
 #include "../Inventory/Inventory.h"
 #include "../Character/PlayerAppearance.h"
+#include "../Character/PlayerVitals.h"
 #include <glm/vec3.hpp>
 #include <array>
 #include <string>
@@ -65,6 +66,15 @@ struct ScavProfile {
     int assignedRoom = -1;
     PlayerAppearance appearance = PlayerAppearance::Female;
     std::uint32_t clothingMask = DefaultClothingMask;
+    glm::vec3 scale{1.f};
+    Inventory inventory;
+    PlayerVitals vitals;
+};
+
+struct PmcProfile {
+    Inventory inventory;
+    PlayerVitals vitals;
+    std::uint32_t clothingMask = 0;
     glm::vec3 scale{1.f};
 };
 }

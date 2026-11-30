@@ -17,6 +17,12 @@ struct KillRecord
 struct RaidSummary
 {
     enum class Outcome { Extracted, Dead, Missing };
+    enum class Settlement { Saved, PendingSave, Rejected };
+    Settlement settlement = Settlement::Saved;
+    std::string saveError;
+    bool closeWarning = false;
+    CharacterId characterId = CharacterId::KoreanSurvivor;
+    CharacterId rescuedCharacterId = CharacterId::CombatMedic;
     Outcome outcome = Outcome::Extracted;
     int durationSeconds = 0;
     std::uint32_t recoveredClothing = 0;

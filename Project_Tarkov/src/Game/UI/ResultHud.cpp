@@ -30,7 +30,7 @@ using namespace HudWidgets;
 
 bool RaidHud::RenderExtractionSummary(const RaidSummary& summary, Player& character,
     CharacterVisual& visual, Shader& shader, Character* rescuedCharacter,
-    CharacterVisual* rescuedVisual)
+    CharacterVisual* rescuedVisual, bool* retrySave)
 {
     if (!rendererReady) return false;
     ImGui_ImplOpenGL3_NewFrame();
@@ -90,7 +90,9 @@ bool RaidHud::RenderExtractionSummary(const RaidSummary& summary, Player& charac
     ImGui::SameLine();
     ImGui::Text("%02d분 %02d초", summary.durationSeconds / 60, summary.durationSeconds % 60);
 
-    const float detailsHeight = (std::max)(120.0f, io.DisplaySize.y - 590.0f);
+    const float footerHeight=summary.settlement==RaidSummary::Settlement::Saved ? 84.f :
+        summary.closeWarning ? 260.f : 200.f;
+    const float detailsHeight = (std::max)(80.f, ImGui::GetContentRegionAvail().y-footerHeight);
     const float columnWidth = (io.DisplaySize.x - 60.0f) * 0.5f;
     ImGui::BeginChild("처치 기록", {columnWidth, detailsHeight}, true);
     ImGui::TextColored(accent, "처치 기록");
@@ -124,8 +126,20 @@ bool RaidHud::RenderExtractionSummary(const RaidSummary& summary, Player& charac
     ImGui::EndChild();
 
     ImGui::Spacing();
+    const bool saved=summary.settlement==RaidSummary::Settlement::Saved;
+    if (!saved) {
+        ImGui::TextColored(ImVec4(1.f,.65f,.3f,1.f),
+            summary.settlement==RaidSummary::Settlement::PendingSave ? "정산 저장 대기" : "정산 적용 실패");
+        ImGui::TextWrapped("%s",summary.saveError.c_str());
+        if (summary.closeWarning)
+            ImGui::TextWrapped("아직 저장되지 않았습니다. 저장을 완료한 뒤 종료하세요. 강제 종료하면 미저장 결과를 잃을 수 있습니다.");
+        if (summary.settlement==RaidSummary::Settlement::PendingSave &&
+            ImGui::Button("저장 다시 시도",{250,40}) && retrySave) *retrySave=true;
+    }
     ImGui::SetCursorPosX((std::max)(0.0f, (io.DisplaySize.x - 250.0f) * 0.5f));
+    ImGui::BeginDisabled(!saved);
     const bool returnToHideout = ImGui::Button("은신처로 돌아가기", {250, 48});
+    ImGui::EndDisabled();
     ImGui::End();
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());

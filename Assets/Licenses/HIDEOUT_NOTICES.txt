@@ -1,0 +1,15 @@
+Hideout interior/exterior realism models
+
+Original procedural geometry and material definitions authored for Project_Tarkov.
+No paid Meshy generation or third-party model downloads were used for these models.
+
+Baked scanned material inputs:
+- wood_planks_dirt, Poly Haven, CC0
+- concrete_wall_006, Poly Haven, CC0
+See ENVIRONMENT_NOTICES.txt and CC0-1.0.txt for source and license details.
+
+The historical source material identifier "Worn timber boards" now denotes the
+user-requested plain charcoal grey floor. Wood on bed frames/baseboards remains.
+
+Authoring source: Assets/ArtSource/Hideout/RealismReview/hideout-review.blend
+Runtime: Assets/Models/Hideout/scene.txt and associated mesh/texture files.

@@ -9,6 +9,7 @@ class Player : public Character
 {
 public:
     PlayerAppearance appearance = PlayerAppearance::Female;
+    CharacterId characterId = CharacterId::CombatMedic;
     PlayerVitals vitals;
     Inventory& GetInventory() { return inventory; }
     const Inventory& GetInventory() const { return inventory; }

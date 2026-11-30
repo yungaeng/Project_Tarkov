@@ -1,5 +1,8 @@
 #include "../Core/RuntimePaths.h"
 #include "Texture.h"
+#include "../Core/AssetLifetime.h"
+#include <unordered_map>
+#include <utility>
 
 #define STB_IMAGE_IMPLEMENTATION
 #define STBI_WINDOWS_UTF8
@@ -7,16 +10,28 @@
 
 bool Texture::Load(const char* path, bool srgb)
 {
+    static std::unordered_map<std::string, std::weak_ptr<Resource>> cache;
+    const auto resolved = RuntimePaths::Asset(path).lexically_normal().u8string();
+    const auto key = resolved + (srgb ? "#srgb" : "#linear");
+    if (auto shared = cache[key].lock())
+    {
+        resource = std::move(shared);
+        id = resource->id;
+        glBindTexture(GL_TEXTURE_2D, id);
+        return true;
+    }
     int w, h, c;
 
     unsigned char* data =
-        stbi_load(RuntimePaths::Asset(path).u8string().c_str(), &w, &h, &c, 4);
+        stbi_load(resolved.c_str(), &w, &h, &c, 4);
 
     if (!data)
         return false;
 
     Reset();
+    resource = std::make_shared<Resource>();
     glGenTextures(1, &id);
+    resource->id = id;
     glBindTexture(GL_TEXTURE_2D, id);
 
     glTexImage2D(
@@ -33,6 +48,8 @@ bool Texture::Load(const char* path, bool srgb)
         GL_TEXTURE_2D);
 
     stbi_image_free(data);
+    cache[key] = resource;
+    AssetLifetime::Retain(resource);
 
     return true;
 }

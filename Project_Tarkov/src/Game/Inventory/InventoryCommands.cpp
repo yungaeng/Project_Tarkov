@@ -7,7 +7,7 @@ bool Execute(Command command, Inventory& carried, Inventory* external, std::uint
     if (command.action == Action::None) return true;
     if (command.item.source == 2) {
         if (command.action != Action::Move || command.item.id < 1 || command.item.id > ClothingSlotCount) return false;
-        const auto type = ClothingType(static_cast<int>(command.item.id)-1,male);
+        const auto type = ClothingType(static_cast<int>(command.item.id)-1,male,clothing);
         const auto bit = ClothingBit(type);
         if (!(clothing & bit)) return false;
         if (type == ItemType::Backpack && command.destination == 1 && external) {
@@ -25,14 +25,14 @@ bool Execute(Command command, Inventory& carried, Inventory* external, std::uint
             return true;
         }
         auto next = carried;
-        if (!next.ConfigureGear(clothing & ~bit)) return false;
+        if (!next.ConfigureGear(RemoveClothingMask(clothing,type))) return false;
         ItemStack removed{type,1}; removed.slot=command.slot;
         if (command.destination == 0) {
             if (!next.TryAdd(removed)) return false;
         } else if (command.destination == 1 && external) {
             if (!external->TryAdd(removed)) return false;
         } else return false;
-        carried=std::move(next); clothing &= ~bit;
+        carried=std::move(next); clothing=RemoveClothingMask(clothing,type);
         return true;
     }
     Inventory* source=command.item.source==0 ? &carried : command.item.source==1 ? external : nullptr;
@@ -57,23 +57,25 @@ bool Execute(Command command, Inventory& carried, Inventory* external, std::uint
         if (source == &carried) return carried.EquipClothing(item->id,clothing);
         auto next = carried;
         const auto bit=ClothingBit(item->type);
+        const auto wornMask=WearClothingMask(clothing,item->type);
         auto nextSource = *source;
         if (clothing & bit) {
-            const auto replaced = ClothingType(ClothingSlot(item->type),male);
+            const auto replaced = ClothingType(ClothingSlot(item->type),male,clothing);
             if (!external || external != source || !nextSource.Remove(item->id,1) ||
                 !nextSource.TryAdd({replaced,1}))
                 return false;
             *source = std::move(nextSource);
+            clothing=wornMask;
             return true;
         }
-        if (!next.ConfigureGear(clothing | bit) || !nextSource.Remove(item->id,1)) return false;
-        clothing |= bit;
+        if (!next.ConfigureGear(wornMask) || !nextSource.Remove(item->id,1)) return false;
+        clothing=wornMask;
         carried=std::move(next);
         *source=std::move(nextSource);
         return true;
     }
     if (command.destination == 2) {
-        if (!IsClothing(item->type) || item->type != ClothingType(command.slot,male)) return false;
+        if (!IsClothing(item->type) || ClothingSlot(item->type) != command.slot) return false;
         command.action=Action::Use; return Execute(command,carried,external,clothing,vitals,male);
     }
     Inventory* destination=command.destination==0 ? &carried : command.destination==1 ? external : nullptr;

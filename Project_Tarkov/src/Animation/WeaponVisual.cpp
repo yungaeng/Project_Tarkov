@@ -94,10 +94,26 @@ glm::mat4 WeaponVisual::ModelMatrix(const glm::mat4& shoulder,bool skipHandling)
         if (reloadTime >= 0) model *= assets->reload.Sample("Weapon", reloadTime).Matrix();
     }
     // OBJ length is 1.070 m. Use a 0.943 m AK-74-sized silhouette for all parts.
-    constexpr float scale = 0.943f / 1.070f;
+    constexpr float scale = ModelScale;
     // Rotate around the butt pad, keeping it in front of the shoulder at any aim pitch.
     model = glm::translate(model, -glm::vec3(0, 0.073f, -0.32f) * scale);
     return glm::scale(model, glm::vec3(scale));
+}
+
+glm::mat4 WeaponVisual::IronSightMatrix(const glm::vec3& eye, float pitchDegrees) const
+{
+    const float pitch=glm::radians(std::clamp(pitchDegrees,-89.f,89.f));
+    const auto sightLine=FrontSightPoint()-RearSightPoint();
+    // The two authored sights have different heights. Rotate the rifle so their
+    // actual line, rather than the receiver's +Z axis, matches the camera ray.
+    const float correction=std::atan2(sightLine.y,sightLine.z);
+    const glm::vec3 forward(0.f,std::sin(pitch),std::cos(pitch));
+    constexpr float eyeRelief=.18f; // Keep the rear sight beyond the 0.1m near plane.
+    auto model=glm::translate(glm::mat4(1),eye+forward*eyeRelief);
+    model=glm::rotate(model,-pitch+correction,glm::vec3(1,0,0));
+    if (assets && !dead) model*=assets->fire.Sample("Weapon",recoilTime).Matrix();
+    model=glm::scale(model,glm::vec3(ModelScale));
+    return glm::translate(model,-RearSightPoint());
 }
 
 glm::vec3 WeaponVisual::SupportGrip() const

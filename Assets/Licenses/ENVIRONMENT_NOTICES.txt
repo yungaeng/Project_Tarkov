@@ -1,0 +1,21 @@
+Industrial environment surface assets — Poly Haven, CC0 1.0 Universal
+Acquired and checked: 2026-11-22
+
+https://polyhaven.com/a/brick_wall_10
+https://polyhaven.com/a/concrete_wall_006
+https://polyhaven.com/a/rusty_metal_04
+https://polyhaven.com/a/wood_planks_dirt
+https://polyhaven.com/a/asphalt_02
+https://polyhaven.com/a/forest_ground_04
+
+Official license: https://polyhaven.com/license
+License text: CC0-1.0.txt in this directory
+Commercial use, modification, and redistribution are permitted. Attribution
+is not required. Official authors, original download URLs, MD5 and SHA-256
+records are preserved in Assets/ArtSource/Environment/PolyHaven/<asset>/.
+
+Runtime maps: Assets/Textures/Environment/<asset>/
+Diffuse is sRGB. OpenGL tangent-space normal and AO/roughness/metal maps
+are linear data. World-metre triplanar projection, material tint, dampness,
+macro variation and small geometric bevels are applied by the project.
+Existing shells, entrance apertures, prop placement and collision are retained.

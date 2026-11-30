@@ -180,7 +180,7 @@ void RaidHud::RenderHideout(Hideout& hideout, Player& character, CharacterVisual
                 const ImVec2 p=ImGui::GetCursorScreenPos();
                 const bool male = hideout.appearance == PlayerAppearance::Male;
                 if (male && types[i] == ItemType::UnderShirt) continue;
-                const auto type = ClothingType(ClothingSlot(types[i]),male);
+                const auto type = ClothingType(ClothingSlot(types[i]),male,hideout.clothingMask);
                 equipmentCard(620+i,GetItemDefinition(type).name,static_cast<int>(type),p,{width,76});
             }
         }
@@ -372,6 +372,7 @@ void RaidHud::RenderScavDialogue(Hideout& hideout,int profileIndex,bool& panelOp
     if(profileIndex<0||profileIndex>=static_cast<int>(hideout.scavProfiles.size())) { panelOpen=false;return; }
     const int questId=401+profileIndex;
     const auto profile=hideout.scavProfiles[profileIndex];
+    if (!profile.unlocked) { panelOpen=false; return; }
     const auto defs=hideout.trading.QuestDefs();
     const auto questProgress=hideout.trading.QuestProgresses();
     const auto defIt=std::find_if(defs.begin(),defs.end(),

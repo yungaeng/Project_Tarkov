@@ -1,14 +1,21 @@
 #include "IndustrialZone.h"
+#include "RaidTerrain.h"
 namespace IndustrialZone {
     void Build(CollisionWorld& world, std::vector<Block>& blocks)
     {
         world.Clear(); blocks.clear();
-        auto box = [&](glm::vec3 p, glm::vec3 s, glm::vec3 c, bool solid = true) {
-            blocks.push_back({p, s, c});
+        world.SetGroundSampler(RaidTerrain::Height);
+        using Material=WorldGeometry::Material;
+        auto box = [&](glm::vec3 p, glm::vec3 s, glm::vec3 c, bool solid = true, Material material=Material::Auto) {
+            blocks.push_back({p, s, c,Shape::Box,glm::vec3(0),material});
             if (solid) world.AddBox({p - s * 0.5f, p + s * 0.5f});
         };
         const glm::vec3 concrete(0.43f, 0.45f, 0.43f), road(0.19f, 0.20f, 0.21f);
-        box({0, -0.5f, 0}, {RaidConfig::MapWidth, 1, RaidConfig::MapLength}, {0.27f, 0.31f, 0.24f});
+        box({0, -0.55f, 0}, {RaidConfig::MapWidth, 1, RaidConfig::MapLength}, {.16f,.30f,.10f},true,Material::Meadow);
+        for(int z=0;z<10;++z)for(int x=0;x<10;++x) {
+            const glm::vec3 p(-225.f+x*50,0,-225.f+z*50);
+            blocks.push_back({p,{50,1,50},{.16f,.30f,.10f},Shape::Terrain,{p.x,0,p.z},Material::Meadow});
+        }
         for (float side : {-1.0f, 1.0f}) {
             box({side * 250.5f, 3, 0}, {1, 6, 502}, concrete);
             box({0, 3, side * 250.5f}, {500, 6, 1}, concrete);
@@ -24,12 +31,12 @@ namespace IndustrialZone {
             const float h = i == 2 ? 10.0f : 6.0f;
             const glm::vec3 color = i == 2 ? glm::vec3(0.50f, 0.36f, 0.28f) : concrete;
             for (float side : {-1.0f, 1.0f}) {
-                box(p + glm::vec3(side * w / 2, h / 2, 0), {1, h, d}, color);
+                box(p + glm::vec3(side * w / 2, h / 2, 0), {1, h, d}, color,true,i==2?Material::Brick:Material::Concrete);
                 for (float wing : {-1.0f, 1.0f})
-                    box(p + glm::vec3(wing * (w + 6) / 4, h / 2, side * d / 2), {(w - 6) / 2, h, 1}, color);
-                box(p + glm::vec3(0, (h + 3) / 2, side * d / 2), {6, h - 3, 1}, color);
+                    box(p + glm::vec3(wing * (w + 6) / 4, h / 2, side * d / 2), {(w - 6) / 2, h, 1}, color,true,i==2?Material::Brick:Material::Concrete);
+                box(p + glm::vec3(0, (h + 3) / 2, side * d / 2), {6, h - 3, 1}, color,true,i==2?Material::Brick:Material::Concrete);
             }
-            box(p + glm::vec3(0, h + 0.25f, 0), {w + 1, 0.5f, d + 1}, color);
+            box(p + glm::vec3(0, h + 0.25f, 0), {w + 1, 0.5f, d + 1}, color,true,Material::Metal);
         }
         // Container yard B: 40 containers with 6m wide lanes.
         for (int row = 0; row < 5; ++row)

@@ -30,6 +30,8 @@ struct Enemy
 };
 struct RescueSurvivor
 {
+    int profileIndex = -1;
+    Inventory inventory;
     Character body;
     PlayerAppearance appearance = PlayerAppearance::Female;
     std::unique_ptr<CharacterVisual> visual;
@@ -44,7 +46,7 @@ class CombatSystem
 {
 public:
     void Init(const CollisionWorld& world);
-    bool SpawnRescueSurvivor(const glm::vec3& playerSpawn, const CollisionWorld& world);
+    bool SpawnRescueSurvivor(const glm::vec3& playerSpawn, const CollisionWorld& world, int profileIndex = 0);
     void Update(float dt, Player& player, Camera& camera, const CollisionWorld& world, LootSystem& loot, bool enabled);
     void Render(Shader& shader, Camera& camera, float width, float height);
     // Called after the current frame's skeletal pose has been evaluated.
@@ -54,6 +56,8 @@ public:
     bool HasRecruitedRescue() const { return rescue.recruited && rescue.health > 0; }
     const Character* RescueBody() const { return rescue.available && rescue.health > 0 ? &rescue.body : nullptr; }
     PlayerAppearance RescueAppearance() const { return rescue.appearance; }
+    int RescueProfile() const { return rescue.profileIndex; }
+    const Inventory* RescueInventory() const { return HasRecruitedRescue() ? &rescue.inventory : nullptr; }
     int Magazine() const { const auto* w = ActiveWeapon(); return w ? w->rounds : 0; }
     bool Equipped() const { return equipped; }
     bool HasWeapon() const { return carried && (carried->At(-1) || carried->At(-2) || carried->At(-3)); }

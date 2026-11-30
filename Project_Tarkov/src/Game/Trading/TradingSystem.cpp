@@ -9,6 +9,11 @@
 namespace Trading {
 namespace {
 constexpr int ItemId(ItemType item) { return static_cast<int>(item); }
+bool QuestOwnerAvailable(const QuestDef& quest, const Hideout& hideout) {
+    return quest.personalOwner < 0 ||
+        (quest.personalOwner < static_cast<int>(hideout.scavProfiles.size()) &&
+         hideout.scavProfiles[quest.personalOwner].unlocked);
+}
 }
 
 TradingSystem::TradingSystem() { InitializeDefaults(); }
@@ -127,13 +132,15 @@ bool TradingSystem::Commit(TradeSession& s,Hideout& hideout) {
 }
 
 bool TradingSystem::AcceptQuest(int id,Hideout& h) {
+    const auto definition=std::find_if(questDefs_.begin(),questDefs_.end(),[&](const auto& q){return q.id==id;});
+    if (definition==questDefs_.end() || !QuestOwnerAvailable(*definition,h)) return false;
     auto* progress=FindProgress(id);if(!progress||progress->status!=QuestStatus::Available)return false;
     Hideout updated=h;auto* p=updated.trading.FindProgress(id);p->status=QuestStatus::Active;p->count=0;
     if(!updated.Save())return false;h=std::move(updated);return true;
 }
 bool TradingSystem::DeliverQuest(int id,Hideout& h) {
     const auto it=std::find_if(questDefs_.begin(),questDefs_.end(),[&](const auto& q){return q.id==id;});
-    const auto* p=FindProgress(id);if(it==questDefs_.end()||!p||p->status!=QuestStatus::Active||it->objective!=Objective::DeliverItem)return false;
+    const auto* p=FindProgress(id);if(it==questDefs_.end()||!p||!QuestOwnerAvailable(*it,h)||p->status!=QuestStatus::Active||it->objective!=Objective::DeliverItem)return false;
     Hideout updated=h;if(updated.storage.Count(it->targetItem)<it->required)return false;
     if(updated.storage.Take(it->targetItem,it->required)!=it->required)return false;
     auto* progress=updated.trading.FindProgress(id);progress->count=it->required;progress->status=QuestStatus::ReadyToComplete;
@@ -141,7 +148,7 @@ bool TradingSystem::DeliverQuest(int id,Hideout& h) {
 }
 bool TradingSystem::CompleteQuest(int id,Hideout& h) {
     const auto it=std::find_if(questDefs_.begin(),questDefs_.end(),[&](const auto& q){return q.id==id;});
-    const auto* p=FindProgress(id);if(it==questDefs_.end()||!p||p->status!=QuestStatus::ReadyToComplete)return false;
+    const auto* p=FindProgress(id);if(it==questDefs_.end()||!p||!QuestOwnerAvailable(*it,h)||p->status!=QuestStatus::ReadyToComplete)return false;
     Hideout updated=h;if(updated.rubles>(std::numeric_limits<std::int64_t>::max)()-it->rewardRubles)return false;
     updated.rubles+=it->rewardRubles;
     if(it->rewardItemCount>0&&!updated.storage.TryAdd({it->rewardItem,it->rewardItemCount})){h.message="보상 아이템을 넣을 창고 공간이 없습니다.";return false;}

@@ -2,6 +2,7 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include "Logger.h"
+#include "Input.h"
 
 class Window
 {
@@ -26,6 +27,7 @@ public:
         int h)
     {
         glViewport(0, 0, w, h);
+        if (w>0 && h>0) Input::RestoreCursorMode();
     }
 
 public:

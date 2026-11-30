@@ -122,6 +122,8 @@ void AppendShell(std::uint32_t rescuedRoomMask,CollisionWorld& world,std::vector
     for(const auto& entry:shell) {
         if(!(entry.states&state)) continue;
         const auto& b=entry.block;
+        // Replaced by the restored framed emergency door in HideoutMap.
+        if (b.center.x==-1.85f && b.center.z==2.f && b.size.x==.1f && b.size.y==2.5f) continue;
         // The corridor now continues beyond the former right-hand end rail.
         if(b.center.x>=25.9f && b.center.z>=0.f) continue;
         if(entry.collision!=2) blocks.push_back(b);

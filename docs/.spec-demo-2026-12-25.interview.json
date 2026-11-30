@@ -1,0 +1,564 @@
+{
+  "specName": "spec-demo-2026-12-25",
+  "timestamp": "2026-11-30",
+  "status": "completed",
+  "capturedAtCommit": "86524da",
+  "previewUrl": null,
+  "sourceIssue": null,
+  "feedbackRounds": [],
+  "driftLedger": [],
+  "redTeamStatus": "completed",
+  "coverageMap": {
+    "완료 범위": "done",
+    "가용시간": "done",
+    "캐릭터 품질·구성": "done",
+    "콘텐츠 감축": "done",
+    "장비·구조·저장 설계": "done",
+    "SCAV 제한": "done",
+    "검증·배포·일정 위험": "done",
+    "산출물 형식": "done"
+  },
+  "qaLog": [
+    {
+      "id": "Q1",
+      "area": "완료 범위",
+      "question": "12월 25일의 완성 기준",
+      "options": [
+        "기존 합의 데모",
+        "관계·서사 체험판",
+        "보고서 시스템 확대"
+      ],
+      "answer": "기존 합의 데모 완성: 캐릭터 4종·구조·전투·거래·임무·모션을 마무리하고 배포 가능한 상태로 검증"
+    },
+    {
+      "id": "Q2",
+      "area": "가용시간",
+      "question": "직접 작업·판단·플레이 확인 가용시간",
+      "options": [
+        "2~3시간",
+        "4~6시간",
+        "8시간 이상"
+      ],
+      "answer": "하루 4~6시간, 주말도 비슷함"
+    },
+    {
+      "id": "Q3",
+      "area": "캐릭터 품질·구성",
+      "question": "캐릭터 4종 완료 기준",
+      "options": [
+        "4모델 필수·표현 최소화",
+        "목표 얼굴·체형·의상 품질 모두 필수",
+        "임시 모델 허용"
+      ],
+      "answer": "서로 다른 모델 4종과 목표 얼굴·체형·의상 품질 모두 필수, 다른 추가 콘텐츠를 줄여서 확보"
+    },
+    {
+      "id": "Q4",
+      "area": "콘텐츠 감축",
+      "question": "이후로 미룰 추가 콘텐츠",
+      "options": [
+        "신규 가구·장비·추가 모션 모두 연기",
+        "모션 8개 유지",
+        "추가 콘텐츠 모두 필수"
+      ],
+      "answer": "신규 가구·장비와 추가 모션 모두 연기, 기존 모션의 캐릭터 호환·오류 수정에 집중"
+    },
+    {
+      "id": "Q5",
+      "area": "캐릭터 품질·구성",
+      "question": "플레이어블 4종 구성",
+      "options": [
+        "한국 생존자+의무병·엔지니어·트레이너",
+        "트레이너 대신 보급상",
+        "엔지니어 대신 보급상"
+      ],
+      "answer": "PMC 한국 생존자 + SCAV 전투 의무병·설비 엔지니어·헬스 트레이너, 보급상은 플레이어블에서 제외"
+    },
+    {
+      "id": "Q6",
+      "area": "SCAV 제한",
+      "question": "SCAV 퀘스트 물품 제한",
+      "options": [
+        "전용 아이템만 제한·일반 납품 허용",
+        "SCAV 획득품 납품 금지",
+        "추가 제한 연기"
+      ],
+      "answer": "전용 퀘스트 아이템만 제한, 일반 탄약·붕대는 SCAV로 가져와 납품 가능. 처치·정찰 진척은 PMC만 인정"
+    },
+    {
+      "id": "Q7",
+      "area": "검증·배포·일정 위험",
+      "question": "별도 에이전트 교차 검토 여부",
+      "options": [
+        "교차 검토",
+        "생략"
+      ],
+      "answer": "교차 검토 후 계획 작성"
+    },
+    {
+      "id": "Q8",
+      "area": "검증·배포·일정 위험",
+      "question": "필수 품질·검증이 12/25까지 불가능할 때",
+      "options": [
+        "배포일 재조정·미완료 공개",
+        "개발 빌드 제공"
+      ],
+      "answer": "필수 품질·검증을 지키고 배포일을 재조정, 12/25에는 진행 결과와 미완료 목록 공개"
+    },
+    {
+      "id": "Q9",
+      "area": "장비·구조·저장 설계",
+      "question": "탈출 정산 저장 실패 시 허용 동작",
+      "options": [
+        "결과 화면에서 재시도·복귀 차단",
+        "거점 복귀 허용·다음 출격 차단"
+      ],
+      "answer": "결과 화면에서 저장 재시도를 제공하고, 성공 전에는 은신처 복귀를 막음"
+    },
+    {
+      "id": "Q10",
+      "area": "산출물 형식",
+      "question": "최종 계획서 형식",
+      "options": [
+        "Markdown+캔버스",
+        "Markdown만"
+      ],
+      "answer": "Markdown 계획서 + 채팅 옆에서 볼 수 있는 캔버스 일정표"
+    }
+  ],
+  "analysisBrief": {
+    "repo": "F:/Git Repository/Project_Tarkov",
+    "branch": "main",
+    "headCommit": "86524da",
+    "nature": "정적 구현 감사와 사용자 인터뷰를 바탕으로 한 조건부 출시 계획. 구현 완료 보고가 아님.",
+    "workingTree": "기존 미추적 캐릭터 제작본이 존재한다. 커밋만으로 제작본 상태를 재현할 수 없다.",
+    "sources": [
+      "docs/reviews/game-world-audit-2026-11-29.json",
+      "docs/PLANNED.md",
+      "docs/licenses/README.md",
+      "Project_Tarkov/src/Animation/CharacterVisual.cpp",
+      "Project_Tarkov/src/Game/Hideout/Hideout.cpp"
+    ],
+    "existing": [
+      "출격·전투·루팅·결과·귀환",
+      "탄창·부위 체력·의류 착탈",
+      "아파트·창고·가구 보관",
+      "구조·해금·주민 외형 저장",
+      "상인 3명·공용 임무 4개·개인 임무 3개"
+    ],
+    "gaps": [
+      "4개 고유 모델 ID·캐시·로더·선택·결과 연결",
+      "SCAV 3명 구조 해금과 개인 인벤토리",
+      "구조 대상 장비 전달·중복 방지",
+      "저장 실패 UI·재시도·복귀 차단",
+      "기존 세이브 이관·배포용 공통 리그",
+      "신규 캐릭터와 기존 모션의 게임 내 검증"
+    ],
+    "assets": [
+      {
+        "path": "Assets/ArtSource/Characters/FacilitiesEngineer/Modular/rig-validation.json",
+        "observation": "한 제작본의 리깅 검사 기록. 최종 체형 제작본의 리깅 완료 증거는 아님"
+      },
+      {
+        "path": "Assets/ArtSource/Characters/FacilitiesEngineer/BodyFit/validation-final.json",
+        "observation": "rigged=false"
+      },
+      {
+        "path": "Assets/ArtSource/Characters/CombatMedic/Meshy/combat-medic-meshy6lite-untextured.glb.inspection.json",
+        "observation": "skins/animations/textures가 모두 0인 원본 검사 기록"
+      }
+    ]
+  },
+  "baseline": {
+    "derivedFrom": "code-and-interview",
+    "capturedAtCommit": "86524da",
+    "claims": [
+      {
+        "id": "C1",
+        "type": "component",
+        "area": "완료 범위",
+        "quote": "현재 출격·전투·루팅·탈출·결과·귀환 경로가 존재한다.",
+        "expectedPaths": [
+          "Project_Tarkov/src/Game/Raid/RaidScene.cpp",
+          "Project_Tarkov/src/Game/Raid/RaidResultScene.cpp"
+        ],
+        "searchTerms": [
+          "FinishRaid",
+          "StartRaid",
+          "RequestLoad"
+        ]
+      },
+      {
+        "id": "C2",
+        "type": "data-model",
+        "area": "캐릭터 품질·구성",
+        "quote": "현재 플레이어 외형 구분과 비주얼 캐시는 남녀 2종을 기준으로 한다.",
+        "expectedPaths": [
+          "Project_Tarkov/src/Game/Character/PlayerAppearance.h",
+          "Project_Tarkov/src/Animation/CharacterVisual.cpp"
+        ],
+        "searchTerms": [
+          "PlayerAppearance",
+          "caches"
+        ]
+      },
+      {
+        "id": "C3",
+        "type": "data-model",
+        "area": "장비·구조·저장 설계",
+        "quote": "현재 저장 형식은 HIDEOUT 23이며, 구조 대상의 독립 인벤토리는 없다.",
+        "expectedPaths": [
+          "Project_Tarkov/src/Game/Hideout/Hideout.cpp",
+          "Project_Tarkov/src/Game/Combat/CombatSystem.h"
+        ],
+        "searchTerms": [
+          "HIDEOUT 23",
+          "RescueSurvivor"
+        ]
+      },
+      {
+        "id": "C4",
+        "type": "component",
+        "area": "장비·구조·저장 설계",
+        "quote": "현재 탈출 정산 호출은 Recover의 실패 반환값을 검사하지 않는다.",
+        "expectedPaths": [
+          "Project_Tarkov/src/Game/Raid/RaidScene.cpp"
+        ],
+        "searchTerms": [
+          "hideout.Recover"
+        ]
+      },
+      {
+        "id": "C5",
+        "type": "component",
+        "area": "완료 범위",
+        "quote": "현재 상인 3명과 공용 4개·개인 3개 임무의 기본 처리 경로가 존재한다.",
+        "expectedPaths": [
+          "Project_Tarkov/src/Game/Trading/TradingSystem.cpp"
+        ],
+        "searchTerms": [
+          "questDefs_",
+          "AcceptQuest",
+          "CompleteQuest"
+        ]
+      }
+    ]
+  },
+  "redTeamFindings": [
+    {
+      "dimension": "Dependency Risks",
+      "severity": "major",
+      "title": "공통 리그의 배포 근거가 모델 제작의 선행 조건",
+      "evidence": "CharacterVisual.cpp:90 및 docs/licenses/README.md",
+      "resolutionStatus": "resolved-in-plan",
+      "resolution": "11/30 출처·종속성 확인, 12/1 사용 근거가 기록된 공통 리그 확정과 내보내기 파이프라인 관문. 미해결 상태로 4종 제작 진행 금지. 외부 부품의 이용 조건에 대한 새 법적 판단을 한 것은 아님.",
+      "description": "공통 리그 의존성을 패키지 단계에서 정리하면 네 모델 재리깅이 필요할 수 있어 제작 전 관문으로 이동한다.",
+      "suggestedQuestion": "공통 리그의 사용 근거가 없으면 어떤 기반으로 확정할까?",
+      "suggestedOptions": [
+        "출처를 확인한 자체 공통 리그",
+        "사용 근거가 확보된 공통 리그",
+        "리그 보류 및 일정 재산정"
+      ]
+    },
+    {
+      "dimension": "Scaling Cliffs",
+      "severity": "major",
+      "title": "모델당 3일의 실측 근거 없음",
+      "evidence": "Engineer의 최종 체형본과 리깅본 차이, Medic 원본 무리그·무텍스처",
+      "resolutionStatus": "resolved-by-user",
+      "resolution": "12/6 첫 모델 정적/Blender 검수와 실측으로 재산정. 품질·검증 미달 시 출시일 재조정하고 12/25 미완료 공개(Q8).",
+      "description": "모델당 3일의 실측이 없고 최종 체형본과 리깅본이 달라 첫 모델을 기준으로 재산정해야 한다.",
+      "suggestedQuestion": "첫 모델 관문에서 작업시간이 늘어나면 어떻게 대응할까?",
+      "suggestedOptions": [
+        "공통 기반 재사용과 실측 재배분",
+        "추가 제작 지원",
+        "지원 없이 재판정일 고정"
+      ]
+    },
+    {
+      "dimension": "Failure Modes",
+      "severity": "major",
+      "title": "저장 실패 후 정산 중복과 복귀 처리 미정",
+      "evidence": "Hideout.cpp:735, RaidScene.cpp:317",
+      "resolutionStatus": "resolved-by-user",
+      "resolution": "정산 적용은 1회, 파일 저장만 재시도, 성공 전 결과 화면에서 복귀 차단(Q9). 비정상 종료 후 복구는 별도 범위로 구분.",
+      "description": "메모리에 정산한 상태에서 재시도하면 해금·물품을 중복 적용할 수 있어 정산과 파일 쓰기 경계를 분리해야 한다.",
+      "suggestedQuestion": "탈출 저장 실패 시 어떤 사용자 동작을 허용할까?",
+      "suggestedOptions": [
+        "결과 화면 저장 재시도·성공 전 복귀 차단",
+        "거점 복귀 허용·다음 출격 차단",
+        "정산 보류 후 원본에서 적용"
+      ]
+    },
+    {
+      "dimension": "Operational Concerns",
+      "severity": "minor",
+      "title": "Release 구성의 검증이 패키지 단계까지 지연될 위험",
+      "resolutionStatus": "resolved-in-plan",
+      "resolution": "12/18 첫 통합 검증에 Debug x64와 Release x64 포함."
+    },
+    {
+      "dimension": "Data Integrity",
+      "severity": "minor",
+      "title": "성별 키 캐시가 같은 성별 모델을 공유할 위험",
+      "resolutionStatus": "resolved-in-plan",
+      "resolution": "CharacterId를 플레이어·구조 NPC·주민·결과 미리보기·캐시까지 관통시키고 12/19 교대 확인."
+    }
+  ],
+  "dailyPlan": [
+    {
+      "date": "2026-11-30",
+      "phase": "기반",
+      "task": "수락 기준과 원본·리그 확정 준비",
+      "deliverable": "4종별 기준 시트·정면/측면/후면 비교표, 채택할 최신 제작본 목록, 공통 리그와 부품 출처·런타임 의존성 목록",
+      "review": "사용자가 목표 얼굴·체형·헤어·의상과 기준 제작본을 지정. 엔지니어의 리깅본과 최종 체형본을 구분",
+      "done": "각 캐릭터별 기준 파일/버전과 고쳐야 할 차이가 기록되고, 출처 미확인 배포 의존성이 식별됨",
+      "fallback": "자료가 불명확한 리그·부품은 제작 기반으로 확정하지 않고 다음 날의 대체 경로를 결정"
+    },
+    {
+      "date": "2026-12-01",
+      "phase": "기반",
+      "task": "공통 리그·내보내기와 4종 식별 경로",
+      "deliverable": "사용 근거가 기록된 공통 리그, 메시·가중치·텍스처 내보내기 절차, CharacterId 기반 카탈로그·비주얼 캐시·모델 선택 연결",
+      "review": "기준 제작본에서 내보낸 골격·재질·의류 그룹을 정적으로 대조",
+      "done": "출처 미확인 Ch22 파일에 의존하지 않는 경로가 확보되거나 기존 사용 근거가 기록됨. 4종 식별이 성별과 분리됨",
+      "fallback": "공통 리그를 확정하지 못하면 후속 리깅을 시작하지 않고 전체 일정을 재산정"
+    },
+    {
+      "date": "2026-12-02",
+      "phase": "기반",
+      "task": "캐릭터별 소지품·생존 상태와 저장 이관",
+      "deliverable": "PMC/SCAV 프로필별 장비·의류·HP·해금 상태, 선택 전 저장/선택 후 복원, v23에서 새 형식으로의 이관 설계·코드",
+      "review": "기존 저장본은 직접 수정하지 않고 백업 절차와 신규/이관 프로필 기대값을 확인",
+      "done": "다른 인물의 장비·HP를 덮어쓰지 않는 소유권과 로드 기본값이 정리됨. 기존 해금·물품 보존 규칙 명시",
+      "fallback": "이관 경로가 불명확하면 캐릭터 콘텐츠보다 먼저 해결하고 새 저장 형식을 동결하지 않음"
+    },
+    {
+      "date": "2026-12-03",
+      "phase": "기반",
+      "task": "구조·SCAV 출격·실패 정산 연결",
+      "deliverable": "신규 게임 SCAV 3명 구조 해금, 구조 대상 개인 장비 전달, 고유 ID 중복 차단, 랜덤 출격/개인 소지품 분리, 저장 실패 상태와 재시도·복귀 차단 경로",
+      "review": "구조 대상 사망/동반 탈출/공간 부족/저장 실패별 예상 상태표 확인",
+      "done": "기존 SCAV 해금 보존과 신규 게임 3명 잠금이 구분되고, 보상 적용과 저장 재시도가 분리됨",
+      "fallback": "핵심 정산 연결이 남으면 모델 제작과 별도 차단 항목으로 등록하고 12/6에 합산 재산정"
+    },
+    {
+      "date": "2026-12-04",
+      "phase": "모델",
+      "task": "설비 엔지니어 얼굴·체형 확정",
+      "deliverable": "채택한 최종 몸체에 얼굴·목·헤어 접합을 맞춘 작업본, 기준 시트와 동일 각도 비교 이미지",
+      "review": "사용자가 얼굴 인상·비율·목 연결·헤어 실루엣 확인",
+      "done": "목 틈·머리 변형·기준 체형과의 큰 차이가 없는 모델이 승인됨",
+      "fallback": "승인되지 않은 얼굴·체형 위에서 의상 리깅을 고정하지 않고 수정시간 기록"
+    },
+    {
+      "date": "2026-12-05",
+      "phase": "모델",
+      "task": "설비 엔지니어 의상·리깅",
+      "deliverable": "최종 체형에 맞춘 의상과 의류 그룹, 공통 리그 스키닝·가중치 정리본",
+      "review": "중립·걷기·조준·웅크림 자세에서 어깨/팔꿈치/무릎, 의류 표시 전환 확인",
+      "done": "선택한 최종 몸체가 실제로 리깅되고 의류 토글과 기본 변형에서 뚫림·큰 왜곡이 없음",
+      "fallback": "다른 제작본의 rig-validation을 최종본의 완료 근거로 재사용하지 않고 해당 버전만 재검사"
+    },
+    {
+      "date": "2026-12-06",
+      "phase": "관문",
+      "task": "첫 모델 내보내기·정적 수락·공수 재산정",
+      "deliverable": "엔지니어 런타임 메시/텍스처/리그 연결본, Blender 자세 검수 이미지, 실제 작업시간과 남은 3종 재견적",
+      "review": "얼굴·체형·의상 승인과 게임에 넘길 파일·ID·캐시 경로 대조. 게임 실행 검증으로 기록하지 않음",
+      "done": "정적 형식·가중치·재질·의류·자세 기준 통과, 미확인 게임 동작 목록 별도 기록, 남은 일정 달성 여부 재판정",
+      "fallback": "시간 초과·기반 문제면 12/17 마감과 12/25 배포 가능성을 즉시 다시 계산. 필수 품질을 낮추지 않음"
+    },
+    {
+      "date": "2026-12-07",
+      "phase": "모델",
+      "task": "한국 생존자 얼굴·체형",
+      "deliverable": "PMC 얼굴·체형·헤어와 목 접합 확정본, 시트 대비 이미지",
+      "review": "엔지니어와 공통 구조를 활용하되 고유 인상·체격이 유지되는지 확인",
+      "done": "남성 PMC의 고유 외형 기준 승인",
+      "fallback": "큰 실루엣·얼굴 차이를 먼저 수정하고 부가 장식 수정은 뒤로 배치"
+    },
+    {
+      "date": "2026-12-08",
+      "phase": "모델",
+      "task": "한국 생존자 의상·리깅",
+      "deliverable": "PMC 의상 맞춤, 공통 리그 스키닝, 무기 파지/기본 자세 대응본",
+      "review": "목·어깨·손·의류 접합과 장비 표시 전환 확인",
+      "done": "승인된 외형을 유지하면서 기존 기본 자세 변형을 통과",
+      "fallback": "공통 리그 변경이 필요하면 앞선 엔지니어 재검토 비용도 반영"
+    },
+    {
+      "date": "2026-12-09",
+      "phase": "관문",
+      "task": "한국 생존자 런타임 등록",
+      "deliverable": "PMC 모델 패키지와 고유 ID 연결, 정적 형식 검사·Blender 자세 이미지",
+      "review": "시작 캐릭터·결과 미리보기·거점 전환 NPC의 모델 경로 확인",
+      "done": "2종 모델의 정적 수락 완료와 4종 전체 작업시간 재산정",
+      "fallback": "12/6 예상 대비 차이가 커지면 테스트 기간을 잠식하지 않고 배포 재조정 필요성 기록"
+    },
+    {
+      "date": "2026-12-10",
+      "phase": "모델",
+      "task": "전투 의무병 얼굴·체형",
+      "deliverable": "의무병 얼굴·헤어·체형과 목 연결 확정본",
+      "review": "의무병 시트의 인상·비율·복장 실루엣 확인",
+      "done": "이름만 다른 공용 모델이 아닌 고유 외형 승인",
+      "fallback": "무리그 원본을 가져온 상태와 최종 얼굴/체형 승인 상태를 구분"
+    },
+    {
+      "date": "2026-12-11",
+      "phase": "모델",
+      "task": "전투 의무병 의상·리깅",
+      "deliverable": "의무병 의상·텍스처·의류 그룹·가중치 정리본",
+      "review": "의료복 외형 유지와 기존 전투·수색 자세의 관절 변형 확인",
+      "done": "의상 표현과 기본 자세의 품질 기준 통과",
+      "fallback": "불필요한 소품 디테일보다 필수 의상과 변형 품질을 먼저 해결"
+    },
+    {
+      "date": "2026-12-12",
+      "phase": "관문",
+      "task": "전투 의무병 런타임 등록",
+      "deliverable": "의무병 모델 패키지, 구조 NPC·주민·선택·결과 미리보기 ID 연결",
+      "review": "같은 성별 엔지니어와 모델·텍스처·캐시가 구분되는지 정적 확인",
+      "done": "3종 정적 수락과 인물별 외형 매핑 확인",
+      "fallback": "3종 수락 미달이면 12/17 마감 가능성 재판정. 남은 품질검사 생략 금지"
+    },
+    {
+      "date": "2026-12-13",
+      "phase": "모델",
+      "task": "헬스 트레이너 얼굴·체형",
+      "deliverable": "트레이너 얼굴·헤어·고유 체형과 목 접합 확정본",
+      "review": "기준 시트 대비 근육·체격·인상·머리 윤곽 확인",
+      "done": "나머지 SCAV와 구별되는 목표 외형 승인",
+      "fallback": "공통 리그 재사용 때문에 체형이 평준화되면 기존 시트를 기준으로 복원"
+    },
+    {
+      "date": "2026-12-14",
+      "phase": "모델",
+      "task": "헬스 트레이너 의상·리깅",
+      "deliverable": "트레이너 체형에 맞는 의상·가중치·장비 파지 대응본",
+      "review": "팔·어깨·허벅지와 의상 경계의 변형 확인",
+      "done": "고유 체형 보존과 기본 자세/의류 토글 통과",
+      "fallback": "부가 표정·장식을 추가하지 않고 의상과 변형 결함 수정에 집중"
+    },
+    {
+      "date": "2026-12-15",
+      "phase": "관문",
+      "task": "헬스 트레이너 런타임 등록",
+      "deliverable": "4종 모델 패키지와 고유 ID 전체 연결, 버전·경로·출처 목록",
+      "review": "4종 정면/측면/후면과 공통 자세 비교, 사용자 외형 최종 승인",
+      "done": "4종 모두 목표 외형의 정적 수락 완료. 게임 내 수락은 12/18 이후 별도",
+      "fallback": "하나라도 미달이면 콘텐츠 마감 실패 가능성을 공지하고 출시 재조정 경로로 전환"
+    },
+    {
+      "date": "2026-12-16",
+      "phase": "통합",
+      "task": "기존 모션과 4종 호환",
+      "deliverable": "현재 사용 모션 목록과 4종 적용표, 손 소켓·카메라·사망·수색 포즈 보정",
+      "review": "실제 현재 레이드에서 쓰는 동작을 기준으로 목록 확정. 침대 테스트 클립을 신규 정식 콘텐츠로 확대하지 않음",
+      "done": "기존 이동·자세전환·발사/장전·피격·사망·수색의 정적/Blender 사전 검사와 게임 확인 목록 완료",
+      "fallback": "기존 동작 결함만 수정하며 목표 모션 개수를 8개로 늘리지 않음"
+    },
+    {
+      "date": "2026-12-17",
+      "phase": "관문",
+      "task": "필수 연결 마감·콘텐츠 동결",
+      "deliverable": "구조·프로필·개인 장비·상인3·임무7·저장 실패 처리의 정적 대조, 배포 자원 목록, 문서·검증 시나리오 확정",
+      "review": "미완료 필수 항목이 없는지 목록과 증거로 판단",
+      "done": "콘텐츠와 필수 코드 구현 완료를 확인한 뒤 12/18 빌드 단계 진입. 실행 완료와 구분",
+      "fallback": "필수 구현이 남으면 첫 게임 검증을 억지 진행하지 않고 마감 실패 기록 및 새 배포일 산정"
+    },
+    {
+      "date": "2026-12-18",
+      "phase": "검증",
+      "task": "Debug/Release 빌드·시작 스모크",
+      "deliverable": "Debug x64·Release x64 빌드 로그, 새 프로필 시작·은신처·출격·결과·복귀 확인 기록",
+      "review": "4종 로딩·텍스처·크래시·패키지 경로 오류를 사용자 화면에서 확인",
+      "done": "양 구성 빌드 및 Release 핵심 장면 진입 통과, 차단 오류 즉시 수정·재확인",
+      "fallback": "빌드/로딩 실패 해결을 최우선으로 하고 이후 검증 시간을 줄여 완료로 표시하지 않음"
+    },
+    {
+      "date": "2026-12-19",
+      "phase": "검증",
+      "task": "4종 전환·저장·이관·실패 재시도",
+      "deliverable": "4종 교대와 동일 성별 모델 캐시 검사, 개인 장비/HP 재로드, 신규·v23 이관, 저장 실패→재시도 재현 기록",
+      "review": "다른 인물의 외형·물품·HP 오염, 구조 해금/보상 중복, 실패 시 복귀 차단 확인",
+      "done": "개인 상태 보존·기존 저장 보존·정산 1회·저장 재시도 경계 통과",
+      "fallback": "물품 소실·중복·저장 손상이 있으면 배포 차단 및 관련 흐름 전체 재검증"
+    },
+    {
+      "date": "2026-12-20",
+      "phase": "검증",
+      "task": "구조3종·거래·임무·SCAV 반복 흐름",
+      "deliverable": "SCAV 3명 구조해금, 대상 사망·재구조·동반탈출, 상인 거래·7임무·SCAV 제한 확인 기록",
+      "review": "일반 탄약/붕대 SCAV 납품 허용, 처치·정찰은 PMC만, 개인 소지품 보호 확인",
+      "done": "해금·배정·물품 이동·납품·보상·출격 잠금의 정상/실패 경로 통과",
+      "fallback": "스토리나 새 임무를 추가하지 않고 기존7개와 구조/거래 경로 오류만 수정"
+    },
+    {
+      "date": "2026-12-21",
+      "phase": "검증",
+      "task": "전투·이동·카메라·모션",
+      "deliverable": "4종 이동·웅크림·포복·조준·사격·장전·수색·사망, 방/복도 전환·충돌·화면 확인 기록",
+      "review": "실제 인게임 얼굴·체형·의상 품질, 파지·접지·카메라 가림과 프레임 지연 확인",
+      "done": "필수 자세와 조작이 진행을 막지 않고 사용자 품질 기준 충족, 측정 환경/해상도 기록",
+      "fallback": "품질 미달 모델은 임시 외형으로 교체하지 않고 수정 후 관련 자세를 다시 확인"
+    },
+    {
+      "date": "2026-12-22",
+      "phase": "검증",
+      "task": "차단 버그 수정·영향 범위 회귀",
+      "deliverable": "버그별 재현 순서·수정·재확인 기록, KIA/MIA·창고가득·공간부족·타이머·수분·치료 재확인",
+      "review": "모든 배포 차단 항목의 해결 증거와 재발 여부 확인",
+      "done": "열린 배포 차단 버그 0개와 수정 영향 범위 재확인",
+      "fallback": "필수 결함이 남으면 12/25 출시 불가 판정 후보로 등록. 부가 기능 추가 금지"
+    },
+    {
+      "date": "2026-12-23",
+      "phase": "배포",
+      "task": "새 Release 패키지와 출처·고지 정리",
+      "deliverable": "빈 배포 폴더에서 구성한 Release 패키지, 필요한 DLL·Assets·고지·실행 안내·변경점·알려진 제한",
+      "review": "옛 모델/미사용파일/개인 Saves/제작 원본이 섞이지 않는지 패키지 매니페스트로 확인. 기존 UI 교체 대상도 확인",
+      "done": "모든 실제 배포 파일의 사용 근거·고지와 실행 종속성 확인, 누락된 필수 파일 없음",
+      "fallback": "출처 미확인 필수 파일이 남으면 승인된 대체 경로를 완료하기 전 배포 차단"
+    },
+    {
+      "date": "2026-12-24",
+      "phase": "관문",
+      "task": "깨끗한 환경에서 배포 후보 판정",
+      "deliverable": "저장소 밖 경로에서 패키지 실행·저장·재시작·레이드 왕복 확인, 가능하면 개발 도구 없는 PC에서 확인, 후보 빌드 식별값",
+      "review": "실제 검증 환경과 미검증 환경을 명확히 기록. 수정 시 영향을 받는 검증을 다시 수행",
+      "done": "필수 수락 기준·패키지 시작·저장·반복 플레이 통과와 사용자 최종 후보 승인",
+      "fallback": "필수 항목 미달이면 배포일 재조정과 12/25 진행 보고 준비. 별도 PC 미확보를 깨끗한 PC 검증 완료로 기록하지 않음"
+    },
+    {
+      "date": "2026-12-25",
+      "phase": "배포",
+      "task": "최종 판정·배포 또는 진행 결과 공개",
+      "deliverable": "승인된 동일 패키지의 접근 가능한 다운로드·해시·설명서·알려진 제한, 또는 미완료 목록·새 일정",
+      "review": "수락 증거·후보 패키지 일치·사용자가 정한 배포 위치와 공개 범위 확인",
+      "done": "모든 필수 기준 통과 시 완성 데모 배포. 미달 시 개발 빌드를 완성품으로 공개하지 않고 진행 결과와 미완료를 공개",
+      "fallback": "이날 새 콘텐츠를 추가하지 않음. 마지막 수정이 필요하면 재검증 후 배포일을 다시 결정"
+    }
+  ],
+  "outputSpec": "docs/spec-demo-2026-12-25.md",
+  "canvasPath": "C:/Users/kys10/.cursor/projects/f-Git-Repository-Project-Tarkov-Project-Tarkov/canvases/demo-plan-2026-12-25.canvas.tsx",
+  "implementationProgress": {
+    "date": "2026-11-30",
+    "state": "code-integrated-static-review-only",
+    "scope": [
+      "결과 저장 실패·저장만 재시도·복귀 및 정상 종료 차단",
+      "CharacterId·모델 경로·캐시·플레이어/주민/구조/결과 미리보기",
+      "개인 인벤토리·HP·체형 캡처와 복원",
+      "HIDEOUT 24와 v1~23 백업 이관",
+      "신규 SCAV 3명 구조 ID·소지품·방 배정",
+      "미해금 개인 임무 차단·일반 SCAV 물품 납품·PMC 진척"
+    ],
+    "notVerified": [
+      "컴파일·게임 실행",
+      "실제 저장 이관·실패 재시도·중복 방지",
+      "4종 최종 모델·리그·모션 품질"
+    ],
+    "source": "docs/IMPLEMENTED.md#105-2026-11-30-코드-선행-구현"
+  }
+}

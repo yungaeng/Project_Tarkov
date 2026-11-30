@@ -4,10 +4,13 @@
 #include <algorithm>
 
 #include "HideoutMap.h"
+#include "CampLocations.h"
 #include "HideoutLayout.h"
+#include "HideoutStairGuards.h"
+#include "HideoutEmergencyExit.h"
 namespace HideoutMap {
 void Build(CollisionWorld& world, std::vector<WorldGeometry::Batch>& batches,
-    int availableRoomCount, std::uint32_t rescuedRoomMask, int activeBedRoom) {
+    int availableRoomCount, std::uint32_t rescuedRoomMask, int activeBedRoom, bool includeScenery) {
     availableRoomCount=std::clamp(availableRoomCount,2,4);
     if (rescuedRoomMask==0 && availableRoomCount>Hideout::InitialRoomCount)
         rescuedRoomMask=(1u<<(availableRoomCount-Hideout::InitialRoomCount))-1u;
@@ -17,10 +20,12 @@ void Build(CollisionWorld& world, std::vector<WorldGeometry::Batch>& batches,
     world.Clear();
     std::vector<WorldGeometry::Block> blocks;
     // The terrace overlooks the raid map below; scenery has no hideout collision.
-    CollisionWorld sceneryWorld;
-    IndustrialZone::Build(sceneryWorld, blocks);
-    IndustrialZone::AddDetails(sceneryWorld, blocks);
-    for (auto& block : blocks) block.center += glm::vec3(0,-16,270);
+    if (includeScenery) {
+        CollisionWorld sceneryWorld;
+        IndustrialZone::Build(sceneryWorld, blocks);
+        IndustrialZone::AddDetails(sceneryWorld, blocks);
+        for (auto& block : blocks) block.center += CampLocations::raidToHideout;
+    }
     const auto shellStart=blocks.size();
     HideoutLayout::AppendShell(rescuedRoomMask,world,blocks);
     const auto shellEnd=blocks.size();
@@ -107,6 +112,10 @@ void Build(CollisionWorld& world, std::vector<WorldGeometry::Batch>& batches,
     world.AddBox({{30.5f,0.f,-.2f},{30.65f,6.f,4.f}});
     // Invisible entrance barrier prevents walking or jumping onto the stairs.
     world.AddBox({{24.f,0.f,-.1f},{30.65f,6.f,1.1f}});
+    // The restored top fence stands on the existing upper landing slab.
+    world.AddBox({{26.f,6.1f,-.2f},{30.55f,6.4f,4.f}});
+    HideoutStairGuards::Append(world,blocks);
+    HideoutEmergencyExit::Append(world,blocks);
     WorldGeometry::Bake(blocks,batches);
 }
 }

@@ -1,8 +1,15 @@
 #pragma once
 #include <glad/glad.h>
+#include <memory>
 
 class Texture
 {
+    struct Resource
+    {
+        GLuint id = 0;
+        ~Resource() { if (id) glDeleteTextures(1, &id); }
+    };
+    std::shared_ptr<Resource> resource;
 public:
     GLuint id = 0;
 
@@ -12,7 +19,7 @@ public:
     Texture& operator=(const Texture&) = delete;
     void Reset()
     {
-        if (id) glDeleteTextures(1, &id);
+        resource.reset();
         id = 0;
     }
     bool Load(const char* path, bool srgb = true);

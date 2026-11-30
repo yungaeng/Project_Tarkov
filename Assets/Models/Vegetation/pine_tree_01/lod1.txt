@@ -1,0 +1,5 @@
+-0.2452033907175064 0.00013285165186971426 -0.24228358268737793 0.24033473432064056 1.0003855228424072 0.26948925852775574
+lod1_0.bin pine_tree_01_twig.png
+lod1_1.bin pine_tree_01_trunk_b.png
+lod1_2.bin pine_tree_01_bark.png
+lod1_3.bin pine_tree_01_dead_branches.png

@@ -1,5 +1,7 @@
 #pragma once
 #include "../Core/RuntimePaths.h"
+#include "../Core/AssetLifetime.h"
+#include "../Core/LoadingTimer.h"
 #include <glad/glad.h>
 #include <glm/glm.hpp>
 #include <glm/gtc/type_ptr.hpp>
@@ -11,10 +13,17 @@
 #include <filesystem>
 #include <unordered_map>
 #include <chrono>
+#include <utility>
 
 class Shader
 {
 private:
+    struct Program
+    {
+        GLuint id = 0;
+        ~Program() { if (id) glDeleteProgram(id); }
+    };
+    std::shared_ptr<Program> owner;
     unsigned int program = 0;
     std::unordered_map<std::string, GLint> uniformLocations;
     std::chrono::steady_clock::time_point nextReloadCheck{};
@@ -109,6 +118,16 @@ private:
         const char* vsSrc,
         const char* fsSrc)
     {
+        static std::unordered_map<std::string, std::weak_ptr<Program>> cache;
+        const std::string key = std::string(vsSrc) + '\0' + fsSrc;
+        if (auto shared = cache[key].lock())
+        {
+            owner = std::move(shared);
+            program = owner->id;
+            AssetLifetime::Retain("shader:" + vertexPath + "|" + fragmentPath, owner);
+            uniformLocations.clear();
+            return true;
+        }
         unsigned int vs =
             glCreateShader(GL_VERTEX_SHADER);
 
@@ -152,10 +171,12 @@ private:
         glDeleteShader(vs);
         glDeleteShader(fs);
 
-        if (program != 0)
-            glDeleteProgram(program);
-
+        owner = std::make_shared<Program>();
+        owner->id = newProgram;
         program = newProgram;
+        cache[key] = owner;
+        // Replacing a path retains its latest version across scenes.
+        AssetLifetime::Retain("shader:" + vertexPath + "|" + fragmentPath, owner);
         uniformLocations.clear();
 
         return true;
@@ -168,7 +189,7 @@ public:
     Shader& operator=(const Shader&) = delete;
     void Reset()
     {
-        if (program) glDeleteProgram(program);
+        owner.reset();
         program = 0;
         uniformLocations.clear();
         nextReloadCheck = {};
@@ -179,6 +200,7 @@ public:
         const std::string& vs,
         const std::string& fs)
     {
+        LoadingTimer loadingTimer("Shader load (compile or cache)");
         vertexPath = RuntimePaths::Asset(vs).u8string();
         fragmentPath = RuntimePaths::Asset(fs).u8string();
 
@@ -274,5 +296,9 @@ public:
             1,
             GL_FALSE,
             glm::value_ptr(mat));
+    }
+    void SetVec4Array(const char* name, const glm::vec4* values, int count)
+    {
+        if (count > 0) glUniform4fv(UniformLocation(name), count, glm::value_ptr(values[0]));
     }
 };

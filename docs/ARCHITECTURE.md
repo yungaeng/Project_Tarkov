@@ -67,7 +67,7 @@ Project_Tarkov/                     저장소 루트
 - `Project_Tarkov/src/Game/Trading/`: 상인 재고, 단계형 거래, 공용·개인 임무 상태와 HIDEOUT 저장 직렬화.
 - `Project_Tarkov/src/Game/Inventory/`: 아이템 데이터와 UI에 의존하지 않는 인벤토리 명령.
 - `Project_Tarkov/src/Game/UI/`: RaidHud·HideoutHud·InventoryHud·ResultHud와 공통 HudWidgets·InventoryUi.
-- `Project_Tarkov/src/Game/World/`: 맵 로딩과 절차적 배치 구현. 기본 도형과 배칭은 `Project_Tarkov/src/Graphics/WorldGeometry.*`를 사용한다.
+- `Project_Tarkov/src/Game/World/`: 맵 로딩과 절차적 배치 구현. `RaidMapResources`는 레이드 충돌·배칭·수목을 공유하며 `Core/AssetLifetime.h`의 세션 캐시는 장면 해제 후 OpenGL 창 파괴 전에 비운다. 기본 도형과 배칭은 `Project_Tarkov/src/Graphics/WorldGeometry.*`를 사용한다.
 - `Project_Tarkov/src/Animation/`, `Graphics/`, `Physics/`, `Scene/`: 애니메이션·표현·충돌·장면 기반 코드.
 - `Assets/`: 런타임에 읽는 메시·텍스처·모션·셰이더·맵 데이터. [맵 데이터 형식](../Assets/Maps/README.md).
 - 기존 `ArtSource/`는 2026-11-12 삭제했다. 이후 보관 자료는 `Assets/_Archive/`에 모으며 캐릭터 제작 중간 자료도 그 아래 `Characters/`에 쓴다. 런타임 사용본과 보관본을 구분한다.
@@ -92,7 +92,7 @@ Project_Tarkov/                     저장소 루트
 
 에셋은 `TARKOV_ASSET_ROOT` 절대 경로가 최우선이다. 미지정 시 실행 파일의 상위에서 `vcpkg.json`과 `Project_Tarkov/src/`가 있는 저장소를 찾으면 그 루트의 Assets를 사용하고, 저장소 밖 패키지는 EXE 옆 Assets를 사용한다. 개발 중 출력 폴더의 에셋을 직접 확인하려면 `TARKOV_ASSET_ROOT`를 그 폴더로 지정한다.
 
-`CopyRuntimeAssets`는 셰이더 확장자(.vs/.fs), 애니메이션(.anim/.fbx/.glb), 맵(.layout/.parts), UI PNG, 무기 OBJ, 공통 리그 FBX, 캐릭터 character.mesh/png 및 `Assets/Licenses/`를 명시적으로 복사한다. 취득 ZIP·HTML·편집 원본·`Assets/_Archive/`는 포함하지 않는다. 기존 출력 폴더의 오래된 파일을 자동 삭제하는 타깃은 없다. 이번 정리에서 현재 원본에 없거나 배포 형식이 아닌 이전 출력 에셋은 `Assets/_Archive/BuildCopies/`로 이동했고, 앞으로도 배포본은 새 패키지 폴더에 필요한 결과만 구성한다. 사용자 세이브는 포함하지 않는다.
+`CopyRuntimeAssets`는 캐릭터 외형/장비/wardrobe 사이드카(.cfg/.mask/.material/.png), 수목 런타임 메시/LOD(.bin/.txt)·수목 PNG와 환경 재질 JPG, 시작/로딩 UI PNG, 셰이더 확장자(.vs/.fs), 애니메이션(.anim/.fbx/.glb), 맵(.layout/.parts), UI PNG, 무기 OBJ, 공통 리그 FBX, 캐릭터 character.mesh/png 및 `Assets/Licenses/`를 명시적으로 복사한다. 취득 ZIP·HTML·편집 원본·`Assets/_Archive/`는 포함하지 않는다. 기존 출력 폴더의 오래된 파일을 자동 삭제하는 타깃은 없다. 이번 정리에서 현재 원본에 없거나 배포 형식이 아닌 이전 출력 에셋은 `Assets/_Archive/BuildCopies/`로 이동했고, 앞으로도 배포본은 새 패키지 폴더에 필요한 결과만 구성한다. 사용자 세이브는 포함하지 않는다.
 
 2026-11-20: 현재 소스에 없는 과거 모션·개별 의상 메시·제작 메타데이터 등 출력 파일 36개를 `Assets/_Archive/BuildCopies/Debug/Cleanup-2026-11-20/`로 이동했다. [파일별 이동 기록과 보존 범위](../Assets/_Archive/BuildCopies/Debug/Cleanup-2026-11-20/README.md)를 참고한다. `Ch22_nonPBR.fbx`는 현재 공통 리그 입력이므로 유지한다. 빈 모션·모델 하위 폴더만 정리했고, 필요한 자산의 원본/출력 해시를 대조했다.
 
@@ -100,14 +100,14 @@ Project_Tarkov/                     저장소 루트
 
 ## 세이브 선택
 
-`HIDEOUT 23`은 기존 저장 항목에 주민 프로필별 구조 외형(모델 ID·착용 비트·체형 XYZ 스케일)을 추가한다. CombatSystem의 실제 구조 대상 → 탈출 시 Hideout::Recover → ScavProfile → 결과 화면/은신처 주민 생성으로 전달한다. v22 이하의 구조 출신 주민은 구조 대상 기본 외형으로 이관하며 기본 주민은 별도로 유지한다. 기존 파일은 게임 로딩·저장 경로에서 이관하고 개발 도구로 직접 수정하지 않는다.
+`HIDEOUT 24`는 캐릭터별 개인 인벤토리·HP·수분·스태미나와 활성 체형을 추가한다. 활성 소지품은 본문에 한 번만 기록하고 `CHARACTERS 1`에는 비활성 캐릭터 상태를 기록한다. 구조 대상의 고유 ID·외형·소지품은 CombatSystem → Hideout::Recover → 프로필 → 선택 플레이어/주민/결과 화면으로 전달한다. 신규 게임의 SCAV 모집 3명과 추가 방 개방 2개를 구분한다. v23 이하 이관은 원본의 버전별 백업을 만든 뒤 게임 로딩·저장 경로에서 수행하며 개발 도구로 직접 수정하지 않는다. 이관·재시도·4종 전환은 실행 확인 전이다.
 
 1. `TARKOV_SAVE_ROOT`가 지정되면 그 절대 경로를 사용한다.
 2. 미지정 시 EXE 옆 `Saves/hideout.txt`가 있으면 우선 사용한다. 과거 폴더에 다른 프로필이 있어도 이 우선순위는 유지된다.
 3. EXE 옆에 프로필이 없으면 저장소 루트 `Saves`, 예전 `Project_Tarkov/Project_Tarkov/Saves`, `Project_Tarkov/Saves`를 탐색한다. 하나면 그대로 사용하고, 둘 이상이면 경로 지정이 필요하다.
 4. 기존 파일이 없으면 EXE 옆 Saves를 사용한다.
 
-탐색 과정은 프로필을 이동·병합·변환하지 않는다. 게임이 프로필을 로드하고 저장할 때 기존 버전 변환과 저장 동작이 수행된다. 현재 저장 헤더는 `HIDEOUT 19`다. 이전 프로필을 수동으로 옮기려면 게임을 종료하고 파일을 백업한 뒤 경로를 지정한다. 두 프로필을 자동 병합하는 기능은 없다.
+탐색 과정은 프로필을 이동·병합·변환하지 않는다. 게임이 프로필을 로드하고 저장할 때 기존 버전 변환과 저장 동작이 수행된다. 현재 저장 헤더는 `HIDEOUT 24`다. 이전 프로필을 수동으로 옮기려면 게임을 종료하고 파일을 백업한 뒤 경로를 지정한다. 두 프로필을 자동 병합하는 기능은 없다.
 
 ## 추가 파일을 넣을 때
 

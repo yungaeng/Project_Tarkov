@@ -1,0 +1,131 @@
+Project_Tarkov — generated character notices
+Current runtime replacement date: 2026-11-21
+
+Current installed basic-underwear models: Korean Survivor and Combat Medic.
+Model created with Meshy — CC BY 4.0 License.
+https://www.meshy.ai/ | https://creativecommons.org/licenses/by/4.0/
+Owner-provided character references adapted with OpenAI image generation.
+Changes: Adobe Mixamo web auto-rigging and T-pose bind baking, service joint
+mapping and normalization to four skin influences, unweighted compatibility
+nodes for absent finger chains, front-reference texture projection, temporary
+back-side palette and TKCHAR conversion. No endorsement implied.
+Original GLBs, downloaded FBXs and derivative records are retained in
+Assets/ArtSource/Characters/<character>/Meshy/Basewear/.
+The underwear is fused. This does not imply detachable clothing, independent
+weighting of every finger, exact reference dimensions or game execution.
+
+Earlier installed contribution, 2026-11-20 (preserved history):
+
+Korean Survivor / Rogue Pathfinder, and Combat Medic / Heartline Vanguard
+Generated with Meshy: https://www.meshy.ai/
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+References supplied by the project owner. Single-view modeling inputs were
+prepared with OpenAI image generation. Original acquisition records and source
+hashes are in Assets/ArtSource/Characters/<character>/Meshy/.
+
+Modifications: full original models auto-rigged using Adobe Mixamo's web service
+(https://www.mixamo.com/); downloaded T-pose baked as the bind pose for game
+compatibility; service skin weights mapped and normalized to four influences;
+missing finger nodes added as unweighted compatibility nodes for the game's
+52-joint interface; temporary opaque color palette added; converted to TKCHAR.
+The installed characters use the downloaded service rigs, not the local
+bone-heat prototypes retained in the authoring folders.
+The original generated heads were not cut or replaced. No endorsement implied.
+
+The original fused outfits remain part of the models. Clothing detachment and
+complete independent finger skinning have not been authored for this replacement.
+The generated source files were preserved unchanged. Rigged authoring copies
+and detailed provenance are stored in the per-character RiggedMixamo folders.
+
+This notice covers these generated character contributions. The source skeleton,
+animation clips, other assets, and reference rights retain their own conditions.
+
+Additional source-only acquisition, 2026-11-21 (not installed in the game):
+Gray T Pose Figure / Korean Survivor neutral body
+Generated with Meshy: https://www.meshy.ai/
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Reference design supplied by the project owner. The neutral T-pose modelling
+image was adapted with Meshy Agent. Meshy 6 Lite generated the 3D body.
+The downloaded GLB has not been geometrically modified, rigged or textured.
+This attribution accompanies the separate NeutralBody source copy and does
+not imply that this body has replaced the installed character.
+
+AdultAnatomy/Male derivative, 2026-11-21 (authoring copy only):
+Based on Gray T Pose Figure / Korean Survivor neutral body, generated with
+Meshy, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+Changes: normalized body scale and ground level, neutral clay material,
+original mathematically authored adult external anatomy combined with the body.
+No Koikatsu/PMX geometry or textures were used. This derivative is static,
+unrigged and has not replaced the installed runtime model.
+The AdultAnatomy/Female base uses MakeHuman CC0 core/system assets and
+independently authored surface sculpting; its provenance is recorded separately.
+
+Five acquired basic-underwear T-pose sources, 2026-11-21:
+KoreanSurvivor, CombatMedic, FacilitiesEngineer, FitnessTrainer, GoldenMerchant
+Model created with Meshy — CC BY 4.0 License.
+https://www.meshy.ai/ | https://creativecommons.org/licenses/by/4.0/
+References supplied by the project owner and adapted with OpenAI image generation.
+Generated with Meshy 6 Lite. Original untextured GLB downloads are preserved
+without geometric, rigging or texture modifications in each character's
+Assets/ArtSource/Characters/<character>/Meshy/Basewear/ folder.
+Input hashes, downloaded filenames and output hashes accompany those copies.
+No endorsement implied. Other assets retain their own license conditions.
+
+All five have separately preserved rigged derivatives. FacilitiesEngineer and
+FitnessTrainer use a voxel-cleaned web-service proxy; its downloaded skeleton
+and weights were transferred to the intact acquired meshes by nearest-polygon
+interpolation before T-pose baking. Front-reference projection and a temporary
+back-side palette were added. See the per-character rigging.json records.
+Only KoreanSurvivor and CombatMedic are installed runtime appearances.
+
+Untextured body derivatives, 2026-11-21:
+Model created with Meshy — CC BY 4.0 License.
+https://www.meshy.ai/ | https://creativecommons.org/licenses/by/4.0/
+Characters: KoreanSurvivor, CombatMedic, FacilitiesEngineer, FitnessTrainer,
+GoldenMerchant. Derived from the separately preserved Basewear models above.
+Changes: fused garment-edge smoothing and inferred body surface reconstruction;
+original, simple nonsexual adult external forms; removal of image textures and
+UVs; neutral solid material. Existing Mixamo skeleton and skin retained.
+CombatMedic middle-thigh frontal breadth follows the earlier clothed medic;
+FacilitiesEngineer torso breadth is restored toward its Basewear source.
+No third-party sexual reference images or genital mesh parts were used.
+The BareBody KoreanSurvivor and CombatMedic replace the previous Basewear runtime
+appearances; the other three are authoring copies. Original source files remain
+unchanged. Per-character BareBody/rigging.json records provenance and changes.
+No endorsement implied. Other assets retain their own license conditions.
+
+Follow-up female derivatives, 2026-11-21: removed separately added pelvic forms
+and relief; smoothed and subdivided the source body, adjusted arm/thigh radii,
+and interpolated existing skin weights. Trainer and Engineer are now also
+installed runtime appearances for rooms 3 and 4. Original downloads preserved.
+Model created with Meshy — CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+
+Female chest preservation follow-up: reduced broad smoothing, restored heightwise source torso breadth and front-envelope profiles; source downloads remain unchanged. No separate female pelvic form added.
+
+Female leg-surface follow-up: added 140 localized Taubin smoothing pairs for thigh/calf surface chatter, retaining original skeleton and interpolated skin. Meshy CC BY 4.0 source and notices remain unchanged.
+
+Body polish follow-up: body-wide smoothing, mirrored pelvis-surface correction, symmetric reference thigh breadth, and heightwise front-width fitting from project-owned T-pose reference images. Original source rigs retained; no separate female pelvic form added. Meshy CC BY 4.0 attribution and license link above apply.
+
+Detachable basic outfits, 2026-11-21: Dressed derivatives preserve the original
+BareBody vertex records, triangles and rig. Original procedural shirt, trousers,
+underwear, vest, helmet and boots were added; existing skin weights were
+interpolated. Solid colors, no new third-party garment geometry or textures.
+Model created with Meshy — CC BY 4.0.
+https://www.meshy.ai/ | https://creativecommons.org/licenses/by/4.0/
+KoreanSurvivor, CombatMedic, FitnessTrainer and FacilitiesEngineer are installed.
+GoldenMerchant is an authoring copy. No endorsement implied.
+
+Existing tactical equipment restoration, 2026-11-21:
+Equipped derivatives reuse the project-authored tactical outfit recipe and
+camouflage tile, plus the existing original combat-boot mesh/UV/laces/tread.
+Fabric surfaces are refitted from the licensed current bodies. Previous
+character body/head geometry and character texture atlases are not copied.
+Original body records and Mixamo skins remain preserved. Equipment textures
+are separate from the solid-color body material. GoldenMerchant is installed
+as a non-player hideout landing merchant. Model created with Meshy — CC BY 4.0.
+https://www.meshy.ai/ | https://creativecommons.org/licenses/by/4.0/
+
+2026-11-21 Wardrobe modification: original project underwear recipes refitted; original digital camouflage pixel pattern added. Meshy body attribution and CC BY 4.0 terms remain applicable. No external character texture copied.

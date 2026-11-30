@@ -1,5 +1,8 @@
 #include "../../Core/AssetCatalog.h"
 #include "RaidScene.h"
+#include "../../Core/WorldClock.h"
+#include "../../Core/LoadingTimer.h"
+#include "../World/SceneLights.h"
 #include "RaidResultScene.h"
 #include "../World/IndustrialDetails.h"
 #include "../World/HideoutMap.h"
@@ -31,10 +34,12 @@ RaidScene::RaidScene(SceneManager& manager, Hideout carriedHideout)
 
 void RaidScene::Init()
 {
-    std::vector<WorldGeometry::Block> mapBlocks;
-    IndustrialZone::Build(collisionWorld, mapBlocks);
-    IndustrialZone::AddDetails(collisionWorld, mapBlocks);
-    WorldGeometry::Bake(mapBlocks, mapBatches);
+    raidMap = RaidMapResources::Acquire();
+    collisionWorld = raidMap->collision;
+    worldMaterials.Init();
+    worldMaterials.Prepare(raidMap->batches);
+    sky.Init();
+    fireEffects.Init();
     raid = RaidStatus{};
     if (!hasProvidedHideout)
         hideout.Load();
@@ -46,6 +51,7 @@ void RaidScene::Init()
     }
     player = std::make_unique<Player>();
     player->appearance = hideout.appearance;
+    player->characterId = hideout.ActiveCharacterId();
     player->SetCollisionWorld(&collisionWorld);
     player->position = IndustrialZone::Spawns()[0];
     playerController.Reset();
@@ -208,7 +214,7 @@ void RaidScene::Update(float dt)
     if (player->position.y < -30) player->vitals.Damage(100);
     FollowCamera(camera);
     combat.Update(dt, *player, camera, collisionWorld, loot, canLook);
-    if (player->appearance==PlayerAppearance::Male) {
+    if (player->characterId==CharacterId::KoreanSurvivor) {
         while (questKillCountSeen<combat.KillRecords().size()) {
             hideout.trading.OnRaidEnemyKilled();
             ++questKillCountSeen;
@@ -226,6 +232,7 @@ void RaidScene::Update(float dt)
     visualState.magazineInserted = combat.ActiveWeapon() && combat.ActiveWeapon()->magazineInserted;
     visualState.hit=combat.HitReceived();
     visualState.meleeRemaining=combat.MeleeTime();
+    visualState.firstPerson=firstPerson && lootingCorpse<0;
     playerVisual.Update(dt, *player, visualState);
     combat.ResolveMelee(*player,playerVisual,collisionWorld);
     // Resolve against this frame's animated pose, including stance transitions.
@@ -273,32 +280,38 @@ void RaidScene::Render()
         viewCamera.up = {0,1,0};
         viewCamera.fieldOfView = 34.f;
     }
-    Renderer::PrepareFrame(shader, viewCamera, static_cast<float>(sceneWidth), static_cast<float>(height));
-    for (auto& batch : mapBatches)
-    {
-        const glm::mat4 identity(1);
-        if (!Renderer::IsVisible(batch.low, batch.high, identity)) continue;
-        Renderer::Draw(shader, batch.mesh, viewCamera, identity,
-            static_cast<float>(sceneWidth), static_cast<float>(height), batch.color);
-    }
+    const float worldSeconds = static_cast<float>(WorldClock::elapsed);
+    EnvironmentLighting::current = EnvironmentLighting::AtHour(WorldClock::Hour(), worldSeconds);
+    SceneLights::Camps(worldSeconds);
+    sky.Render(viewCamera, float(sceneWidth), float(height));
+    Renderer::PrepareFrame(shader, viewCamera, float(sceneWidth), float(height));
+    worldMaterials.Render(raidMap->batches, shader, viewCamera, float(sceneWidth), float(height));
+    raidMap->vegetation.Render(viewCamera, float(sceneWidth), float(height));
+    shader.Bind();
     loot.Render(shader, cubeMesh, viewCamera, static_cast<float>(sceneWidth), static_cast<float>(height));
     playerVisual.Render(*player, shader, viewCamera,
         static_cast<float>(sceneWidth), static_cast<float>(height), glm::vec3(0.3f, 0.8f, 0.4f), firstPerson && lootingCorpse < 0);
     combat.Render(shader, viewCamera, static_cast<float>(sceneWidth), static_cast<float>(height));
+    fireEffects.Render(viewCamera, float(sceneWidth), float(height), worldSeconds, CampLocations::Fires());
+    shader.Bind();
+    EnvironmentLighting::current = EnvironmentLighting::State{};
+    EnvironmentLighting::ClearPoints();
     glViewport(0, 0, width, height);
     const int corpsePromptTarget=corpseLootPanelOpen?-1:
         lootingCorpse>=0?lootingCorpse:corpseTarget;
     hud.Render(*player,loot,combat,actions,playerController.IsInventoryOpen(),raid,
         collisionWorld,shader,corpseLootPanelOpen?combat.EditableCorpse(lootingCorpse):nullptr,
         corpsePromptTarget,
-        &takeCorpseStack, &takeCorpseWeapon, &closeLootRequested,&rescuePromptOpen,&rescueRequested);
+        &takeCorpseStack, &takeCorpseWeapon, &closeLootRequested,&rescuePromptOpen,&rescueRequested,firstPerson);
 }
 
 void RaidScene::FinishRaid(RaidPhase result)
 {
+    if (raid.phase!=RaidPhase::Active) return;
     CloseCorpseLoot();
     hud.ResetAmmoIndicator();
     hideout.vitals = player->vitals;
+    hideout.activeScale = player->scale;
     freeLook = false;
     raid.phase = result;
     raid.returnToHideout = false;
@@ -306,21 +319,28 @@ void RaidScene::FinishRaid(RaidPhase result)
     combat.CancelInput();
     player->StopMovement();
     Input::SetCursorCaptured(false);
-    if(result!=RaidPhase::Extracted&&player->appearance==PlayerAppearance::Male)
+    if(result!=RaidPhase::Extracted&&player->characterId==CharacterId::KoreanSurvivor)
         hideout.trading.OnRaidFailed();
+    bool settlementSaved=false;
     if (result == RaidPhase::Extracted) {
         raid.recovered = player->GetInventory();
         raid.recoveredClothing = player->clothingMask;
         const bool rescueAttempted=combat.HasRecruitedRescue();
         const int unlockedBefore=static_cast<int>(std::count_if(hideout.scavProfiles.begin(),hideout.scavProfiles.end(),[](const auto& p){return p.unlocked;}));
-        if (player->appearance==PlayerAppearance::Male) hideout.trading.OnRaidExtracted();
-        hideout.Recover(raid.recovered,combat.HasRifle(),combat.Magazine(),
-            player->clothingMask,rescueAttempted,combat.RescueBody(),combat.RescueAppearance());
+        if (player->characterId==CharacterId::KoreanSurvivor) hideout.trading.OnRaidExtracted();
+        const bool saved=hideout.Recover(raid.recovered,combat.HasRifle(),combat.Magazine(),
+            player->clothingMask,rescueAttempted,combat.RescueBody(),combat.RescueAppearance(),
+            combat.RescueProfile(),combat.RescueInventory());
         const int unlockedAfter=static_cast<int>(std::count_if(hideout.scavProfiles.begin(),hideout.scavProfiles.end(),[](const auto& p){return p.unlocked;}));
         const bool rescuedFemale=rescueAttempted&&unlockedAfter>unlockedBefore;
         raid.saveMessage = "탈출 성공: 보급품을 은신처로 반입했습니다.";
 
         summary = RaidSummary{};
+        summary.characterId=player->characterId;
+        if (combat.RescueProfile()>=0) summary.rescuedCharacterId=ScavCharacterId(combat.RescueProfile());
+        summary.settlement=saved ? RaidSummary::Settlement::Saved :
+            hideout.recoveryPendingSave ? RaidSummary::Settlement::PendingSave : RaidSummary::Settlement::Rejected;
+        if (!saved) summary.saveError=hideout.message;
         summary.outcome = RaidSummary::Outcome::Extracted;
         summary.durationSeconds = static_cast<int>(std::round(RaidConfig::RaidDuration - raid.remaining));
         summary.kills = combat.KillRecords();
@@ -351,15 +371,19 @@ void RaidScene::FinishRaid(RaidPhase result)
     }
     else if (result == RaidPhase::Dead) {
         player->GetInventory() = Inventory{};
-        hideout.Recover(Inventory{}, false, 0, 0);
+        settlementSaved=hideout.Recover(Inventory{}, false, 0, 0);
         raid.saveMessage = "전사 처리: 장비와 소지품이 모두 손실되었습니다.";
     }
     else {
         player->GetInventory() = Inventory{};
-        hideout.Recover(Inventory{}, false, 0, 0);
+        settlementSaved=hideout.Recover(Inventory{}, false, 0, 0);
         raid.saveMessage = "타이머 종료: MIA 처리되어 장비를 잃었습니다.";
     }
     summary = RaidSummary{};
+    summary.characterId=player->characterId;
+    summary.settlement=settlementSaved ? RaidSummary::Settlement::Saved :
+        hideout.recoveryPendingSave ? RaidSummary::Settlement::PendingSave : RaidSummary::Settlement::Rejected;
+    if (summary.settlement!=RaidSummary::Settlement::Saved) summary.saveError=hideout.message;
     summary.outcome = result == RaidPhase::Dead
         ? RaidSummary::Outcome::Dead : RaidSummary::Outcome::Missing;
     summary.durationSeconds = static_cast<int>(std::round(RaidConfig::RaidDuration - raid.remaining));
@@ -387,10 +411,14 @@ void RaidScene::StartRaid()
         return;
     }
     if (!hideout.Depart()) return;
-    std::vector<WorldGeometry::Block> blocks;
-    IndustrialZone::Build(collisionWorld, blocks);
-    IndustrialZone::AddDetails(collisionWorld, blocks);
-    WorldGeometry::Bake(blocks, mapBatches);
+    sceneManager.RunLoading([this] { LoadRaid(); }, [this] { Render(); });
+}
+
+void RaidScene::LoadRaid()
+{
+    LoadingTimer loadingTimer("Start raid");
+    if (!raidMap) raidMap = RaidMapResources::Acquire();
+    collisionWorld = raidMap->collision;
     freeLook = false;
     hud.ResetAmmoIndicator();
     raid = RaidStatus{};
@@ -400,6 +428,8 @@ void RaidScene::StartRaid()
     raid.assignedExit = hideout.spawn;
     player = std::make_unique<Player>();
     player->appearance = hideout.appearance;
+    player->characterId = hideout.ActiveCharacterId();
+    player->scale = hideout.activeScale;
     player->SetCollisionWorld(&collisionWorld);
     player->position = IndustrialZone::Spawns()[hideout.spawn];
     player->GetInventory() = hideout.loadout;
@@ -420,12 +450,16 @@ void RaidScene::StartRaid()
     lootingCorpse=-1;
     corpseTarget=-1;
     questKillCountSeen=0;
-    if (hideout.appearance==PlayerAppearance::Male &&
-        std::any_of(hideout.scavProfiles.begin(),hideout.scavProfiles.end(),[](const auto& p){return !p.unlocked;}))
-        combat.SpawnRescueSurvivor(player->position,collisionWorld);
+    if (hideout.appearance==PlayerAppearance::Male) {
+        for (int i=0;i<static_cast<int>(hideout.scavProfiles.size());++i)
+            if (!hideout.scavProfiles[i].unlocked) {
+                combat.SpawnRescueSurvivor(player->position,collisionWorld,i);
+                break;
+            }
+    }
     summary = RaidSummary{};
     playerVisual.Reset();
-    playerVisual.Init(hideout.appearance);
+    playerVisual.Init(hideout.ActiveCharacterId(),hideout.appearance);
     playerVisual.Update(0, *player, {false, combat.Equipped(), false, false, 0, 0, combat.HasRifle()});
     raid.exitDistance = glm::length(IndustrialZone::Exits()[raid.assignedExit].position - player->position);
     focusGeneration = Input::FocusGeneration();
@@ -462,6 +496,10 @@ void RaidScene::Shutdown()
     player.reset();
     playerVisual.Reset();
     mapBatches.clear();
+    raidMap.reset();
+    worldMaterials.Clear();
+    sky.Reset();
+    fireEffects.Reset();
     collisionWorld.Clear();
     cubeMesh.Reset();
     shader.Reset();

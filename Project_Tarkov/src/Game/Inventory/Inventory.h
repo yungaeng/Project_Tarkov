@@ -4,7 +4,7 @@
 #include <cstdint>
 
 // Keep existing numeric IDs for saved inventories (the former skirt slot is trousers).
-enum class ItemType { Bandage, Water, Ammo, Shirt, Trousers, UnderShirt, Underpants, Vest, Helmet, Backpack, Boots, Rifle, Magazine, Pistol, PistolMagazine, Trunks, Food, Count };
+enum class ItemType { Bandage, Water, Ammo, Shirt, Trousers, UnderShirt, Underpants, Vest, Helmet, Backpack, Boots, Rifle, Magazine, Pistol, PistolMagazine, Trunks, Food, Hotpants, Count };
 inline bool IsWeapon(ItemType t) { return t == ItemType::Rifle || t == ItemType::Pistol; }
 inline bool IsMagazine(ItemType t) { return t == ItemType::Magazine || t == ItemType::PistolMagazine; }
 inline int MagazineCapacity(ItemType t) { return t == ItemType::Pistol || t == ItemType::PistolMagazine ? 15 : 30; }
@@ -13,8 +13,9 @@ enum class FireMode { Semi, Auto, Safe };
 enum class StorageFilter { None, Water, Armory, Clothing, Medical, Weapons, Ammunition, Consumables, Other };
 inline constexpr int ItemTypeCount = static_cast<int>(ItemType::Count);
 inline constexpr int ClothingSlotCount = 8;
-inline constexpr std::uint32_t AllClothingMask = (1u << ClothingSlotCount) - 1;
-inline bool IsClothing(ItemType type) { return (type >= ItemType::Shirt && type <= ItemType::Boots) || type == ItemType::Trunks; }
+inline constexpr std::uint32_t HotpantsStyleBit = 1u << 8;
+inline constexpr std::uint32_t AllClothingMask = ((1u << ClothingSlotCount) - 1) | HotpantsStyleBit;
+inline bool IsClothing(ItemType type) { return (type >= ItemType::Shirt && type <= ItemType::Boots) || type == ItemType::Trunks || type == ItemType::Hotpants; }
 inline bool MatchesStorageFilter(StorageFilter filter, ItemType type) {
     switch (filter) {
     case StorageFilter::Water: return type == ItemType::Water;
@@ -31,25 +32,38 @@ inline bool MatchesStorageFilter(StorageFilter filter, ItemType type) {
     default: return false;
     }
 }
-inline int ClothingSlot(ItemType t) { return static_cast<int>(t == ItemType::Trunks ? ItemType::Underpants : t) - static_cast<int>(ItemType::Shirt); }
+inline int ClothingSlot(ItemType t) { return static_cast<int>(t == ItemType::Trunks ? ItemType::Underpants : t == ItemType::Hotpants ? ItemType::Trousers : t) - static_cast<int>(ItemType::Shirt); }
 inline bool CanWear(ItemType t, bool male) { return male ? t != ItemType::UnderShirt && t != ItemType::Underpants : t != ItemType::Trunks; }
 inline std::uint32_t ClothingBit(ItemType type) {
     return IsClothing(type) ? 1u << ClothingSlot(type) : 0;
 }
-inline ItemType ClothingType(int slot, bool male=false) { if (male && slot==ClothingSlot(ItemType::Underpants)) return ItemType::Trunks; return static_cast<ItemType>(static_cast<int>(ItemType::Shirt) + slot); }
+inline ItemType ClothingType(int slot, bool male=false, std::uint32_t mask=0) { if (slot==ClothingSlot(ItemType::Trousers) && (mask&HotpantsStyleBit)) return ItemType::Hotpants; if (male && slot==ClothingSlot(ItemType::Underpants)) return ItemType::Trunks; return static_cast<ItemType>(static_cast<int>(ItemType::Shirt) + slot); }
+inline std::uint32_t WearClothingMask(std::uint32_t mask,ItemType type) {
+    mask|=ClothingBit(type);
+    if (ClothingSlot(type)==ClothingSlot(ItemType::Trousers)) {
+        mask&=~HotpantsStyleBit;
+        if(type==ItemType::Hotpants)mask|=HotpantsStyleBit;
+    }
+    return mask;
+}
+inline std::uint32_t RemoveClothingMask(std::uint32_t mask,ItemType type) {
+    mask&=~ClothingBit(type);
+    if(ClothingSlot(type)==ClothingSlot(ItemType::Trousers))mask&=~HotpantsStyleBit;
+    return mask;
+}
 inline constexpr int BaseInventorySlots = 12;
 inline int InventorySlotsForGear(std::uint32_t equipped) {
     return BaseInventorySlots + ((equipped & ClothingBit(ItemType::Vest)) ? 6 : 0) +
         ((equipped & ClothingBit(ItemType::Backpack)) ? 12 : 0);
 }
-inline constexpr std::uint32_t DefaultClothingMask = AllClothingMask & ~(1u << 6);
+inline constexpr std::uint32_t DefaultClothingMask = AllClothingMask & ~(1u << 6) & ~HotpantsStyleBit;
 struct ItemDefinition { const char* name; int maxStack; float weight; int price; };
 const ItemDefinition& GetItemDefinition(ItemType type);
 struct ItemSize { int width, height; };
 inline ItemSize ItemFootprint(ItemType type) {
     switch (type) {
     case ItemType::Water: case ItemType::Food: case ItemType::Shirt: case ItemType::Trousers:
-    case ItemType::UnderShirt: case ItemType::Trunks: case ItemType::Underpants: case ItemType::Magazine: return {1,2};
+    case ItemType::Hotpants: case ItemType::UnderShirt: case ItemType::Trunks: case ItemType::Underpants: case ItemType::Magazine: return {1,2};
     case ItemType::Ammo: case ItemType::Pistol: return {2,1};
     case ItemType::Vest: case ItemType::Helmet: case ItemType::Boots: return {2,2};
     case ItemType::Backpack: return {3,3};
