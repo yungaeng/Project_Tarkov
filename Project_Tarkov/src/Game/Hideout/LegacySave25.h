@@ -13,35 +13,47 @@
 // The current branch's v24 instead has CHARACTERS 1 and personal vitals. Decode
 // the old structure, then let the current loader validate the normalized data.
 namespace LegacySave25 {
+inline void Require(bool value,const char* error) {if(!value)throw std::runtime_error(error);}
+struct ItemRecord {
+    std::array<int,6> fields{};
+    std::vector<ItemRecord> contents;
+    void WriteContents(std::ostream& out) const {
+        out<<contents.size()<<'\n';
+        for(const auto& child:contents)child.Write(out);
+    }
+    void Write(std::ostream& out) const {
+        for(int field:fields)out<<field<<' ';
+        out<<'\n';WriteContents(out);
+    }
+    bool operator==(const ItemRecord& other) const {return fields==other.fields&&contents==other.contents;}
+};
+inline void ReadContents(std::istream& in,ItemRecord& parent,int depth=0) {
+    int count=-1;
+    Require(static_cast<bool>(in>>count)&&count>=0&&count<=12&&(!count||depth<8),"Invalid legacy container contents");
+    for(int i=0;i<count;++i) {
+        ItemRecord child;
+        for(int& field:child.fields)Require(static_cast<bool>(in>>field),"Truncated legacy contents");
+        ReadContents(in,child,depth+1);parent.contents.push_back(std::move(child));
+    }
+}
 struct InventoryRecord {
     int capacity=0;
-    std::vector<std::array<int,6>> items;
+    std::vector<ItemRecord> items;
     void Write(std::ostream& out) const {
         out<<capacity<<' '<<items.size()<<'\n';
-        for(const auto& item:items) {
-            for(int field:item) out<<field<<' ';
-            out<<'\n';
-        }
+        for(const auto& item:items)item.Write(out);
     }
-    bool operator==(const InventoryRecord& other) const {return capacity==other.capacity && items==other.items;}
+    bool operator==(const InventoryRecord& other) const {return capacity==other.capacity&&items==other.items;}
 };
-inline void Require(bool value,const char* error) {if(!value)throw std::runtime_error(error);}
-inline void ReadEmptyContents(std::istream& in) {
-    int count=-1;
-    Require(static_cast<bool>(in>>count) && count>=0,"가방 내용물 기록을 읽을 수 없습니다.");
-    // Current inventory commands have no nested-container representation. Never
-    // silently drop such items or overwrite a save that needs that feature.
-    Require(count==0,"가방 내부 아이템이 있는 이전 저장은 추가 호환 처리가 필요합니다. 원본을 보존했습니다.");
-}
 inline InventoryRecord ReadInventory(std::istream& in) {
     InventoryRecord result;int count=0;
     Require(static_cast<bool>(in>>result.capacity>>count) && result.capacity>=0 &&
         result.capacity<=1000000 && count>=0 && count<=1000000,"인벤토리 기록을 읽을 수 없습니다.");
     for(int i=0;i<count;++i) {
-        std::array<int,6> item{};
-        for(int& field:item) Require(static_cast<bool>(in>>field),"아이템 기록이 잘렸습니다.");
-        Require(item[0]>=0 && item[0]<=17,"지원하지 않는 이전 아이템 ID입니다.");
-        ReadEmptyContents(in);
+        ItemRecord item;
+        for(int& field:item.fields) Require(static_cast<bool>(in>>field),"아이템 기록이 잘렸습니다.");
+        Require(item.fields[0]>=0 && item.fields[0]<=17,"지원하지 않는 이전 아이템 ID입니다.");
+        ReadContents(in,item);
         result.items.push_back(item);
     }
     return result;
@@ -66,15 +78,15 @@ inline bool Normalize(std::istream& in,std::string& result,std::string& error) {
             std::array<int,5> item{};std::array<float,3> position{};
             for(int& field:item)Require(static_cast<bool>(in>>field),"바닥 아이템 기록이 잘렸습니다.");
             for(float& field:position)Require(static_cast<bool>(in>>field),"바닥 위치 기록이 잘렸습니다.");
-            ReadEmptyContents(in);
+            ItemRecord contents;ReadContents(in,contents);
             for(int field:item)floor<<field<<' ';
             for(float field:position)floor<<field<<' ';
-            floor<<'\n';
+            floor<<'\n';contents.WriteContents(floor);
         }
         std::string marker;int tradingVersion=0;
         Require(static_cast<bool>(in>>marker>>tradingVersion) && marker=="TRADING" && tradingVersion==2,
             "이전 상점 저장 형식을 읽을 수 없습니다.");
-        std::ostringstream trading;trading<<"TRADING 1\n";
+        std::ostringstream trading;trading<<"TRADING 2\n";
         for(int i=0;i<3;++i) {
             int loyalty=0;Require(static_cast<bool>(in>>loyalty),"상점 신뢰도 기록이 잘렸습니다.");
             trading<<loyalty<<'\n';ReadInventory(in).Write(trading);

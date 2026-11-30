@@ -29,7 +29,7 @@ void InventoryActions::Update(Player& player, LootSystem& loot, const Camera& ca
         return;
     }
     if (action == InventoryAction::UnequipClothing) {
-        loot.Notify(inventory.UnequipClothing(ClothingType(ClothingSlot(clothingTarget), player.appearance == PlayerAppearance::Male), player.clothingMask) ?
+        loot.Notify(inventory.UnequipClothing(ClothingType(ClothingSlot(clothingTarget), player.appearance == PlayerAppearance::Male, player.clothingMask), player.clothingMask) ?
             "의상을 해제해 인벤토리에 보관했습니다" : "의상 해제 불가: 인벤토리 공간을 확인하세요");
         return;
     }
@@ -54,8 +54,7 @@ void InventoryActions::Update(Player& player, LootSystem& loot, const Camera& ca
                 return;
             }
             auto next = player.vitals;
-            const bool applied = stack->type == ItemType::Water ? next.Drink() :
-                stack->type == ItemType::Food ? next.Eat() : false;
+            const bool applied = stack->type == ItemType::Water ? next.Drink() : stack->type == ItemType::Food ? next.Eat() : false;
             if (applied && inventory.Remove(target, 1)) { player.vitals = next; loot.Notify("아이템을 사용했습니다"); }
             else loot.Notify("사용 불가: 회복할 필요가 없거나 소모품이 아닙니다");
         }

@@ -10,9 +10,10 @@
 
 namespace Trading {
 constexpr int TraderCount = 3;
-constexpr int TraderStashCapacity = 80;
+constexpr int LegacyTraderStashCapacity = 80;
+constexpr int TraderStashCapacity = 800;
 constexpr int StageColumns = 6;
-constexpr int StageRows = 4;
+constexpr int StageRows = 8;
 
 enum class TraderId : int { WeaponAmmo, MedicalFood, ClothingGear };
 enum class Tab : int { Trade, Quests };

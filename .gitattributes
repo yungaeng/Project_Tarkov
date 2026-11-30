@@ -1,4 +1,4 @@
-# Source text and binary classification. LFS is deliberately not enabled here.
+# Source text and binary classification. Oversized Blender sources below use LFS.
 *.cpp text
 *.h text
 *.py text

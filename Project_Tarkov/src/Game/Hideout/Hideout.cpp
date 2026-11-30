@@ -1,3 +1,4 @@
+#include "../Inventory/ItemSerialization.h"
 #include "Hideout.h"
 #include "LegacySave25.h"
 #include "../Inventory/InventoryCommands.h"
@@ -135,8 +136,11 @@ bool Hideout::DropToFloor(const InventoryCommands::Command& command, const glm::
     if (!ready || command.action!=InventoryCommands::Action::Move) return false;
     auto next=*this;
     std::vector<ItemStack> dropped;
-    if (command.item.source==2 && command.item.id==static_cast<StackId>(ClothingSlot(ItemType::Backpack)+1)) {
-        if (!next.loadout.DetachBackpack(next.clothingMask,dropped)) return false;
+    if (command.item.source==2 && command.item.id>=1 && command.item.id<=ClothingSlotCount) {
+        const auto type=ClothingType(static_cast<int>(command.item.id)-1,appearance==PlayerAppearance::Male,clothingMask);
+        ItemStack garment{type,1};
+        if (!next.loadout.DetachClothing(type,next.clothingMask,garment)) return false;
+        dropped.push_back(std::move(garment));
     } else if (command.item.source==0) {
         const auto* item=next.loadout.Find(command.item.id);
         if (!item) return false;
@@ -207,14 +211,16 @@ bool Hideout::Save(bool requireStashSpace)
     std::filesystem::create_directories(RuntimePaths::SaveRoot(), error);
     if (error) { message = "저장 폴더를 만들 수 없습니다. 변경 사항이 저장되지 않았습니다."; return false; }
     std::ofstream out(RuntimePaths::Save("hideout.tmp"), std::ios::trunc);
-    out << "HIDEOUT 26\n" << static_cast<int>(appearance) << ' ' << clothingMask << ' '
+    out << "HIDEOUT 27\n" << static_cast<int>(appearance) << ' ' << clothingMask << ' '
         << rubles << ' ' << rescuedSurvivors << ' ' << rescuedRoomMask << ' '
         << scavDeployLocked << '\n';
     auto writeInventory = [&](const Inventory& inventory) {
         out << inventory.SlotCapacity() << ' ' << inventory.Items().size() << '\n';
-        for (const auto& item : inventory.Items())
+        for (const auto& item : inventory.Items()) {
             out << static_cast<int>(item.type) << ' ' << item.quantity << ' ' << item.slot << ' '
                 << item.rounds << ' ' << item.magazineInserted << ' ' << static_cast<int>(item.fireMode) << '\n';
+            WriteItemContents(out,item);
+        }
     };
     writeInventory(storage);
     writeInventory(loadout);
@@ -227,6 +233,7 @@ bool Hideout::Save(bool requireStashSpace)
         out << static_cast<int>(item.type) << ' ' << item.quantity << ' ' << item.rounds << ' '
             << item.magazineInserted << ' ' << static_cast<int>(item.fireMode) << ' '
             << dropped.position.x << ' ' << dropped.position.y << ' ' << dropped.position.z << '\n';
+        WriteItemContents(out,item);
     }
     trading.Write(out);
     out << activeScav << '\n';
@@ -376,7 +383,7 @@ void Hideout::Load()
     int savedVersion=0;
     file >> header >> savedVersion;
     const int sourceVersion=savedVersion;
-    if (header=="HIDEOUT" && savedVersion>26) {
+    if (header=="HIDEOUT" && savedVersion>27) {
         message="현재 게임에서 지원하지 않는 저장 버전입니다. 원본을 보존했습니다.";
         return;
     }
@@ -400,10 +407,10 @@ void Hideout::Load()
         }
         normalized.str(converted);
         source=&normalized;
-        savedVersion=26;
+        savedVersion=27;
     }
     std::istream& in=*source;
-    if (header=="HIDEOUT" && (savedVersion>=10 && savedVersion<=26)) {
+    if (header=="HIDEOUT" && (savedVersion>=10 && savedVersion<=27)) {
         Hideout next;
         int appearanceId = 0;
         bool valid = savedVersion < 12 || ((in >> appearanceId) && appearanceId >= 0 && appearanceId <= static_cast<int>(PlayerAppearance::Male));
@@ -452,6 +459,7 @@ void Hideout::Load()
                     (!IsWeapon(item.type) && !IsMagazine(item.type) && item.rounds) ||
                     (IsWeapon(item.type) && !item.magazineInserted && item.rounds) ||
                     item.slot == -100) return false;
+                if (savedVersion>=27 && !ReadItemContents(in,item)) return false;
                 if (savedVersion>=11) {
                     if (inventory.Covering(item.slot) || !inventory.TryAdd(item)) return false;
                 } else {
@@ -527,7 +535,8 @@ void Hideout::Load()
                 item.fireMode=static_cast<FireMode>(mode);
                 Inventory check;
                 check.SetSlotCapacity(80);
-                valid=item.quantity>0 && item.quantity<=GetItemDefinition(item.type).maxStack && check.TryAdd(item);
+                if (savedVersion>=27) valid=ReadItemContents(in,item);
+                valid=valid && item.quantity>0 && item.quantity<=GetItemDefinition(item.type).maxStack && check.TryAdd(item);
                 if (valid) next.floorLoot.Spawn(position,item);
             }
         }
@@ -647,11 +656,11 @@ void Hideout::Load()
             return;
         }
         file.close();
-        if (sourceVersion < 26 && !BackupLegacySave(sourceVersion)) {
+        if (sourceVersion < 27 && !BackupLegacySave(sourceVersion)) {
             message="기존 프로필 백업을 만들 수 없습니다. 원본 저장은 보존했습니다.";
             return;
         }
-        if (sourceVersion < 26 && !next.Save()) {
+        if (sourceVersion < 27 && !next.Save()) {
             message=next.message;
             return;
         }

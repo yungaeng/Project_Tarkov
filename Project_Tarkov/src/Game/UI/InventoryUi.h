@@ -9,6 +9,7 @@
 
 namespace InventoryUi {
 inline float PanelOpacity = 1.f;
+inline bool ContainerWindowsEnabled = false;
 using InventoryCommands::Action;
 using InventoryCommands::Command;
 using InventoryCommands::Drag;
@@ -22,6 +23,23 @@ inline void Picture(ImDrawList* draw, ImTextureID texture, ItemType type, ImVec2
             {p.x+size.x*.71f,p.y+size.y*.24f},IM_COL32(198,190,159,static_cast<int>(255*opacity)),2.f);
         draw->AddText({p.x+size.x*.35f,p.y+size.y*.43f},
             IM_COL32(30,33,29,static_cast<int>(255*opacity)),"식량");
+        return;
+    }
+
+    if (type == ItemType::Hotpants) {
+        ImVec2 points[]={{p.x+size.x*.18f,p.y+size.y*.18f},{p.x+size.x*.82f,p.y+size.y*.18f},
+            {p.x+size.x*.88f,p.y+size.y*.72f},{p.x+size.x*.54f,p.y+size.y*.72f},
+            {p.x+size.x*.5f,p.y+size.y*.48f},{p.x+size.x*.46f,p.y+size.y*.72f},{p.x+size.x*.12f,p.y+size.y*.72f}};
+        // Two simple leg panels avoid an out-of-range atlas cell for the new ID.
+        draw->AddRectFilled({p.x+size.x*.18f,p.y+size.y*.18f},{p.x+size.x*.82f,p.y+size.y*.43f},IM_COL32(79,91,62,int(255*opacity)),2.f);
+        draw->AddQuadFilled(points[0],{p.x+size.x*.5f,p.y+size.y*.18f},points[4],points[6],IM_COL32(79,91,62,int(255*opacity)));
+        draw->AddQuadFilled({p.x+size.x*.5f,p.y+size.y*.18f},points[1],points[2],points[4],IM_COL32(79,91,62,int(255*opacity)));
+        for (int i=0;i<6;++i) {
+            const float x=.25f+(i%3)*.18f,y=.3f+(i/3)*.16f;
+            draw->AddRectFilled({p.x+size.x*x,p.y+size.y*y},{p.x+size.x*(x+.09f),p.y+size.y*(y+.06f)},
+                i%2?IM_COL32(174,173,132,int(255*opacity)):IM_COL32(48,61,47,int(255*opacity)));
+        }
+        draw->AddLine({p.x+size.x*.18f,p.y+size.y*.24f},{p.x+size.x*.82f,p.y+size.y*.24f},IM_COL32(106,108,114,int(255*opacity)),1.f);
         return;
     }
     const int cell = static_cast<int>(type);
@@ -69,20 +87,23 @@ inline void Cell(const ItemStack* item, int source, int slot, ImTextureID textur
                     item->quantity, item->rounds, MagazineCapacity(item->type),
                     IsWeapon(item->type) && !item->magazineInserted ? " | 탄창 없음" : "");
         }
-        if (ImGui::BeginPopupContextItem("actions")) {
+        const bool openable=ContainerWindowsEnabled && IsContainer(item->type) &&
+            (source==0 || source==1 || source>=10) && source!=100;
+        if (openable && ImGui::IsItemClicked(ImGuiMouseButton_Right))
+            command={Action::OpenContainer,{source,item->id}};
+        if (!openable && ImGui::BeginPopupContextItem("actions")) {
             if (source == 1 && showPrice) {
                 if (IsClothing(item->type) && CanWear(item->type,male) &&
                     ImGui::MenuItem("착용하기"))
                     command = {Action::Use,{source,item->id}};
             }
-            if (source == 2 && ImGui::MenuItem(item->type == ItemType::Backpack
+            if (source == 2 && ImGui::MenuItem(IsContainer(item->type)
                     ? (backpackDestination == 1 ? "해제 → 창고 (내용물 포함)" : "해제 → 바닥 (내용물 포함)")
                     : "해제 → 휴대품"))
-                command = {Action::Move,{source,item->id},item->type == ItemType::Backpack ? backpackDestination : 0,-100};
+                command = {Action::Move,{source,item->id},IsContainer(item->type) ? backpackDestination : 0,-100};
             if (source != 2 && (item->type == ItemType::Water || item->type == ItemType::Food ||
                 IsClothing(item->type)) && !(source == 1 && showPrice) &&
-                (storageSource < 0 || source == 0 || item->type == ItemType::Water ||
-                item->type == ItemType::Food ||
+                (storageSource < 0 || source == 0 || item->type == ItemType::Water || item->type == ItemType::Food ||
                 (source == storageSource && transferFilter == StorageFilter::Clothing)) &&
                 ImGui::MenuItem(IsClothing(item->type) ? "착용" : "사용"))
                 command = {Action::Use,{source,item->id}};
@@ -166,7 +187,7 @@ inline void Equipment(const Inventory& inventory, std::uint32_t clothing, ImText
         Cell(inventory.At(slot),0,slot,texture,command,{ImGui::GetContentRegionAvail().x,68},.38f);
     }
     for (int i=0; i<ClothingSlotCount; ++i) {
-        const auto type=ClothingType(i);
+        const auto type=ClothingType(i,false,clothing);
         ImGui::TextUnformatted(GetItemDefinition(type).name);
         ItemStack worn{type,1,static_cast<StackId>(i+1)};
         Cell((clothing & ClothingBit(type)) ? &worn : nullptr,2,i,texture,command,{ImGui::GetContentRegionAvail().x,58},.38f);

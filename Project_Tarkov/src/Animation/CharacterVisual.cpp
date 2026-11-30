@@ -331,6 +331,7 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
         handlingTime = 0;
     }
     state = next;
+    weapon.SetPistol(state.pistol);
     // Smooth, bounded secondary motion; stop oscillation on death.
     const float packMoving = character.IsMoving() && !state.dead && !character.IsLooting() ? 1.f : 0.f;
     backpackMotion += (packMoving - backpackMotion) * (1.f - std::exp(-dt * 7.f));
@@ -652,12 +653,12 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
             const auto eye=glm::vec3(glm::inverse(actor)*glm::vec4(FirstPersonCameraPosition(character),1));
             const auto aligned=weapon.IronSightMatrix(eye,state.aimPitch);
             const float blend=firstPersonAimWeight*firstPersonAimWeight*(3.f-2.f*firstPersonAimWeight);
-            const auto from=glm::normalize(glm::quat_cast(glm::mat3(weaponModel)/WeaponVisual::ModelScale));
-            const auto to=glm::normalize(glm::quat_cast(glm::mat3(aligned)/WeaponVisual::ModelScale));
+            const auto from=glm::normalize(glm::quat_cast(glm::mat3(weaponModel)/weapon.Scale()));
+            const auto to=glm::normalize(glm::quat_cast(glm::mat3(aligned)/weapon.Scale()));
             weaponModel=glm::translate(glm::mat4(1),glm::mix(glm::vec3(weaponModel[3]),glm::vec3(aligned[3]),blend))*
-                glm::mat4_cast(glm::slerp(from,to,blend))*glm::scale(glm::mat4(1),glm::vec3(WeaponVisual::ModelScale));
+                glm::mat4_cast(glm::slerp(from,to,blend))*glm::scale(glm::mat4(1),glm::vec3(weapon.Scale()));
         }
-        const auto right = glm::vec3(weaponModel * glm::vec4(WeaponVisual::FiringGrip(), 1)) / scale;
+        const auto right = glm::vec3(weaponModel * glm::vec4(weapon.FiringGrip(), 1)) / scale;
         auto left = glm::vec3(weaponModel * glm::vec4(weapon.SupportGrip(), 1)) / scale;
         const glm::vec3 rightPalm = glm::vec3(weaponModel * glm::vec4(1, 0, 0.4f, 0)) / scale;
         glm::vec3 leftPalm = glm::vec3(weaponModel * glm::vec4(-0.3f, 0, 1, 0)) / scale;

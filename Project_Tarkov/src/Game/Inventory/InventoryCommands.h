@@ -4,7 +4,7 @@
 namespace InventoryCommands {
 // A single deferred command avoids mutating containers while ImGui iterates them.
 struct Drag { int source; StackId id; };
-enum class Action { None, Move, Use, Heal, FillOne, FillAll, Unload, Eject, Split };
+enum class Action { None, Move, Use, Heal, FillOne, FillAll, Unload, Eject, Split, OpenContainer };
 struct Command {
     Action action = Action::None;
     Drag item{};

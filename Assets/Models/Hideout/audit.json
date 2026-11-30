@@ -1,0 +1,10 @@
+{
+  "errors": [],
+  "fullHideoutTriangles": 313836,
+  "textureGpuBytesWithMipmaps": 46174194,
+  "sourceSha256": "e7f275ad9134db930d6edeb9ed1331f3cbb59a380939996cf205087fb79d6eaf",
+  "runtimeImport": "native indexed mesh/PBR atlas",
+  "floor": "plain charcoal grey matching user reference",
+  "sourceApproval": "explicit user full interior/exterior approval plus plain floor/reference colour requests",
+  "lightingLimitation": "Shared dynamic runtime lights; Cycles GI and contact shadows are not baked."
+}

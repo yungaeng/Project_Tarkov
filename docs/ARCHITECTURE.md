@@ -92,7 +92,7 @@ Project_Tarkov/                     저장소 루트
 
 에셋은 `TARKOV_ASSET_ROOT` 절대 경로가 최우선이다. 미지정 시 실행 파일의 상위에서 `vcpkg.json`과 `Project_Tarkov/src/`가 있는 저장소를 찾으면 그 루트의 Assets를 사용하고, 저장소 밖 패키지는 EXE 옆 Assets를 사용한다. 개발 중 출력 폴더의 에셋을 직접 확인하려면 `TARKOV_ASSET_ROOT`를 그 폴더로 지정한다.
 
-`CopyRuntimeAssets`는 캐릭터 외형/장비/wardrobe 사이드카(.cfg/.mask/.material/.png), 수목 런타임 메시/LOD(.bin/.txt)·수목 PNG와 환경 재질 JPG, 시작/로딩 UI PNG, 셰이더 확장자(.vs/.fs), 애니메이션(.anim/.fbx/.glb), 맵(.layout/.parts), UI PNG, 무기 OBJ, 공통 리그 FBX, 캐릭터 character.mesh/png 및 `Assets/Licenses/`를 명시적으로 복사한다. 취득 ZIP·HTML·편집 원본·`Assets/_Archive/`는 포함하지 않는다. 기존 출력 폴더의 오래된 파일을 자동 삭제하는 타깃은 없다. 이번 정리에서 현재 원본에 없거나 배포 형식이 아닌 이전 출력 에셋은 `Assets/_Archive/BuildCopies/`로 이동했고, 앞으로도 배포본은 새 패키지 폴더에 필요한 결과만 구성한다. 사용자 세이브는 포함하지 않는다.
+`CopyRuntimeAssets`는 아파트 런타임 메시/매니페스트/재질(.bin/.txt/.png), 캐릭터 외형/장비/wardrobe 사이드카(.cfg/.mask/.material/.png), 수목 런타임 메시/LOD(.bin/.txt)·수목 PNG와 환경 재질 JPG, 시작/로딩 UI PNG, 셰이더 확장자(.vs/.fs), 애니메이션(.anim/.fbx/.glb), 맵(.layout/.parts), UI PNG, 무기 OBJ, 공통 리그 FBX, 캐릭터 character.mesh/png 및 `Assets/Licenses/`를 명시적으로 복사한다. 취득 ZIP·HTML·편집 원본·`Assets/_Archive/`는 포함하지 않는다. 기존 출력 폴더의 오래된 파일을 자동 삭제하는 타깃은 없다. 이번 정리에서 현재 원본에 없거나 배포 형식이 아닌 이전 출력 에셋은 `Assets/_Archive/BuildCopies/`로 이동했고, 앞으로도 배포본은 새 패키지 폴더에 필요한 결과만 구성한다. 사용자 세이브는 포함하지 않는다.
 
 2026-11-20: 현재 소스에 없는 과거 모션·개별 의상 메시·제작 메타데이터 등 출력 파일 36개를 `Assets/_Archive/BuildCopies/Debug/Cleanup-2026-11-20/`로 이동했다. [파일별 이동 기록과 보존 범위](../Assets/_Archive/BuildCopies/Debug/Cleanup-2026-11-20/README.md)를 참고한다. `Ch22_nonPBR.fbx`는 현재 공통 리그 입력이므로 유지한다. 빈 모션·모델 하위 폴더만 정리했고, 필요한 자산의 원본/출력 해시를 대조했다.
 
@@ -107,7 +107,7 @@ Project_Tarkov/                     저장소 루트
 3. EXE 옆에 프로필이 없으면 저장소 루트 `Saves`, 예전 `Project_Tarkov/Project_Tarkov/Saves`, `Project_Tarkov/Saves`를 탐색한다. 하나면 그대로 사용하고, 둘 이상이면 경로 지정이 필요하다.
 4. 기존 파일이 없으면 EXE 옆 Saves를 사용한다.
 
-탐색 과정은 프로필을 이동·병합·변환하지 않는다. 게임이 프로필을 로드하고 저장할 때 기존 버전 변환과 저장 동작이 수행된다. 현재 저장 헤더는 `HIDEOUT 24`다. 이전 프로필을 수동으로 옮기려면 게임을 종료하고 파일을 백업한 뒤 경로를 지정한다. 두 프로필을 자동 병합하는 기능은 없다.
+탐색 과정은 프로필을 이동·병합·변환하지 않는다. 게임이 프로필을 로드하고 저장할 때 기존 버전 변환과 저장 동작이 수행된다. 현재 저장 헤더는 `HIDEOUT 27`이다. 인벤토리·바닥 아이템·상점의 가방/조끼 내용물을 재귀적으로 저장한다. 현재 분기의 v24/v26 평면 아이템도 읽을 수 있다. `LegacySave25.h`가 이전 분기의 v25 및 `TRADING 2`/개인 장비 구조를 쓰는 v24를 해석한다. 현재 분기의 `CHARACTERS 1` v24와 섹션 마커로 구별하고, 원본을 버전별 백업한 뒤 현재 형식으로 원자적 저장한다. 이전 v25의 중첩 내용물도 현재 형식으로 보존하며, 잘못된 슬롯·겹침·과도한 중첩이나 미래 버전은 원본을 변경하지 않고 호환 오류를 표시한다. 이전 프로필을 수동으로 옮기려면 게임을 종료하고 파일을 백업한 뒤 경로를 지정한다. 두 프로필을 자동 병합하는 기능은 없다.
 
 ## 추가 파일을 넣을 때
 

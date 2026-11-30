@@ -70,7 +70,7 @@ int main(int argc,char** argv) {
     assert(h.vitals.BodyHealth()[1]==60 && h.vitals.BodyHealth()[2]==0 && h.vitals.Hydration()==80);
     assert(h.trading.FindProgress(101)->status==Trading::QuestStatus::Completed);
     assert(Read(RuntimePaths::Save("hideout.v25.backup.txt"))==original);
-    auto canonical=Read(RuntimePaths::Save("hideout.txt"));assert(canonical.rfind("HIDEOUT 26",0)==0);
+    auto canonical=Read(RuntimePaths::Save("hideout.txt"));assert(canonical.rfind("HIDEOUT 27",0)==0);
     Hideout second;second.Load();assert(second.ready && second.Save());
     assert(Read(RuntimePaths::Save("hideout.txt"))==canonical);
     // A failed atomic migration must retain the old file, never a fresh profile.
@@ -81,16 +81,58 @@ int main(int argc,char** argv) {
     Hideout invalid;invalid.Load();assert(!invalid.ready && Read(RuntimePaths::Save("hideout.txt"))==truncated);
     auto future=original;future.replace(0,10,"HIDEOUT 99");Write(future);
     Hideout unknown;unknown.Load();assert(!unknown.ready && Read(RuntimePaths::Save("hideout.txt"))==future);
-    auto current24=canonical;current24.replace(0,10,"HIDEOUT 24");Write(current24);
-    Hideout previous;previous.Load();assert(previous.ready && previous.rubles==543210);
+    // Current flat saves have no child-count fields, including trader stock.
+    std::ostringstream flat;
+    flat<<"HIDEOUT 26\n2 0 543210 2 3 0\n80 1\n17 1 0 0 0 0\n12 0\n";
+    for(int i=0;i<16;++i)flat<<"80 0\n";
+    flat<<"100 60 0 20 0 11 0 80 95\n0\nTRADING 1\n";
+    for(int i=0;i<3;++i)flat<<"4\n800 0\n";
+    Trading::TradingSystem defaults;
+    flat<<defaults.QuestDefs().size()<<'\n';
+    for(const auto& q:defaults.QuestDefs())flat<<q.id<<" 3 "<<q.required<<'\n';
+    flat<<"1\n1 0 1 0 4 1 1 1\n1 1 2 0 191 1 1 1\n1 0 3 0 270 1 1 1\nCHARACTERS 1 0 1 1 1\n";
+    for(int i=1;i<4;++i)flat<<i<<" 0 1 1 1\n12 0\n100 100 100 100 100 100 100 100 100\n";
+    flat<<"END\n";
+    for(int version:{24,26}) {
+        auto previousSave=flat.str();previousSave.replace(0,10,"HIDEOUT "+std::to_string(version));Write(previousSave);
+        Hideout previous;previous.Load();assert(previous.ready && previous.rubles==543210);
+        assert(previous.storage.Count(ItemType::Hotpants)==1 && previous.vitals.Hydration()==80);
+        assert(Read(RuntimePaths::Save("hideout.v"+std::to_string(version)+".backup.txt"))==previousSave);
+        assert(Read(RuntimePaths::Save("hideout.txt")).rfind("HIDEOUT 27",0)==0);
+    }
     auto legacy24=original;legacy24.replace(0,10,"HIDEOUT 24");Write(legacy24);
     Hideout sibling; sibling.Load();assert(sibling.ready && sibling.rubles==543210);
     assert(sibling.scavProfiles[1].inventory.Count(ItemType::Ammo)==20);
+    // Legacy nested equipment must migrate with all contents and local slots.
+    auto nested=original;
+    const std::string plain="80 1\n17 1 0 0 0 0\n0\n";
+    nested.replace(nested.find(plain),plain.size(),
+        "80 2\n17 1 0 0 0 0\n0\n9 1 2 0 0 0\n2\n9 1 0 0 0 0\n1\n16 2 0 0 0 0\n0\n0 3 3 0 0 0\n0\n");
+    Write(nested);Hideout packed;packed.Load();assert(packed.ready);
+    const ItemStack* bag=nullptr;
+    for(const auto& item:packed.storage.Items())if(item.type==ItemType::Backpack)bag=&item;
+    assert(bag && bag->contents.size()==2 && bag->contents[0].contents.size()==1);
+    assert(bag->contents[0].contents[0].type==ItemType::Food && bag->contents[0].contents[0].quantity==2);
+    assert(bag->contents[1].slot==3 && bag->contents[1].quantity==3);
+    auto packedSave=Read(RuntimePaths::Save("hideout.txt"));Hideout packedAgain;packedAgain.Load();
+    assert(packedAgain.ready && packedAgain.Save() && Read(RuntimePaths::Save("hideout.txt"))==packedSave);
+    // The same packed item must survive floor persistence and wearing/unwearing.
+    auto dropped=*bag;packed.floorLoot.Spawn({1,.1f,2},dropped);assert(packed.Save());
+    Hideout floor;floor.Load();assert(floor.ready && floor.floorLoot.WorldItems().size()==1);
+    const auto& floorBag=floor.floorLoot.WorldItems().front().stack;
+    assert(floorBag.contents[0].contents[0].type==ItemType::Food);
+    Inventory carried;std::uint32_t bagMask=0;assert(carried.ConfigureGear(bagMask));
+    assert(carried.Wear(floorBag,bagMask));ItemStack detached{ItemType::Backpack,1};
+    assert(carried.DetachClothing(ItemType::Backpack,bagMask,detached));
+    assert(detached.contents.size()==2 && detached.contents[0].contents[0].quantity==2);
+    auto invalidNested=nested;auto record=invalidNested.find("0 3 3 0 0 0");
+    invalidNested.replace(record,11,"0 3 0 0 0 0");Write(invalidNested);
+    Hideout overlap;overlap.Load();assert(!overlap.ready && Read(RuntimePaths::Save("hideout.txt"))==invalidNested);
     // Legacy trouser variants must survive ordinary inventory interactions.
     Inventory gear;std::uint32_t mask=0;
     assert(gear.ConfigureGear(mask) && gear.TryAdd({ItemType::Hotpants,1}));
     assert(gear.EquipClothing(gear.Items().front().id,mask) && (mask&HotpantsStyleBit));
     assert(gear.UnequipClothing(ItemType::Trousers,mask) && !(mask&HotpantsStyleBit));
     assert(gear.Count(ItemType::Hotpants)==1 && gear.Count(ItemType::Trousers)==0);
-    std::cout<<"Save compatibility passed: v25 items/profiles/quests/injuries, v24 import, v26 round trip, exact backups, failed writes, truncation, unknown versions and clothing variants.\n";
+    std::cout<<"Save compatibility passed: v25 items/profiles/quests/injuries, v24 import, v26 migration, v27 nested round trip/floor/equipment, exact backups, failed writes, truncation, unknown versions and clothing variants.\n";
 }

@@ -53,7 +53,7 @@ const std::vector<Placement>& Placements() {
             if(placement.parts.empty()) throw std::runtime_error("Empty hideout prefab: "+placement.name);
             result.push_back(std::move(placement));
         }
-        for(const auto* required:{"medicalTable","pelicanCase","refrigerator","bed","chair"}) {
+        for(const auto* required:{"pelicanCase","bed"}) {
             if(std::none_of(result.begin(),result.end(),[&](const auto& p){return p.name==required;}))
                 throw std::runtime_error(std::string("Missing hideout placement: ")+required);
         }
@@ -122,6 +122,9 @@ void AppendShell(std::uint32_t rescuedRoomMask,CollisionWorld& world,std::vector
     for(const auto& entry:shell) {
         if(!(entry.states&state)) continue;
         const auto& b=entry.block;
+        // The merged apartment design keeps the bed and equipment case.
+        // Preserve the shell window frames, sills and glazing.
+        if(entry.collision==0 && b.center.z<-.2f && !(b.center.z<-7.7f && b.center.y>1.4f)) continue;
         // Replaced by the restored framed emergency door in HideoutMap.
         if (b.center.x==-1.85f && b.center.z==2.f && b.size.x==.1f && b.size.y==2.5f) continue;
         // The corridor now continues beyond the former right-hand end rail.

@@ -95,6 +95,7 @@ private:
     void LoadRaid();
     void EnterHideout();
     void LoadHideout();
+    void RebuildHideout(int activeBedRoom=-1);
     void ConfigureHideoutSwitchNpc();
     std::vector<int> HideoutBedScavProfiles() const;
     Character* HideoutBedTarget();
@@ -110,6 +111,7 @@ private:
     int hideoutFurnitureRoom = 0;
     int hideoutFurniture = -1;
     bool hideoutExitMenu = false;
+    std::string hideoutBedPoseMessage;
     bool hideoutBedPoseActive = false;
     bool hideoutBedPoseLooting = false;
     bool hideoutBedCorpseAligned = false;

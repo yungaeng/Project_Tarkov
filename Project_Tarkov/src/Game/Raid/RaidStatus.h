@@ -4,11 +4,13 @@
 #include <string>
 
 enum class RaidPhase { Hideout, Active, Extracted, Dead, Missing };
+enum class ExtractionState { Outside, WaitingForRescue, Searching, CountingDown };
 struct RaidStatus
 {
     RaidPhase phase = RaidPhase::Hideout;
     float remaining = RaidConfig::RaidDuration;
     float extraction = 0;
+    ExtractionState extractionState = ExtractionState::Outside;
     int assignedExit = 0;
     float exitDistance = 0;
     Inventory recovered;

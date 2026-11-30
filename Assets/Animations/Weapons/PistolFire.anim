@@ -1,0 +1,8 @@
+# Exterior pistol recoil and slide return; units metres / degrees.
+Weapon 0 0 0 0 0 0 0
+Weapon 0.025 0 0.004 -0.018 -7 0 0
+Weapon 0.075 0 0.002 -0.007 -2 0 0
+Weapon 0.15 0 0 0 0 0 0
+Bolt 0 0 0 0 0 0 0
+Bolt 0.025 0 0 -0.025 0 0 0
+Bolt 0.10 0 0 0 0 0 0

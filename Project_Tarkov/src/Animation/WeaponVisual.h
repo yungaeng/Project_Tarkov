@@ -16,13 +16,15 @@ public:
     glm::mat4 ModelMatrix(const glm::mat4& shoulder,bool skipHandling = false) const;
     glm::mat4 IronSightMatrix(const glm::vec3& eye, float pitchDegrees) const;
     // Rifle.obj coordinates: rear notch top and front post tip, in metres.
-    static glm::vec3 RearSightPoint() { return {0.f, .2225f, -.051677f}; }
-    static glm::vec3 FrontSightPoint() { return {0.f, .2365f, .6292135f}; }
+    static glm::vec3 RearSightPoint() { return {0.f, 0.22905586f, 0.09308453f}; }
+    static glm::vec3 FrontSightPoint() { return {0.f, 0.23011369f, 0.58074642f}; }
     static constexpr float ModelScale = .943f / 1.070f;
+    float Scale() const {return pistol ? 1.f : ModelScale;}
     glm::vec3 SupportGrip() const;
-    static glm::vec3 FiringGrip() { return {-0.045f, -0.025f, -0.048f}; }
+    glm::vec3 FiringGrip() const { return pistol ? glm::vec3(-.028f,.010f,.025f) : glm::vec3(-.035f,.020f,.040f); }
     void Reset();
     void SetMagazineInserted(bool inserted) { magazineInserted = inserted; }
+    void SetPistol(bool enabled);
 private:
     struct Assets;
     std::shared_ptr<Assets> assets;
@@ -32,4 +34,5 @@ private:
     bool magazineInserted = true;
     bool skeletalHandling = false;
     bool equipmentInitialized = false;
+    bool pistol = false;
 };

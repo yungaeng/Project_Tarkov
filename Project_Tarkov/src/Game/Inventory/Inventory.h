@@ -5,8 +5,12 @@
 
 // Keep existing numeric IDs for saved inventories (the former skirt slot is trousers).
 enum class ItemType { Bandage, Water, Ammo, Shirt, Trousers, UnderShirt, Underpants, Vest, Helmet, Backpack, Boots, Rifle, Magazine, Pistol, PistolMagazine, Trunks, Food, Hotpants, Count };
+inline bool IsActiveItemType(ItemType type) {return static_cast<int>(type)>=0 && type<ItemType::Count;}
 inline bool IsWeapon(ItemType t) { return t == ItemType::Rifle || t == ItemType::Pistol; }
 inline bool IsMagazine(ItemType t) { return t == ItemType::Magazine || t == ItemType::PistolMagazine; }
+inline bool IsContainer(ItemType t) { return t == ItemType::Vest || t == ItemType::Backpack; }
+inline int ContainerStart(ItemType t) { return t == ItemType::Vest ? 12 : 18; }
+inline int ContainerSlots(ItemType t) { return t == ItemType::Vest ? 6 : 12; }
 inline int MagazineCapacity(ItemType t) { return t == ItemType::Pistol || t == ItemType::PistolMagazine ? 15 : 30; }
 inline ItemType MagazineType(ItemType t) { return t == ItemType::Pistol ? ItemType::PistolMagazine : ItemType::Magazine; }
 enum class FireMode { Semi, Auto, Safe };
@@ -27,8 +31,7 @@ inline bool MatchesStorageFilter(StorageFilter filter, ItemType type) {
     case StorageFilter::Consumables: return type == ItemType::Water || type == ItemType::Food;
     case StorageFilter::Other:
         return !IsWeapon(type) && !IsMagazine(type) && type != ItemType::Ammo &&
-            !IsClothing(type) && type != ItemType::Bandage && type != ItemType::Water &&
-            type != ItemType::Food;
+            !IsClothing(type) && type != ItemType::Bandage && type != ItemType::Water && type != ItemType::Food;
     default: return false;
     }
 }
@@ -80,6 +83,8 @@ struct ItemStack {
     bool magazineInserted = false;
     int slot = -100;
     FireMode fireMode = FireMode::Semi;
+    // Unequipped containers retain their own contents, with local grid slots.
+    std::vector<ItemStack> contents;
 };
 
 class Inventory
@@ -99,6 +104,8 @@ public:
     bool EquipClothing(StackId id, std::uint32_t& equipped);
     bool UnequipClothing(ItemType type, std::uint32_t& equipped);
     bool DetachBackpack(std::uint32_t& equipped, std::vector<ItemStack>& removed);
+    bool DetachClothing(ItemType type, std::uint32_t& equipped, ItemStack& removed);
+    bool Wear(ItemStack stack, std::uint32_t& equipped);
     const ItemStack* At(int slot) const;
     const ItemStack* Covering(int slot) const;
     int Columns(int slot) const { return storage ? 10 : slot < 12 ? 6 : slot < 18 ? 3 : 4; }

@@ -1,9 +1,9 @@
-#include "../Raid/RaidScene.h"
 #include "../../Core/LoadingTimer.h"
+#include "../../Core/Time.h"
+#include "../Raid/RaidScene.h"
 #include "../World/SceneLights.h"
 #include "../../Core/WorldClock.h"
 #include "../Raid/RaidResultScene.h"
-#include "../World/IndustrialDetails.h"
 #include "../World/HideoutMap.h"
 #include "../World/HideoutLayout.h"
 #include "../Inventory/InventoryCommands.h"
@@ -24,12 +24,22 @@
 #include <memory>
 #include <random>
 #include <utility>
+#include <string>
+#include <vector>
 
 namespace {
 constexpr float BedPoseCameraYaw = 90.f;
 constexpr float BedPoseCameraPitch = 22.f;
 constexpr float BedPoseCameraRadius = 3.f;
 constexpr float BedPoseCameraFieldOfView = 40.f;
+}
+
+void RaidScene::RebuildHideout(int activeBedRoom)
+{
+    HideoutMap::Build(collisionWorld,mapBatches,
+        hideout.AvailableRoomCount(),hideout.rescuedRoomMask,activeBedRoom,false);
+    // Warm every imported material whenever room/bed geometry is rebuilt.
+    worldMaterials.Prepare(mapBatches);
 }
 
 void RaidScene::EnterHideout()
@@ -40,6 +50,9 @@ void RaidScene::EnterHideout()
 void RaidScene::LoadHideout()
 {
     LoadingTimer loadingTimer("Enter hideout");
+    raid.extractionState=ExtractionState::Outside;
+    raid.extraction=0;
+    if (!hideout.floorLoot.WorldItems().empty()) hideout.floorLoot.PrepareAssets();
     // Recover legacy zero-water incapacitated profiles without clearing ordinary injuries.
     if (hideout.vitals.Hydration() <= 0.f && !hideout.vitals.Alive()) {
         auto body=hideout.vitals.BodyHealth();
@@ -47,8 +60,7 @@ void RaidScene::LoadHideout()
         hideout.vitals.Restore(body,100.f,hideout.vitals.Stamina());
     }
     hideout.vitals.RefillHydration();
-    HideoutMap::Build(collisionWorld,mapBatches,
-        hideout.AvailableRoomCount(),hideout.rescuedRoomMask,-1,false);
+    RebuildHideout();
     player = std::make_unique<Player>();
     player->SetCollisionWorld(&collisionWorld);
     player->position = {3,0,2};
@@ -80,6 +92,7 @@ void RaidScene::LoadHideout()
     hideoutPromptProfile = -1;
     hideoutNearbyScav = -1;
     hideoutBedPoseActive=false;
+    hideoutBedPoseMessage.clear();
     hideoutBedScavSelectionOpen=false;
     hideoutBedScavMoved=false;
     hideoutBedScavProfile=-1;
@@ -94,6 +107,9 @@ void RaidScene::LoadHideout()
     raidDoorMessage.clear();
     playerVisual.Update(0, *player, {false,false,false,false,0,0,false});
     FollowCamera(camera);
+    camera.position=collisionWorld.ConstrainCamera(
+        player->position+glm::vec3(0,player->GetEyeHeight(),0),camera.position);
+    Time::Init();
 }
 
 void RaidScene::ConfigureHideoutSwitchNpc()
@@ -176,6 +192,7 @@ void RaidScene::BeginHideoutBedPoseTest(int room, int scavProfile)
         if (std::find(profiles.begin(),profiles.end(),scavProfile)==profiles.end()) return;
     }
     hideoutBedBeforePlayerPosition=player->position;
+    hideoutBedPoseMessage.clear();
     hideoutBedBeforePlayerRotation=player->rotation.y;
     hideoutBedBeforeNpcPosition=hideoutSwitchNpc.position;
     hideoutBedBeforeNpcRotation=hideoutSwitchNpc.rotation.y;
@@ -200,27 +217,27 @@ void RaidScene::BeginHideoutBedPoseTest(int room, int scavProfile)
         targetState.dead=room!=1;
         targetState.scriptedCorpsePose=room!=1;
         targetState.hasWeapon=false;
-        visual->SetRoomTwoLootPose(room==1?1:0);
+        visual->SetRoomTwoLootPose(room==1?1:(room>=2?room+3:0));
         if (room==1) {
             target->position.z-=.25f;
             target->rotation.y=180.f;
         }
-        visual->Update(room==1?0.f:10.f,*target,targetState);
-        if (room!=1) visual->CenterDeathPoseOnSurface(*target,bedPosition);
+        visual->Update(room==0?10.f:0.f,*target,targetState);
+        if (room==0) visual->CenterDeathPoseOnSurface(*target,bedPosition);
     } else if (hideoutBedNpcMoved) {
         hideoutSwitchNpc.position=bedPosition;
         hideoutSwitchNpc.rotation.y=0.f;
         CharacterVisualState npcState;
         npcState.dead=room != 1;
         npcState.scriptedCorpsePose=room != 1;
-        hideoutSwitchNpcVisual.SetRoomTwoLootPose(room == 1 ? 1 : 0);
+        hideoutSwitchNpcVisual.SetRoomTwoLootPose(room == 1 ? 1 : (room >= 2 ? room + 3 : 0));
         if (room == 1) {
             hideoutSwitchNpc.position.z -= .25f;
             hideoutSwitchNpc.rotation.y = 180.f;
         }
-        // Complete the raid death pose on the bed support plane before fitting.
-        hideoutSwitchNpcVisual.Update(10.f,hideoutSwitchNpc,npcState);
-        if (room != 1) hideoutSwitchNpcVisual.CenterDeathPoseOnSurface(hideoutSwitchNpc,bedPosition);
+        // Only room 1 uses the raid death fit; rooms 3/4 have Blender-authored targets.
+        hideoutSwitchNpcVisual.Update(room == 0 ? 10.f : 0.f,hideoutSwitchNpc,npcState);
+        if (room == 0) hideoutSwitchNpcVisual.CenterDeathPoseOnSurface(hideoutSwitchNpc,bedPosition);
     }
 
     playerVisual.SetLootPreview(false);
@@ -234,10 +251,9 @@ void RaidScene::BeginHideoutBedPoseTest(int room, int scavProfile)
     hideoutCameraModelHidden=false;
     hideoutCameraBlend=0.f;
     hideoutBedPoseActive=true;
-    HideoutMap::Build(collisionWorld,mapBatches,
-        hideout.AvailableRoomCount(),hideout.rescuedRoomMask,room,false);
+    RebuildHideout(room);
     BeginHideoutBedLooting();
-    hideoutBedTestPrompt=false;
+    if (hideoutBedPoseActive) hideoutBedTestPrompt=false;
     Input::SetCursorCaptured(true);
 }
 
@@ -247,6 +263,25 @@ void RaidScene::BeginHideoutBedLooting()
     auto* target=HideoutBedTarget();
     auto* targetVisual=HideoutBedTargetVisual();
     if (!target || !targetVisual) return;
+    auto finish = [&] {
+        const auto origin = player->position;
+        const auto supports = playerVisual.FarmingSupports(*player);
+        const auto supported = [&](const glm::vec3& candidate) {
+            const auto shift = candidate-origin;
+            for (auto point : supports) {
+                point += shift;
+                if (std::abs(point.x-bedPosition.x) > .69f || std::abs(point.z-bedPosition.z) > 1.03f) return false;
+            }
+            return true;
+        };
+        if (!playerVisual.BeginFarmingPair(*player,*target,*targetVisual,supported)) {
+            EndHideoutBedPoseTest();
+            hideoutBedPoseMessage="파밍 대상의 자세를 준비할 수 없습니다.";
+            hideoutBedTestPrompt=true;
+            return;
+        }
+        hideoutBedPoseLooting=true;
+    };
     if (hideoutBedTestRoom == 1) {
         player->position = bedPosition + glm::vec3(0,0,.1f);
         player->rotation.y = 180.f;
@@ -254,25 +289,25 @@ void RaidScene::BeginHideoutBedLooting()
         playerVisual.SetRoomTwoLootPose(2);
         playerVisual.Update(0,*player,{false,false,false,false,0,0,false});
         playerVisual.FitRoomTwoLootHands(*player,*target,*targetVisual);
-        hideoutBedPoseLooting=true;
+        finish();
         return;
     }
     if (hideoutBedTestRoom == 2) {
-        player->position = bedPosition + glm::vec3(0,0,.3f);
+        player->position = bedPosition;
         player->rotation.y = 180.f;
         player->SetLooting(true);
         playerVisual.SetRoomTwoLootPose(3);
         playerVisual.Update(0,*player,{false,false,false,false,0,0,false});
-        hideoutBedPoseLooting=true;
+        finish();
         return;
     }
     if (hideoutBedTestRoom == 3) {
-        player->position = bedPosition + glm::vec3(0,0,.3f);
+        player->position = bedPosition;
         player->rotation.y = 180.f;
         player->SetLooting(true);
         playerVisual.SetRoomTwoLootPose(4);
         playerVisual.Update(0,*player,{false,false,false,false,0,0,false});
-        hideoutBedPoseLooting=true;
+        finish();
         return;
     }
     const auto placementClear=[&](const glm::vec3& candidate,float,
@@ -293,12 +328,14 @@ void RaidScene::BeginHideoutBedLooting()
     player->rotation.y=playerVisual.FittedLootYaw();
     player->SetLooting(true);
     playerVisual.Update(0,*player,{false,false,false,false,0,0,false});
-    hideoutBedPoseLooting=true;
+    finish();
 }
 
 void RaidScene::EndHideoutBedPoseTest()
 {
     if (!hideoutBedPoseActive || !player) return;
+    playerVisual.SetFarmingPresentation(false);
+    if (auto* targetVisual=HideoutBedTargetVisual()) targetVisual->SetFarmingPresentation(false);
     player->SetLooting(false);
     playerVisual.SetRoomTwoLootPose(0);
     player->position=hideoutBedBeforePlayerPosition;
@@ -340,8 +377,7 @@ void RaidScene::EndHideoutBedPoseTest()
     hideoutCameraInRoom=false;
     hideoutCameraModelHidden=false;
     hideoutCameraBlend=0.f;
-    HideoutMap::Build(collisionWorld,mapBatches,
-        hideout.AvailableRoomCount(),hideout.rescuedRoomMask,-1,false);
+    RebuildHideout();
     camera=hideoutBedBeforeCamera;
     Input::SetCursorCaptured(true);
 }
@@ -372,13 +408,20 @@ void RaidScene::UpdateHideout(float dt)
         auto* targetVisual=HideoutBedTargetVisual();
         if (target && targetVisual) targetVisual->Update(dt,*target,npcState);
         playerVisual.Update(dt,*player,{false,false,false,false,0,0,false});
-        if (hideoutBedTestRoom == 1 && target && targetVisual)
-            playerVisual.FitRoomTwoLootHands(*player,*target,*targetVisual);
+        // Grips constrain the hands after the waist-only animation; there is no search gesture.
+        if (!target || !targetVisual || !playerVisual.UpdateFarmingPair(*player,*target,*targetVisual)) {
+            EndHideoutBedPoseTest();
+            hideoutBedPoseMessage="파밍 대상을 확인할 수 없어 자세를 종료했습니다.";
+            hideoutBedTestPrompt=true;
+            return;
+        }
         const glm::vec3 center=HideoutLayout::Anchor(hideoutBedTestRoom,"bed")+glm::vec3(0,.9f,0);
         const float yaw=glm::radians(BedPoseCameraYaw);
         const float pitch=glm::radians(BedPoseCameraPitch);
         camera.position=center+BedPoseCameraRadius*glm::vec3(std::cos(pitch)*std::sin(yaw),
             std::sin(pitch),std::cos(pitch)*std::cos(yaw));
+        // This authored inspection view must keep its fixed framing in every room.
+        // Furniture/wall sweeps would pull it toward the bed and change the angle.
         camera.front=glm::normalize(center-camera.position);
         camera.up={0,1,0};
         camera.fieldOfView=BedPoseCameraFieldOfView;
@@ -413,6 +456,7 @@ void RaidScene::UpdateHideout(float dt)
         } else if (Input::GetKeyDown(GLFW_KEY_F) || Input::GetKeyDown(GLFW_KEY_TAB)) {
             hideoutPanel = false;
             hideoutStoragePanel = false;
+            hud.CloseStoredContainer();
             player->appearance = hideout.appearance;
             player->clothingMask = hideout.clothingMask;
             Input::SetCursorCaptured(true);
@@ -444,8 +488,7 @@ void RaidScene::UpdateHideout(float dt)
     if (Input::GetKeyDown(GLFW_KEY_Y) &&
         hideout.HasRescuedSurvivor(Hideout::InitialRoomCount) &&
         hideout.ChangeAppearance(hideout.appearance,Hideout::InitialRoomCount)) {
-        HideoutMap::Build(collisionWorld,mapBatches,
-            hideout.AvailableRoomCount(),hideout.rescuedRoomMask,-1,false);
+        RebuildHideout();
         ConfigureHideoutSwitchNpc();
         return;
     }
@@ -461,6 +504,7 @@ void RaidScene::UpdateHideout(float dt)
         hideoutResidentVisuals[i]->Update(dt,*hideoutResidentNpcs[i],npcState);
     const auto p = player->position;
     const float roomRight=hideout.AvailableRoomCount()*6.f;
+    // Use hysteresis at the doorway so small movements do not toggle the view.
     if (!hideoutCameraInRoom && p.x > .2f && p.x < roomRight-.2f && p.z < -.65f && p.z > -7.5f)
         hideoutCameraInRoom = true;
     else if (hideoutCameraInRoom &&
@@ -476,14 +520,15 @@ void RaidScene::UpdateHideout(float dt)
     const auto thirdPersonCameraPosition = camera.position;
     const auto desiredCameraPosition = glm::mix(thirdPersonCameraPosition,
         playerVisual.FirstPersonCameraPosition(*player), cameraEase);
-    if (hideoutCameraBlend == 0.f)
-        camera.position = thirdPersonCameraPosition;
-    else
-        camera.position = glm::mix(previousCameraPosition, desiredCameraPosition,
-            1.f - std::exp(-dt * 10.f));
-    if (!hideoutCameraModelHidden && hideoutCameraBlend >= .98f)
+    camera.position = hideoutCameraBlend == 0.f ? thirdPersonCameraPosition :
+        glm::mix(previousCameraPosition, desiredCameraPosition, 1.f - std::exp(-dt * 10.f));
+    const auto cameraFocus=p+glm::vec3(0,player->GetEyeHeight(),0);
+    camera.position=collisionWorld.ConstrainCamera(cameraFocus,camera.position);
+    if (!hideoutCameraModelHidden && (hideoutCameraBlend >= .98f ||
+        glm::length(camera.position-cameraFocus)<.6f))
         hideoutCameraModelHidden = true;
-    else if (hideoutCameraModelHidden && hideoutCameraBlend <= .02f)
+    else if (hideoutCameraModelHidden && hideoutCameraBlend <= .02f &&
+        glm::length(camera.position-cameraFocus)>=.6f)
         hideoutCameraModelHidden = false;
     player->GetInventory()=hideout.loadout;
     player->clothingMask=hideout.clothingMask;
@@ -640,6 +685,12 @@ void RaidScene::RenderHideoutMap(int width, int height)
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
+    ImGui::SetNextWindowPos({18,18},ImGuiCond_Always);
+    ImGui::Begin("월드 시각",nullptr,ImGuiWindowFlags_NoDecoration|ImGuiWindowFlags_NoSavedSettings|
+        ImGuiWindowFlags_NoInputs|ImGuiWindowFlags_AlwaysAutoResize);
+    const int worldMinutes=WorldClock::Minutes();
+    ImGui::Text("은신처 · 현지 시각 %02d:%02d",worldMinutes/60,worldMinutes%60);
+    ImGui::End();
     const auto bedScavChoices=HideoutBedScavProfiles();
     if (hideoutBedScavSelectionOpen) {
         ImGui::SetNextWindowPos({width*.5f,height*.5f},ImGuiCond_Always,{.5f,.5f});
@@ -711,19 +762,13 @@ void RaidScene::RenderHideoutMap(int width, int height)
         if (hideoutBedPoseActive)
             ImGui::TextUnformatted(hideoutBedPoseLooting
                 ? (hideoutBedTestRoom == 1 ? "적: 손·무릎 지지 / 플레이어: 뒤에서 장비 수색" :
-                    (hideoutBedTestRoom == 2 ? "3번 방 고유 런지 파밍 자세" :
-                        (hideoutBedTestRoom == 3 ? "4번 방 고유 비대칭 스트레치 파밍 자세" : "침대 위 적 시체 파밍 중")))
+                    (hideoutBedTestRoom == 2 ? "3번 방 한쪽 다리 수색 자세" :
+                        (hideoutBedTestRoom == 3 ? "4번 방 양다리 수색 자세" : "침대 위 적 시체 파밍 중")))
                 : "침대 위 적 사망 · 파밍 준비 중");
         if (hideoutBedPoseActive && hideoutBedScavProfile>=0)
             ImGui::Text("파밍 대상: %s",hideout.scavProfiles[hideoutBedScavProfile].name);
-        ImGui::End();
-    }
-    if (hideout.HasRescuedSurvivor(Hideout::InitialRoomCount)) {
-        ImGui::SetNextWindowPos({16,16},ImGuiCond_Always);
-        ImGui::Begin("구조 인원 테스트",nullptr,ImGuiWindowFlags_NoDecoration|
-            ImGuiWindowFlags_NoSavedSettings|ImGuiWindowFlags_NoInputs|
-            ImGuiWindowFlags_AlwaysAutoResize);
-        ImGui::TextUnformatted("[Y] 3번 방 구조 인원 내보내기");
+        if (!hideoutBedPoseMessage.empty())
+            ImGui::TextColored({.95f,.68f,.30f,1.f},"%s",hideoutBedPoseMessage.c_str());
         ImGui::End();
     }
     if (hideoutPrompt) {
@@ -758,7 +803,7 @@ void RaidScene::RenderHideoutMap(int width, int height)
                 ImGui::TextUnformatted("창고 공간이 부족하면 출격할 수 없습니다.");
         }
         ImGui::BeginDisabled(!Input::IsFocused());
-        if(ImGui::Button("예",{120,36})) {
+        if(ImGui::Button(hideoutPrompt==1?"확인":"예",{120,36})) {
             if(hideoutPrompt==1) deployRequested=true;
             else if(hideoutPrompt==4) {
                 tradeSession=Trading::TradeSession{};
@@ -770,11 +815,11 @@ void RaidScene::RenderHideoutMap(int width, int height)
                 player->characterId=hideout.ActiveCharacterId();
                 player->scale=hideout.activeScale;
                 player->clothingMask=hideout.clothingMask;
+                player->GetInventory()=hideout.loadout;
                 playerVisual.Reset();
                 playerVisual.Init(hideout.ActiveCharacterId(),hideout.appearance);
                 if (hideoutPromptRoom>=Hideout::InitialRoomCount) {
-                    HideoutMap::Build(collisionWorld,mapBatches,
-                        hideout.AvailableRoomCount(),hideout.rescuedRoomMask,-1,false);
+                    RebuildHideout();
                 }
                 ConfigureHideoutSwitchNpc();
             }
@@ -783,7 +828,7 @@ void RaidScene::RenderHideoutMap(int width, int height)
             Input::SetCursorCaptured(!hideoutTradingPanel);
         }
         ImGui::SameLine();
-        if(ImGui::Button("아니요",{120,36})) {
+        if(ImGui::Button(hideoutPrompt==1?"취소":"아니요",{120,36})) {
             hideoutPrompt=0;
             hideoutPromptRoom=-1;
             Input::SetCursorCaptured(true);

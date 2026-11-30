@@ -3,6 +3,7 @@
 #include "../Inventory/Inventory.h"
 #include <string>
 #include <vector>
+#include <memory>
 
 class Player;
 class Camera;
@@ -20,6 +21,7 @@ class LootSystem
 {
 public:
     void Init();
+    void PrepareAssets();
     void Update(float dt, Player& player, const Camera& camera, const CollisionWorld& world,
         bool inputEnabled, bool pickupPressed);
     void Render(Shader& shader, Mesh& mesh, Camera& camera, float width, float height);
@@ -35,6 +37,8 @@ public:
     bool EquipNearby(StackId id, Player& player, const CollisionWorld& world, int clothingSlot = -1);
     void Notify(const std::string& text) { message = text; messageTime = 3; }
 private:
+    struct Assets;
+    std::shared_ptr<Assets> assets;
     std::vector<WorldItem> items;
     int target = -1;
     StackId nextWorldId = 1;

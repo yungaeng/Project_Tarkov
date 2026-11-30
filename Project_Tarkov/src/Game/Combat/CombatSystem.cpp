@@ -1,5 +1,6 @@
 #include "CombatSystem.h"
 #include "../World/IndustrialZone.h"
+#include "../Config/RaidConfig.h"
 #include "../Character/Player.h"
 #include "LootSystem.h"
 #include "../../Core/Input.h"
@@ -12,9 +13,16 @@
 #include <iomanip>
 #include <random>
 #include <sstream>
+#include <iostream>
+#include <limits>
 
 namespace
 {
+    std::mt19937& CombatRandom()
+    {
+        static std::mt19937 engine(std::random_device{}());
+        return engine;
+    }
     glm::vec3 Eye(const Character& body)
     {
         if (body.IsLooting()) {
@@ -34,6 +42,96 @@ namespace
             if (RayBox(from, delta / length, box.min, box.max, length, hit)) return false;
         return true;
     }
+    bool CoverPathClear(const CollisionWorld& world, glm::vec3 from, glm::vec3 to,
+        float radius, float height)
+    {
+        const auto delta = to - from;
+        const int steps = (std::max)(1, static_cast<int>(std::ceil(glm::length(glm::vec2(delta.x, delta.z)) / .5f)));
+        float previousY = from.y;
+        for (int i = 1; i <= steps; ++i) {
+            auto point = from + delta * (static_cast<float>(i) / steps);
+            point.y = world.GroundHeight(point.x, point.z);
+            if (!std::isfinite(point.y) || std::abs(point.y - previousY) > .35f ||
+                !world.CanOccupy(point, radius, height)) return false;
+            previousY = point.y;
+        }
+        return true;
+    }
+    bool CoverProtected(const CollisionWorld& world, const Enemy& enemy, const glm::vec3& point)
+    {
+        const auto& settings = enemy.body.GetSettings();
+        const auto threatEye = enemy.threatPosition + glm::vec3(0, enemy.threatEyeHeight, 0);
+        auto toward = threatEye - point; toward.y = 0;
+        if (glm::length(toward) < .01f) return false;
+        toward = glm::normalize(toward);
+        const glm::vec3 shoulder(-toward.z * settings.bodyRadius, 0, toward.x * settings.bodyRadius);
+        return world.CanOccupy(point, settings.bodyRadius, settings.crouchingBodyHeight) &&
+            !Visible(world, threatEye, point + glm::vec3(0, settings.crouchingEyeHeight, 0)) &&
+            !Visible(world, threatEye, point + glm::vec3(0, .55f, 0)) &&
+            !Visible(world, threatEye, point + shoulder + glm::vec3(0, .8f, 0)) &&
+            !Visible(world, threatEye, point - shoulder + glm::vec3(0, .8f, 0));
+    }
+    bool FindEnemyCover(const CollisionWorld& world, const Enemy& enemy,
+        const std::vector<Enemy>& enemies, glm::vec3& cover, glm::vec3& peek)
+    {
+        const auto& settings = enemy.body.GetSettings();
+        const auto origin = enemy.body.position;
+        const auto threatEye = enemy.threatPosition + glm::vec3(0, enemy.threatEyeHeight, 0);
+        std::vector<std::pair<float, const StaticBox*>> nearby;
+        for (const auto& box : world.GetBoxes()) {
+            if (box.max.y < origin.y + .65f || box.min.y > origin.y + settings.bodyHeight) continue;
+            const auto closest = glm::clamp(origin, box.min, box.max);
+            const float distance = glm::length(glm::vec2(closest.x - origin.x, closest.z - origin.z));
+            if (distance <= RaidConfig::EnemyCoverSearchRadius) nearby.emplace_back(distance, &box);
+        }
+        const auto limit = (std::min)(nearby.size(), std::size_t(8));
+        std::partial_sort(nearby.begin(), nearby.begin() + limit, nearby.end(),
+            [](const auto& a, const auto& b) { return a.first < b.first; });
+        float best = (std::numeric_limits<float>::max)();
+        for (std::size_t index = 0; index < limit; ++index) {
+            const auto& box = *nearby[index].second;
+            const float margin = settings.bodyRadius + .18f;
+            const float x = std::clamp(origin.x, box.min.x, box.max.x);
+            const float z = std::clamp(origin.z, box.min.z, box.max.z);
+            const glm::vec3 candidates[] = {
+                {box.min.x - margin, origin.y, z}, {box.max.x + margin, origin.y, z},
+                {x, origin.y, box.min.z - margin}, {x, origin.y, box.max.z + margin},
+                {box.min.x - margin, origin.y, box.min.z - margin},
+                {box.min.x - margin, origin.y, box.max.z + margin},
+                {box.max.x + margin, origin.y, box.min.z - margin},
+                {box.max.x + margin, origin.y, box.max.z + margin}
+            };
+            for (auto candidate : candidates) {
+                candidate.y = world.GroundHeight(candidate.x, candidate.z);
+                const float distance = glm::length(candidate - origin);
+                if (!std::isfinite(candidate.y) || distance > RaidConfig::EnemyCoverSearchRadius ||
+                    distance >= best || !CoverProtected(world, enemy, candidate)) continue;
+                const bool occupied = std::any_of(enemies.begin(), enemies.end(), [&](const Enemy& other) {
+                    if (&other == &enemy || other.health <= 0) return false;
+                    return glm::length(other.body.position - candidate) < 1.f ||
+                        (other.hasCover && glm::length(other.coverPosition - candidate) < 1.2f);
+                });
+                if (occupied || !CoverPathClear(world, origin, candidate, settings.bodyRadius, settings.crouchingBodyHeight)) continue;
+                auto toward = enemy.threatPosition - candidate; toward.y = 0;
+                if (glm::length(toward) < .01f) continue;
+                toward = glm::normalize(toward);
+                const glm::vec3 side(-toward.z, 0, toward.x);
+                // Low cover allows standing peeks; tall cover requires a nearby edge.
+                for (float lateral : {0.f, -1.f, 1.f, -1.8f, 1.8f}) {
+                    auto exposure = candidate + side * lateral;
+                    exposure.y = world.GroundHeight(exposure.x, exposure.z);
+                    if (!std::isfinite(exposure.y) ||
+                        !world.CanOccupy(exposure, settings.bodyRadius, settings.bodyHeight) ||
+                        !Visible(world, exposure + glm::vec3(0, settings.standingEyeHeight, 0), threatEye) ||
+                        !CoverPathClear(world, candidate, exposure, settings.bodyRadius, settings.crouchingBodyHeight)) continue;
+                    const float score = distance + std::abs(lateral) * .3f;
+                    if (score < best) { best = score; cover = candidate; peek = exposure; }
+                    break;
+                }
+            }
+        }
+        return best < (std::numeric_limits<float>::max)();
+    }
     bool HitBody(const Character& body, glm::vec3 origin, glm::vec3 direction, float limit, float& hit,float padding=0)
     {
         if (body.IsLooting()) {
@@ -49,15 +147,35 @@ namespace
     }
 }
 
-void CombatSystem::Init(const CollisionWorld& world)
+void CombatSystem::Init(const CollisionWorld& world, const glm::vec3& playerSpawn)
 {
     gunshotAudio.Init();
     enemies.clear();
     kills.clear();
     rescue = RescueSurvivor{};
-    for (const glm::vec3 position : IndustrialZone::Enemies())
+    auto& random = CombatRandom();
+    const int requested = std::uniform_int_distribution<int>(RaidConfig::EnemyMinCount, RaidConfig::EnemyMaxCount)(random);
+    enemies.reserve(requested);
+    const auto& anchors = IndustrialZone::Enemies();
+    std::uniform_int_distribution<std::size_t> anchorIndex(0, anchors.size() - 1);
+    std::uniform_real_distribution<float> offset(-RaidConfig::EnemySpawnRadius, RaidConfig::EnemySpawnRadius);
+    std::uniform_real_distribution<float> reaction(.35f, .65f);
+    for (int attempt = 0; attempt < requested * 128 && enemies.size() < static_cast<std::size_t>(requested); ++attempt)
     {
         Enemy enemy;
+        auto position = anchors[anchorIndex(random)];
+        if (attempt % 16 != 0) position += glm::vec3(offset(random), 0, offset(random));
+        position.y = world.GroundHeight(position.x, position.z);
+        const float radius = enemy.body.GetSettings().bodyRadius;
+        if (!std::isfinite(position.y) ||
+            glm::length(glm::vec2(position.x - playerSpawn.x, position.z - playerSpawn.z)) < RaidConfig::EnemySpawnPlayerSeparation ||
+            !world.CanOccupy(position, radius, enemy.body.GetBodyHeight()) ||
+            !world.IsSupported(position, radius, enemy.body.GetBodyHeight())) continue;
+        if (std::any_of(enemies.begin(), enemies.end(), [&](const Enemy& other) {
+            return glm::length(glm::vec2(position.x - other.body.position.x, position.z - other.body.position.z)) < 2.5f;
+        })) continue;
+        enemy.reactionDelay = reaction(random);
+        enemy.attackTimer = enemy.reactionDelay;
         enemy.inventory.ConfigureGear(enemy.body.clothingMask);
         enemy.wornEquipment.SetSlotCapacity(80);
         enemy.body.SetCollisionWorld(&world);
@@ -71,6 +189,7 @@ void CombatSystem::Init(const CollisionWorld& world)
         enemy.visual->Init();
         enemies.push_back(std::move(enemy));
     }
+    std::cout << "[Raid] Enemies spawned: " << enemies.size() << " / requested " << requested << '\n';
     fireModeDisplayTime = 0;
     magazine = 30;
     equipped = true;
@@ -88,7 +207,9 @@ bool CombatSystem::SpawnRescueSurvivor(const glm::vec3& playerSpawn, const Colli
     static std::mt19937 randomEngine(std::random_device{}());
     std::uniform_real_distribution<float> coordinate(-220.f,220.f);
     for (int attempt=0;attempt<256;++attempt) {
-        const glm::vec3 candidate{coordinate(randomEngine),0,coordinate(randomEngine)};
+        glm::vec3 candidate{coordinate(randomEngine),0,coordinate(randomEngine)};
+        candidate.y=world.GroundHeight(candidate.x,candidate.z);
+        if (!std::isfinite(candidate.y)) continue;
         if (glm::length(glm::vec2(candidate.x-playerSpawn.x,candidate.z-playerSpawn.z))<35.f ||
             !world.CanWalkTo(candidate,.35f,1.8f))
             continue;
@@ -135,10 +256,14 @@ void CombatSystem::DamageEnemy(int index,float amount,const glm::vec3& impact,co
     auto& enemy=enemies.at(static_cast<std::size_t>(index));
     if(enemy.health<=0) return;
     enemy.health=(std::max)(0.f,enemy.health-amount);enemy.hit=true;
-    enemy.lastSeen=attacker;enemy.state=enemy.health==0?EnemyState::Dead:EnemyState::Chase;enemy.searchTimer=5;
+    enemy.lastSeen=attacker;enemy.state=enemy.health==0?EnemyState::Dead:EnemyState::Chase;enemy.searchTimer=RaidConfig::EnemySearchSeconds;
+    enemy.threatPosition=attacker;
+    enemy.threatEyeHeight=enemy.body.GetSettings().standingEyeHeight;
+    enemy.suppressionTimer=RaidConfig::EnemySuppressionSeconds;
+    enemy.coverRecheck=0;
     if(enemy.health>0) return;
     for(int slot=0;slot<ClothingSlotCount;++slot) {
-        const auto type=ClothingType(slot);
+        const auto type=ClothingType(slot,false,enemy.body.clothingMask);
         if(enemy.body.clothingMask&ClothingBit(type)) enemy.wornEquipment.TryAdd({type,1});
     }
     const int seconds=static_cast<int>(elapsedSeconds);std::ostringstream timestamp,location;
@@ -280,9 +405,11 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
                 rescue.moveTimer=5.f;
                 for (int attempt=0;attempt<12;++attempt) {
                     const float heading=angle(randomEngine),distance=radius(randomEngine);
-                    const glm::vec3 candidate=rescue.body.position+
+                    glm::vec3 candidate=rescue.body.position+
                         glm::vec3(std::sin(heading)*distance,0,std::cos(heading)*distance);
-                    if (world.CanWalkTo(candidate,.35f,rescue.body.GetBodyHeight())) {
+                    candidate.y=world.GroundHeight(candidate.x,candidate.z);
+        if (!std::isfinite(candidate.y)) continue;
+                    if (world.CanOccupy(candidate,.35f,rescue.body.GetBodyHeight())) {
                         rescue.target=candidate;
                         break;
                     }
@@ -315,6 +442,7 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
         auto& enemy = enemies[enemyIndex];
         enemy.fired = false;
         enemy.body.StopMovement();
+        enemy.body.SetSprinting(false);
         if (enemy.health <= 0)
         {
             enemy.state = EnemyState::Dead;
@@ -329,14 +457,32 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
             enemy.deadTime += dt;
             continue;
         }
+        const bool wasCover = enemy.state == EnemyState::Cover;
+        enemy.suppressionTimer = (std::max)(0.f, enemy.suppressionTimer - dt);
+        enemy.coverRecheck = (std::max)(0.f, enemy.coverRecheck - dt);
+        if (fired && glm::length(player.position - enemy.body.position) < RaidConfig::EnemyGunshotHearingRange) {
+            enemy.threatPosition = player.position;
+            enemy.threatEyeHeight = player.GetEyeHeight();
+            enemy.suppressionTimer = RaidConfig::EnemySuppressionSeconds;
+        }
+        if (!player.vitals.Alive()) enemy.suppressionTimer = 0;
+        if (enemy.suppressionTimer <= 0) {
+            enemy.hasCover = enemy.coverSettled = false;
+            enemy.coverRecheck = 0;
+            enemy.body.SetCrouching(false);
+        }
         const Character* targetBody=&player;
         bool targetingRescue=false;
         float distance=glm::length(player.position-enemy.body.position);
-        bool seesTarget=player.vitals.Alive() && distance<18 &&
+        bool seesTarget=player.vitals.Alive() && distance<RaidConfig::EnemyDetectionRange &&
             Visible(world,Eye(enemy.body),Eye(player));
+        if (seesTarget && enemy.suppressionTimer > 0) {
+            enemy.threatPosition = player.position;
+            enemy.threatEyeHeight = player.GetEyeHeight();
+        }
         if (rescue.recruited && rescue.health>0) {
             const float rescueDistance=glm::length(rescue.body.position-enemy.body.position);
-            if (rescueDistance<18 && rescueDistance<distance &&
+            if (rescueDistance<RaidConfig::EnemyDetectionRange && (!seesTarget || rescueDistance<distance) &&
                 Visible(world,Eye(enemy.body),Eye(rescue.body))) {
                 targetBody=&rescue.body;
                 targetingRescue=true;
@@ -348,17 +494,111 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
         if (seesTarget)
         {
             enemy.lastSeen = targetBody->position;
-            enemy.searchTimer = 5;
-            enemy.state = distance < 11 ? EnemyState::Attack : EnemyState::Chase;
+            enemy.searchTimer = RaidConfig::EnemySearchSeconds;
+            const auto nextState = distance < RaidConfig::EnemyAttackRange ? EnemyState::Approach : EnemyState::Chase;
+            if (nextState == EnemyState::Approach && enemy.state != EnemyState::Approach && !wasCover)
+                enemy.attackTimer = (std::max)(enemy.attackTimer, enemy.reactionDelay);
+            enemy.state = nextState;
         }
-        else if (enemy.state == EnemyState::Attack || enemy.state == EnemyState::Chase) enemy.state = EnemyState::Search;
+        else if (fired && distance < RaidConfig::EnemyGunshotHearingRange)
+        {
+            // A shot reveals its source position, not visibility through cover.
+            enemy.lastSeen = player.position;
+            enemy.searchTimer = RaidConfig::EnemySearchSeconds;
+            enemy.state = EnemyState::Search;
+        }
+        else if (enemy.state == EnemyState::Approach || enemy.state == EnemyState::Chase || wasCover) enemy.state = EnemyState::Search;
         if (enemy.state == EnemyState::Search)
         {
             enemy.searchTimer -= dt;
             if (enemy.searchTimer <= 0) enemy.state = EnemyState::Patrol;
         }
-        if (enemy.state == EnemyState::Attack)
+        bool coverPeeking = false;
+        glm::vec3 coverMoveTarget = enemy.body.position;
+        if (enemy.suppressionTimer > 0) {
+            enemy.state = EnemyState::Cover;
+            if (!wasCover) enemy.attackTimer = (std::max)(enemy.attackTimer, enemy.reactionDelay);
+            if (enemy.coverRecheck <= 0) {
+                const auto& settings = enemy.body.GetSettings();
+                const auto threatEye = enemy.threatPosition + glm::vec3(0, enemy.threatEyeHeight, 0);
+                const bool valid = enemy.hasCover && CoverProtected(world, enemy, enemy.coverPosition) &&
+                    Visible(world, enemy.peekPosition + glm::vec3(0, settings.standingEyeHeight, 0), threatEye) &&
+                    CoverPathClear(world, enemy.body.position, enemy.coverPosition, settings.bodyRadius, settings.crouchingBodyHeight);
+                if (!valid) {
+                    enemy.hasCover = FindEnemyCover(world, enemy, enemies, enemy.coverPosition, enemy.peekPosition);
+                    enemy.coverSettled = false;
+                    enemy.coverCycle = 0;
+                }
+                enemy.coverRecheck = RaidConfig::EnemyCoverRecheckSeconds + enemy.reactionDelay;
+            }
+            if (enemy.hasCover) {
+                if (!enemy.coverSettled && glm::length(enemy.body.position - enemy.coverPosition) < .45f) {
+                    enemy.coverSettled = true;
+                    enemy.coverCycle = 0;
+                }
+                if (enemy.coverSettled) enemy.coverCycle = std::fmod(enemy.coverCycle + dt,
+                    RaidConfig::EnemyCoverHideSeconds + RaidConfig::EnemyCoverPeekSeconds);
+                const bool expose = enemy.coverSettled && enemy.coverCycle >= RaidConfig::EnemyCoverHideSeconds;
+                coverPeeking = !enemy.coverSettled || expose;
+                enemy.body.SetCrouching(!expose);
+                coverMoveTarget = expose ? enemy.peekPosition : enemy.coverPosition;
+            } else {
+                // No reachable cover/peek pair: crouch and evade sideways while returning fire.
+                auto toward = enemy.threatPosition - enemy.body.position; toward.y = 0;
+                if (glm::length(toward) > .01f) toward = glm::normalize(toward);
+                const float side = (static_cast<int>(enemyIndex) + static_cast<int>(elapsedSeconds / 1.2f)) % 2 ? 1.f : -1.f;
+                coverMoveTarget += glm::vec3(-toward.z, 0, toward.x) * (2.f * side);
+                enemy.body.SetCrouching(true);
+                coverPeeking = true;
+            }
+        }
+        if (enemy.state != EnemyState::Approach || distance > RaidConfig::EnemyPressureRange)
         {
+            glm::vec3 target = enemy.state == EnemyState::Cover ? coverMoveTarget : enemy.lastSeen;
+            if (enemy.state == EnemyState::Patrol)
+            {
+                target = enemy.home + (enemy.returning ? glm::vec3(0) : glm::vec3(4, 0, 0));
+                if (glm::length(target - enemy.body.position) < 0.5f) enemy.returning = !enemy.returning;
+            }
+            glm::vec3 direction = target - enemy.body.position;
+            direction.y = 0;
+            const float remaining = glm::length(direction);
+            if (remaining > (enemy.state == EnemyState::Cover ? .15f : .5f))
+            {
+                direction = glm::normalize(direction);
+                const float step = (std::min)(.8f, remaining);
+                const auto& settings = enemy.body.GetSettings();
+                if (!world.CanWalkTo(enemy.body.position + direction * step, settings.bodyRadius, enemy.body.GetBodyHeight()))
+                {
+                    const glm::vec3 side(-direction.z, 0, direction.x);
+                    if (world.CanWalkTo(enemy.body.position + side * step, settings.bodyRadius, enemy.body.GetBodyHeight())) direction = side;
+                    else if (world.CanWalkTo(enemy.body.position - side * step, settings.bodyRadius, enemy.body.GetBodyHeight())) direction = -side;
+                    else direction = glm::vec3(0);
+                }
+                const float speed = enemy.state == EnemyState::Patrol ? RaidConfig::EnemyPatrolSpeed :
+                    enemy.state == EnemyState::Cover ? RaidConfig::EnemyCoverMoveSpeed :
+                    enemy.state == EnemyState::Approach ? RaidConfig::EnemyApproachSpeed :
+                    enemy.state == EnemyState::Chase ? RaidConfig::EnemyChaseSpeed : RaidConfig::EnemySearchSpeed;
+                enemy.body.SetSprinting(enemy.state == EnemyState::Chase && glm::length(direction) > .001f);
+                enemy.body.SetMovement(direction, (std::min)(speed, remaining / (std::max)(dt, .001f)));
+            }
+        }
+        enemy.body.Update(dt);
+        if (enemy.state == EnemyState::Cover && coverPeeking)
+        {
+            // Recheck the actual eye position after crouching, peeking and movement.
+            targetBody = &player;
+            targetingRescue = false;
+            distance = glm::length(player.position - enemy.body.position);
+            seesTarget = player.vitals.Alive() && distance < RaidConfig::EnemyAttackRange && Visible(world, Eye(enemy.body), Eye(player));
+            if (rescue.recruited && rescue.health > 0) {
+                const float rescueDistance = glm::length(rescue.body.position - enemy.body.position);
+                if (rescueDistance < RaidConfig::EnemyAttackRange && (!seesTarget || rescueDistance < distance) &&
+                    Visible(world, Eye(enemy.body), Eye(rescue.body))) {
+                    targetBody = &rescue.body; targetingRescue = true;
+                    distance = rescueDistance; seesTarget = true;
+                }
+            }
             if (enemy.attackTimer == 0 && seesTarget)
             {
                 const int hitPart = (static_cast<int>(enemyIndex) + static_cast<int>(elapsedSeconds)) % BodyPartCount;
@@ -378,38 +618,13 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
                         glm::dot(offset / soundDistance, right / rightLength) : 0.f;
                     gunshotAudio.Play(.55f / (1.f + soundDistance * soundDistance / 100.f), pan);
                 }
-                enemy.attackTimer = 1.2f;
+                enemy.attackTimer = RaidConfig::EnemyFireInterval;
             }
         }
-        else
+        if (seesTarget || enemy.state == EnemyState::Cover)
         {
-            glm::vec3 target = enemy.lastSeen;
-            if (enemy.state == EnemyState::Patrol)
-            {
-                target = enemy.home + (enemy.returning ? glm::vec3(0) : glm::vec3(4, 0, 0));
-                if (glm::length(target - enemy.body.position) < 0.5f) enemy.returning = !enemy.returning;
-            }
-            glm::vec3 direction = target - enemy.body.position;
-            direction.y = 0;
-            if (glm::length(direction) > 0.5f)
-            {
-                direction = glm::normalize(direction);
-                // Local avoidance chooses a clear short step along either side of cover.
-                const float step = 0.8f;
-                if (!world.CanWalkTo(enemy.body.position + direction * step, 0.35f, enemy.body.GetBodyHeight()))
-                {
-                    const glm::vec3 side(-direction.z, 0, direction.x);
-                    if (world.CanWalkTo(enemy.body.position + side * step, 0.35f, enemy.body.GetBodyHeight())) direction = side;
-                    else if (world.CanWalkTo(enemy.body.position - side * step, 0.35f, enemy.body.GetBodyHeight())) direction = -side;
-                    else direction = glm::vec3(0);
-                }
-                enemy.body.SetMovement(direction, enemy.state == EnemyState::Patrol ? 1.4f : 2.8f);
-            }
-        }
-        enemy.body.Update(dt);
-        if (seesTarget)
-        {
-            const auto direction = Eye(*targetBody) - Eye(enemy.body);
+            const auto aimPoint = seesTarget ? Eye(*targetBody) : enemy.threatPosition + glm::vec3(0, enemy.threatEyeHeight, 0);
+            const auto direction = aimPoint - Eye(enemy.body);
             enemy.body.rotation.y = glm::degrees(std::atan2(direction.x, direction.z));
             enemy.aimPitch = glm::degrees(std::atan2(direction.y, glm::length(glm::vec2(direction.x, direction.z))));
         }
@@ -429,8 +644,13 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
         const float gap = .36f + (corpse ? 1.12f : obstacle.IsLooting() ? 1.05f : .36f);
         if (distance >= gap) return;
         const glm::vec2 normal = distance > .001f ? horizontal / distance : glm::vec2(1, 0);
-        const auto next = moving.position + glm::vec3(normal.x, 0, normal.y) * (gap - distance + .01f);
-        if (world.CanWalkTo(next, moving.GetSettings().bodyRadius, moving.GetBodyHeight())) {
+        auto next = moving.position + glm::vec3(normal.x, 0, normal.y) * (gap - distance + .01f);
+        if(std::abs(moving.position.y-world.GroundHeight(moving.position.x,moving.position.z))<.01f) {
+            const float support=world.GroundHeight(next.x,next.z);
+            if(!std::isfinite(support))return;
+            next.y=support;
+        }
+        if (world.CanOccupy(next, moving.GetSettings().bodyRadius, moving.GetBodyHeight())) {
             moving.position = next;
             moving.StopMovement();
         }
@@ -464,7 +684,7 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
         // Only visual poses are throttled. AI, physics and weapon events stay per-frame.
         const float interval = distanceSquared > 60 * 60 ? 1.0f / 15.0f :
             distanceSquared > 25 * 25 ? 1.0f / 30.0f : 0.0f;
-        CharacterVisualState visualState{enemy.health<=0,true,enemy.state==EnemyState::Attack,
+        CharacterVisualState visualState{enemy.health<=0,true,enemy.state==EnemyState::Approach||enemy.state==EnemyState::Cover,
             enemy.fired,0,enemy.aimPitch,enemy.rifle};
         visualState.hit=enemy.hit;
         enemy.visual->Update(dt,enemy.body,visualState,interval);
@@ -483,6 +703,7 @@ void CombatSystem::ResolveMelee(Player& player,const CharacterVisual& visual,con
     const float reach=glm::length(fist-torso);
     const auto direction=(fist-torso)/reach;
     float nearest=reach,hit=0;
+    if(world.RayGround(torso,direction,nearest,hit))nearest=hit;
     for(const auto& box:world.GetBoxes())
         if(RayBox(torso,direction,box.min-glm::vec3(radius),box.max+glm::vec3(radius),nearest,hit)) nearest=hit;
     int victim=-1;

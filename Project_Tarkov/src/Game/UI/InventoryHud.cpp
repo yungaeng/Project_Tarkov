@@ -132,6 +132,11 @@ void RaidHud::RenderInventoryPanel(Player& player, LootSystem& loot, InventoryAc
             IM_COL32(39,47,54,35),IM_COL32(55,54,42,35),IM_COL32(12,22,20,30),IM_COL32(14,23,23,30));
         draw->AddCallback(DrawCharacterPreview,activePreview);
         draw->AddCallback(ImDrawCallback_ResetRenderState,nullptr);
+        ImGui::SetCursorScreenPos(origin);
+        ImGui::SetNextItemAllowOverlap();
+        if (ImGui::InvisibleButton("RotateCharacter",{width,height}))
+            panelRotation=std::fmod(panelRotation+90.f,360.f);
+        activePreview->character->rotation.y=panelRotation;
         auto slot=[&](int id,const char* name,int type,float x,float y,float w,float h) {
             equipmentCard(id,name,type,{origin.x+x*scale,origin.y+y*scale},{w*scale,h*scale});
         };
@@ -146,12 +151,10 @@ void RaidHud::RenderInventoryPanel(Player& player, LootSystem& loot, InventoryAc
         slot(608,"권총집",RifleGear+2,370,336,130,148);
         slot(609,"주무기 2",RifleGear+1,0,506,315,148);
         slot(610,"칼집",-1,370,506,130,148);
-        ImGui::SetCursorScreenPos({origin.x+135*scale,origin.y+40*scale});
-        if (ImGui::InvisibleButton("RotateCharacter",{45*scale,260*scale}))
+        ImGui::SetCursorScreenPos({origin.x,origin.y+height+12});
+        if (ImGui::SmallButton("캐릭터 90도 회전"))
             panelRotation=std::fmod(panelRotation+90.f,360.f);
         activePreview->character->rotation.y=panelRotation;
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("클릭하여 캐릭터 회전");
-        ImGui::SetCursorScreenPos({origin.x,origin.y+height+12});
         ImGui::Text("%s · %.1f kg",enemyPanel?"적 장비":"내 장비",panelInventory->TotalWeight());
         if (ImGui::CollapsingHeader("의상",enemyPanel?ImGuiTreeNodeFlags_DefaultOpen:0)) {
             const ItemType types[]{ItemType::Shirt,ItemType::Trousers,ItemType::UnderShirt,ItemType::Underpants,ItemType::Boots};

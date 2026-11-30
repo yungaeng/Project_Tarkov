@@ -1,10 +1,11 @@
+#include "../../Core/LoadingTimer.h"
+#include "../../Core/Time.h"
 #include "../../Core/AssetCatalog.h"
 #include "RaidScene.h"
 #include "../../Core/WorldClock.h"
-#include "../../Core/LoadingTimer.h"
 #include "../World/SceneLights.h"
 #include "RaidResultScene.h"
-#include "../World/IndustrialDetails.h"
+#include "../World/IndustrialZone.h"
 #include "../World/HideoutMap.h"
 #include "../../Core/Input.h"
 #include "../../Scene/SceneManager.h"
@@ -62,8 +63,6 @@ void RaidScene::Init()
     if (!shader.LoadFromFile(AssetCatalog::Shaders_cube_vs, AssetCatalog::Shaders_cube_fs))
         throw std::runtime_error("Shader load failed");
     cubeMesh.CreateCube();
-    loot.Init();
-    combat.Init(collisionWorld);
     actions.Cancel();
     focusGeneration = Input::FocusGeneration();
     hud.Init(glfwGetCurrentContext());
@@ -169,6 +168,17 @@ void RaidScene::Update(float dt)
         player->rotation.y = playerVisual.FittedLootYaw();
         player->SetLooting(true);
         lootingCorpse = corpseTarget;
+        const auto supports = playerVisual.LootSupports();
+        const auto clearPair = [&](const glm::vec3& candidate) {
+            auto moved = supports;
+            for (auto& support : moved) support += candidate-anchor;
+            return placementClear(candidate,playerVisual.LootPoseHeight(),moved);
+        };
+        if (!playerVisual.BeginFarmingPair(*player,corpse->body,*corpse->visual,clearPair)) {
+            CloseCorpseLoot();
+            loot.Notify("수색 대상의 자세를 준비할 수 없습니다.");
+            return;
+        }
         corpseLootPanelOpen=true;
         freeLook = false;
         actions.Cancel();
@@ -230,10 +240,18 @@ void RaidScene::Update(float dt)
     CharacterVisualState visualState{!player->vitals.Alive(), combat.Equipped(), combat.Aiming(),
         combat.Fired(), combat.ReloadTime(), camera.pitch, combat.HasWeapon()};
     visualState.magazineInserted = combat.ActiveWeapon() && combat.ActiveWeapon()->magazineInserted;
+    visualState.pistol = combat.ActiveWeapon() && combat.ActiveWeapon()->type == ItemType::Pistol;
     visualState.hit=combat.HitReceived();
     visualState.meleeRemaining=combat.MeleeTime();
     visualState.firstPerson=firstPerson && lootingCorpse<0;
     playerVisual.Update(dt, *player, visualState);
+    if (lootingCorpse >= 0) {
+        const auto* corpse = combat.Corpse(lootingCorpse);
+        if (!corpse || !playerVisual.UpdateFarmingPair(*player,corpse->body,*corpse->visual)) {
+            CloseCorpseLoot();
+            loot.Notify("수색 대상을 확인할 수 없어 수색을 종료했습니다.");
+        }
+    }
     combat.ResolveMelee(*player,playerVisual,collisionWorld);
     // Resolve against this frame's animated pose, including stance transitions.
     if (firstPerson && lootingCorpse < 0) FollowCamera(camera);
@@ -248,9 +266,12 @@ void RaidScene::Update(float dt)
          std::abs(rescuedBody->position.x-IndustrialZone::Exits()[raid.assignedExit].position.x)<=RaidConfig::ExtractRadius &&
          std::abs(rescuedBody->position.z-IndustrialZone::Exits()[raid.assignedExit].position.z)<=RaidConfig::ExtractRadius &&
          std::abs(rescuedBody->position.y)<2.f);
-    if (lootingCorpse < 0 && rescuedAtExit &&
-        std::abs(offset.x) <= RaidConfig::ExtractRadius && std::abs(offset.z) <= RaidConfig::ExtractRadius &&
-        std::abs(offset.y) < 2.0f)
+    const bool atAssignedExit = std::abs(offset.x) <= RaidConfig::ExtractRadius &&
+        std::abs(offset.z) <= RaidConfig::ExtractRadius && std::abs(offset.y) < 2.0f;
+    raid.extractionState = !atAssignedExit ? ExtractionState::Outside :
+        !rescuedAtExit ? ExtractionState::WaitingForRescue :
+        lootingCorpse >= 0 ? ExtractionState::Searching : ExtractionState::CountingDown;
+    if (raid.extractionState == ExtractionState::CountingDown)
         raid.extraction += elapsed;
     else raid.extraction = 0;
     if (raid.extraction >= RaidConfig::DefaultExtractTime) FinishRaid(RaidPhase::Extracted);
@@ -314,6 +335,7 @@ void RaidScene::FinishRaid(RaidPhase result)
     hideout.activeScale = player->scale;
     freeLook = false;
     raid.phase = result;
+    raid.extractionState = ExtractionState::Outside;
     raid.returnToHideout = false;
     actions.Cancel();
     combat.CancelInput();
@@ -357,6 +379,7 @@ void RaidScene::FinishRaid(RaidPhase result)
         if (rescuedFemale) summary.acquiredEquipment.push_back("여캐 (합류함)");
         for (int type = 0; type < ItemTypeCount; ++type) {
             const auto itemType = static_cast<ItemType>(type);
+            if (!IsActiveItemType(itemType)) continue;
             const auto bit = CanWear(itemType,player->appearance == PlayerAppearance::Male) ? ClothingBit(itemType) : 0u;
             const int startingWorn = (startingClothingMask & bit) ? 1 : 0;
             const int recoveredWorn = (player->clothingMask & bit) ? 1 : 0;
@@ -394,6 +417,7 @@ void RaidScene::FinishRaid(RaidPhase result)
         summary.lostEquipment.push_back(std::string(GetItemDefinition(item.type).name) + " x" + std::to_string(item.quantity));
     for (int type=0; type<ItemTypeCount; ++type) {
         const auto itemType=static_cast<ItemType>(type);
+        if (!IsActiveItemType(itemType)) continue;
         if (CanWear(itemType,player->appearance==PlayerAppearance::Male) &&
             (startingClothingMask & ClothingBit(itemType)))
             summary.lostEquipment.push_back(std::string(GetItemDefinition(itemType).name) + " x1 (착용 중)");
@@ -422,6 +446,7 @@ void RaidScene::LoadRaid()
     freeLook = false;
     hud.ResetAmmoIndicator();
     raid = RaidStatus{};
+    hud.ResetRaidStatus();
     raid.phase = RaidPhase::Active;
     static std::mt19937 randomEngine(std::random_device{}());
     hideout.spawn = std::uniform_int_distribution<int>(0, static_cast<int>(IndustrialZone::Spawns().size()) - 1)(randomEngine);
@@ -442,7 +467,8 @@ void RaidScene::LoadRaid()
     FollowCamera(camera);
     actions.Cancel();
     loot.Init();
-    combat.Init(collisionWorld);
+    loot.PrepareAssets();
+    combat.Init(collisionWorld, player->position);
     combat.SetLoadout(player->GetInventory());
     rescuePromptOpen=false;
     rescueRequested=false;
@@ -460,9 +486,11 @@ void RaidScene::LoadRaid()
     summary = RaidSummary{};
     playerVisual.Reset();
     playerVisual.Init(hideout.ActiveCharacterId(),hideout.appearance);
+    hud.PrepareInventoryPreview(*player,{});
     playerVisual.Update(0, *player, {false, combat.Equipped(), false, false, 0, 0, combat.HasRifle()});
     raid.exitDistance = glm::length(IndustrialZone::Exits()[raid.assignedExit].position - player->position);
     focusGeneration = Input::FocusGeneration();
+    Time::Init();
 }
 
 void RaidScene::FollowCamera(Camera& target) const
@@ -484,6 +512,8 @@ void RaidScene::FollowCamera(Camera& target) const
         target.position = playerVisual.FirstPersonCameraPosition(*player);
     } else {
         target.position.y = (std::max)(target.position.y, 0.25f);
+        target.position=collisionWorld.ConstrainCamera(
+            player->position+glm::vec3(0,player->GetEyeHeight(),0),target.position);
     }
 }
 
@@ -507,6 +537,8 @@ void RaidScene::Shutdown()
 
 void RaidScene::CloseCorpseLoot()
 {
+    playerVisual.SetFarmingPresentation(false);
+    if (auto* corpse=combat.EditableCorpse(lootingCorpse)) corpse->visual->SetFarmingPresentation(false);
     if (lootingCorpse >= 0 && player) {
         player->SetLooting(false);
         camera = beforeLootCamera;

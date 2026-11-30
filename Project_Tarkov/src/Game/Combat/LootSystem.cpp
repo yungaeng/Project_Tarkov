@@ -1,4 +1,9 @@
+#include "../../Core/AssetLifetime.h"
 #include "LootSystem.h"
+#include "LootGeometry.h"
+#include "../../Graphics/ModelLoader.h"
+#include "../../Graphics/Texture.h"
+#include "../../Core/AssetCatalog.h"
 #include "../World/IndustrialZone.h"
 #include <random>
 #include "../Character/Player.h"
@@ -9,9 +14,42 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <algorithm>
 #include <utility>
+#include <stdexcept>
+#include <cmath>
+
+struct LootSystem::Assets
+{
+    Mesh bandage, water, waterShell, ammo, rifle, rifleMagazine, rifleInserted, pistol, pistolMagazine, pistolInserted;
+    Texture supplies, k2, handgun;
+    Assets() {
+        auto load=[](Mesh& mesh,const char* path) {
+            mesh=std::move(ModelLoader::LoadFBX(path).mesh);
+            if (!mesh.IsValid()) throw std::runtime_error(std::string("World item mesh missing: ")+path);
+        };
+        load(bandage,AssetCatalog::Models_Items_Bandage_obj);
+        load(water,AssetCatalog::Models_Items_WaterBottle_obj);
+        load(waterShell,AssetCatalog::Models_Items_WaterBottleShell_obj);
+        load(ammo,AssetCatalog::Models_Items_AmmoTin_obj);
+        load(rifle,AssetCatalog::Models_Items_WorldRifle_obj);
+        load(rifleMagazine,AssetCatalog::Models_Items_WorldMagazine_obj);
+        load(rifleInserted,AssetCatalog::Models_Items_WorldRifleInsertedMagazine_obj);
+        load(pistol,AssetCatalog::Models_Items_WorldPistol_obj);
+        load(pistolMagazine,AssetCatalog::Models_Items_WorldPistolMagazine_obj);
+        load(pistolInserted,AssetCatalog::Models_Items_WorldPistolInsertedMagazine_obj);
+        if (!supplies.Load(AssetCatalog::Models_Items_SupplyPalette_png) ||
+            !k2.Load(AssetCatalog::Models_Weapons_K2Palette_png) ||
+            !handgun.Load(AssetCatalog::Models_Weapons_PistolPalette_png))
+            throw std::runtime_error("World item palette missing");
+    }
+};
 
 namespace
 {
+    float Radius(ItemType type) {
+        const auto b=LootGeometry::For(type);
+        return (std::max)({std::abs(b.min.x),std::abs(b.max.x),std::abs(b.min.z),std::abs(b.max.z)});
+    }
+    float Height(ItemType type) {const auto b=LootGeometry::For(type);return b.max.y-b.min.y;}
     bool Blocked(const CollisionWorld& world, glm::vec3 origin, glm::vec3 direction, float limit)
     {
         float distance = 0;
@@ -26,11 +64,14 @@ void LootSystem::Init()
 {
     Reset();
     std::mt19937 random(std::random_device{}());
-    std::uniform_int_distribution<int> kind(0, ItemTypeCount - 1);
+    std::vector<ItemType> active;
+    for (int i=0;i<ItemTypeCount;++i)
+        if (IsActiveItemType(static_cast<ItemType>(i))) active.push_back(static_cast<ItemType>(i));
+    std::uniform_int_distribution<int> kind(0,static_cast<int>(active.size())-1);
     // Four reachable floor pickups per building; existing MVP item definitions.
     for (const auto& building : IndustrialZone::Buildings())
         for (int point = 0; point < RaidConfig::MvpLootCount / 5; ++point) {
-            const auto type = static_cast<ItemType>(kind(random));
+            const auto type = active[static_cast<std::size_t>(kind(random))];
             Spawn(building + glm::vec3(point % 2 ? 5.0f : -5.0f, WorldItem::HalfSize,
                 point / 2 ? 8.0f : -8.0f), {type, type == ItemType::Ammo ? 30 : 1});
         }
@@ -44,6 +85,9 @@ const WorldItem* LootSystem::Target() const
 void LootSystem::Update(float dt, Player& player, const Camera& camera, const CollisionWorld& world,
     bool inputEnabled, bool pickupPressed)
 {
+    // Hideout drops can appear after scene preparation. Resolve their shared
+    // visuals during update, never from Render (including restored floor loot).
+    if (!items.empty() && !assets) PrepareAssets();
     messageTime = (std::max)(0.0f, messageTime - dt);
     if (messageTime == 0) message.clear();
     target = -1;
@@ -54,8 +98,9 @@ void LootSystem::Update(float dt, Player& player, const Camera& camera, const Co
     {
         float hit = 0;
         const auto& item = items[i];
-        if (RayBox(camera.position, direction, item.position - glm::vec3(WorldItem::HalfSize),
-            item.position + glm::vec3(WorldItem::HalfSize), nearest, hit))
+        const auto bounds=LootGeometry::For(item.stack.type);
+        if (RayBox(camera.position, direction, item.position + bounds.min,
+            item.position + bounds.max, nearest, hit))
         {
             nearest = hit;
             target = static_cast<int>(i);
@@ -82,11 +127,40 @@ void LootSystem::Update(float dt, Player& player, const Camera& camera, const Co
     messageTime = 2.5f;
 }
 
+void LootSystem::PrepareAssets()
+{
+    if (!assets) {
+        static std::weak_ptr<Assets> cache;
+        assets=cache.lock();
+        if (!assets) {assets=std::make_shared<Assets>();cache=assets;AssetLifetime::Retain(assets);}
+    }
+}
+
 void LootSystem::Render(Shader& shader, Mesh& mesh, Camera& camera, float width, float height)
 {
+    if (!assets) return;
     for (std::size_t i = 0; i < items.size(); ++i)
     {
         glm::mat4 model = glm::translate(glm::mat4(1), items[i].position);
+        const auto& item=items[i].stack;
+        Mesh* body=nullptr;Mesh* magazine=nullptr;GLuint texture=0;
+        switch(item.type) {
+        case ItemType::Bandage: body=&assets->bandage;texture=assets->supplies.id;break;
+        case ItemType::Water: body=&assets->water;texture=assets->supplies.id;break;
+        case ItemType::Ammo: body=&assets->ammo;texture=assets->supplies.id;break;
+        case ItemType::Rifle: body=&assets->rifle;magazine=&assets->rifleInserted;texture=assets->k2.id;break;
+        case ItemType::Magazine: body=&assets->rifleMagazine;texture=assets->k2.id;break;
+        case ItemType::Pistol: body=&assets->pistol;magazine=&assets->pistolInserted;texture=assets->handgun.id;break;
+        case ItemType::PistolMagazine: body=&assets->pistolMagazine;texture=assets->handgun.id;break;
+        default: break; // Clothing/equipment keeps the existing box representation.
+        }
+        if (body) {
+            const auto tint=static_cast<int>(i)==target?glm::vec3(1.18f,1.12f,.8f):glm::vec3(1);
+            Renderer::Draw(shader,*body,camera,model,width,height,tint,false,texture);
+            if (magazine && item.magazineInserted)
+                Renderer::Draw(shader,*magazine,camera,model,width,height,tint,false,texture);
+            continue;
+        }
         model = glm::scale(model, glm::vec3(WorldItem::HalfSize * 2));
         const glm::vec3 color = static_cast<int>(i) == target ? glm::vec3(1, 0.85f, 0.2f) :
             items[i].stack.type == ItemType::Bandage ? glm::vec3(0.9f, 0.35f, 0.35f) :
@@ -94,10 +168,23 @@ void LootSystem::Render(Shader& shader, Mesh& mesh, Camera& camera, float width,
             IsClothing(items[i].stack.type) ? glm::vec3(0.65f, 0.4f, 0.85f) : glm::vec3(0.7f, 0.6f, 0.35f);
         Renderer::Draw(shader, mesh, camera, model, width, height, color);
     }
+    // Draw clear PET after opaque items, far to near; caps and labels remain opaque.
+    std::vector<std::size_t> transparent;
+    for (std::size_t i=0;i<items.size();++i)
+        if (items[i].stack.type==ItemType::Water) transparent.push_back(i);
+    std::sort(transparent.begin(),transparent.end(),[&](std::size_t a,std::size_t b) {
+        return glm::length(items[a].position-camera.position)>glm::length(items[b].position-camera.position);
+    });
+    for (auto i:transparent) {
+        const auto model=glm::translate(glm::mat4(1),items[i].position);
+        const auto tint=static_cast<int>(i)==target?glm::vec3(1.18f,1.12f,.8f):glm::vec3(1);
+        Renderer::Draw(shader,assets->waterShell,camera,model,width,height,tint,false,assets->supplies.id,63,.3f);
+    }
 }
 
 void LootSystem::Reset()
 {
+    assets.reset();
     items.clear();
     target = -1;
     message.clear();
@@ -106,7 +193,7 @@ void LootSystem::Reset()
 
 void LootSystem::Spawn(glm::vec3 center, ItemStack stack)
 {
-    if (stack.quantity <= 0) return;
+    if (stack.quantity <= 0 || !IsActiveItemType(stack.type)) return;
     stack.slot = -100; stack.id = nextWorldId++;
     items.emplace_back(center, stack);
     target = -1;
@@ -114,8 +201,9 @@ void LootSystem::Spawn(glm::vec3 center, ItemStack stack)
 
 bool LootSystem::DropNear(glm::vec3 position, ItemStack stack, const CollisionWorld& world)
 {
-    if (stack.quantity <= 0) return false;
-    constexpr float half = WorldItem::HalfSize;
+    if (stack.quantity <= 0 || !IsActiveItemType(stack.type)) return false;
+    const float half = Radius(stack.type);
+    const auto bounds=LootGeometry::For(stack.type);
     // Prefer beside the body, then its support point if nearby space is obstructed.
     const glm::vec3 offsets[] = {{.7f,0,0},{-.7f,0,0},{0,0,.7f},{0,0,-.7f},
         {.7f,0,.7f},{-.7f,0,.7f},{.7f,0,-.7f},{-.7f,0,-.7f},{0,0,0}};
@@ -130,8 +218,16 @@ bool LootSystem::DropNear(glm::vec3 position, ItemStack stack, const CollisionWo
                 box.max.y <= position.y+.5f && box.max.y >= position.y-1.5f)
                 top = (std::max)(top,box.max.y);
         if (top < -1.0e20f) continue;
-        center.y = top+half+.001f;
-        if (!world.CanOccupy(center-glm::vec3(0,half,0),half,half*2)) continue;
+        center.y = top-bounds.min.y+.001f;
+        if (!world.CanOccupy(center+glm::vec3(0,bounds.min.y,0),half,Height(stack.type))) continue;
+        bool occupied=false;
+        for (const auto& item:items) {
+            const auto b=LootGeometry::For(item.stack.type);
+            const auto low=center+bounds.min,high=center+bounds.max;
+            const auto otherLow=item.position+b.min,otherHigh=item.position+b.max;
+            occupied|=glm::all(glm::greaterThan(high,otherLow)) && glm::all(glm::lessThan(low,otherHigh));
+        }
+        if (occupied) continue;
         const auto origin = position+glm::vec3(0,half+.02f,0);
         const auto delta = center-origin;
         const float distance = glm::length(delta);
@@ -154,7 +250,8 @@ bool LootSystem::Drop(Player& player, StackId id, bool all, const Camera& camera
     forward = glm::normalize(forward);
     const glm::vec3 right(-forward.z, 0, forward.x);
     const glm::vec3 directions[] = {forward, (forward + right) * 0.70710678f, (forward - right) * 0.70710678f};
-    constexpr float half = WorldItem::HalfSize;
+    const float half = Radius(dropped.type);
+    const auto bounds=LootGeometry::For(dropped.type);
     for (const auto& direction : directions)
     {
         glm::vec3 center = player.position + direction;
@@ -167,25 +264,30 @@ bool LootSystem::Drop(Player& player, StackId id, bool all, const Camera& camera
                 box.max.y <= player.position.y + 0.5f && box.max.y >= player.position.y - 1.5f)
                 top = (std::max)(top, box.max.y);
         if (top < -1.0e20f) continue;
-        center.y = top + half + 0.001f; // Avoid roundoff overlap with the supporting surface.
-        if (!world.CanOccupy(center - glm::vec3(0, half, 0), half, half * 2)) continue;
+        center.y = top - bounds.min.y + 0.001f;
+        if (!world.CanOccupy(center + glm::vec3(0,bounds.min.y,0),half,Height(dropped.type))) continue;
         const auto overlaps = [&](glm::vec3 low, glm::vec3 high) {
-            return center.x + half > low.x && center.x - half < high.x &&
-                center.y + half > low.y && center.y - half < high.y &&
-                center.z + half > low.z && center.z - half < high.z;
+            return center.x + bounds.max.x > low.x && center.x + bounds.min.x < high.x &&
+                center.y + bounds.max.y > low.y && center.y + bounds.min.y < high.y &&
+                center.z + bounds.max.z > low.z && center.z + bounds.min.z < high.z;
         };
         const float radius = player.GetSettings().bodyRadius;
         bool blocked = overlaps(player.position - glm::vec3(radius, 0, radius),
             player.position + glm::vec3(radius, player.GetBodyHeight(), radius));
-        for (const auto& item : items)
-            blocked |= overlaps(item.position - glm::vec3(half), item.position + glm::vec3(half));
-        const glm::vec3 origin = player.position + glm::vec3(0, half + 0.01f, 0);
-        const glm::vec3 delta = center + glm::vec3(0, 0.01f, 0) - origin;
+        for (const auto& item : items) {
+            const auto other=LootGeometry::For(item.stack.type);
+            blocked |= overlaps(item.position + other.min, item.position + other.max);
+        }
+        const auto offset=glm::vec3(0,(bounds.min.y+bounds.max.y)*.5f,0);
+        const glm::vec3 origin = player.position + glm::vec3(0, Height(dropped.type)*.5f+.01f,0);
+        const glm::vec3 delta = center + offset - origin;
         const float distance = glm::length(delta);
         float hit = 0;
+        if(distance>.001f)blocked|=world.RayGround(origin,delta/distance,distance,hit);
         for (const auto& box : world.GetBoxes())
-            blocked |= RayBox(origin, delta / distance, box.min - glm::vec3(half),
-                box.max + glm::vec3(half), distance, hit);
+            blocked |= RayBox(origin, delta / distance,
+                box.min - glm::vec3(half,Height(dropped.type)*.5f,half),
+                box.max + glm::vec3(half,Height(dropped.type)*.5f,half),distance,hit);
         if (blocked) continue;
         // Allocation precedes removal; after reserve both changes are non-allocating.
         items.reserve(items.size() + 1);
@@ -243,10 +345,10 @@ bool LootSystem::EquipNearby(StackId id, Player& player, const CollisionWorld& w
         // Preserve existing equipment; replacements require removing it first.
         if (player.clothingMask & bit) return false;
         auto next = player.GetInventory();
-        const auto mask = WearClothingMask(player.clothingMask,type);
-        if (!next.ConfigureGear(mask)) return false;
+        auto equipped = player.clothingMask;
+        if (!next.Wear(it->stack, equipped)) return false;
         player.GetInventory() = std::move(next);
-        player.clothingMask = mask;
+        player.clothingMask = equipped;
         if (--it->stack.quantity == 0) items.erase(it);
         target = -1;
         return true;

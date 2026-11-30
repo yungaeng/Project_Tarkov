@@ -61,13 +61,13 @@ int main()
     assert(loaded.loadout.At(18) && loaded.floorLoot.WorldItems().empty());
     world.AddBox({{-10,-1,-10},{30,0,10}});
     assert(loaded.DropToFloor(drop,{3,0,-3},world));
-    assert(!(loaded.clothingMask & ClothingBit(ItemType::Backpack)) && loaded.floorLoot.WorldItems().size()==2);
+    assert(!(loaded.clothingMask & ClothingBit(ItemType::Backpack)) && loaded.floorLoot.WorldItems().size()==1);
     Hideout restored;
     restored.Load();
-    assert(restored.ready && restored.floorLoot.WorldItems().size()==2);
+    assert(restored.ready && restored.floorLoot.WorldItems().size()==1);
     assert(restored.storage.Count(ItemType::Rifle)==1 && restored.storage.Count(ItemType::Shirt)==1);
     for (const auto& item:restored.floorLoot.WorldItems())
-        if (item.stack.type==ItemType::Magazine) assert(item.stack.rounds==23);
+        if (item.stack.type==ItemType::Backpack) {assert(item.stack.contents.size()==1);assert(item.stack.contents.front().type==ItemType::Magazine && item.stack.contents.front().rounds==23);}
 
     std::vector<WorldGeometry::Block> first,second;
     CollisionWorld firstWorld,secondWorld;

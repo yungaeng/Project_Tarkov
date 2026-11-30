@@ -149,4 +149,12 @@
     <ClInclude Include="Game\World\HideoutEmergencyExit.h"><Filter>Game\World</Filter></ClInclude>
     <ClInclude Include="Game\World\HideoutStairGuards.h"><Filter>Game\World</Filter></ClInclude>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Game\Hideout\LegacySave25.h"><Filter>Game\Hideout</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Game\Combat\LootGeometry.h"><Filter>Game\Combat</Filter></ClInclude>
+    <ClInclude Include="Game\Inventory\ItemSerialization.h"><Filter>Game\Inventory</Filter></ClInclude>
+    <ClInclude Include="Graphics\HideoutModels.h"><Filter>Graphics</Filter></ClInclude>
+  </ItemGroup>
 </Project>

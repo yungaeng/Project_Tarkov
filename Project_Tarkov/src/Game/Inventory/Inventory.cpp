@@ -3,18 +3,52 @@
 #include <stdexcept>
 #include <utility>
 
+namespace {
+bool ValidContents(const ItemStack& stack, int depth = 0) {
+    if (stack.contents.empty()) return true;
+    if (!IsContainer(stack.type) || stack.quantity != 1 || depth >= 8) return false;
+    const int columns = stack.type == ItemType::Vest ? 3 : 4;
+    const int capacity = ContainerSlots(stack.type);
+    bool occupied[12]{};
+    for (const auto& item : stack.contents) {
+        if (!IsActiveItemType(item.type) ||
+            item.quantity < 1 || item.quantity > GetItemDefinition(item.type).maxStack ||
+            item.rounds < 0 || item.rounds > MagazineCapacity(item.type) ||
+            (!IsWeapon(item.type) && item.magazineInserted) ||
+            (!IsWeapon(item.type) && !IsMagazine(item.type) && item.rounds) ||
+            (IsWeapon(item.type) && !item.magazineInserted && item.rounds) ||
+            !ValidContents(item, depth + 1)) return false;
+        const auto size = ItemFootprint(item.type);
+        if (item.slot < 0 || item.slot >= capacity || item.slot % columns + size.width > columns ||
+            item.slot + (size.height - 1) * columns + size.width > capacity) return false;
+        for (int y = 0; y < size.height; ++y) for (int x = 0; x < size.width; ++x) {
+            const int cell = item.slot + y * columns + x;
+            if (occupied[cell]) return false;
+            occupied[cell] = true;
+        }
+    }
+    return true;
+}
+float StackWeight(const ItemStack& item) {
+    float weight = GetItemDefinition(item.type).weight * item.quantity + item.rounds * .01f +
+        (IsWeapon(item.type) && item.magazineInserted ? GetItemDefinition(MagazineType(item.type)).weight : 0);
+    for (const auto& child : item.contents) weight += StackWeight(child);
+    return weight;
+}
+}
+
 const ItemDefinition& GetItemDefinition(ItemType type)
 {
     static const ItemDefinition bandage{ "붕대", 5, 0.1f, 2500 };
+    static const ItemDefinition food{"전투식량",5,.4f,4500};
     static const ItemDefinition water{ "물", 2, 0.6f, 6000 };
-    static const ItemDefinition food{ "전투식량", 5, 0.4f, 4500 };
     static const ItemDefinition ammo{ "공용 탄약", 30, 0.01f, 350 };
     static const ItemDefinition shirt{ "멀티캠 전투 상의", 1, 0.4f, 18000 };
     static const ItemDefinition trousers{ "멀티캠 전투 하의", 1, 0.6f, 16000 };
     static const ItemDefinition vest{ "멀티캠 숏 전술조끼", 1, 1.2f, 45000 };
     static const ItemDefinition helmet{ "멀티캠 방탄헬멧", 1, 1.3f, 40000 };
     static const ItemDefinition backpack{ "전술 배낭", 1, 1.5f, 32000 };
-    static const ItemDefinition underShirt{ "검은 스포츠 브라", 1, 0.15f, 6000 };
+    static const ItemDefinition underShirt{ "검은 컷아웃 스포츠 브라", 1, 0.15f, 6000 };
     static const ItemDefinition underpants{ "검은 티팬티", 1, 0.1f, 4000 };
     static const ItemDefinition boots{ "검정색 군화", 1, 1.4f, 22000 };
     static const ItemDefinition rifle{"소총", 1, 3.5f, 90000};
@@ -24,8 +58,8 @@ const ItemDefinition& GetItemDefinition(ItemType type)
     switch (type)
     {
     case ItemType::Bandage: return bandage;
-    case ItemType::Water: return water;
     case ItemType::Food: return food;
+    case ItemType::Water: return water;
     case ItemType::Ammo: return ammo;
     case ItemType::Rifle: return rifle;
     case ItemType::Magazine: return magazine;
@@ -47,7 +81,8 @@ const ItemDefinition& GetItemDefinition(ItemType type)
 
 bool Inventory::TryAdd(ItemStack stack)
 {
-    if (stack.quantity <= 0 || static_cast<int>(stack.type) < 0 || stack.type >= ItemType::Count) return false;
+    if (!ValidContents(stack)) return false;
+    if (stack.quantity <= 0 || !IsActiveItemType(stack.type)) return false;
     if (stack.rounds < 0 || stack.rounds > MagazineCapacity(stack.type) ||
         (!IsWeapon(stack.type) && stack.magazineInserted) ||
         (!IsWeapon(stack.type) && !IsMagazine(stack.type) && stack.rounds) ||
@@ -140,9 +175,7 @@ bool Inventory::SetSlotCapacity(int capacity)
 float Inventory::TotalWeight() const
 {
     float weight = 0;
-    for (const auto& entry : items)
-        weight += GetItemDefinition(entry.type).weight * entry.quantity + entry.rounds * .01f +
-            (IsWeapon(entry.type) && entry.magazineInserted ? GetItemDefinition(MagazineType(entry.type)).weight : 0);
+    for (const auto& entry : items) weight += StackWeight(entry);
     return weight;
 }
 
@@ -151,11 +184,17 @@ bool Inventory::EquipClothing(StackId id, std::uint32_t& equipped)
     const auto* stack = Find(id);
     if (!stack || !IsClothing(stack->type)) return false;
     const auto bit = ClothingBit(stack->type);
-    if (equipped & bit) return false;
+    const auto incoming = *stack;
     auto next = *this;
     if (!next.Remove(id, 1)) return false;
-    const auto updated = WearClothingMask(equipped,stack->type);
-    if (!next.ConfigureGear(updated)) return false;
+    auto updated = equipped;
+    if (equipped & bit) {
+        const auto old = ClothingType(ClothingSlot(incoming.type),false,equipped);
+        if (ClothingSlot(incoming.type)!=ClothingSlot(ItemType::Trousers) || old==incoming.type) return false;
+        ItemStack removed{old,1};
+        if (!next.DetachClothing(old,updated,removed) || !next.TryAdd(removed)) return false;
+    }
+    if (!next.Wear(incoming, updated)) return false;
     *this = std::move(next);
     equipped = updated;
     return true;
@@ -165,11 +204,11 @@ bool Inventory::UnequipClothing(ItemType type, std::uint32_t& equipped)
 {
     const auto bit = ClothingBit(type);
     if (!bit || !(equipped & bit)) return false;
-    if (ClothingSlot(type)==ClothingSlot(ItemType::Trousers))
-        type=ClothingType(ClothingSlot(type),false,equipped);
-    const auto next = RemoveClothingMask(equipped,type);
+    if (ClothingSlot(type)==ClothingSlot(ItemType::Trousers)) type=ClothingType(ClothingSlot(type),false,equipped);
+    auto next = equipped;
     auto candidate = *this;
-    if (!candidate.ConfigureGear(next) || !candidate.TryAdd({type, 1})) return false;
+    ItemStack removed{type, 1};
+    if (!candidate.DetachClothing(type, next, removed) || !candidate.TryAdd(removed)) return false;
     *this = std::move(candidate);
     equipped = next;
     return true;
@@ -177,21 +216,52 @@ bool Inventory::UnequipClothing(ItemType type, std::uint32_t& equipped)
 
 bool Inventory::DetachBackpack(std::uint32_t& equipped, std::vector<ItemStack>& removed)
 {
-    const auto bit = ClothingBit(ItemType::Backpack);
-    if (!(equipped & bit)) return false;
+    ItemStack backpack{ItemType::Backpack, 1};
+    if (!DetachClothing(ItemType::Backpack, equipped, backpack)) return false;
+    removed = {std::move(backpack)};
+    return true;
+}
+
+bool Inventory::Wear(ItemStack stack, std::uint32_t& equipped)
+{
+    const auto bit = ClothingBit(stack.type);
+    if (!bit || (equipped & bit) || stack.quantity != 1 || !ValidContents(stack)) return false;
     auto next = *this;
-    std::vector<ItemStack> contents{{ItemType::Backpack, 1}};
-    for (const auto& item : items) {
-        if (item.slot < 18 || item.slot >= 30) continue;
+    auto nextMask = equipped | bit;
+    if (ClothingSlot(stack.type)==ClothingSlot(ItemType::Trousers)) {
+        nextMask &= ~HotpantsStyleBit;
+        if (stack.type==ItemType::Hotpants) nextMask |= HotpantsStyleBit;
+    }
+    if (!next.ConfigureGear(nextMask)) return false;
+    for (auto item : stack.contents) {
+        item.slot += ContainerStart(stack.type);
+        if (!next.TryAdd(item)) return false;
+    }
+    *this = std::move(next);
+    equipped = nextMask;
+    return true;
+}
+
+bool Inventory::DetachClothing(ItemType type, std::uint32_t& equipped, ItemStack& removed)
+{
+    const auto bit = ClothingBit(type);
+    if (!bit || !(equipped & bit)) return false;
+    auto next = *this;
+    const auto actualType=ClothingType(ClothingSlot(type),type==ItemType::Trunks,equipped);
+    ItemStack garment{actualType, 1};
+    if (IsContainer(type)) for (const auto& item : items) {
+        if (item.slot < ContainerStart(type) || item.slot >= ContainerStart(type) + ContainerSlots(type)) continue;
         auto copy = item;
-        copy.slot = -100;
-        contents.push_back(copy);
+        copy.slot -= ContainerStart(type);
+        garment.contents.push_back(copy);
         if (!next.Remove(item.id, item.quantity)) return false;
     }
-    if (!next.ConfigureGear(equipped & ~bit)) return false;
+    auto nextMask=equipped & ~bit;
+    if (ClothingSlot(type)==ClothingSlot(ItemType::Trousers)) nextMask &= ~HotpantsStyleBit;
+    if (!ValidContents(garment) || !next.ConfigureGear(nextMask)) return false;
     *this = std::move(next);
-    equipped &= ~bit;
-    removed = std::move(contents);
+    equipped = nextMask;
+    removed = std::move(garment);
     return true;
 }
 

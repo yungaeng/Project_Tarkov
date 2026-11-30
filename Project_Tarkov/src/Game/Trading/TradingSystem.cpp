@@ -1,3 +1,4 @@
+#include "../Inventory/ItemSerialization.h"
 #include "TradingSystem.h"
 #include "../Hideout/Hideout.h"
 #include <algorithm>
@@ -78,7 +79,7 @@ bool TradingSystem::StageFromTrader(TradeSession& s,int index,int x,int y) {
     auto& items=GetTrader(s.trader).stash;
     if(index<0||index>=static_cast<int>(items.Items().size()))return false;
     const ItemStack source=items.Items()[index];const auto size=ItemFootprint(source.type);
-    if(!CanPlace(s.buy,x,y,size.width,size.height))return false;
+    if(!CanPlace(s.buy,x,y,size.width,size.height)||!CanPlace(s.sell,x,y,size.width,size.height))return false;
     StagedItem staged{source,x,y,source.slot};
     if(!items.Remove(source.id,source.quantity))return false;
     s.buy.push_back(staged);return true;
@@ -87,15 +88,11 @@ bool TradingSystem::StageFromPlayer(TradeSession& s,Hideout& hideout,int index,i
     auto& stash=hideout.storage;
     if(index<0||index>=static_cast<int>(stash.Items().size()))return false;
     const ItemStack source=stash.Items()[index];const auto size=ItemFootprint(source.type);
-    if(source.type==ItemType::Vest||source.type==ItemType::Backpack) {
-        const int first=source.type==ItemType::Vest?12:18;
-        const int last=source.type==ItemType::Vest?18:30;
-        for(int slot=first;slot<last;++slot)if(hideout.loadout.At(slot)) {
-            s.message="아이템이 들어 있는 조끼·배낭은 판매할 수 없습니다.";
-            return false;
-        }
+    if(!source.contents.empty()) {
+        s.message="내용물을 먼저 꺼낸 뒤 판매하세요.";
+        return false;
     }
-    if(!CanPlace(s.sell,x,y,size.width,size.height))return false;
+    if(!CanPlace(s.sell,x,y,size.width,size.height)||!CanPlace(s.buy,x,y,size.width,size.height))return false;
     StagedItem staged{source,x,y,source.slot};
     if(!stash.Remove(source.id,source.quantity))return false;
     s.sell.push_back(staged);return true;
@@ -113,8 +110,8 @@ bool TradingSystem::UnstageSell(TradeSession& s,Inventory& stash,int i) {
     s.sell.erase(s.sell.begin()+i);return true;
 }
 void TradingSystem::Rollback(TradeSession& s,Inventory& stash) {
-    while(!s.buy.empty()&&!UnstageBuy(s,static_cast<int>(s.buy.size())-1))break;
-    while(!s.sell.empty()&&!UnstageSell(s,stash,static_cast<int>(s.sell.size())-1))break;
+    while(!s.buy.empty()) if(!UnstageBuy(s,static_cast<int>(s.buy.size())-1))break;
+    while(!s.sell.empty()) if(!UnstageSell(s,stash,static_cast<int>(s.sell.size())-1))break;
 }
 
 bool TradingSystem::Commit(TradeSession& s,Hideout& hideout) {
@@ -192,15 +189,15 @@ void TradingSystem::OnRaidFailed(){
 }
 
 bool TradingSystem::Write(std::ostream& out) const {
-    auto writeInventory=[&](const Inventory& inv){out<<inv.SlotCapacity()<<' '<<inv.Items().size()<<'\n';for(const auto& i:inv.Items())out<<ItemId(i.type)<<' '<<i.quantity<<' '<<i.slot<<' '<<i.rounds<<' '<<i.magazineInserted<<' '<<static_cast<int>(i.fireMode)<<'\n';};
-    out<<"TRADING 1\n";
+    auto writeInventory=[&](const Inventory& inv){out<<inv.SlotCapacity()<<' '<<inv.Items().size()<<'\n';for(const auto& i:inv.Items()){out<<ItemId(i.type)<<' '<<i.quantity<<' '<<i.slot<<' '<<i.rounds<<' '<<i.magazineInserted<<' '<<static_cast<int>(i.fireMode)<<'\n';WriteItemContents(out,i);}};
+    out<<"TRADING 2\n";
     for(const auto& t:traders_){out<<t.loyalty<<'\n';writeInventory(t.stash);}
     out<<questProgress_.size()<<'\n';for(const auto& p:questProgress_)out<<p.questId<<' '<<static_cast<int>(p.status)<<' '<<p.count<<'\n';
     return static_cast<bool>(out);
 }
 bool TradingSystem::Read(std::istream& in) {
-    std::string marker;int version=0;if(!(in>>marker>>version)||marker!="TRADING"||version!=1)return false;
-    auto readInventory=[&](Inventory& inv){int capacity=0,count=0;if(!(in>>capacity>>count)||capacity<TraderStashCapacity||count<0||count>10000)return false;inv=Inventory{};if(!inv.SetSlotCapacity(capacity))return false;for(int n=0;n<count;++n){int type,slot,inserted,mode;ItemStack item{ItemType::Bandage,0};if(!(in>>type>>item.quantity>>slot>>item.rounds>>inserted>>mode)||type<0||type>=ItemTypeCount||item.quantity<1||item.quantity>GetItemDefinition(static_cast<ItemType>(type)).maxStack||inserted<0||inserted>1||mode<0||mode>2)return false;item.type=static_cast<ItemType>(type);item.slot=slot;item.magazineInserted=inserted!=0;item.fireMode=static_cast<FireMode>(mode);if(inv.Covering(slot)||!inv.TryAdd(item))return false;}return true;};
+    std::string marker;int version=0;if(!(in>>marker>>version)||marker!="TRADING"||(version!=1&&version!=2))return false;
+    auto readInventory=[&](Inventory& inv){int capacity=0,count=0;if(!(in>>capacity>>count)||capacity<LegacyTraderStashCapacity||count<0||count>10000)return false;inv=Inventory{};if(!inv.SetSlotCapacity(capacity))return false;for(int n=0;n<count;++n){int type,slot,inserted,mode;ItemStack item{ItemType::Bandage,0};if(!(in>>type>>item.quantity>>slot>>item.rounds>>inserted>>mode)||type<0||type>=ItemTypeCount||item.quantity<1||item.quantity>GetItemDefinition(static_cast<ItemType>(type)).maxStack||inserted<0||inserted>1||mode<0||mode>2)return false;item.type=static_cast<ItemType>(type);item.slot=slot;item.magazineInserted=inserted!=0;item.fireMode=static_cast<FireMode>(mode);if((version==2&&!ReadItemContents(in,item))||inv.Covering(slot)||!inv.TryAdd(item))return false;}return inv.SetSlotCapacity((std::max)(capacity,TraderStashCapacity));};
     for(auto& t:traders_){if(!(in>>t.loyalty)||t.loyalty<1||t.loyalty>1000||!readInventory(t.stash))return false;}
     int count=0;if(!(in>>count)||count!=static_cast<int>(questDefs_.size()))return false;
     std::vector<QuestProgress> progress;progress.reserve(count);

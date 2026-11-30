@@ -26,6 +26,7 @@
 #include <vector>
 
 #include "HudWidgets.h"
+#include "../../Core/WorldClock.h"
 using namespace HudWidgets;
 
 void RaidHud::RenderHideout(Hideout& hideout, Player& character, CharacterVisual& visual, Shader& shader,
@@ -64,6 +65,9 @@ void RaidHud::RenderHideout(Hideout& hideout, Player& character, CharacterVisual
     ImGui::SameLine();
     ImGui::TextDisabled("/ 은신처");
     ImGui::SameLine();
+    const int worldMinutes=WorldClock::Minutes();
+    ImGui::Text("현지 시각 %02d:%02d",worldMinutes/60,worldMinutes%60);
+    ImGui::SameLine();
     ImGui::SetCursorPosX((std::max)(ImGui::GetCursorPosX(),io.DisplaySize.x*.34f));
     const bool equipmentTabActive=!hideoutHealthTab;
     if (equipmentTabActive) ImGui::PushStyleColor(ImGuiCol_Button,ImVec4(.38f,.37f,.29f,1));
@@ -94,6 +98,7 @@ void RaidHud::RenderHideout(Hideout& hideout, Player& character, CharacterVisual
     ImGui::BeginDisabled(!uiEnabled);
 
     InventoryUi::Command command;
+    InventoryUi::ContainerWindowsEnabled=true;
     const auto texture=(ImTextureID)(intptr_t)itemImages.id;
     constexpr int RifleGear=ItemTypeCount;
     const bool wide=ImGui::GetContentRegionAvail().x>=1050;
@@ -147,6 +152,11 @@ void RaidHud::RenderHideout(Hideout& hideout, Player& character, CharacterVisual
             IM_COL32(39,47,54,150),IM_COL32(55,54,42,150),IM_COL32(12,22,20,150),IM_COL32(14,23,23,150));
         draw->AddCallback(DrawCharacterPreview,&preview);
         draw->AddCallback(ImDrawCallback_ResetRenderState,nullptr);
+        ImGui::SetCursorScreenPos(origin);
+        ImGui::SetNextItemAllowOverlap();
+        if (ImGui::InvisibleButton("RotateCharacter",{width,height}))
+            hideoutPreviewRotation=std::fmod(hideoutPreviewRotation+90.f,360.f);
+        previewCharacter.rotation.y=hideoutPreviewRotation;
         auto slot=[&](int id,const char* name,int type,float x,float y,float w,float h) {
             equipmentCard(id,name,type,{origin.x+x*scale,origin.y+y*scale},{w*scale,h*scale});
         };
@@ -161,11 +171,10 @@ void RaidHud::RenderHideout(Hideout& hideout, Player& character, CharacterVisual
         slot(608,"권총집",RifleGear+2,370,336,130,148);
         slot(609,"주무기 2",RifleGear+1,0,506,315,148);
         slot(610,"칼집",-1,370,506,130,148);
-        ImGui::SetCursorScreenPos({origin.x+135*scale,origin.y+40*scale});
-        if (ImGui::InvisibleButton("RotateCharacter",{45*scale,260*scale}))
-            hideoutPreviewRotation=std::fmod(hideoutPreviewRotation+90.f,360.f);
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("클릭하여 캐릭터 회전");
         ImGui::SetCursorScreenPos({origin.x,origin.y+height+12});
+        if (ImGui::SmallButton("캐릭터 90도 회전"))
+            hideoutPreviewRotation=std::fmod(hideoutPreviewRotation+90.f,360.f);
+        previewCharacter.rotation.y=hideoutPreviewRotation;
         ImGui::Text("무게 %.1f kg",hideout.loadout.TotalWeight());
         ImGui::SameLine();
         ImGui::TextColored({.72f,.86f,.30f,1},"체력 %.0f",hideout.vitals.Health());
@@ -350,21 +359,138 @@ void RaidHud::RenderHideout(Hideout& hideout, Player& character, CharacterVisual
         ImGui::EndTable();
     }
     ImGui::EndDisabled();
+    if (command.action==InventoryUi::Action::OpenContainer && uiEnabled) {
+        storedContainerOpen=true;
+        storedContainerInitialized=false;
+        storedContainerSource=command.item.source;
+        storedContainerId=command.item.id;
+        storedContainerOwner=static_cast<int>(hideout.ActiveCharacterId());
+        command={};
+    }
     if (uiEnabled) {
         const bool floorDrop=command.item.source!=3 && command.action==InventoryUi::Action::Move &&
             (command.destination==3 || (!storageOpen && command.destination==1));
         if (command.item.source==3 && command.action!=InventoryUi::Action::None && world)
             hideout.TakeFromFloor(command,character,*world);
         else if (floorDrop && world) hideout.DropToFloor(command,character.position,*world);
-        else if (!floorDrop) hideout.ApplyInventoryCommand(command,
+        else if (!floorDrop && command.item.source!=100 && command.destination!=100) hideout.ApplyInventoryCommand(command,
             furnitureMode?storageRoom:-1,furnitureMode?storageFurniture:-1);
         character.clothingMask=hideout.clothingMask;
     }
     if (exitMenuOpen && *exitMenuOpen)
         DrawHideoutExitMenu(*exitMenuOpen,io.DisplaySize);
     ImGui::End();
+    if (!storageOpen && storedContainerSource!=0) storedContainerOpen=false;
+    if (storageOpen && storedContainerSource!=0 && storedContainerSource!=(furnitureMode?furnitureSource:1))
+        storedContainerOpen=false;
+    RenderStoredContainer(hideout,uiEnabled,command);
+    InventoryUi::ContainerWindowsEnabled=false;
     ImGui::PopStyleVar(2); ImGui::PopStyleColor(8);
     ImGui::Render(); ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+}
+
+void RaidHud::RenderStoredContainer(Hideout& hideout, bool enabled, InventoryCommands::Command& command)
+{
+    using namespace InventoryCommands;
+    if (!storedContainerOpen) return;
+    auto inventoryAt=[](Hideout& h,int source)->Inventory* {
+        if (source==0) return &h.loadout;
+        if (source==1) return &h.storage;
+        const int index=source-10;
+        return index>=0 && index<static_cast<int>(h.furnitureStorage.size()) ? &h.furnitureStorage[index] : nullptr;
+    };
+    auto* owner=inventoryAt(hideout,storedContainerSource);
+    const auto* parent=owner ? owner->Find(storedContainerId) : nullptr;
+    if (!parent || !IsContainer(parent->type) || storedContainerOwner!=static_cast<int>(hideout.ActiveCharacterId())) {
+        storedContainerOpen=false;
+        return;
+    }
+    const int first=ContainerStart(parent->type), count=ContainerSlots(parent->type);
+    const int columns=parent->type==ItemType::Vest?3:4;
+    if (!storedContainerInitialized) {
+        Inventory initial;
+        initial.ConfigureGear(ClothingBit(parent->type));
+        for (auto item:parent->contents) {
+            item.slot+=first;
+            if (!initial.TryAdd(item)) {storedContainerOpen=false;return;}
+        }
+        storedContainerInventory=std::move(initial);
+        storedContainerInitialized=true;
+    }
+    // Keep IDs stable across drag frames; failed transactions discard this copy.
+    auto inside=storedContainerInventory;
+    const auto* viewport=ImGui::GetMainViewport();
+    const ImVec2 size((std::min)(340.f,viewport->Size.x),(std::min)(300.f,viewport->Size.y));
+    ImGui::SetNextWindowSize(size,ImGuiCond_Always);
+    ImGui::SetNextWindowPos({viewport->Pos.x+viewport->Size.x*.5f,viewport->Pos.y+viewport->Size.y*.3f},ImGuiCond_Appearing);
+    const char* title=parent->type==ItemType::Backpack ? "가방###StoredContainer" : "방탄조끼###StoredContainer";
+    const bool visible=ImGui::Begin(title,&storedContainerOpen,ImGuiWindowFlags_NoResize|ImGuiWindowFlags_NoCollapse|ImGuiWindowFlags_NoSavedSettings);
+    // Clamp the entire window, including its title and close button, every frame.
+    const auto pos=ImGui::GetWindowPos();
+    const ImVec2 clamped(std::clamp(pos.x,viewport->Pos.x,viewport->Pos.x+(std::max)(0.f,viewport->Size.x-size.x)),
+        std::clamp(pos.y,viewport->Pos.y,viewport->Pos.y+(std::max)(0.f,viewport->Size.y-size.y)));
+    ImGui::SetWindowPos(clamped);
+    if (visible) {
+        ImGui::BeginDisabled(!enabled);
+        ImGui::TextUnformatted("드래그하여 넣거나 꺼내세요.");
+        const float cell=(std::max)(16.f,(std::min)(64.f,(ImGui::GetContentRegionAvail().x-(columns-1)*4.f)/columns));
+        InventoryUi::GridAt(inside,100,first,count,columns,(ImTextureID)(intptr_t)itemImages.id,command,
+            ImGui::GetCursorScreenPos(),cell);
+        ImGui::EndDisabled();
+    }
+    ImGui::End();
+    if (!storedContainerOpen || !enabled || command.action==Action::None ||
+        (command.item.source!=100 && command.destination!=100)) return;
+    auto next=hideout;
+    auto* nextOwner=inventoryAt(next,storedContainerSource);
+    bool changed=false;
+    if (command.action==Action::Move) {
+        Inventory* source=command.item.source==100 ? &inside : inventoryAt(next,command.item.source);
+        Inventory* destination=command.destination==100 ? &inside : inventoryAt(next,command.destination);
+        const bool self=command.item.source==storedContainerSource && command.item.id==storedContainerId;
+        const auto* incoming=source ? source->Find(command.item.id) : nullptr;
+        const bool allowed=command.destination<10 || command.destination==100 ||
+            (incoming && MatchesStorageFilter(Hideout::FilterFor(static_cast<HideoutFurniture>((command.destination-10)%Hideout::FurnitureCount)),incoming->type));
+        if (source && destination && !self && allowed) {
+            // Automatic placement stays inside this container's own grid.
+            int slot=command.slot;
+            if (destination==&inside && slot==-100) {
+                const auto* incoming=source->Find(command.item.id);
+                if (incoming) for (slot=first;slot<first+count;++slot)
+                    if (inside.CanPlace(incoming->type,slot)) break;
+            }
+            changed=source->TransferTo(command.item.id,*destination,slot);
+        }
+    } else if (command.item.source==100) {
+        auto local=command;
+        local.item.source=0;
+        const auto* item=inside.Find(local.item.id);
+        if (!(local.action==Action::Use && item && IsClothing(item->type)))
+            changed=Execute(local,inside,nullptr,next.clothingMask,next.vitals,next.appearance==PlayerAppearance::Male);
+    }
+    if (!changed) { hideout.message="가방 이동/사용 불가: 공간과 아이템을 확인하세요."; return; }
+    const auto contents=inside.Items();
+    for (const auto& item : contents) {
+        if (item.slot>=first && item.slot<first+count) continue;
+        int slot=first;
+        for (;slot<first+count;++slot) if (inside.CanPlace(item.type,slot)) break;
+        if (slot==first+count || !inside.Move(item.id,slot)) {
+            hideout.message="가방 안에 내용물을 배치할 공간이 없습니다.";
+            return;
+        }
+    }
+    // The parent may have moved in its vector while an item was taken out.
+    auto* packed=nextOwner->Edit(storedContainerId);
+    if (!packed) return;
+    packed->contents=inside.Items();
+    for (auto& item : packed->contents) item.slot-=first;
+    Inventory validation;
+    validation.SetSlotCapacity(80);
+    auto check=*packed; check.slot=-100;
+    if (!validation.TryAdd(check)) { hideout.message="가방에 넣을 수 없는 아이템입니다."; return; }
+    if (!next.Save()) { hideout.message=next.message; return; }
+    storedContainerInventory=std::move(inside);
+    hideout=std::move(next);
 }
 
 void RaidHud::RenderScavDialogue(Hideout& hideout,int profileIndex,bool& panelOpen)
@@ -403,7 +529,7 @@ void RaidHud::RenderScavDialogue(Hideout& hideout,int profileIndex,bool& panelOp
         }
         ImGui::Separator();
         if(profile.deployLocked)ImGui::TextColored({.95f,.45f,.4f,1},"출격 대기 중 · PMC 출격 후 다시 선택할 수 있습니다.");
-        if(ImGui::Button("이 SCAV로 전환",{180,34})) {
+        if(ImGui::Button("이 캐릭터로 전환",{180,34})) {
             if(hideout.SelectScav(profileIndex))panelOpen=false;
         }
         ImGui::SameLine();
@@ -543,13 +669,13 @@ void RaidHud::RenderTrading(Hideout& hideout,Trading::TradeSession& session,bool
         if(ImGui::Button("거래하기",{-1,36}))hideout.trading.Commit(session,hideout);
         if(ImGui::Button("모두 원위치",{-1,26}))hideout.trading.Rollback(session,hideout.storage);
         ImGui::BeginChild("##StageScroll",{0,0},false);
-        auto drawStageGrid=[&](const char* label,bool buyGrid) {
+        auto drawStageGrid=[&](const char* label) {
             ImGui::TextUnformatted(label);
             const float cell=(std::max)(24.f,(ImGui::GetContentRegionAvail().x-4.f)/Trading::StageColumns);
             const auto origin=ImGui::GetCursorScreenPos();
             auto* draw=ImGui::GetWindowDrawList();
             for(int y=0;y<Trading::StageRows;++y)for(int x=0;x<Trading::StageColumns;++x) {
-                ImGui::PushID((buyGrid?4000:5000)+y*Trading::StageColumns+x);
+                ImGui::PushID(4000+y*Trading::StageColumns+x);
                 const ImVec2 p(origin.x+x*cell,origin.y+y*cell);
                 ImGui::SetCursorScreenPos(p);ImGui::InvisibleButton("##tradeCell",{cell,cell});
                 draw->AddRectFilled(p,{p.x+cell,p.y+cell},((x+y)&1)?IM_COL32(29,35,28,255):IM_COL32(23,29,24,255));
@@ -558,37 +684,42 @@ void RaidHud::RenderTrading(Hideout& hideout,Trading::TradeSession& session,bool
                     if(const auto* payload=ImGui::AcceptDragDropPayload("TARKOV_TRADE_ITEM")) {
                         if(payload->DataSize==sizeof(DragPayload)) {
                             const auto data=*static_cast<const DragPayload*>(payload->Data);
-                            if(buyGrid&&data.source==0)hideout.trading.StageFromTrader(session,data.index,x,y);
-                            else if(!buyGrid&&data.source==1)hideout.trading.StageFromPlayer(session,hideout,data.index,x,y);
+                            if(data.source==0)hideout.trading.StageFromTrader(session,data.index,x,y);
+                            else if(data.source==1)hideout.trading.StageFromPlayer(session,hideout,data.index,x,y);
                         }
                     }
                     ImGui::EndDragDropTarget();
                 }
                 ImGui::PopID();
             }
-            const auto staged=buyGrid?session.buy:session.sell;
-            for(int i=0;i<static_cast<int>(staged.size());++i) {
-                const auto& item=staged[i];const auto footprint=ItemFootprint(item.stack.type);
-                const ImVec2 p(origin.x+item.stageX*cell,origin.y+item.stageY*cell);
-                const ImVec2 size(footprint.width*cell-2,footprint.height*cell-2);
-                InventoryUi::Picture(draw,texture,item.stack.type,p,size);
-                draw->AddRect(p,{p.x+size.x,p.y+size.y},IM_COL32(177,164,102,255));
-                const auto quantity=std::to_string(item.stack.quantity);
-                draw->AddText({p.x+3,p.y+3},IM_COL32(240,236,207,255),quantity.c_str());
-                const auto mouse=ImGui::GetIO().MousePos;
-                if(ImGui::IsWindowHovered()&&mouse.x>=p.x&&mouse.x<p.x+size.x&&mouse.y>=p.y&&mouse.y<p.y+size.y) {
-                    ImGui::SetTooltip("%s x%d\n우클릭: 원위치",displayName(item.stack),item.stack.quantity);
-                    if(ImGui::IsMouseClicked(ImGuiMouseButton_Right)) {
-                        if(buyGrid)hideout.trading.UnstageBuy(session,i);
-                        else hideout.trading.UnstageSell(session,hideout.storage,i);
-                        break;
+            auto drawStagedItems=[&](bool buyGrid) {
+                const auto staged=buyGrid?session.buy:session.sell;
+                for(int i=0;i<static_cast<int>(staged.size());++i) {
+                    const auto& item=staged[i];const auto footprint=ItemFootprint(item.stack.type);
+                    const ImVec2 p(origin.x+item.stageX*cell,origin.y+item.stageY*cell);
+                    const ImVec2 size(footprint.width*cell-2,footprint.height*cell-2);
+                    InventoryUi::Picture(draw,texture,item.stack.type,p,size);
+                    const auto tint=buyGrid?IM_COL32(116,178,231,255):IM_COL32(234,180,92,255);
+                    draw->AddRect(p,{p.x+size.x,p.y+size.y},tint,0.f,0,2.f);
+                    draw->AddText({p.x+3,p.y+size.y-ImGui::GetFontSize()},tint,buyGrid?"구매":"판매");
+                    const auto quantity=std::to_string(item.stack.quantity);
+                    draw->AddText({p.x+3,p.y+3},IM_COL32(240,236,207,255),quantity.c_str());
+                    const auto mouse=ImGui::GetIO().MousePos;
+                    if(ImGui::IsWindowHovered()&&mouse.x>=p.x&&mouse.x<p.x+size.x&&mouse.y>=p.y&&mouse.y<p.y+size.y) {
+                        ImGui::SetTooltip("%s · %s x%d\n우클릭: 원위치",buyGrid?"구매":"판매",displayName(item.stack),item.stack.quantity);
+                        if(ImGui::IsMouseClicked(ImGuiMouseButton_Right)) {
+                            if(buyGrid)hideout.trading.UnstageBuy(session,i);
+                            else hideout.trading.UnstageSell(session,hideout.storage,i);
+                            break;
+                        }
                     }
                 }
-            }
+            };
+            drawStagedItems(true);
+            drawStagedItems(false);
             ImGui::SetCursorScreenPos(origin);ImGui::Dummy({cell*Trading::StageColumns,cell*Trading::StageRows});
         };
-        drawStageGrid("구매 · 상점 → 창고",true);
-        ImGui::Spacing();drawStageGrid("판매 · 창고 → 상점",false);
+        drawStageGrid("구매 · 판매 공용 창구");
         ImGui::EndChild();ImGui::EndChild();
         ImGui::SameLine(0,12);
         drawInventory("##TraderStock",currentTrader.stash,0,0);

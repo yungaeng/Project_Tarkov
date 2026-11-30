@@ -1,0 +1,394 @@
+{
+  "sourceSha256": "e7f275ad9134db930d6edeb9ed1331f3cbb59a380939996cf205087fb79d6eaf",
+  "materials": {
+    "mat00": {
+      "source": "Worn timber boards",
+      "resolutions": {
+        "Diffuse": 16,
+        "Roughness": 16,
+        "Normal": 16
+      },
+      "metallic": 0.0,
+      "emission": 0.0,
+      "glass": false
+    },
+    "mat01": {
+      "source": "Clear window glass",
+      "resolutions": {},
+      "metallic": 0.0,
+      "emission": 0.0,
+      "glass": true
+    },
+    "mat02": {
+      "source": "Powder-coated charcoal frame",
+      "resolutions": {
+        "Diffuse": 16,
+        "Roughness": 16,
+        "Normal": 512
+      },
+      "metallic": 0.5,
+      "emission": 0.0,
+      "glass": false
+    },
+    "mat03": {
+      "source": "Painted lime plaster",
+      "resolutions": {
+        "Diffuse": 16,
+        "Roughness": 16,
+        "Normal": 512
+      },
+      "metallic": 0.0,
+      "emission": 0.0,
+      "glass": false
+    },
+    "mat04": {
+      "source": "Off-white ceiling paint",
+      "resolutions": {
+        "Diffuse": 16,
+        "Roughness": 16,
+        "Normal": 512
+      },
+      "metallic": 0.0,
+      "emission": 0.0,
+      "glass": false
+    },
+    "mat05": {
+      "source": "Ash timber frame",
+      "resolutions": {
+        "Diffuse": 1024,
+        "Roughness": 1024,
+        "Normal": 1024
+      },
+      "metallic": 0.0,
+      "emission": 0.0,
+      "glass": false
+    },
+    "mat06": {
+      "source": "Mattress cotton ticking",
+      "resolutions": {
+        "Diffuse": 16,
+        "Roughness": 16,
+        "Normal": 512
+      },
+      "metallic": 0.0,
+      "emission": 0.0,
+      "glass": false
+    },
+    "mat07": {
+      "source": "Cotton pillow cover",
+      "resolutions": {
+        "Diffuse": 16,
+        "Roughness": 16,
+        "Normal": 512
+      },
+      "metallic": 0.0,
+      "emission": 0.0,
+      "glass": false
+    },
+    "mat08": {
+      "source": "Woven seam cord",
+      "resolutions": {
+        "Diffuse": 16,
+        "Roughness": 16,
+        "Normal": 16
+      },
+      "metallic": 0.0,
+      "emission": 0.0,
+      "glass": false
+    },
+    "mat09": {
+      "source": "Olive wool blanket",
+      "resolutions": {
+        "Diffuse": 16,
+        "Roughness": 16,
+        "Normal": 512
+      },
+      "metallic": 0.0,
+      "emission": 0.0,
+      "glass": false
+    },
+    "mat10": {
+      "source": "Textured olive black moulded polymer",
+      "resolutions": {
+        "Diffuse": 16,
+        "Roughness": 16,
+        "Normal": 512
+      },
+      "metallic": 0.0,
+      "emission": 0.0,
+      "glass": false
+    },
+    "mat11": {
+      "source": "Rubber gasket and protective feet",
+      "resolutions": {
+        "Diffuse": 16,
+        "Roughness": 16,
+        "Normal": 512
+      },
+      "metallic": 0.0,
+      "emission": 0.0,
+      "glass": false
+    },
+    "mat12": {
+      "source": "Brushed warm-grey steel",
+      "resolutions": {
+        "Diffuse": 16,
+        "Roughness": 16,
+        "Normal": 512
+      },
+      "metallic": 0.75,
+      "emission": 0.0,
+      "glass": false
+    },
+    "mat13": {
+      "source": "Warm opal diffuser",
+      "resolutions": {
+        "Diffuse": 16,
+        "Roughness": 16,
+        "Normal": 16
+      },
+      "metallic": 0.0,
+      "emission": 3.0,
+      "glass": false
+    },
+    "mat14": {
+      "source": "Exterior weathered concrete",
+      "resolutions": {
+        "Diffuse": 1024,
+        "Roughness": 1024,
+        "Normal": 1024
+      },
+      "metallic": 0.0,
+      "emission": 0.0,
+      "glass": false
+    }
+  },
+  "parts": [
+    {
+      "file": "mat00_class0.bin",
+      "class": 0,
+      "triangles": 1880
+    },
+    {
+      "file": "mat01_class0.bin",
+      "class": 0,
+      "triangles": 4512
+    },
+    {
+      "file": "mat02_class0.bin",
+      "class": 0,
+      "triangles": 95880
+    },
+    {
+      "file": "mat02_class1.bin",
+      "class": 1,
+      "triangles": 752
+    },
+    {
+      "file": "mat02_class3.bin",
+      "class": 3,
+      "triangles": 376
+    },
+    {
+      "file": "mat02_class4.bin",
+      "class": 4,
+      "triangles": 376
+    },
+    {
+      "file": "mat02_class5.bin",
+      "class": 5,
+      "triangles": 376
+    },
+    {
+      "file": "mat02_class6.bin",
+      "class": 6,
+      "triangles": 376
+    },
+    {
+      "file": "mat02_class7.bin",
+      "class": 7,
+      "triangles": 376
+    },
+    {
+      "file": "mat03_class0.bin",
+      "class": 0,
+      "triangles": 44184
+    },
+    {
+      "file": "mat04_class0.bin",
+      "class": 0,
+      "triangles": 376
+    },
+    {
+      "file": "mat05_class0.bin",
+      "class": 0,
+      "triangles": 3760
+    },
+    {
+      "file": "mat05_class1.bin",
+      "class": 1,
+      "triangles": 2820
+    },
+    {
+      "file": "mat06_class1.bin",
+      "class": 1,
+      "triangles": 3888
+    },
+    {
+      "file": "mat07_class1.bin",
+      "class": 1,
+      "triangles": 3888
+    },
+    {
+      "file": "mat08_class1.bin",
+      "class": 1,
+      "triangles": 2880
+    },
+    {
+      "file": "mat09_class2.bin",
+      "class": 2,
+      "triangles": 16640
+    },
+    {
+      "file": "mat10_class3.bin",
+      "class": 3,
+      "triangles": 4136
+    },
+    {
+      "file": "mat11_class3.bin",
+      "class": 3,
+      "triangles": 1880
+    },
+    {
+      "file": "mat12_class3.bin",
+      "class": 3,
+      "triangles": 1044
+    },
+    {
+      "file": "mat12_class4.bin",
+      "class": 4,
+      "triangles": 188
+    },
+    {
+      "file": "mat12_class5.bin",
+      "class": 5,
+      "triangles": 188
+    },
+    {
+      "file": "mat12_class6.bin",
+      "class": 6,
+      "triangles": 188
+    },
+    {
+      "file": "mat12_class7.bin",
+      "class": 7,
+      "triangles": 188
+    },
+    {
+      "file": "mat12_class0.bin",
+      "class": 0,
+      "triangles": 1504
+    },
+    {
+      "file": "mat13_class4.bin",
+      "class": 4,
+      "triangles": 188
+    },
+    {
+      "file": "mat13_class5.bin",
+      "class": 5,
+      "triangles": 188
+    },
+    {
+      "file": "mat13_class6.bin",
+      "class": 6,
+      "triangles": 188
+    },
+    {
+      "file": "mat13_class7.bin",
+      "class": 7,
+      "triangles": 188
+    },
+    {
+      "file": "mat14_class0.bin",
+      "class": 0,
+      "triangles": 27824
+    }
+  ],
+  "approval": "User explicitly requested applying the full interior and exterior proposals, 2026-11-22.",
+  "files": {
+    "mat00_class0.bin": "9b68596f69ca3efa17f757c28147582e6c96189e6e5be42b490dc36d97e41637",
+    "mat01_class0.bin": "7510695283bcc300d52dfbcb7d9a5aa94b9ccbc354adf2bdb161bfea20b83b32",
+    "mat02_class0.bin": "68eacfe9b42bc8503fd853782153ba5b9c05e4f31fdb6ee398298a2ba937d23a",
+    "mat02_class1.bin": "8b9b48537dfb32ec78804b901f6dbbcaa1543bc14642e9d261fedf892c894e37",
+    "mat02_class3.bin": "d1352edd162b5562990948dff1602e86f37bc726dbe9e831694de7036d5f5721",
+    "mat02_class4.bin": "cd5f22e96d8f27995737030c9b1a372a7736728f3217aeebc3dbf0c91a4c761b",
+    "mat02_class5.bin": "3b31cbaf3d83968e5f8deac40e9c809345ffe96de2619d8c8827cb819b2007e7",
+    "mat02_class6.bin": "eb7026a2d7bb27463328f4b77b3e1bafed1b4f50a14ce42a892261f57b89dbe4",
+    "mat02_class7.bin": "e545c73cd9e67098ec10a2a281437020bb1647523a7180fea2ed07048e7a66c1",
+    "mat03_class0.bin": "14354452375fc8ad65d60a9b7058b31fa5d89b882d88bb7e6f6a6c843ffc4136",
+    "mat04_class0.bin": "86dd37a23f4c4e2f6e7ee84614a3640165a678dafe0a2eeb2b598365f4252b17",
+    "mat05_class0.bin": "de069de4c04e6b31fd172f7495012f1c95edea5463c89236e97c24a7822d9ff0",
+    "mat05_class1.bin": "faa143a294cde47c28c760a0e342ad75b40c7f84e4569562bf92c390775cbb3d",
+    "mat06_class1.bin": "d78f42c0475ff713eec855dc91217ee812832f79c3da3676f10652930ab5fc21",
+    "mat07_class1.bin": "b931d4ef97e8ca6d8774205b6ab6b2d1ca3c0a0a5ef4bc42556650770a15587b",
+    "mat08_class1.bin": "e215acda97d176e7c0eb5b3357a41da1160c9aa37cac2e7460487ac6080fc0a6",
+    "mat09_class2.bin": "c0a280e7d3ad1d9b5a4b14925b4d2f61009b366e188a09300849f102f771e206",
+    "mat10_class3.bin": "5967fa0906ab6ca6e7ca04037a9c2389c3818d667ed5ee892ea0f8ebdcf12a42",
+    "mat11_class3.bin": "e8520e10bc20583614b7fc1fafdbe7526a4abb6340e9c013948f7adc71a2dfa5",
+    "mat12_class0.bin": "fd24b4316099952fd2665c0a5cb0ea2889a58f717f9fa139ead83a09eed9f05c",
+    "mat12_class3.bin": "35cb3b969fb97bdd468a3666be710040d1126f3d912f2db89f0b3a9d1cdab3c5",
+    "mat12_class4.bin": "3e95a59725129627f604181c952e1f6b67ac78de6d0da1d571f463464b4f6d24",
+    "mat12_class5.bin": "992b35dbdb2be1e07f6bd095ac7ec7812f443e8c9a82f1c87e77e6965d8c7b94",
+    "mat12_class6.bin": "9f6bef0da95bb2df2e563d5809f9f69cf3f2431a43add446419c0819efc1e58a",
+    "mat12_class7.bin": "819eb2e2f8889609f9a28180a3456ce1ad88aedb568ab33a706b824f3013d821",
+    "mat13_class4.bin": "11f48667fb1a7e8d11633f7ea1c1d8692341fee9c937e00e48742cfcd16e6532",
+    "mat13_class5.bin": "3eddeea415666cd5430d0aa721ea6756bb63292af5ce08c8c8b0df2ce327c5b9",
+    "mat13_class6.bin": "1e90607e08787dee8a6324dce8f883987921f02795a3a98bc1fdc6a1922f6e7a",
+    "mat13_class7.bin": "26e6329fac7da2cdf85f34d0fcb239ecd28119c9ae9271a6e520d8dbb308948b",
+    "mat14_class0.bin": "8a8edfee7bdcdbf614b675a38124e5b9baf50a5d877e0f7bab3b657c26eea45f",
+    "scene.txt": "0d806a41c0469b1625a180ff43f4c2ae510d10d5f5505a62f12a0be9dc9351f0",
+    "mat00\\Diffuse.png": "107363f02e91b87b65cbec65c699ea901b552fa1317406c70437d523dd0d27a0",
+    "mat00\\Normal.png": "eb5909700fb95f82d9847fc12c1fa2db8336010ea4e8fee509bc845c523213ab",
+    "mat00\\Roughness.png": "09bd15b5f2a729a6e58be8aa6b41fde8c59b7202c3723061196ab92ddc0b21d5",
+    "mat02\\Diffuse.png": "f876771c0f7dc7b0da13c6aa3ad02eedfedebebd4921fe8c1c0a2219a3726d1f",
+    "mat02\\Normal.png": "62402baeef92eeda8b67dcdd8e90705e9591a7a421608a4a7509c08c18f91e04",
+    "mat02\\Roughness.png": "25f5e9f9f353d911030d0f5fa946c8bcc79644d18b3728a3d2baf1e3eef3abc6",
+    "mat03\\Diffuse.png": "98a82beae4a0e9c465f9d9d890a4acf2474371031f775d0a2b4c1664df7836eb",
+    "mat03\\Normal.png": "62402baeef92eeda8b67dcdd8e90705e9591a7a421608a4a7509c08c18f91e04",
+    "mat03\\Roughness.png": "ed576afc1e0fe452688b2e05e0953797693a7f6b1907ead1f6bd746459aa166f",
+    "mat04\\Diffuse.png": "7b5264b90be6fb5b446847608117ae914dfa55894c13683c7ee444453647cc89",
+    "mat04\\Normal.png": "62402baeef92eeda8b67dcdd8e90705e9591a7a421608a4a7509c08c18f91e04",
+    "mat04\\Roughness.png": "8ef34ae8dec88a2d8eb64acc50317b50ae794534b5209f5e78cec25cc506f878",
+    "mat05\\Diffuse.png": "1db8f7738d1f8e27c9a4e0b9df8a75c50f3c9eb4a3e502b8befbd77d32ec0736",
+    "mat05\\Normal.png": "ba9ffa86beaf3204556dad1bb3d0842c0e115bf5fc49bffd128634f4042530be",
+    "mat05\\Roughness.png": "0aa7c19ffc8f54be4c68387b452d00166f1b09ebfe52edcc826f32969fd8a322",
+    "mat06\\Diffuse.png": "f587684c1691080e82d003eac0887b850febaab097c50d9a8352f919a3f972d7",
+    "mat06\\Normal.png": "fb65b7352f0b2e00d7dd5b7453bfb3af818ac861d040aa1bf451fb91cf08a145",
+    "mat06\\Roughness.png": "444be59d11673d4f06dfb2d192882c3e2fa9739a7f5b5a4c29d83d0635405c2f",
+    "mat07\\Diffuse.png": "f8eedb3ae97ab34238d9a93607b39ef8ef7375bb1dfdc6fa3648d7db5644db9f",
+    "mat07\\Normal.png": "77a67861daf10fbd2288bc2bb5d3898c75b9d78c1c366217832958740f5f828e",
+    "mat07\\Roughness.png": "09bd15b5f2a729a6e58be8aa6b41fde8c59b7202c3723061196ab92ddc0b21d5",
+    "mat08\\Diffuse.png": "7641c1e7ec84f2229c60b2c60d3d23841213ffde7c9319493d227092c81ba6a9",
+    "mat08\\Normal.png": "eb5909700fb95f82d9847fc12c1fa2db8336010ea4e8fee509bc845c523213ab",
+    "mat08\\Roughness.png": "862eb7d3fd0f5d81c202bf281836af09fa6b6064e664aa7bd4c1fa624f8f052c",
+    "mat09\\Diffuse.png": "4b4166b8cda46ea14d3503d42880b124cd96c1f934fab037f83eedbfb62e4b3f",
+    "mat09\\Normal.png": "1210ee86d05b5d2607a60715a6164d63829e15c5fff0015ab33f2e2582d5aac1",
+    "mat09\\Roughness.png": "3ff9759ae3743c20b9e1664ad5f7761b4b0e78245df1282afae9df8770b9a792",
+    "mat10\\Diffuse.png": "ab21dd4adc14461109f7bc386e123281f88e960ac373d557ee84976c6daaf1d3",
+    "mat10\\Normal.png": "00ac8df0e56d0a2cafad97012679d966ebb69aa0f14e8c86900d742f57c0da99",
+    "mat10\\Roughness.png": "0175a6ab7c1a9d2fb1a0611725b96f35322d9dd6f1ff6a99760541e429c9de2c",
+    "mat11\\Diffuse.png": "da180cb7d04a7786f4f71573e5d78b6ed945e54a55b28d3c8df957035f78380c",
+    "mat11\\Normal.png": "454613ff4b49c830b29d6da098ec1a6309f2ca9c693799554a2444723cc9b7c2",
+    "mat11\\Roughness.png": "3135c3f83019d99d0dd70838b2d9c7fcd2a0445c04ad4ad14e133050c4c7efcc",
+    "mat12\\Diffuse.png": "8447fcb79b5bfdc9b290ebae36546f09347e5f367805902e4f31aa07ba81f0f7",
+    "mat12\\Normal.png": "62402baeef92eeda8b67dcdd8e90705e9591a7a421608a4a7509c08c18f91e04",
+    "mat12\\Roughness.png": "8447fcb79b5bfdc9b290ebae36546f09347e5f367805902e4f31aa07ba81f0f7",
+    "mat13\\Diffuse.png": "bd221fd59d6e128dcd0c9da28b38d2d9490daeee2c233fe5c4c68577a560f958",
+    "mat13\\Normal.png": "eb5909700fb95f82d9847fc12c1fa2db8336010ea4e8fee509bc845c523213ab",
+    "mat13\\Roughness.png": "2514ae7ccfd573778da8ec96013fda20a0052c58bd012d08789af6fd8a27b005",
+    "mat14\\Diffuse.png": "b0faef62a11f2c9b60e124f483971202117365422ca839f0716a8d934abf1ccb",
+    "mat14\\Normal.png": "12463c7f27847d0a53ae20a302b5214bb0c8c8180b91f67f94f6f1bcdb4d0362",
+    "mat14\\Roughness.png": "ddb4915b7566a97ba4496a98b6eea27504c405d453438e754bbc5212529b3e51"
+  }
+}

@@ -10,12 +10,17 @@ class Player;
 class Camera;
 class LootSystem;
 class Shader;
-enum class EnemyState { Patrol, Chase, Attack, Search, Dead };
+enum class EnemyState { Patrol, Chase, Approach, Search, Cover, Dead };
 struct Enemy
 {
     Character body;
     glm::vec3 home{0}, lastSeen{0};
     float health = 100, attackTimer = 1, searchTimer = 0;
+    float reactionDelay = 0.4f;
+    glm::vec3 threatPosition{0}, coverPosition{0}, peekPosition{0};
+    float suppressionTimer = 0, coverRecheck = 0, coverCycle = 0;
+    float threatEyeHeight = 1.7f;
+    bool hasCover = false, coverSettled = false;
     bool returning = false;
     Inventory inventory;
     Inventory wornEquipment;
@@ -45,7 +50,7 @@ struct RescueSurvivor
 class CombatSystem
 {
 public:
-    void Init(const CollisionWorld& world);
+    void Init(const CollisionWorld& world, const glm::vec3& playerSpawn);
     bool SpawnRescueSurvivor(const glm::vec3& playerSpawn, const CollisionWorld& world, int profileIndex = 0);
     void Update(float dt, Player& player, Camera& camera, const CollisionWorld& world, LootSystem& loot, bool enabled);
     void Render(Shader& shader, Camera& camera, float width, float height);
@@ -73,6 +78,7 @@ public:
     float MeleeTime() const { return melee; }
     const std::string& Message() const { return message; }
     int LivingEnemies() const;
+    const std::vector<Enemy>& Enemies() const {return enemies;}
     const std::vector<KillRecord>& KillRecords() const { return kills; }
     int FindCorpse(const Player& player, const CollisionWorld& world) const;
     const Enemy* Corpse(int index) const;

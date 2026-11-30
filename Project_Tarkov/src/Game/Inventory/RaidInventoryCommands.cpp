@@ -9,19 +9,19 @@ void ApplyRaid(Command command, Player& player, LootSystem& loot, const Collisio
     auto& inventory=player.GetInventory();
             bool ok=false;
             if (command.item.source==2 && command.action==Action::Move && command.destination==3 &&
-                command.item.id==static_cast<StackId>(ClothingSlot(ItemType::Backpack)+1)) {
+                command.item.id>=1 && command.item.id<=ClothingSlotCount) {
                 auto nextInventory=inventory;
                 auto nextClothing=player.clothingMask;
                 auto nextLoot=loot;
-                std::vector<ItemStack> removed;
-                ok=nextInventory.DetachBackpack(nextClothing,removed);
-                if (ok) for (const auto& item:removed)
-                    if (!nextLoot.DropNear(player.position,item,world)) { ok=false; break; }
+                const auto type=ClothingType(static_cast<int>(command.item.id)-1,player.appearance==PlayerAppearance::Male,player.clothingMask);
+                ItemStack removed{type,1};
+                ok=nextInventory.DetachClothing(type,nextClothing,removed);
+                if (ok) ok=nextLoot.DropNear(player.position,removed,world);
                 if (ok) {
                     inventory=std::move(nextInventory);
                     player.clothingMask=nextClothing;
                     loot=std::move(nextLoot);
-                    loot.Notify("가방과 내용물을 바닥에 내려놓았습니다.");
+                    loot.Notify("장비와 내용물을 바닥에 내려놓았습니다.");
                 }
             } else if (command.item.source==3 && command.action==InventoryCommands::Action::Move && command.destination==0)
                 ok=loot.TakeNearby(command.item.id,player,world,command.slot);
@@ -40,12 +40,17 @@ void ApplyRaid(Command command, Player& player, LootSystem& loot, const Collisio
             } else if (command.item.source==5 && corpse && (command.destination==0 || command.destination==2)) {
                 const auto* worn=corpse->wornEquipment.Find(command.item.id);
                 if (worn) {
-                    const auto remaining=corpse->body.clothingMask & ~ClothingBit(worn->type);
+                    auto remaining=corpse->body.clothingMask;
                     auto pockets=corpse->inventory;
+                    auto equipment=corpse->wornEquipment;
+                    ItemStack packed{worn->type,1};
+                    const bool detached=pockets.DetachClothing(worn->type,remaining,packed);
+                    if (detached) equipment.Edit(worn->id)->contents=std::move(packed.contents);
                     command.item.source=1;
-                    if (pockets.ConfigureGear(remaining) && InventoryCommands::Execute(command,inventory,&corpse->wornEquipment,
+                    if (detached && InventoryCommands::Execute(command,inventory,&equipment,
                             player.clothingMask,player.vitals,player.appearance==PlayerAppearance::Male)) {
                         corpse->inventory=std::move(pockets);
+                        corpse->wornEquipment=std::move(equipment);
                         corpse->body.clothingMask=remaining;
                         ok=true;
                     }

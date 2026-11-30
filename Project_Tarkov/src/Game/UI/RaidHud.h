@@ -19,6 +19,7 @@ class Camera;
 class CollisionWorld;
 struct Enemy;
 namespace HudWidgets { struct CharacterPreview; }
+namespace InventoryCommands { struct Command; }
 
 class RaidHud
 {
@@ -28,11 +29,13 @@ public:
     RaidHud(const RaidHud&) = delete;
     RaidHud& operator=(const RaidHud&) = delete;
     void Init(GLFWwindow* window);
+    void PrepareInventoryPreview(const Player& player, const std::string& modelFolder);
     void Render(Player& player, LootSystem& loot, CombatSystem& combat, InventoryActions& actions, bool inventoryOpen, RaidStatus& raid,
         const CollisionWorld& world, Shader& shader, Enemy* corpse = nullptr, int corpseTarget = -1, StackId* takeStack = nullptr,
         bool* takeWeapon = nullptr, bool* closeLoot = nullptr, bool* rescuePromptOpen = nullptr,
         bool* rescueRequested = nullptr, bool firstPerson = false);
     void ResetAmmoIndicator();
+    void ResetRaidStatus() { raidStatusVisible = false; }
     static float LootPanelWidth(float screenWidth) { return screenWidth * .42f < 520.f ? screenWidth * .42f : 520.f; }
     void RenderHideout(Hideout& hideout, Player& character, CharacterVisual& visual, Shader& shader,
         bool mapPanel = false, bool* exitMenuOpen = nullptr, int storageRoom = -1, int storageFurniture = -1,
@@ -43,10 +46,20 @@ public:
     void RenderTrading(Hideout& hideout, Trading::TradeSession& session, bool& panelOpen);
     void RenderScavDialogue(Hideout& hideout, int profileIndex, bool& panelOpen);
     void SetHideoutHealthTab(bool health) { hideoutHealthTab = health; }
+    void CloseStoredContainer() { storedContainerOpen = false; }
     bool RenderExtractionSummary(const RaidSummary& summary, Player& character, CharacterVisual& visual, Shader& shader,
         Character* rescuedCharacter = nullptr, CharacterVisual* rescuedVisual = nullptr, bool* retrySave = nullptr);
     void Shutdown();
 private:
+    void RenderRaidStatus(const Player&, const CombatSystem&, const RaidStatus&);
+    bool raidStatusVisible = false;
+    void RenderStoredContainer(Hideout& hideout, bool enabled, InventoryCommands::Command& command);
+    Inventory storedContainerInventory;
+    bool storedContainerInitialized = false;
+    bool storedContainerOpen = false;
+    int storedContainerSource = 1;
+    StackId storedContainerId = 0;
+    int storedContainerOwner = -1;
     void RenderInventoryPanel(Player&, LootSystem&, InventoryActions&, const CollisionWorld&, Enemy*,
         HudWidgets::CharacterPreview&, HudWidgets::CharacterPreview&, bool* takeWeapon, bool* closeLoot);
     Texture itemImages;

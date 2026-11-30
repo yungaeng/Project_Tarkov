@@ -8,6 +8,8 @@
 #include "HideoutLayout.h"
 #include "HideoutStairGuards.h"
 #include "HideoutEmergencyExit.h"
+#include "SceneLights.h"
+#include "../../Graphics/HideoutModels.h"
 namespace HideoutMap {
 void Build(CollisionWorld& world, std::vector<WorldGeometry::Batch>& batches,
     int availableRoomCount, std::uint32_t rescuedRoomMask, int activeBedRoom, bool includeScenery) {
@@ -29,6 +31,12 @@ void Build(CollisionWorld& world, std::vector<WorldGeometry::Batch>& batches,
     const auto shellStart=blocks.size();
     HideoutLayout::AppendShell(rescuedRoomMask,world,blocks);
     const auto shellEnd=blocks.size();
+    for(auto i=shellStart;i<shellEnd;++i) {
+        auto& pane=blocks[i];
+        if(pane.shape==WorldGeometry::Shape::Box && pane.size.z<.05f && pane.size.x>1.7f && pane.size.y>1.1f && pane.center.z<-7.8f) {
+            pane.material=WorldGeometry::Material::Glass;pane.color={.65f,.74f,.78f};
+        }
+    }
     // Surround the playable apartment with repeated residential floors.
     // These copies are scenery and do not add inaccessible room interactions.
     for(int floor:{-3,-2,-1,1,2}) {
@@ -42,6 +50,14 @@ void Build(CollisionWorld& world, std::vector<WorldGeometry::Batch>& batches,
         if(room>=Hideout::InitialRoomCount && !(rescuedRoomMask&(1u<<(room-Hideout::InitialRoomCount)))) continue;
         HideoutLayout::AppendFurniture(room,room!=activeBedRoom,world,blocks);
     }
+    auto lamp=[&](glm::vec3 position,float length) {
+        blocks.push_back({position+glm::vec3(0,.055f,0),{length+.16f,.09f,.38f},{.22f,.25f,.24f},WorldGeometry::Shape::Box,glm::vec3(0),WorldGeometry::Material::Metal});
+        blocks.push_back({position,{length,.025f,.25f},{1,.78f,.48f},WorldGeometry::Shape::Box,glm::vec3(0),WorldGeometry::Material::Emissive});
+    };
+    for(int room=0;room<4;++room) if(SceneLights::RoomLit(room,rescuedRoomMask))lamp(SceneLights::RoomLamp(room),1.15f);
+    const auto corridorLampStart=blocks.size();
+    for(int i=0;i<3;++i)lamp(SceneLights::CorridorLamp(i),.85f);
+    const auto corridorLampEnd=blocks.size();
     // Exposed concrete switchback staircase beside the building's right wall.
     // The corridor entrance stays fixed beside room four.
     const glm::vec3 concrete(.48f,.47f,.41f),metal(.24f,.28f,.26f);
@@ -114,8 +130,31 @@ void Build(CollisionWorld& world, std::vector<WorldGeometry::Batch>& batches,
     world.AddBox({{24.f,0.f,-.1f},{30.65f,6.f,1.1f}});
     // The restored top fence stands on the existing upper landing slab.
     world.AddBox({{26.f,6.1f,-.2f},{30.55f,6.4f,4.f}});
+    const bool imported=HideoutModels::Available();
+    const auto guardStart=blocks.size();
+    if(imported) {
+        // The imported stair flight ends here but omits its last landing.
+        blocks.push_back({{28.275f,6.25f,1.9f},{4.55f,.3f,4.2f},concrete,
+            WorldGeometry::Shape::Box,glm::vec3(0),WorldGeometry::Material::Concrete});
+    }
     HideoutStairGuards::Append(world,blocks);
+    const auto guardEnd=blocks.size();
+    const auto emergencyStart=blocks.size();
     HideoutEmergencyExit::Append(world,blocks);
-    WorldGeometry::Bake(blocks,batches);
+    if(imported) {
+        // Keep gameplay collision/anchors, locked room doors and restored
+        // exit/fences. Replace only their old apartment/stair visual proxies.
+        std::vector<WorldGeometry::Block> visual(blocks.begin(),blocks.begin()+shellStart);
+        for(auto i=shellStart;i<shellEnd;++i) {
+            const auto& b=blocks[i];
+            if(b.center.z==0 && std::abs(b.size.x-1.86f)<.01f && std::abs(b.size.y-2.5f)<.01f && b.size.z>.1f)
+                visual.push_back(b);
+        }
+        visual.insert(visual.end(),blocks.begin()+emergencyStart,blocks.end());
+        visual.insert(visual.end(),blocks.begin()+guardStart,blocks.begin()+guardEnd);
+        visual.insert(visual.end(),blocks.begin()+corridorLampStart,blocks.begin()+corridorLampEnd);
+        WorldGeometry::Bake(visual,batches);
+        HideoutModels::Append(batches,availableRoomCount,rescuedRoomMask,activeBedRoom);
+    } else WorldGeometry::Bake(blocks,batches);
 }
 }
