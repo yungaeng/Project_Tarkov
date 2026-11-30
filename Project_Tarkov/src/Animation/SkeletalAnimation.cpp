@@ -606,6 +606,46 @@ bool SkeletalAnimation::LoadModel(const std::string& path)
         data->RefreshPose();
         return true;
     }
+    // Skeleton-only motion reference. Character geometry comes from LoadAppearance.
+    // Keeping the original FBX local axes allows the existing Mixamo tracks and IK
+    // sockets to work without bundling the retired character mesh/textures.
+    if (std::filesystem::path(path).extension() == ".rig") {
+        std::ifstream input(RuntimePaths::Asset(path));
+        std::string magic;
+        unsigned count = 0;
+        if (!(input >> magic >> count) || magic != "TKRIG01" || count == 0 || count > 1024) {
+            data->error = "Invalid skeleton reference: " + path; return false;
+        }
+        for (unsigned i = 0; i < count; ++i) {
+            std::string name;
+            int parent = -1;
+            aiMatrix4x4 matrix;
+            if (!(input >> name >> parent) || parent < -1 || parent >= static_cast<int>(i) ||
+                (i != 0 && parent < 0) || name.empty() || name.size() > 128) {
+                data->error = "Invalid skeleton node: " + path; return false;
+            }
+            for (int row = 0; row < 4; ++row)
+                for (int column = 0; column < 4; ++column)
+                    if (!(input >> matrix[row][column]) || !std::isfinite(matrix[row][column])) {
+                        data->error = "Invalid skeleton transform: " + path; return false;
+                    }
+            if (std::abs(matrix.Determinant()) < .00000001f ||
+                !data->asset->nodeIds.emplace(name, i).second) {
+                data->error = "Invalid skeleton basis/name: " + path; return false;
+            }
+            Data::Node entry{name, parent, {}};
+            matrix.Decompose(entry.bind.scale, entry.bind.rotation, entry.bind.position);
+            data->asset->nodes.push_back(entry);
+            data->pose.push_back(entry.bind);
+            if (i == 0) { data->asset->inverseRoot = matrix; data->asset->inverseRoot.Inverse(); }
+        }
+        input >> std::ws;
+        if (!input.eof()) { data->error = "Trailing skeleton data: " + path; return false; }
+        data->RefreshPose();
+        cache[path] = data->asset;
+        AssetLifetime::Retain(data->asset);
+        return true;
+    }
     Assimp::Importer importer;
     Configure(importer);
     const auto* scene = importer.ReadFile(RuntimePaths::Asset(path).u8string(), aiProcess_Triangulate | aiProcess_GenNormals |
@@ -706,8 +746,9 @@ bool SkeletalAnimation::LoadAppearance(const std::string& path)
     std::uint32_t jointCount = 0, vertexCount = 0, indexCount = 0;
     read(jointCount); read(vertexCount); read(indexCount);
     auto fail = [&]() { data->error = "Invalid character appearance: " + path; return false; };
+    const bool helperJoints = std::string(magic, 8) == "TKCHAR08";
     const bool legacyGarments = std::string(magic, 8) == "TKCHAR02";
-    const bool wardrobeGarments = std::string(magic, 8) == "TKCHAR07";
+    const bool wardrobeGarments = helperJoints || std::string(magic, 8) == "TKCHAR07";
     const bool coveredSkin = wardrobeGarments || std::string(magic, 8) == "TKCHAR06";
     const bool footwearGarments = coveredSkin || std::string(magic, 8) == "TKCHAR05";
     const bool tacticalGarments = std::string(magic, 8) == "TKCHAR04" || footwearGarments;
@@ -731,13 +772,28 @@ bool SkeletalAnimation::LoadAppearance(const std::string& path)
         in.read(name.data(), length);
         aiVector3D position;
         read(position.x); read(position.y); read(position.z);
+        std::int32_t parentJoint = -1;
+        if (helperJoints) {
+            read(parentJoint);
+            if (parentJoint < -1 || parentJoint >= static_cast<std::int32_t>(i)) return fail();
+        }
+        if (helperJoints && next->nodeIds.find(name) == next->nodeIds.end()) {
+            // Exported FK hair chains inherit the head and retain their own bind
+            // offsets. Motion clips have no hair tracks, so their pose stays local.
+            if (name.rfind("Hair.", 0) != 0 || parentJoint < 0) return fail();
+            const auto parent = joints[static_cast<size_t>(parentJoint)];
+            const auto parentName = next->nodes[parent].name;
+            if (parentName != "Head" && parentName.rfind("Hair.", 0) != 0) return fail();
+            next->nodeIds.emplace(name, next->nodes.size());
+            next->nodes.push_back({name, static_cast<int>(parent), {}});
+        }
         const auto node = next->nodeIds.find(name);
         if (!in || node == next->nodeIds.end() || !std::isfinite(position.x) ||
             !std::isfinite(position.y) || !std::isfinite(position.z)) return fail();
         joints.push_back(node->second);
-        positions.emplace(node->second, root * position);
+        if (!positions.emplace(node->second, root * position).second) return fail();
     }
-    // Retain the reference rig's local axes, while fitting joint positions to the PMX body.
+    // Retain motion-reference axes while fitting joint positions to the exported body.
     std::vector<aiMatrix4x4> globals(next->nodes.size());
     for (size_t i = 0; i < next->nodes.size(); ++i) {
         auto& node = next->nodes[i];
@@ -901,7 +957,8 @@ bool SkeletalAnimation::LoadClip(const std::string& name, const std::string& pat
     // End joints often have no keys; they inherit their animated parent's transform.
     std::unordered_set<size_t> boneNodes;
     size_t matched = 0;
-    for (const auto& bone : data->asset->bones) boneNodes.insert(bone.node);
+    for (const auto& bone : data->asset->bones)
+        if (data->asset->nodes[bone.node].name.rfind("Hair.", 0) != 0) boneNodes.insert(bone.node);
     for (const auto node : boneNodes) if (clip.tracks.count(node)) ++matched;
     if (matched * 2 < boneNodes.size())
     {

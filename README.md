@@ -22,11 +22,15 @@ Windows / C++17 / OpenGL 3.3 기반의 싱글플레이 타르코프형 게임 �
 
 ## 빠른 시작
 
-1. Windows에 Visual Studio 2022 C++ 데스크톱 개발 도구, MSVC v143, Windows SDK와 vcpkg를 준비합니다.
-2. 필요하면 `VCPKG_ROOT`를 설정합니다. 루트 `vcpkg.json`으로 의존성을 복원합니다.
-3. 저장소 루트의 `Project_Tarkov.sln`을 열어 **Debug | x64**로 빌드합니다.
-4. 실행 파일은 `Project_Tarkov/x64/Debug/`에 생성됩니다. 개발 시 루트 `Assets/`를 사용하고, 런타임 자원은 실행 파일 옆에도 복사됩니다.
-5. 로딩과 첫 화면 준비가 끝나면 시작 메뉴에서 게임 시작을 누르거나 Enter를 누릅니다. 장면 전환 중에도 로딩 화면을 표시합니다.
+1. Windows에 Git과 Visual Studio 2022 C++ 데스크톱 개발 도구(MSVC v143·Windows SDK)를 설치합니다.
+2. 이 비공개 개발 저장소를 clone/pull합니다. 실행용 모션 51개, 캐릭터 5종과 나머지 게임 자원이 포함되므로 별도 모델·모션 다운로드는 필요 없습니다.
+3. 저장소 루트에서 아래 명령을 실행합니다. vcpkg가 없으면 고정 baseline으로 준비하고 의존성 복원·Debug x64 빌드·자원/DLL 복사 후 게임을 시작합니다. 최초 의존성 복원에는 인터넷이 필요합니다.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\SetupWorkspace.ps1 -Build -Run
+```
+
+실행 파일은 `Project_Tarkov/x64/Debug/`에 생성됩니다. 다운로드·빌드 없이 자원 해시와 개발 도구만 확인하려면 `-CheckOnly`, Release 구성은 `-Configuration Release`를 사용합니다. Blender와 Python/Node는 게임 빌드·실행에 필요하지 않습니다. 완전한 오프라인 최초 빌드를 의미하지 않습니다.
 
 자세한 환경·실행·저장 경로·문제 해결은 [개발된 내용의 빌드와 실행](docs/IMPLEMENTED.md#2-빌드와-실행)을 참고하세요. 캐릭터 제작 도구는 [Tools 사용 안내](Tools/README.md)에 정리했습니다.
 
@@ -39,6 +43,6 @@ Windows / C++17 / OpenGL 3.3 기반의 싱글플레이 타르코프형 게임 �
 
 원작의 탄도·방탄·의료·경제·퀘스트·은신처 제작 및 온라인 시스템과는 구현 범위가 다릅니다. 상세 차이와 후속 작업은 [개발할 내용](docs/PLANNED.md)에 정리했습니다.
 
-현재 소스는 `Project_Tarkov/src/`, 런타임 자원은 `Assets/`, 제작 도구는 `Tools/`에 있습니다. 미사용 에셋·취득 원본은 `Assets/_Archive/`에 보관하며 게임 복사 대상에서 제외합니다. 외부 모션의 사용 목록은 [게임용 모션 안내](Assets/Animations/Characters/Imported/README.md), 게임에 동봉하는 출처·이용 조건은 [애니메이션 고지](Assets/Licenses/ANIMATION_NOTICES.txt)에 있습니다. [폴더 관계도](docs/ARCHITECTURE.md#파일폴더-관계도)와 [정리 기록](docs/IMPLEMENTED.md#cleanup-history)을 참고하세요.
+현재 소스는 `Project_Tarkov/src/`, 런타임 자원은 `Assets/`, 제작 도구는 `Tools/`에 있습니다. 현행 모션 취득 원본과 기타 보관 자원은 Assets/_Archive/에 두며 게임 복사 대상에서 제외합니다. 이전 캐릭터 자료는 사용자 요청으로 삭제했고 확정 원본은 [SixHead](Assets/ArtSource/Characters/SixHead/README.md)에 통합했습니다. 외부 모션의 사용 목록은 [게임용 모션 안내](Assets/Animations/Characters/Imported/README.md), 게임에 동봉하는 출처·이용 조건은 [애니메이션 고지](Assets/Licenses/ANIMATION_NOTICES.txt)에 있습니다. [폴더 관계도](docs/ARCHITECTURE.md#파일폴더-관계도)와 [정리 기록](docs/IMPLEMENTED.md#cleanup-history)을 참고하세요.
 
-용량이 큰 Blender 원본 3개는 Git LFS로 보관합니다. 원본 편집이 필요하면 Git LFS를 설치하고 `git lfs pull`로 받으세요. 게임 실행용 메시와 텍스처는 일반 Git 파일입니다.
+현재 캐릭터는 확정한 6등신 로우폴리 마네킹 5종입니다. 편집 원본은 Assets/ArtSource/Characters/SixHead/characters.blend, 게임용 파일은 역할별 Assets/Models/Player/ 폴더에 있습니다. 에셋 변환·정적 확인까지 반영했으며 실제 빌드·게임 실행 검증은 별도입니다.

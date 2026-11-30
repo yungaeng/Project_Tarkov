@@ -1,4 +1,4 @@
-# Source text and binary classification. Oversized Blender sources below use LFS.
+# Source text and binary classification. Runtime assets use ordinary Git files.
 *.cpp text
 *.h text
 *.py text
@@ -16,8 +16,11 @@
 *.vrm binary
 *.vroid binary
 *.blend binary
-# Preserve downloaded vendor sources byte-for-byte, including original whitespace.
-Assets/_Archive/Characters/BaseBodies/MakeHuman/** -text -whitespace
-Assets/ArtSource/Characters/FacilitiesEngineer/Modular/engineer-modular-rigged-v1.blend filter=lfs diff=lfs merge=lfs -text
-Assets/ArtSource/Characters/FacilitiesEngineer/Modular/engineer-modular-rigged-v1.blend1 filter=lfs diff=lfs merge=lfs -text
-Assets/ArtSource/Characters/Review/characters-five-portrait-study.blend filter=lfs diff=lfs merge=lfs -text
+*.rig text
+# Runtime hashes must survive checkout on PCs with different autocrlf settings.
+Assets/Animations/** -text whitespace=cr-at-eol
+Assets/Models/** -text whitespace=cr-at-eol
+Assets/Shaders/** -text whitespace=cr-at-eol
+Assets/Maps/** -text whitespace=cr-at-eol
+# Preserve bundled third-party notices verbatim, including their whitespace.
+Assets/Licenses/** -text -whitespace

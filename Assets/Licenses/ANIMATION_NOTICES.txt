@@ -22,6 +22,10 @@ retargets the source skeleton to the game character's reference rig.
 Attribution is not required; this acknowledgement is voluntary.
 
 Unused acquisition archives are excluded from the runtime asset copy list.
+2026-12-01: the owner confirmed this is a private development repository.
+The 51 runtime FBXs are versioned for authorized project collaborators so a
+clone/pull includes the game's required motions. This does not authorize
+publishing the motions as a standalone asset repository or animation library.
 AnimationSources.json records hashes and development-source archive paths;
 the source archives themselves are not included in the game package.
 Character models, textures, UI images, and third-party software have separate

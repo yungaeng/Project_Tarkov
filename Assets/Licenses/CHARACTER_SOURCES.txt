@@ -1,0 +1,21 @@
+Project_Tarkov character source record — 2026-12-01
+
+Current five visual models: KoreanSurvivor, GoldenMerchant, CombatMedic,
+FacilitiesEngineer and FitnessTrainer. Approved by the project owner in this
+chat and authored procedurally in Blender: angular six-head base bodies,
+dot/line faces, cropped/bob/long/ponytail hair, and round spectacle frames.
+The current visuals do not incorporate retired PMX, VRM or Meshy geometry,
+images or textures. Editable source: ArtSource/Characters/SixHead/characters.blend.
+Runtime geometry and color palettes: Models/Player/<role>/character.mesh/png.
+
+The motion-reference skeleton humanoid.rig contains only node names, hierarchy
+and local transforms from the already acquired Mixamo idle.fbx motion file.
+Runtime hair helper joints are from the Blender source. The skeleton reference
+and existing animation clips remain subject to their original source terms;
+see ANIMATION_NOTICES.txt and Mixamo-Additional-Terms-20210623.pdf.
+This record does not relicense third-party motions or library code.
+
+Retired character sources, prototypes and old output copies were deleted at
+the owner's request. The file inventory is in
+ArtSource/Characters/SixHead/cleanup-manifest.json. Deletion of old sources is
+not a substitute for a release-package audit or game execution verification.

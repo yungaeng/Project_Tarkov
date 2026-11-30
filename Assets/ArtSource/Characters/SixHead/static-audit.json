@@ -1,0 +1,110 @@
+{
+  "check": "Asset parsing and offline idle skinning; no C++ build/game run",
+  "characters": [
+    {
+      "role": "KoreanSurvivor",
+      "vertices": 7956,
+      "triangles": 2652,
+      "joints": 66,
+      "hair_joints": 0,
+      "idle_pose_bounds_m": [
+        [
+          -2.457935085296631,
+          -0.3449243545532227,
+          -0.026281468868255616
+        ],
+        [
+          -2.0317416763305665,
+          0.17406612396240234,
+          1.7428128051757812
+        ]
+      ],
+      "weights": "normalized",
+      "geometry": "all base surfaces permanent, garment 0"
+    },
+    {
+      "role": "GoldenMerchant",
+      "vertices": 7956,
+      "triangles": 2652,
+      "joints": 66,
+      "hair_joints": 0,
+      "idle_pose_bounds_m": [
+        [
+          -1.357935085296631,
+          -0.3449243545532227,
+          -0.026281468868255616
+        ],
+        [
+          -0.9317416763305665,
+          0.17406612396240234,
+          1.7428128051757812
+        ]
+      ],
+      "weights": "normalized",
+      "geometry": "all base surfaces permanent, garment 0"
+    },
+    {
+      "role": "CombatMedic",
+      "vertices": 8532,
+      "triangles": 2844,
+      "joints": 70,
+      "hair_joints": 4,
+      "idle_pose_bounds_m": [
+        [
+          -0.2579351043701172,
+          -0.3449243927001953,
+          -0.026281373500823976
+        ],
+        [
+          0.17395706176757814,
+          0.1738179588317871,
+          1.7381387329101563
+        ]
+      ],
+      "weights": "normalized",
+      "geometry": "all base surfaces permanent, garment 0"
+    },
+    {
+      "role": "FacilitiesEngineer",
+      "vertices": 12780,
+      "triangles": 4260,
+      "joints": 85,
+      "hair_joints": 19,
+      "idle_pose_bounds_m": [
+        [
+          0.8420648956298828,
+          -0.3449243927001953,
+          -0.026281373500823976
+        ],
+        [
+          1.324639015197754,
+          0.2501129722595215,
+          1.7381387329101563
+        ]
+      ],
+      "weights": "normalized",
+      "geometry": "all base surfaces permanent, garment 0"
+    },
+    {
+      "role": "FitnessTrainer",
+      "vertices": 8208,
+      "triangles": 2736,
+      "joints": 74,
+      "hair_joints": 8,
+      "idle_pose_bounds_m": [
+        [
+          1.942064895629883,
+          -0.3449243927001953,
+          -0.026281373500823976
+        ],
+        [
+          2.382499618530274,
+          0.2278562927246094,
+          1.7381387329101563
+        ]
+      ],
+      "weights": "normalized",
+      "geometry": "all base surfaces permanent, garment 0"
+    }
+  ]
+}

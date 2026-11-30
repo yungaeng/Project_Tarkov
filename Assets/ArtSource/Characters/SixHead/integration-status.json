@@ -1,0 +1,24 @@
+{
+  "status": "Code and runtime packages replaced; static checks complete",
+  "characters": 5,
+  "checks": [
+    "TKCHAR08 parser, indices, normalized weights and normals",
+    "Offline actual runtime mesh/palette plus Mixamo idle skinning render",
+    "Python AST and project XML syntax",
+    "Source/Debug package SHA-256 equality",
+    "Local documentation link targets",
+    "git diff --check"
+  ],
+  "not_run": [
+    "C++ build",
+    "automated game tests",
+    "game execution"
+  ],
+  "source": "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\SixHead\\characters.blend",
+  "preserved": [
+    "Current source blend and previews",
+    "Current Mixamo/Quaternius motions and source terms",
+    "Saves",
+    "Unrelated map, weapon, environment and UI assets"
+  ]
+}

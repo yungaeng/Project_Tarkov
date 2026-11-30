@@ -1,0 +1,370 @@
+{
+  "date": "2026-11-19",
+  "verification": "Static paths, bytes and SHA-256 only; game loading/playback not verified",
+  "records": [
+    {
+      "file": "Animations/Characters/Imported/Mixamo/death crouching headshot front.fbx",
+      "bytes": 446273,
+      "sha256": "1447c129bbd5086dca21dd718e4667f4076cde84770d568c4172e98e0240bbba",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/death crouching headshot front.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/death from the back.fbx",
+      "bytes": 554241,
+      "sha256": "96be32aaeabb86c01b5f2eb460e529da8c5afcb325624c11d662ddfc65023ffc",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/death from the back.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/death from the front.fbx",
+      "bytes": 589825,
+      "sha256": "2edd89dd52084ff65ffc976eefe5c4c07d3650260f627b5f740e8e45ab486c85",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/death from the front.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/idle aiming.fbx",
+      "bytes": 427665,
+      "sha256": "acda38c0fafa1db01d7961f1e7ec19aac17fef90b7d78494c58b73317b911bb9",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/idle aiming.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/idle crouching aiming.fbx",
+      "bytes": 427665,
+      "sha256": "8aac7a27bf34f799134ca4ec1e587069deb96ee52226dcf70d5bfb7aa3570aa6",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/idle crouching aiming.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/idle crouching.fbx",
+      "bytes": 427665,
+      "sha256": "cbe4b77f5f9a17fbd6e9ec4b34562e4be7400b8c63b2a1211f556f797ee5fef5",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/idle crouching.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/idle.fbx",
+      "bytes": 427665,
+      "sha256": "e4eb1930d77a989c2a78852f70a0d4da56db9abdb625845ac60389344034e7ed",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/idle.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/jump down.fbx",
+      "bytes": 316353,
+      "sha256": "944a7d776979e2e5c3b3002ca5eb4b40574c39990f02da0c886c3533379586c0",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/jump down.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/jump loop.fbx",
+      "bytes": 338769,
+      "sha256": "dd5ce03e89866d6319b16bc803be7a874c04a8405c64f491de37abf3d8dd8692",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/jump loop.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/jump up.fbx",
+      "bytes": 305585,
+      "sha256": "6fa221901527527a831231b8d57efaa2eef5d1612c429d24b5f0dde5259f0662",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/jump up.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/Prone_Firing_Rifle.fbx",
+      "bytes": 345792,
+      "sha256": "900cb45365f33dca61344962f8f9bf715adceba3aa95c15c3802ecce02c9534e",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Prone_Firing_Rifle.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/Prone_Idle.fbx",
+      "bytes": 705152,
+      "sha256": "6535149cc28efa72aa903838c6756dca55127b72785694bae396efb921133b13",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Prone_Idle.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/Prone_Reloading.fbx",
+      "bytes": 830896,
+      "sha256": "dc0170e1d2693f9cbaf7af9c3886259e5f7e45388579b0e6e4f55d0e89a83ff8",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Prone_Reloading.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/Rifle_Kneel_Idle.fbx",
+      "bytes": 397952,
+      "sha256": "4579ec22595a9f2897507ee1b302689015970017888b65339b9991917fc14bd5",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Rifle_Kneel_Idle.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/Rifle_Kneel_To_Aim.fbx",
+      "bytes": 352816,
+      "sha256": "0dd40fd7eabab67bb75d723836ead1ca02d789b0ca21dd37254c866787d48632",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Rifle_Kneel_To_Aim.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/Rifle_Kneel_To_Prone.fbx",
+      "bytes": 487488,
+      "sha256": "0efa3da44c7b061e640f4cd9db5824eeff0fcae67e5829779c512ce9ddb7e8a6",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Rifle_Kneel_To_Prone.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/Rifle_Prone_To_Kneel.fbx",
+      "bytes": 487376,
+      "sha256": "a8ed21fb634cecd21ff173af2c8cd00acc46ca11541691adaae4cf54ba45fa68",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Rifle_Prone_To_Kneel.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/Rifle_Pull_Out.fbx",
+      "bytes": 490800,
+      "sha256": "a0ce221908c893c7bdff09a2fc4824bb30fc4ee15fe3934e655cfdca7a1d3273",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Rifle_Pull_Out.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/Rifle_Put_Away.fbx",
+      "bytes": 521360,
+      "sha256": "c6657b3e083e40c6542fe4b7ab116e902727a46ffed66106a12d0ef749f0c765",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Rifle_Put_Away.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/run backward left.fbx",
+      "bytes": 382657,
+      "sha256": "3b8852ce5bdec348ea0e6e572b0dc910e7eee7ba052bf2bbb6cfc02930297026",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/run backward left.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/run backward right.fbx",
+      "bytes": 383601,
+      "sha256": "860ca761200dbf0eefc0a5e153648d09f865e78816e63657bf03ef746859682a",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/run backward right.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/run backward.fbx",
+      "bytes": 381041,
+      "sha256": "73ae571f923c55916b98e821e5640be89e0d1509e714d78eed384ec845a0fe0f",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/run backward.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/run forward left.fbx",
+      "bytes": 383601,
+      "sha256": "510a898dfaccc61aefef27af2af920b1488c6185e0b77a76b626279dc0bb3c71",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/run forward left.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/run forward right.fbx",
+      "bytes": 382801,
+      "sha256": "93e144cf9d41aacd2eb62bc3566b114d64c69a8e31ab0c6b3e820fa073559dbe",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/run forward right.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/run forward.fbx",
+      "bytes": 382945,
+      "sha256": "7c642612fca50a443ff952512d883493bd8fce898e61a7efc714ee862d08af55",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/run forward.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/run left.fbx",
+      "bytes": 383601,
+      "sha256": "b0d6d89d3cd45c419aac9efff8105b4b6d760e98db423242686588b777dcd8da",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/run left.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/run right.fbx",
+      "bytes": 382593,
+      "sha256": "6c64f733421288443c7478f2385a7e8e7f1824c69c288ab7b296e1526665cc70",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/run right.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/sprint backward left.fbx",
+      "bytes": 383601,
+      "sha256": "6430bb7db6aa713cad9f611bdcdba02962b364c8cdc52620234ee8e46b74ee62",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/sprint backward left.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/sprint backward right.fbx",
+      "bytes": 383057,
+      "sha256": "566e5a4668d550890074cf98f9e50dd3499d722aec4bfb17c13339a022d36986",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/sprint backward right.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/sprint backward.fbx",
+      "bytes": 383601,
+      "sha256": "6dca6667610875bfa6744e037057843761ab2a8ce4ddc305602b500654ea0b58",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/sprint backward.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/sprint forward left.fbx",
+      "bytes": 383601,
+      "sha256": "4d1db440aa8fcdc99ccefb8f582cef1fcbd22aedb41ea55b31b0226cdbd9119d",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/sprint forward left.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/sprint forward right.fbx",
+      "bytes": 381329,
+      "sha256": "2c634754df4759d901dc97477082f4d5d9a221dc7f9a3dd631f0cce96a208149",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/sprint forward right.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/sprint forward.fbx",
+      "bytes": 386113,
+      "sha256": "2f7d2b6cbc5c81b74c7706b822051e6395c28ec19e94059c0f048c31f41c3b3a",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/sprint forward.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/sprint left.fbx",
+      "bytes": 383313,
+      "sha256": "3b101af5958f9a8b15e6380f150914ec7038acb704e86e50852f5e5b13d420ca",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/sprint left.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/sprint right.fbx",
+      "bytes": 383777,
+      "sha256": "de4a1fc43caa102d6ba2a423c7f2ee903491057b9cd376f2bec2abda5d4ef21d",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/sprint right.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/walk backward left.fbx",
+      "bytes": 343089,
+      "sha256": "bb24ef6cce99f8fc63ad143e4a4009b200b8202c7b8b8fe4bfd28f88c75d2d84",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/walk backward left.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/walk backward right.fbx",
+      "bytes": 343089,
+      "sha256": "5c3d4c0077b136a87201f0890e816a2a781da5634cbdd37797969ca18b53a408",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/walk backward right.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/walk backward.fbx",
+      "bytes": 343089,
+      "sha256": "78fb67c10dbb2d7c3756e0f58d4624f92c640eb0795ac0ba8c3de89173d918c8",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/walk backward.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/walk crouching backward left.fbx",
+      "bytes": 343089,
+      "sha256": "2ee230c5b3512a37dbb64da4449f7f96fc8ef0f800afa3af633b448bc35cbdd3",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/walk crouching backward left.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/walk crouching backward right.fbx",
+      "bytes": 343377,
+      "sha256": "6327244925e018fd787e11ee0fffd7277c8d21e0d54458a81489cc37021b24e9",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/walk crouching backward right.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/walk crouching backward.fbx",
+      "bytes": 343281,
+      "sha256": "42d7a587a23192fc11c371711d4067ecfd857641858c75bce84e4ff9e5ce993e",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/walk crouching backward.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/walk crouching forward left.fbx",
+      "bytes": 343377,
+      "sha256": "fe4b0e0123b1ad500bb497dc21d0d272c35bf8043c9d8b95ac76ea22b24b9a86",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/walk crouching forward left.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/walk crouching forward right.fbx",
+      "bytes": 343089,
+      "sha256": "7febe8ede7dca86044ea8657ed8bf9ad0b70a6faf38ae70cedb239310fc6dbc5",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/walk crouching forward right.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/walk crouching forward.fbx",
+      "bytes": 343313,
+      "sha256": "ed6112572a9402a7806968105943772e21e8ea528f54f985532c69d3218a493e",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/walk crouching forward.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/walk crouching left.fbx",
+      "bytes": 343233,
+      "sha256": "f77c45176ece04052ef494fa4bcaa7cae5ce35b6524be0d3844f930dd361a0d3",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/walk crouching left.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/walk crouching right.fbx",
+      "bytes": 343313,
+      "sha256": "58505164f198fe6d932d4bdecf9c7858cbe1708d7df2d684fbfe32c75901623c",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/walk crouching right.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/walk forward left.fbx",
+      "bytes": 343089,
+      "sha256": "d09c4f445214526af76207c11cf624c64538a22da96ca0c6bf5c27aa534e6a03",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/walk forward left.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/walk forward right.fbx",
+      "bytes": 343089,
+      "sha256": "895ef596c10bc4dc614b0d52f6a1e1b90dce17d57502dda5492e14fb03392743",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/walk forward right.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/walk forward.fbx",
+      "bytes": 343601,
+      "sha256": "03619f707abd0c0321a668ef9c8d8f6cd5383c3b6a1ffa93ffd98ce8ebe5c529",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/walk forward.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/walk left.fbx",
+      "bytes": 343233,
+      "sha256": "9e594208b0ef93e383ff6f1e416e14919d0353ff15b4940be4f069a168536c5a",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/walk left.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Mixamo/walk right.fbx",
+      "bytes": 343233,
+      "sha256": "ad37a91f07ec46f78d6a48120cdd2f19b7bab36c42b0ab32d463e5a0ea2fa50e",
+      "source": "_Archive/Animations/ThirdParty/Mixamo_Combat/Pro_Rifle_Pack/walk right.fbx",
+      "license": "Adobe/Mixamo terms; commercial game use; standalone asset redistribution restricted"
+    },
+    {
+      "file": "Animations/Characters/Imported/Quaternius/UAL1_Standard.glb",
+      "bytes": 7618436,
+      "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+      "source": "_Archive/Animations/ThirdParty/Quaternius_UniversalAnimationLibrary/Extracted/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb",
+      "license": "CC0-1.0"
+    }
+  ]
+}

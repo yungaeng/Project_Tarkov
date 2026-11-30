@@ -1,6 +1,6 @@
 # 프로젝트 구조와 작업 경계
 
-폴더·경로 갱신일: 2026-11-20. 현재 소스와 프로젝트 설정을 설명한다. 빌드 출력은 기존 `Project_Tarkov/x64/Debug/`를 유지한다.
+폴더·경로 갱신일: 2026-12-01. 현재 소스와 프로젝트 설정을 설명한다. 빌드 출력은 기존 `Project_Tarkov/x64/Debug/`를 유지한다.
 
 ## 파일·폴더 관계도
 
@@ -33,12 +33,12 @@ Project_Tarkov/                     저장소 루트
 │  └─ Project_Tarkov/Saves/        과거 저장 경로, 보존 대상
 ├─ Assets/                         관리하는 런타임 자원
 │  ├─ Animations/  Maps/  Models/
-│  ├─ ArtSource/Characters/         다운로드 GLB·제작 참고 이미지, 배포 제외
+│  ├─ ArtSource/Characters/         확정 SixHead 원본·미리보기·출처, 배포 제외
 │  ├─ Shaders/     UI/
 │  ├─ Licenses/                    게임에 동봉하는 외부 모션 고지/원문
 │  └─ _Archive/                    취득 원본·미사용/이전 에셋, 배포 제외
 ├─ Tools/                          제작·검증 도구
-│  ├─ Characters/                 캐릭터 변환·의상 제작
+│  ├─ Characters/                 확정 5종 exporter·정적 확인·자료 정리
 │  ├─ Animations/                 취득·정적 검사·에셋 이동 도구
 │  └─ Validation/                 별도 C++ 검증 소스
 ├─ docs/
@@ -46,7 +46,7 @@ Project_Tarkov/                     저장소 루트
 │  ├─ PLANNED.md                  미완료 작업·완료 기준
 │  ├─ ARCHITECTURE.md             이 관계도·경로·책임
 │  ├─ licenses/README.md          라이선스 확인·교체 계획
-│  └─ img/                        참고 이미지 8개
+│  └─ img/                        남겨둔 맵·게임 흐름 참고 이미지
 ├─ .build/                        재생성 캐시와 남겨둔 작업 자료
 ├─ vcpkg_installed/               복원된 의존성
 └─ .vs/                           로컬 IDE 상태
@@ -54,7 +54,7 @@ Project_Tarkov/                     저장소 루트
 
 `Project_Tarkov.sln` → `Project_Tarkov/src/Project_Tarkov.vcxproj` → `Project_Tarkov/<Platform>/<Configuration>/`이 빌드 연결이다. x64 Debug의 실제 출력은 위 트리와 같이 `Project_Tarkov/x64/Debug/`다. 개발 실행은 루트 `Assets/`를 우선 사용하고, 배포 시 실행 파일 옆 `Assets/`를 사용한다. 세이브 선택 규칙은 아래 절을 따른다.
 
-루트의 기존 `ArtSource/`는 삭제됐으며, 이후 받은 캐릭터 GLB와 참고 이미지는 `Assets/ArtSource/Characters/`에 있다. 이 제작 입력은 런타임 복사 대상이 아니다. 한국생존자/의무병의 첫 교체 시도는 철회했고 기존 `Assets/Models/Player/Male/`, `여캐/`의 `character.mesh/png`를 복구했다. 복구용 쌍은 `Assets/_Archive/Characters/<성별>/BeforeMeshyReplacement/`에 보존한다. `.build/`에는 원본·백업·세이브 등 보존 자료도 남아 있으므로 폴더 전체를 캐시로 간주해 삭제하지 않는다.
+현재 캐릭터 편집 원본·미리보기·변환/삭제 인벤토리는 Assets/ArtSource/Characters/SixHead/에 통합한다. 게임은 Models/Player/의 역할별 메시/팔레트 5쌍과 공통 humanoid.rig를 사용한다. 구형 원본·시안·복구용 외형·제작 도구·캐릭터 빌드 복사본은 2026-12-01 사용자 요청으로 삭제했다. 현행 모션·세이브·그 외 빌드 자료는 보존하며 .build/ 전체를 일괄 삭제하지 않는다.
 
 ## 폴더 역할
 
@@ -70,7 +70,7 @@ Project_Tarkov/                     저장소 루트
 - `Project_Tarkov/src/Game/World/`: 맵 로딩과 절차적 배치 구현. `RaidMapResources`는 레이드 충돌·배칭·수목을 공유하며 `Core/AssetLifetime.h`의 세션 캐시는 장면 해제 후 OpenGL 창 파괴 전에 비운다. 기본 도형과 배칭은 `Project_Tarkov/src/Graphics/WorldGeometry.*`를 사용한다.
 - `Project_Tarkov/src/Animation/`, `Graphics/`, `Physics/`, `Scene/`: 애니메이션·표현·충돌·장면 기반 코드.
 - `Assets/`: 런타임에 읽는 메시·텍스처·모션·셰이더·맵 데이터. [맵 데이터 형식](../Assets/Maps/README.md).
-- 기존 `ArtSource/`는 2026-11-12 삭제했다. 이후 보관 자료는 `Assets/_Archive/`에 모으며 캐릭터 제작 중간 자료도 그 아래 `Characters/`에 쓴다. 런타임 사용본과 보관본을 구분한다.
+- Assets/ArtSource/Characters/SixHead/: 현행 캐릭터 원본·미리보기·출처/변환/삭제 기록. 이전 캐릭터 보관본은 삭제했고 현재 모션 취득 원본은 Assets/_Archive/Animations/ 등에 유지한다.
 - `Tools/`: 캐릭터 제작 및 별도 검증 소스. [사용 안내](../Tools/README.md).
 - `docs/IMPLEMENTED.md`: 현재 사양. `docs/PLANNED.md`: 후속 계획과 완료 상태. `docs/IMPLEMENTED.md`의 [과거 변경 이력 부록](IMPLEMENTED.md#change-history): 당시 변경 기록.
 - `Project_Tarkov/x64/Debug/`: EXE·DLL·복사된 Assets, 중간 파일 `obj/Project_Tarkov/`, 기본 `Saves/`, 별도 검증 결과 `qa/`.
@@ -88,13 +88,15 @@ Project_Tarkov/                     저장소 루트
 
 ## 에셋 경로와 배포
 
+비공개 개발 저장소의 clone/pull에 실행용 Mixamo FBX 51개와 캐릭터/맵/환경/UI를 포함한다. `Tools/SetupWorkspace.ps1`이 `Assets/RuntimeAssets.json`의 자원 해시를 확인하고 vcpkg 준비·의존성 복원·빌드를 연결한다. `Tools/UpdateRuntimeAssetManifest.ps1`은 MSBuild의 RuntimeAsset 목록을 읽어 인벤토리를 생성한다. Git LFS와 수동 모션 다운로드는 필요 없고 취득 ZIP·원본 보관 폴더는 선택 자료다. Windows Git·Visual Studio 2022 C++ 도구/SDK는 사전 설치하며 최초 vcpkg 복원에 인터넷이 필요하다.
+
 `AssetCatalog.h`는 논리 파일 이름, `RuntimePaths`는 파일 시스템 경로를 담당한다. 로더는 UTF-8 경로를 처리하고 현재 작업 디렉터리를 바꾸지 않는다.
 
 에셋은 `TARKOV_ASSET_ROOT` 절대 경로가 최우선이다. 미지정 시 실행 파일의 상위에서 `vcpkg.json`과 `Project_Tarkov/src/`가 있는 저장소를 찾으면 그 루트의 Assets를 사용하고, 저장소 밖 패키지는 EXE 옆 Assets를 사용한다. 개발 중 출력 폴더의 에셋을 직접 확인하려면 `TARKOV_ASSET_ROOT`를 그 폴더로 지정한다.
 
-`CopyRuntimeAssets`는 아파트 런타임 메시/매니페스트/재질(.bin/.txt/.png), 캐릭터 외형/장비/wardrobe 사이드카(.cfg/.mask/.material/.png), 수목 런타임 메시/LOD(.bin/.txt)·수목 PNG와 환경 재질 JPG, 시작/로딩 UI PNG, 셰이더 확장자(.vs/.fs), 애니메이션(.anim/.fbx/.glb), 맵(.layout/.parts), UI PNG, 무기 OBJ, 공통 리그 FBX, 캐릭터 character.mesh/png 및 `Assets/Licenses/`를 명시적으로 복사한다. 취득 ZIP·HTML·편집 원본·`Assets/_Archive/`는 포함하지 않는다. 기존 출력 폴더의 오래된 파일을 자동 삭제하는 타깃은 없다. 이번 정리에서 현재 원본에 없거나 배포 형식이 아닌 이전 출력 에셋은 `Assets/_Archive/BuildCopies/`로 이동했고, 앞으로도 배포본은 새 패키지 폴더에 필요한 결과만 구성한다. 사용자 세이브는 포함하지 않는다.
+`CopyRuntimeAssets`는 아파트 런타임 메시/매니페스트/재질(.bin/.txt/.png), 캐릭터 메시·팔레트(.mesh/.png)·메시 없는 공통 리그(.rig), 수목 런타임 메시/LOD(.bin/.txt)·수목 PNG와 환경 재질 JPG, 시작/로딩 UI PNG, 셰이더 확장자(.vs/.fs), 애니메이션(.anim/.fbx/.glb), 맵(.layout/.parts), UI PNG, 무기 OBJ, 공통 humanoid.rig, 캐릭터 character.mesh/png 및 `Assets/Licenses/`를 명시적으로 복사한다. 취득 ZIP·HTML·편집 원본·`Assets/_Archive/`는 포함하지 않는다. 기존 출력 폴더의 오래된 파일을 자동 삭제하는 타깃은 없다. 이번 정리에서 현재 원본에 없거나 배포 형식이 아닌 이전 출력 에셋은 `Assets/_Archive/BuildCopies/`로 이동했고, 앞으로도 배포본은 새 패키지 폴더에 필요한 결과만 구성한다. 사용자 세이브는 포함하지 않는다.
 
-2026-11-20: 현재 소스에 없는 과거 모션·개별 의상 메시·제작 메타데이터 등 출력 파일 36개를 `Assets/_Archive/BuildCopies/Debug/Cleanup-2026-11-20/`로 이동했다. [파일별 이동 기록과 보존 범위](../Assets/_Archive/BuildCopies/Debug/Cleanup-2026-11-20/README.md)를 참고한다. `Ch22_nonPBR.fbx`는 현재 공통 리그 입력이므로 유지한다. 빈 모션·모델 하위 폴더만 정리했고, 필요한 자산의 원본/출력 해시를 대조했다.
+2026-11-20: 현재 소스에 없는 과거 모션·개별 의상 메시·제작 메타데이터 등 출력 파일 36개를 `Assets/_Archive/BuildCopies/Debug/Cleanup-2026-11-20/`로 이동했다. [파일별 이동 기록과 보존 범위](../Assets/_Archive/BuildCopies/Debug/Cleanup-2026-11-20/README.md)를 참고한다. 당시 유지한 Ch22_nonPBR.fbx는 2026-12-01 메시 없는 공통 리그로 대체하고 삭제했다. 빈 모션·모델 하위 폴더만 정리했고, 필요한 자산의 원본/출력 해시를 대조했다.
 
 실제 외부 모션은 `Assets/Animations/Characters/Imported/`의 Mixamo FBX 51개와 Quaternius GLB 1개다. 카탈로그와 상태 선택 코드가 이 경로를 사용한다. 기존 `Locomotion/` FBX 4종과 대체된 보조 `.anim` 9종은 `Assets/_Archive/LegacyAssets/`로 이동했다. 취득 팩·미사용 모션과 출처 기록은 `Assets/_Archive/Animations/ThirdParty/`에 보관한다. [사용/취득 구분](../Assets/Animations/Characters/Imported/README.md)을 참고한다.
 
@@ -122,3 +124,5 @@ Project_Tarkov/                     저장소 루트
 ## 2026-11-12 소스 위치 변경
 
 루트의 `src/`를 `Project_Tarkov/src/`로 이동했다. 솔루션은 새 프로젝트 위치를 참조하며, 프로젝트 기준 저장소 루트는 두 단계 상위다. vcpkg 매니페스트·설치·캐시와 런타임 에셋 경로를 이에 맞췄다. RuntimePaths의 저장소 판별도 새 소스 경로를 사용한다. 출력 및 세이브 경로는 유지하며 빌드·테스트·게임 실행은 수행하지 않았다.
+
+2026-12-01 캐릭터 정리: 새 5종 파일을 Debug 자원에 동기화하고 구형 캐릭터 사이드카/공통 FBX/시안/복사본을 삭제했다. [실제 삭제 목록](../Assets/ArtSource/Characters/SixHead/cleanup-manifest.json)을 보존했다. 세이브·사용 모션은 유지했고 빌드·테스트·게임 실행은 하지 않았다.

@@ -117,8 +117,8 @@ std::string CharacterVisual::RoomModelFolder(int room)
 void CharacterVisual::Init(CharacterId id, PlayerAppearance legacyAppearance)
 {
     if (!IsCharacterId(static_cast<int>(id))) throw std::runtime_error("Invalid character ID");
-    // Stable IDs now resolve to the restored 1127 packages instead of placeholder folders.
-    static const char* folders[]{AssetCatalog::Models_Player_Male, AssetCatalog::Models_Player_Female,
+    // Stable save identities select the approved six-head mannequin variants.
+    static const char* folders[]{AssetCatalog::Models_Player_KoreanSurvivor, AssetCatalog::Models_Player_CombatMedic,
         AssetCatalog::Models_Player_FacilitiesEngineer, AssetCatalog::Models_Player_FitnessTrainer};
     Init(legacyAppearance, folders[static_cast<int>(id)]);
 }
@@ -129,7 +129,7 @@ void CharacterVisual::Init(PlayerAppearance appearance, const std::string& model
     Reset();
     const std::string folder = !modelFolder.empty() ? modelFolder :
         appearance == PlayerAppearance::Male ? AssetCatalog::Models_Player_Male : AssetCatalog::Models_Player_Female;
-    if (!animation.LoadModel(AssetCatalog::Models_Player_Ch22_nonPBR_fbx) ||
+    if (!animation.LoadModel(AssetCatalog::Models_Player_HumanoidRig) ||
         !animation.LoadAppearance(folder + "character.mesh") ||
         !animation.LoadClip("idle", AssetCatalog::Animations_Characters_Locomotion_Idle_fbx) ||
         !animation.LoadClip("walk", AssetCatalog::Animations_Characters_Locomotion_Walking_fbx) ||

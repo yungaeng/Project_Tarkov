@@ -1,0 +1,589 @@
+{
+  "format": "TKCHAR08",
+  "rig": "TKRIG01",
+  "source": "characters.blend",
+  "motion_reference": {
+    "source": "Assets/Animations/Characters/Imported/Mixamo/idle.fbx",
+    "sha256": "a13208bd141084216453adadd6299bcbc02a23826182972b3f387c91b43a5981",
+    "use": "Skeleton transforms only; no old character mesh or texture"
+  },
+  "characters": [
+    {
+      "role": "KoreanSurvivor",
+      "source_rig": "Male.Rig",
+      "vertices": 7956,
+      "triangles": 2652,
+      "joints": 66,
+      "hair_joints": 0,
+      "bounds_cm": [
+        [
+          -85.59102630615234,
+          5.587946816376643e-07,
+          -12.899904251098633
+        ],
+        [
+          85.59103393554688,
+          181.79698181152344,
+          15.299999237060547
+        ]
+      ],
+      "materials": {
+        "Base • warm clay": 0,
+        "Face • charcoal": 1,
+        "Male crop • charcoal brown": 2
+      },
+      "objects": [
+        {
+          "name": "Male.Arm.L",
+          "vertices": 408
+        },
+        {
+          "name": "Male.Arm.R",
+          "vertices": 408
+        },
+        {
+          "name": "Male.Ear.L",
+          "vertices": 132
+        },
+        {
+          "name": "Male.Ear.R",
+          "vertices": 132
+        },
+        {
+          "name": "Male.Eye.L",
+          "vertices": 24
+        },
+        {
+          "name": "Male.Eye.R",
+          "vertices": 24
+        },
+        {
+          "name": "Male.Foot.L",
+          "vertices": 132
+        },
+        {
+          "name": "Male.Foot.R",
+          "vertices": 132
+        },
+        {
+          "name": "Male.Hair.Crop",
+          "vertices": 2292
+        },
+        {
+          "name": "Male.Hand.L",
+          "vertices": 180
+        },
+        {
+          "name": "Male.Hand.R",
+          "vertices": 180
+        },
+        {
+          "name": "Male.Head",
+          "vertices": 660
+        },
+        {
+          "name": "Male.Leg.L",
+          "vertices": 564
+        },
+        {
+          "name": "Male.Leg.R",
+          "vertices": 564
+        },
+        {
+          "name": "Male.Mouth",
+          "vertices": 48
+        },
+        {
+          "name": "Male.Nose",
+          "vertices": 24
+        },
+        {
+          "name": "Male.Thumb.L",
+          "vertices": 96
+        },
+        {
+          "name": "Male.Thumb.R",
+          "vertices": 96
+        },
+        {
+          "name": "Male.Torso",
+          "vertices": 1860
+        }
+      ],
+      "sha256": "c6bf1fabcdeda624ef09ab870751179f10449b1e58d5760eab6651f6d8b899e8"
+    },
+    {
+      "role": "GoldenMerchant",
+      "source_rig": "Male_Blond.Rig",
+      "vertices": 7956,
+      "triangles": 2652,
+      "joints": 66,
+      "hair_joints": 0,
+      "bounds_cm": [
+        [
+          -85.59102630615234,
+          5.587946816376643e-07,
+          -12.899904251098633
+        ],
+        [
+          85.59103393554688,
+          181.79698181152344,
+          15.299999237060547
+        ]
+      ],
+      "materials": {
+        "Base • warm clay": 0,
+        "Face • charcoal": 1,
+        "Male blond crop • golden blond": 2
+      },
+      "objects": [
+        {
+          "name": "Male_Blond.Arm.L",
+          "vertices": 408
+        },
+        {
+          "name": "Male_Blond.Arm.R",
+          "vertices": 408
+        },
+        {
+          "name": "Male_Blond.Ear.L",
+          "vertices": 132
+        },
+        {
+          "name": "Male_Blond.Ear.R",
+          "vertices": 132
+        },
+        {
+          "name": "Male_Blond.Eye.L",
+          "vertices": 24
+        },
+        {
+          "name": "Male_Blond.Eye.R",
+          "vertices": 24
+        },
+        {
+          "name": "Male_Blond.Foot.L",
+          "vertices": 132
+        },
+        {
+          "name": "Male_Blond.Foot.R",
+          "vertices": 132
+        },
+        {
+          "name": "Male_Blond.Hair.Crop",
+          "vertices": 2292
+        },
+        {
+          "name": "Male_Blond.Hand.L",
+          "vertices": 180
+        },
+        {
+          "name": "Male_Blond.Hand.R",
+          "vertices": 180
+        },
+        {
+          "name": "Male_Blond.Head",
+          "vertices": 660
+        },
+        {
+          "name": "Male_Blond.Leg.L",
+          "vertices": 564
+        },
+        {
+          "name": "Male_Blond.Leg.R",
+          "vertices": 564
+        },
+        {
+          "name": "Male_Blond.Mouth",
+          "vertices": 48
+        },
+        {
+          "name": "Male_Blond.Nose",
+          "vertices": 24
+        },
+        {
+          "name": "Male_Blond.Thumb.L",
+          "vertices": 96
+        },
+        {
+          "name": "Male_Blond.Thumb.R",
+          "vertices": 96
+        },
+        {
+          "name": "Male_Blond.Torso",
+          "vertices": 1860
+        }
+      ],
+      "sha256": "d600a8368692937f43c058f7295da9d66ac5df5de19a0ae701d5392d424cff2f"
+    },
+    {
+      "role": "CombatMedic",
+      "source_rig": "Female_Bob.Rig",
+      "vertices": 8532,
+      "triangles": 2844,
+      "joints": 70,
+      "hair_joints": 4,
+      "bounds_cm": [
+        [
+          -82.79100799560547,
+          5.587946816376643e-07,
+          -15.058140754699707
+        ],
+        [
+          82.791015625,
+          181.69029235839844,
+          16.86771011352539
+        ]
+      ],
+      "materials": {
+        "Base • warm clay": 0,
+        "Face • charcoal": 1,
+        "Bob • dark brown": 2
+      },
+      "objects": [
+        {
+          "name": "Female_Bob.Arm.L",
+          "vertices": 408
+        },
+        {
+          "name": "Female_Bob.Arm.R",
+          "vertices": 408
+        },
+        {
+          "name": "Female_Bob.Ear.L",
+          "vertices": 132
+        },
+        {
+          "name": "Female_Bob.Ear.R",
+          "vertices": 132
+        },
+        {
+          "name": "Female_Bob.Eye.L",
+          "vertices": 24
+        },
+        {
+          "name": "Female_Bob.Eye.R",
+          "vertices": 24
+        },
+        {
+          "name": "Female_Bob.Foot.L",
+          "vertices": 132
+        },
+        {
+          "name": "Female_Bob.Foot.R",
+          "vertices": 132
+        },
+        {
+          "name": "Female_Bob.Hand.L",
+          "vertices": 180
+        },
+        {
+          "name": "Female_Bob.Hand.R",
+          "vertices": 180
+        },
+        {
+          "name": "Female_Bob.Head",
+          "vertices": 660
+        },
+        {
+          "name": "Female_Bob.Leg.L",
+          "vertices": 564
+        },
+        {
+          "name": "Female_Bob.Leg.R",
+          "vertices": 564
+        },
+        {
+          "name": "Female_Bob.Mouth",
+          "vertices": 48
+        },
+        {
+          "name": "Female_Bob.Nose",
+          "vertices": 24
+        },
+        {
+          "name": "Female_Bob.Rig.Hair.Bob.Back",
+          "vertices": 600
+        },
+        {
+          "name": "Female_Bob.Rig.Hair.Scalp",
+          "vertices": 1908
+        },
+        {
+          "name": "Female_Bob.Rig.Hair.Side.L",
+          "vertices": 180
+        },
+        {
+          "name": "Female_Bob.Rig.Hair.Side.R",
+          "vertices": 180
+        },
+        {
+          "name": "Female_Bob.Thumb.L",
+          "vertices": 96
+        },
+        {
+          "name": "Female_Bob.Thumb.R",
+          "vertices": 96
+        },
+        {
+          "name": "Female_Bob.Torso",
+          "vertices": 1860
+        }
+      ],
+      "sha256": "88deb8a86b0f1eddba6dc0092433b455f956ae5f623c71d1ef73a7655915c9a8"
+    },
+    {
+      "role": "FacilitiesEngineer",
+      "source_rig": "Female_Long.Rig",
+      "vertices": 12780,
+      "triangles": 4260,
+      "joints": 85,
+      "hair_joints": 19,
+      "bounds_cm": [
+        [
+          -82.79100799560547,
+          5.587946816376643e-07,
+          -17.499998092651367
+        ],
+        [
+          82.791015625,
+          181.69029235839844,
+          16.86771011352539
+        ]
+      ],
+      "materials": {
+        "Base • warm clay": 0,
+        "Face • charcoal": 1,
+        "Round glasses • graphite": 2,
+        "Long • black": 3
+      },
+      "objects": [
+        {
+          "name": "Female_Long.Arm.L",
+          "vertices": 408
+        },
+        {
+          "name": "Female_Long.Arm.R",
+          "vertices": 408
+        },
+        {
+          "name": "Female_Long.Ear.L",
+          "vertices": 132
+        },
+        {
+          "name": "Female_Long.Ear.R",
+          "vertices": 132
+        },
+        {
+          "name": "Female_Long.Eye.L",
+          "vertices": 24
+        },
+        {
+          "name": "Female_Long.Eye.R",
+          "vertices": 24
+        },
+        {
+          "name": "Female_Long.Foot.L",
+          "vertices": 132
+        },
+        {
+          "name": "Female_Long.Foot.R",
+          "vertices": 132
+        },
+        {
+          "name": "Female_Long.Glasses.Round",
+          "vertices": 3708
+        },
+        {
+          "name": "Female_Long.Hand.L",
+          "vertices": 180
+        },
+        {
+          "name": "Female_Long.Hand.R",
+          "vertices": 180
+        },
+        {
+          "name": "Female_Long.Head",
+          "vertices": 660
+        },
+        {
+          "name": "Female_Long.Leg.L",
+          "vertices": 564
+        },
+        {
+          "name": "Female_Long.Leg.R",
+          "vertices": 564
+        },
+        {
+          "name": "Female_Long.Mouth",
+          "vertices": 48
+        },
+        {
+          "name": "Female_Long.Nose",
+          "vertices": 24
+        },
+        {
+          "name": "Female_Long.Rig.Hair.Long.Back.0",
+          "vertices": 228
+        },
+        {
+          "name": "Female_Long.Rig.Hair.Long.Back.1",
+          "vertices": 228
+        },
+        {
+          "name": "Female_Long.Rig.Hair.Long.Back.2",
+          "vertices": 228
+        },
+        {
+          "name": "Female_Long.Rig.Hair.Long.Back.3",
+          "vertices": 228
+        },
+        {
+          "name": "Female_Long.Rig.Hair.Long.Back.4",
+          "vertices": 228
+        },
+        {
+          "name": "Female_Long.Rig.Hair.Scalp",
+          "vertices": 1908
+        },
+        {
+          "name": "Female_Long.Rig.Hair.Side.L",
+          "vertices": 180
+        },
+        {
+          "name": "Female_Long.Rig.Hair.Side.R",
+          "vertices": 180
+        },
+        {
+          "name": "Female_Long.Thumb.L",
+          "vertices": 96
+        },
+        {
+          "name": "Female_Long.Thumb.R",
+          "vertices": 96
+        },
+        {
+          "name": "Female_Long.Torso",
+          "vertices": 1860
+        }
+      ],
+      "sha256": "ff06208e11770ff5ee70f3645353debda3c19fc02c34a5caa6889010b11c6fb6"
+    },
+    {
+      "role": "FitnessTrainer",
+      "source_rig": "Female_Pony.Rig",
+      "vertices": 8208,
+      "triangles": 2736,
+      "joints": 74,
+      "hair_joints": 8,
+      "bounds_cm": [
+        [
+          -82.79100799560547,
+          5.587946816376643e-07,
+          -28.200002670288086
+        ],
+        [
+          82.791015625,
+          181.69029235839844,
+          16.86771011352539
+        ]
+      ],
+      "materials": {
+        "Base • warm clay": 0,
+        "Face • charcoal": 1,
+        "Pony • auburn": 2
+      },
+      "objects": [
+        {
+          "name": "Female_Pony.Arm.L",
+          "vertices": 408
+        },
+        {
+          "name": "Female_Pony.Arm.R",
+          "vertices": 408
+        },
+        {
+          "name": "Female_Pony.Ear.L",
+          "vertices": 132
+        },
+        {
+          "name": "Female_Pony.Ear.R",
+          "vertices": 132
+        },
+        {
+          "name": "Female_Pony.Eye.L",
+          "vertices": 24
+        },
+        {
+          "name": "Female_Pony.Eye.R",
+          "vertices": 24
+        },
+        {
+          "name": "Female_Pony.Foot.L",
+          "vertices": 132
+        },
+        {
+          "name": "Female_Pony.Foot.R",
+          "vertices": 132
+        },
+        {
+          "name": "Female_Pony.Hand.L",
+          "vertices": 180
+        },
+        {
+          "name": "Female_Pony.Hand.R",
+          "vertices": 180
+        },
+        {
+          "name": "Female_Pony.Head",
+          "vertices": 660
+        },
+        {
+          "name": "Female_Pony.Leg.L",
+          "vertices": 564
+        },
+        {
+          "name": "Female_Pony.Leg.R",
+          "vertices": 564
+        },
+        {
+          "name": "Female_Pony.Mouth",
+          "vertices": 48
+        },
+        {
+          "name": "Female_Pony.Nose",
+          "vertices": 24
+        },
+        {
+          "name": "Female_Pony.Rig.Hair.Ponytail",
+          "vertices": 276
+        },
+        {
+          "name": "Female_Pony.Rig.Hair.Scalp",
+          "vertices": 1908
+        },
+        {
+          "name": "Female_Pony.Rig.Hair.Side.L",
+          "vertices": 180
+        },
+        {
+          "name": "Female_Pony.Rig.Hair.Side.R",
+          "vertices": 180
+        },
+        {
+          "name": "Female_Pony.Thumb.L",
+          "vertices": 96
+        },
+        {
+          "name": "Female_Pony.Thumb.R",
+          "vertices": 96
+        },
+        {
+          "name": "Female_Pony.Torso",
+          "vertices": 1860
+        }
+      ],
+      "sha256": "63261a276cbbd6e2f78a8046aa2bbca3c52e928e7a5ddc57bf33396511aea5da"
+    }
+  ]
+}
