@@ -219,7 +219,8 @@ def main():
     inventory = [dict(path=p.relative_to(stage).as_posix(), bytes=p.stat().st_size, sha256=digest(p))
                  for p in sorted(stage.rglob('*')) if p.is_file()]
     package_manifest = dict(date='2026-12-03', kind='private-validation-preflight',
-                            ready_for_distribution=False, build_performed=False, game_executed=False,
+                            ready_for_distribution=False, build_performed=bool(verification),
+                            build_performed_by_packager=False, game_executed=False,
                             executable_sha256=digest(RELEASE/'Project_Tarkov.exe'),
                             release_input=relative(RELEASE), verification=verification,
                             assets_manifest_sha256=digest(ASSETS/'RuntimeAssets.json'), files=inventory)
@@ -239,7 +240,8 @@ def main():
                   vc_runtime_required=sorted(vc_runtime), windows_imports=sorted(system),
                   archive=relative(archive), archive_bytes=archive.stat().st_size, archive_sha256=digest(archive),
                   archived_files=len(inventory)+1, zip_entries_verified=True, source_and_saves_excluded=True,
-                  issues=issues, build_performed=False, game_executed=False, ready_for_distribution=False,
+                  issues=issues, build_performed=bool(verification), build_performed_by_packager=False,
+                  game_executed=False, ready_for_distribution=False,
                   release_input=relative(RELEASE), verification=verification,
                   provenance_gaps=evidence_gaps, vegetation_conversion_checks=vegetation,
                   import_audit_scope='Static normal/delay PE imports; dynamic loading and actual startup remain unverified',

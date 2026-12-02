@@ -1043,6 +1043,26 @@
       "전체 연속 모션/지형 접촉·독립 PC·사용자 최종 외형 수락"
     ]
   },
+  "userPlaytestFixes20261203": {
+    "userReportedOtherChecksNormal": true,
+    "userTestedCandidateHash": "not provided",
+    "reportedIssues": ["B1 fullscreen scene transition minimizes", "B2 prone/vestless pocket reload", "B3 death exits silently after save", "B4 floating bag drag drop"],
+    "additionalRequest": "B5 visible cursor on start menu and raid result",
+    "status": "release-built-targeted-regressions-passed-user-screen-recheck-pending",
+    "executable": "Project_Tarkov/x64/Release/Project_Tarkov.exe",
+    "executableSha256": "f74bbb47fcb774032ad90f79e5de52d9e2264b61530e6067ba1a7d9405e88554",
+    "archive": ".build/user-report-fixes-20261203/verified-package/Project_Tarkov-20261203-preflight.zip",
+    "archiveSha256": "5f2a9a6e16aa844eab04342318d80ed3919dc5aae326e6cf019da09bf508ebeb",
+    "evidence": "docs/reviews/user-playtest-fixes-2026-12-03.json",
+    "reloadCases": 16,
+    "bagDrag": "passed",
+    "deathResultRetryReturnRepeatRaid": "passed",
+    "miaResult": "passed",
+    "fullscreenAutoIconifyPolicy": "passed",
+    "remainingAcceptance": "B1-B5 user screen recheck; preserve user's other normal findings",
+    "screenAutomationHeld": true,
+    "readyForDistribution": false
+  },
   "preparation20261203": {
     "status": "local-preparation-complete-provenance-and-runtime-acceptance-pending",
     "runtimeAssets": 283,

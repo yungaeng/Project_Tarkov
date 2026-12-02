@@ -62,6 +62,8 @@ Project_Tarkov/                     저장소 루트
 
 `docs/distribution/`에는 준비본 실행 안내와 R2~R9 플레이 확인 양식을 둔다. `Tools/Distribution/prepare_validation_package.py`의 생성물은 `.build/distribution-preflight-*/`이며, ZIP/패키지/해시 보고서는 생성물이다. 버전 관리용 요약 근거는 `docs/reviews/distribution-preflight-2026-12-03.json`에 보존한다. `Assets/Licenses/UI_SOURCES.txt`는 런타임에 포함하는 UI 출처 기록이다.
 
+12/3 제보 수정 이후 성공 탈출은 `RaidResultScene`, 사망/MIA는 `RaidScene`의 종료 상태에서 공통 `ResultHud`를 사용한다. 실패 정산의 소유권과 기존 HUD를 유지해 새 캐릭터/미리보기 없이 결과를 표시하며 저장 재시도·종료 차단·귀환을 처리한다. 수정 빌드/격리 저장/회귀 산출물은 `.build/user-report-fixes-20261203/`, 근거는 `docs/reviews/user-playtest-fixes-2026-12-03.json`에 둔다.
+
 ## 폴더 역할
 
 - `Project_Tarkov.sln`: 저장소 루트의 Visual Studio 진입점.

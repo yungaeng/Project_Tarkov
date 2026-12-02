@@ -128,7 +128,10 @@ int main() {
     try {
         const auto output=std::filesystem::absolute(".build/user-report-fixes-20261203/validation");
         std::filesystem::create_directories(output);
-        _putenv_s("TARKOV_SAVE_ROOT",(output/"isolated-save").string().c_str());
+        auto testSave=output/"isolated-save";
+        for(int attempt=1;std::filesystem::exists(testSave);++attempt)
+            testSave=output/("isolated-save-"+std::to_string(attempt));
+        _putenv_s("TARKOV_SAVE_ROOT",testSave.string().c_str());
         _putenv_s("TARKOV_ASSET_ROOT",std::filesystem::absolute("Assets").string().c_str());
         _putenv_s("TARKOV_RAID_PORTRAIT","0");
         ReloadCases();DragCases();
@@ -138,7 +141,8 @@ int main() {
         Renderer::Init();Input::Init(window.GetNative());
         SceneManager manager;
         {
-            RaidScene scene(manager);scene.Init();scene.deployRequested=true;scene.Update(.01f);
+            RaidScene scene(manager);scene.Init();std::cout<<"initial hideout ready\n"<<std::flush;
+            scene.deployRequested=true;scene.Update(.01f);
             Require(scene.raid.phase==RaidPhase::Active,"raid started");
             scene.player->vitals.Damage(100);scene.Update(.01f);
             Require(scene.raid.phase==RaidPhase::Dead,"death result phase");
@@ -146,7 +150,9 @@ int main() {
             Require(scene.summary.outcome==RaidSummary::Outcome::Dead,"death summary");
             Require(scene.summary.settlement==RaidSummary::Settlement::Saved,"death saved");
             Require(glfwGetInputMode(window.GetNative(),GLFW_CURSOR)==GLFW_CURSOR_NORMAL,"death cursor visible");
+            std::cout<<"death settled; rendering result\n"<<std::flush;
             scene.Render();
+            std::cout<<"death result rendered\n"<<std::flush;
             Require(!window.ShouldClose(),"death result must not close window");
             scene.summary.settlement=RaidSummary::Settlement::PendingSave;
             scene.hideout.recoveryPendingSave=true;

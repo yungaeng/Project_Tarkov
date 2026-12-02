@@ -2,6 +2,8 @@
 
 ## 배포 준비 도구
 
+사용자 제보 회귀: `Validation/validate_user_report_20261203.cmd`는 별도 Release 빌드의 `.build/user-report-fixes-20261203/obj/`를 연결한다. 재장전 16조합·탄약 보존, ImGui 부모→가방 드롭, 사망 결과/저장 재시도/귀환/재출격과 MIA를 숨긴 창에서 검사한다. 매번 새 격리 저장을 선택하고 사용자 프로필·화면을 조작하지 않는다. 전체화면 실제 표시와 시작 메뉴 커서 수락은 사용자 재검사다. `Distribution/prepare_validation_package.py`의 `--release-dir`로 이 별도 빌드를 선택하고 `--verification-evidence`에 EXE 해시·빌드 종료 코드가 일치하는 JSON을 지정하면 해당 근거도 ZIP에 포함한다.
+
 `Distribution/prepare_validation_package.py`는 Python 3.9 이상에서 실행한다. 예: `python Tools/Distribution/prepare_validation_package.py --output .build/distribution-preflight-20261203-next`. 기존 package 폴더가 있으면 덮어쓰지 않는다. RuntimeAssets 매니페스트의 정확한 해시, 애니메이션 출처 52개, 설치 copyright 원문, PE 일반/지연 import와 Release DLL 해시를 대조하고 내부 검증 ZIP을 만든 뒤 ZIP 내부를 다시 확인한다. Windows/VC++ 시스템 DLL·Saves·제작 원본·PDB는 넣지 않는다. 설치/빌드/게임 실행/외부 게시를 수행하지 않는다. 실제 동적 DLL 로딩·독립 PC 수락·누락된 취득/제작 증빙은 별도다. [실행 안내](../docs/distribution/VALIDATION_README.txt)와 [플레이 확인 양식](../docs/distribution/PLAYTEST_CHECKLIST.md)을 동봉한다.
 
 ## UI 아이콘 적용

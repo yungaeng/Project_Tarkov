@@ -103,7 +103,6 @@ void RaidScene::Update(float dt)
             // No carried pointers or raid entities may outlive the old player.
             combat.Reset();
             loot.Reset();
-            raidMap.reset();
             EnterHideout();
         }
         return;

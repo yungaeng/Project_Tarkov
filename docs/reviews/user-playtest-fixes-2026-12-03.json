@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-03",
+  "configuration": "Release x64",
+  "build_exit_code": 0,
+  "build_log": ".build/user-report-fixes-20261203/build-verified.log",
+  "executable_sha256": "f74bbb47fcb774032ad90f79e5de52d9e2264b61530e6067ba1a7d9405e88554",
+  "regression_exit_code": 0,
+  "regression_log": ".build/user-report-fixes-20261203/validation-verified.log",
+  "checks": {
+    "reload_cases": 16,
+    "bag_drag": "passed",
+    "death_result_retry_return": "passed",
+    "mia_result": "passed",
+    "fullscreen_policy": "passed",
+    "native_fullscreen_visual_review": "pending",
+    "startup_menu_cursor_review": "pending",
+    "visible_screen_automation": false
+  },
+  "isolated_saves": true,
+  "visible_gameplay_automated": false,
+  "user_reported_other_checks_normal": true,
+  "user_reported_candidate_hash": "not provided",
+  "remaining_acceptance": "User screen confirmation of fixed fullscreen/cursor/reload/death/bag behaviors",
+  "source": "0e78598 plus current working tree",
+  "archive": ".build/user-report-fixes-20261203/verified-package/Project_Tarkov-20261203-preflight.zip",
+  "archive_sha256": "5f2a9a6e16aa844eab04342318d80ed3919dc5aae326e6cf019da09bf508ebeb"
+}
