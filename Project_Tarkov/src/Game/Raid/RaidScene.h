@@ -34,6 +34,7 @@ public:
     void Update(float dt) override;
     void Render() override;
     void Shutdown() override;
+    bool RequestClose() override;
 
 private:
     // Declared before the player so the collision world outlives it.
@@ -78,6 +79,7 @@ private:
     Inventory startingInventory;
     std::uint32_t startingClothingMask = 0;
     RaidSummary summary;
+    bool retrySettlementSave = false;
     Trading::TradeSession tradeSession;
     std::size_t questKillCountSeen = 0;
     int lootingCorpse = -1, corpseTarget = -1;

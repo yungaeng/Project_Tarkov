@@ -77,6 +77,7 @@ public:
 private:
     void UploadPalette();
     void AnimateLootSearch(float dt);
+    void FitLootGround(const Character& character, const MotionClip& clip);
     glm::mat4 CorpseRootMatrix() const;
     glm::mat4 ActorMatrix(const Character& character) const;
     glm::mat4 ModelMatrix(const Character& character) const;
@@ -112,6 +113,7 @@ private:
     float lootPoseHeight = .75f;
     float lootPoseYaw = 180.f;
     float lootClock = 0;
+    float lootGroundLift = 0;
     glm::mat4 lootInverse{1};
     std::array<glm::vec3, 2> lootHandTargets{}, lootElbows{};
     glm::vec3 lootPalmDirection{0, -1, 0};

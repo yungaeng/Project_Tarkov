@@ -1,0 +1,16 @@
+﻿{
+    "date":  "2026-12-03",
+    "method":  "Direct runtime mesh/palette render; no generated redesign",
+    "cells":  [
+                  5,
+                  6,
+                  15
+              ],
+    "changed_pixels":  295439,
+    "outside_target_changed_pixels":  0,
+    "before_sha256":  "09a826090dd103c851e15cbbf2e9486dcea6b88e330098ccc729b2b607387e46",
+    "after_sha256":  "2bf7bf323fb200d9d467403f7a42b414e7b95a713d1d82d5b175d9f713929add",
+    "render_manifest":  "Assets/ArtSource/UI/UnderwearMeshIcons20261203/render-manifest.json",
+    "uv_and_item_order":  "unchanged",
+    "game_execution":  "not performed"
+}

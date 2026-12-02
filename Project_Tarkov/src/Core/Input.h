@@ -108,6 +108,7 @@ public:
         glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
         SetCursorCaptured(cursorCaptured);
     }
+    static bool IsCursorCaptured() { return cursorCaptured; }
     static void Update()
     {
         const bool nowFocused = window &&

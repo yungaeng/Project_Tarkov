@@ -21,6 +21,7 @@ int main()
     catch (const std::exception& error)
     {
         Logger::Error(error.what());
+        MessageBoxA(nullptr, error.what(), "Project_Tarkov", MB_OK | MB_ICONERROR);
         return -1;
     }
     return 0;

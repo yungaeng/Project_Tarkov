@@ -30,11 +30,12 @@ using namespace HudWidgets;
 
 bool RaidHud::RenderExtractionSummary(const RaidSummary& summary, Player& character,
     CharacterVisual& visual, Shader& shader, Character* rescuedCharacter,
-    CharacterVisual* rescuedVisual, bool* retrySave)
+    CharacterVisual* rescuedVisual, bool* retrySave, bool showCharacterPreview)
 {
     if (!rendererReady) return false;
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplGlfw_NewFrame();
+    if (ImGui::GetIO().DisplaySize.x <= 0 || ImGui::GetIO().DisplaySize.y <= 0) return false;
     ImGui::NewFrame();
 
     const auto& io = ImGui::GetIO();
@@ -44,13 +45,14 @@ bool RaidHud::RenderExtractionSummary(const RaidSummary& summary, Player& charac
     ImGui::Begin("탈출 결과", nullptr,
         ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoMove);
     const bool extracted = summary.outcome == RaidSummary::Outcome::Extracted;
-    ImGui::TextColored(extracted ? ImVec4(.40f,.90f,.55f,1) : ImVec4(.95f,.30f,.30f,1),
-        extracted ? "탈출 성공" : "탈출실패");
+    const char* outcome = extracted ? "탈출 성공" :
+        summary.outcome == RaidSummary::Outcome::Dead ? "전사" : "시간 초과 · MIA";
+    ImGui::TextColored(extracted ? ImVec4(.40f,.90f,.55f,1) : ImVec4(.95f,.30f,.30f,1), "%s", outcome);
     ImGui::SameLine();
     ImGui::TextDisabled("/ 산업지대 레이드 결과");
     ImGui::Separator();
 
-    ImGui::BeginChild("결과 캐릭터", {0, io.DisplaySize.y * 0.43f}, true);
+    ImGui::BeginChild("결과 캐릭터", {0, io.DisplaySize.y * (showCharacterPreview ? .43f : .12f)}, true);
     std::vector<CharacterPreview> previews;
     previews.reserve(2);
     auto drawPreview=[&](const char* childId,const char* label,Character& model,
@@ -75,7 +77,13 @@ bool RaidHud::RenderExtractionSummary(const RaidSummary& summary, Player& charac
         ImGui::Dummy(modelSize);
         ImGui::EndChild();
     };
-    if (summary.rescuedFemale && rescuedCharacter && rescuedVisual) {
+    if (!showCharacterPreview) {
+        // A failed raid needs no fresh character/model resources or corpse draw.
+        // Keep its saved settlement and navigation available independently.
+        ImGui::TextWrapped("%s", summary.outcome == RaidSummary::Outcome::Dead
+            ? "플레이어가 사망했습니다. 아래에서 전사 결과와 손실 장비를 확인하세요."
+            : "제한 시간이 끝났습니다. 아래에서 레이드 결과와 손실 장비를 확인하세요.");
+    } else if (summary.rescuedFemale && rescuedCharacter && rescuedVisual) {
         const float modelColumn=ImGui::GetContentRegionAvail().x*.5f-4.f;
         drawPreview("플레이어 모델","플레이어",character,visual,summary.recoveredRifle,modelColumn);
         ImGui::SameLine();

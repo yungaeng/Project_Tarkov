@@ -60,7 +60,10 @@ void RaidHud::RenderHideout(Hideout& hideout, Player& character, CharacterVisual
     ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, 1);
     ImGui::SetNextWindowPos({0,0});
     ImGui::SetNextWindowSize(io.DisplaySize);
-    ImGui::Begin("은신처", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoMove);
+    // Clicking a drag source in the full-screen parent must not raise it over
+    // the floating container window and hide the intended drop target.
+    ImGui::Begin("은신처", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoSavedSettings |
+        ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoBringToFrontOnFocus);
     ImGui::TextColored(accent, "프로젝트 타르코프");
     ImGui::SameLine();
     ImGui::TextDisabled("/ 은신처");

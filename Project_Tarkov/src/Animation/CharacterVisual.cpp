@@ -94,6 +94,9 @@ struct CharacterVisual::Assets
     std::array<glm::vec4,2> eyeLayout{};
     Texture equipmentTexture;
     bool equipmentTextured = false;
+    bool shellWardrobe = false;
+    float shellBootTop = 25.f, shellTrouserHem = 12.f;
+    int coverageHairFirstBone = 256;
     bool fittedUnderwear = false, maleUnderwear = false;
     float hotpantsHem = 84.f;
     glm::vec3 underwearFit{82.8f,108.f,13.f};
@@ -202,6 +205,20 @@ void CharacterVisual::Init(PlayerAppearance appearance, const std::string& model
             shared->equipmentTextured = true;
         }
         CreateBackpackShell(shared->backpack);
+        std::ifstream shell(RuntimePaths::Asset(folder + "surface.coverage"));
+        if (shell) {
+            std::string magic;int male=0;
+            if (!(shell>>magic>>male>>shared->shellBootTop>>shared->shellTrouserHem>>
+                shared->coverageBones[0]>>shared->coverageBones[1]>>shared->coverageBones[2]>>shared->coverageBones[3]>>shared->coverageHairFirstBone) ||
+                magic!="TKSHELL1" || (male!=0 && male!=1) || !shared->equipmentTextured ||
+                !std::isfinite(shared->shellBootTop) || !std::isfinite(shared->shellTrouserHem) ||
+                shared->shellBootTop<5.f || shared->shellBootTop>30.f || shared->shellTrouserHem<5.f || shared->shellTrouserHem>30.f ||
+                shared->coverageHairFirstBone<0 || shared->coverageHairFirstBone>static_cast<int>(animation.BoneCount()) ||
+                std::any_of(shared->coverageBones.begin(),shared->coverageBones.end(),
+                    [&](int bone){return bone<0 || bone>=static_cast<int>(animation.BoneCount());}))
+                throw std::runtime_error("Invalid shell wardrobe coverage");
+            shared->shellWardrobe=true;shared->maleUnderwear=male!=0;
+        }
         std::ifstream wardrobe(RuntimePaths::Asset(folder + "wardrobe.material"));
         if (wardrobe) {
             std::string magic;
@@ -341,6 +358,7 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
     }
     state = next;
     weapon.SetPistol(state.pistol);
+    weapon.SetSupportInset(0);
     // Smooth, bounded secondary motion; stop oscillation on death.
     const float packMoving = character.IsMoving() && !state.dead && !character.IsLooting() ? 1.f : 0.f;
     backpackMotion += (packMoving - backpackMotion) * (1.f - std::exp(-dt * 7.f));
@@ -500,6 +518,7 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
             if (!hideoutKneelPoseInitialized) {
                 animation.ResetToBindPose();
                 animation.ApplyMotion(assets->hideoutKneelClip,0,1,true,false);
+                FitLootGround(character,assets->hideoutKneelClip);
                 animation.CapturePose();
                 hideoutKneelPoseInitialized=true;
             }
@@ -509,6 +528,7 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
             if (!lootPreviewInitialized) {
                 animation.ResetToBindPose();
                 animation.ApplyMotion(assets->lootClip,0,1,true,false,true);
+                FitLootGround(character,assets->lootClip);
                 animation.CapturePose();
                 lootClock=0;
                 lootPreviewInitialized=true;
@@ -548,7 +568,11 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
     if(previousProne!=prone) {postureTime=0;postureClip=prone?"to_prone":"from_prone";previousProne=prone;}
     else postureTime+=dt;
     hitTime=hitPending?0:hitTime+dt;hitPending=false;
-    const bool handling=handlingTime<WeaponHandlingSeconds && state.hasWeapon;
+    const float postureDuration=animation.ClipDuration(postureClip);
+    const bool postureActive=postureTime<postureDuration && !moving && !airborne;
+    // Defer incompatible draw/holster overlays until the stance clip finishes.
+    if(postureActive && handlingTime<WeaponHandlingSeconds) handlingTime=0;
+    const bool handling=handlingTime<WeaponHandlingSeconds && state.hasWeapon && !postureActive;
     const bool unarmed=!state.equipped&&!handling;
     if(unarmed) holdWeight=aimWeight=0;
     weapon.Update(dt,state.equipped,state.aiming,state.reloadRemaining,firePending,moving,false,
@@ -570,6 +594,9 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
     else if(crouching) clip=moving?"crouch"+std::to_string(sector):(state.equipped?"kneel":"crouch_idle");
     else if(moving) clip=std::string(sprint?"sprint":character.GetMoveSpeed()>movement.walkSpeed*1.1f?"run":"walk")+std::to_string(sector);
     else clip=state.aiming?"aim_idle":"idle";
+    // Rifle aiming idles twist the right shoulder behind the chest. Pistols use
+    // a squared neutral torso; weapon-specific hand IK supplies the grip.
+    if (state.pistol && !prone && !crouching && !moving) clip="unarmed_idle";
     animation.Update(dt,clip,true,false,moving?pace:1.f);
     const float blend = 1 - std::exp(-dt * 12);
     proneWeight += ((prone ? 1.f : 0.f) - proneWeight) * (1.f - std::exp(-dt * 7.f));
@@ -578,8 +605,7 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
     holdWeight += (((state.equipped||handling) ? 1.0f : 0.0f) - holdWeight) * blend;
     motionClock = std::fmod(motionClock + dt, 924.0f);
     aimWeight += ((state.aiming && !sprint && state.reloadRemaining <= 0 ? 1.f : 0.f) - aimWeight) * blend;
-    const float postureDuration=animation.ClipDuration(postureClip);
-    if(!unarmed && postureTime<postureDuration && !moving && !airborne) {
+    if(!unarmed && postureActive) {
         const float weight=std::clamp((std::min)(postureTime,postureDuration-postureTime)/.12f,0.f,1.f);
         animation.ApplyClip(postureClip,postureTime,weight);
     }
@@ -614,9 +640,17 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
     if(unarmed&&!prone&&state.meleeRemaining>0)
         animation.ApplyClip("melee",(1.f-state.meleeRemaining/MeleeSeconds)*animation.ClipDuration("melee"),1.f,true);
     const float hitDuration=animation.ClipDuration("hit");
+    if(state.firstPerson && state.aiming && state.equipped && !prone && !handling &&
+        state.reloadRemaining<=0 && state.meleeRemaining<=0 && hitTime>=hitDuration) {
+        // The imported moving/kneeling rifle takes aim at a different prop.
+        // Keep their lower-body motion, and fit a neutral upper body to our ADS.
+        animation.ApplyClip("unarmed_idle",motionClock,firstPersonAimWeight,true,true);
+    }
     if(hitTime<hitDuration) animation.ApplyClip("hit",hitTime,.65f*(1.f-hitTime/hitDuration),true);
     animation.RefreshPose();
     // Align both clavicles with the animated torso's lateral axis before hand IK.
+    if (state.equipped && !handling && state.reloadRemaining<=0 && !prone && state.meleeRemaining<=0)
+        animation.AimTorso(state.aimPitch * firstPersonAimWeight);
     // Imported idle takes can retract the shoulders behind the chest on all rigs.
     if (!prone && state.meleeRemaining <= 0 && hitTime >= hitDuration) {
         const auto torso = animation.NodeTransform("Spine2");
@@ -648,7 +682,8 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
         }
         animation.RefreshPose();
     }
-    const bool authoredArms=handling||proneShot||(prone&&state.reloadRemaining>0)||state.meleeRemaining>0;
+    // Keep the prone reload torso motion, but fit the hands to the current prop.
+    const bool authoredArms=handling||proneShot||state.meleeRemaining>0;
     const float adsTarget=state.firstPerson && state.aiming && !authoredArms && !state.dead ? 1.f : 0.f;
     firstPersonAimWeight+=std::clamp(adsTarget-firstPersonAimWeight,-dt/.18f,dt/.18f);
     const float armIK=authoredArms?0.f:hitTime<hitDuration?.4f:holdWeight;
@@ -664,7 +699,43 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
             const auto actor=glm::translate(glm::mat4(1),character.position)*
                 glm::rotate(glm::mat4(1),glm::radians(character.rotation.y),glm::vec3(0,1,0));
             const auto eye=glm::vec3(glm::inverse(actor)*glm::vec4(FirstPersonCameraPosition(character),1));
-            const auto aligned=weapon.IronSightMatrix(eye,state.aimPitch);
+            auto aligned=weapon.IronSightMatrix(eye,state.aimPitch);
+            // Slide only along the sight ray to fit short arms without moving
+            // the sights off centre. Keep the rear sight beyond the near plane.
+            const float pitch=glm::radians(std::clamp(state.aimPitch,-89.f,89.f));
+            const glm::vec3 forward(0,std::sin(pitch),std::cos(pitch));
+            for(int gripStep=0;gripStep<=(state.pistol?0:10);++gripStep) {
+             weapon.SetSupportInset(gripStep*.01f);
+             // Preserve the same closest eye distance when the comfortable
+             // default eye relief differs between the rifle and pistol.
+             float minimumSlide=.11f-weapon.EyeRelief(),maximumSlide=.10f;
+             bool reachable=true;
+             for (const std::string side : {"Right","Left"}) {
+                // SolveArm operates before nonuniform body scaling. Its reach
+                // is a sphere in model space, an ellipsoid in world space.
+                // Intersect the sight-ray translation with that same sphere.
+                const auto shoulderPoint=animation.NodePosition(side+"Arm");
+                const auto elbowPoint=animation.NodePosition(side+"ForeArm");
+                const auto handPoint=animation.NodePosition(side+"Hand");
+                const float reach=glm::length(elbowPoint-shoulderPoint)+glm::length(handPoint-elbowPoint)-
+                    .002f/(std::min)({scale.x,scale.y,scale.z});
+                const auto gripPoint=side=="Right"?weapon.FiringGrip():weapon.SupportGrip();
+                const auto delta=glm::vec3(aligned*glm::vec4(gripPoint,1))/scale-shoulderPoint;
+                const auto ray=forward/scale;
+                const float rayLength2=glm::dot(ray,ray);
+                const float along=glm::dot(delta,ray);
+                const float discriminant=along*along-rayLength2*(glm::dot(delta,delta)-reach*reach);
+                if (reach<=0.f || discriminant<0.f) { reachable=false;break; }
+                const float span=std::sqrt(discriminant);
+                minimumSlide=(std::max)(minimumSlide,(-along-span)/rayLength2);
+                maximumSlide=(std::min)(maximumSlide,(-along+span)/rayLength2);
+             }
+             if (reachable && minimumSlide<=maximumSlide) {
+                aligned[3]+=glm::vec4(forward*std::clamp(0.f,minimumSlide,maximumSlide),0);
+                break;
+             }
+             if(gripStep==10)weapon.SetSupportInset(0);
+            }
             const float blend=firstPersonAimWeight*firstPersonAimWeight*(3.f-2.f*firstPersonAimWeight);
             const auto from=glm::normalize(glm::quat_cast(glm::mat3(weaponModel)/weapon.Scale()));
             const auto to=glm::normalize(glm::quat_cast(glm::mat3(aligned)/weapon.Scale()));
@@ -701,7 +772,7 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
         const float phase = crawlClock / assets->crawlClip.Duration();
         const float reach = std::cos(phase * 6.2831853f);
         const float lift = (std::max)(0.f, std::sin(phase * 6.2831853f));
-        left = glm::mix(left, glm::vec3(.25f, .12f + .07f * lift, .48f + .15f * reach) / scale, support);
+        left = glm::mix(left, glm::vec3(.25f, .16f + .07f * lift, .48f + .15f * reach) / scale, support);
         leftPalm = glm::mix(leftPalm, glm::vec3(0, -1, .15f) / scale, support);
         // Tuck the elbows during standing locomotion without changing the grip targets.
         const float compact = (1.f - proneWeight) * (state.reloadRemaining > 0 ? 0.f : 1.f);
@@ -716,6 +787,7 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
         if(authoredArms && weaponAttachmentValid) weaponModel=hand*weaponHandAttachment;
         else {weaponHandAttachment=glm::inverse(hand)*weaponModel;weaponAttachmentValid=true;}
     }
+    animation.PoseHair((std::max)(proneWeight,std::abs(state.aimPitch)*firstPersonAimWeight/65.f));
     UploadPalette();
 }
 
@@ -775,7 +847,7 @@ glm::mat4 CharacterVisual::ActorMatrix(const Character& character) const
         auto root = hideoutKneelPose
             ? assets->hideoutKneelClip.Sample("Root",0)
             : assets->lootClip.Sample("Root", 0);
-        model *= root.Matrix();
+        model *= glm::translate(glm::mat4(1),glm::vec3(0,lootGroundLift,0))*root.Matrix();
     }
     return model;
 }
@@ -801,6 +873,10 @@ void CharacterVisual::Render(const Character& character, Shader& shader, Camera&
     glActiveTexture(GL_TEXTURE0);
     // This flag enables skinning, independently of image texture use.
     shader.SetInt("fittedOutfit", animation.HasDetachableClothing() ? 1 : 0);
+    shader.SetInt("shellWardrobe",assets->shellWardrobe ? 1 : 0);
+    shader.SetFloat("shellBootTop",assets->shellBootTop);
+    shader.SetFloat("shellTrouserHem",assets->shellTrouserHem);
+    shader.SetInt("coverageHairFirstBone",assets->coverageHairFirstBone);
     shader.SetInt("equipmentTextured", assets->equipmentTextured ? 1 : 0);
     shader.SetInt("fittedUnderwear", assets->fittedUnderwear ? 1 : 0);
     shader.SetInt("maleUnderwear", assets->maleUnderwear ? 1 : 0);
@@ -895,6 +971,15 @@ void CharacterVisual::Render(const Character& character, Shader& shader, Camera&
     if (state.hasWeapon && !character.IsLooting()) weapon.Render(actor * weaponModel, shader, camera, width, height);
 }
 
+void CharacterVisual::FitLootGround(const Character& character,const MotionClip& clip)
+{
+    const auto model=glm::scale(clip.Sample("Root",0).Matrix(),character.scale*character.GetSettings().modelScale);
+    float minimum=(std::numeric_limits<float>::max)();
+    for(const auto& v:animation.Vertices())
+        minimum=(std::min)(minimum,glm::vec3(model*glm::vec4(v.position.x,v.position.y,v.position.z,1)).y);
+    lootGroundLift=std::isfinite(minimum)?(std::max)(0.f,.005f-minimum):0.f;
+}
+
 glm::vec3 CharacterVisual::FitLootPose(const Character& character, const Character& corpse,
     const CharacterVisual& corpseVisual,
     const std::function<bool(const glm::vec3&, float, const std::array<glm::vec3, 4>&)>& placementClear,
@@ -902,6 +987,7 @@ glm::vec3 CharacterVisual::FitLootPose(const Character& character, const Charact
 {
     animation.ResetToBindPose();
     animation.ApplyMotion(assets->lootClip, 0, 1, true, false, true);
+    FitLootGround(character,assets->lootClip);
     lootPoseValid = false;
     lootPoseYaw = corpse.rotation.y +
         (corpseVisual.hideoutBedPose ? corpseVisual.hideoutBedYaw : 0.f) + approachYaw;
@@ -913,6 +999,7 @@ glm::vec3 CharacterVisual::FitLootPose(const Character& character, const Charact
         (corpseVisual.hideoutBedPose?corpseVisual.hideoutBedYaw:0.f);
     const float groundHeight=supportHeight>=0.f?supportHeight:corpse.position.y;
     auto lootModel = glm::rotate(glm::mat4(1), glm::radians(lootPoseYaw), glm::vec3(0, 1, 0));
+    lootModel=glm::translate(lootModel,glm::vec3(0,lootGroundLift,0));
     lootModel *= assets->lootClip.Sample("Root", 0).Matrix();
     lootModel = glm::scale(lootModel, character.scale * character.GetSettings().modelScale);
     const auto pelvis = glm::vec3(corpseModel * glm::vec4(corpseVisual.animation.NodePosition("Hips"), 1));
@@ -1229,6 +1316,7 @@ void CharacterVisual::Reset()
     lootPoseHeight = .75f;
     lootPoseYaw = 180.f;
     lootClock = 0;
+    lootGroundLift = 0;
     lootInverse = glm::mat4(1);
     lootHandTargets = lootElbows = {};
     lootPalmDirection = {0, -1, 0};

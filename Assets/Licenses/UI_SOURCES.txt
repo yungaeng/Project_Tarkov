@@ -1,0 +1,26 @@
+Project_Tarkov inventory/portrait source record — 2026-12-03
+
+Runtime inventory atlas: UI/items.png, equal 4x4 cells.
+The earlier generated atlas and trader portraits are described in Assets/UI/README.md.
+This record does not assert clearance for every visual or character inspiration.
+
+Current underwear cells 5, 6 and 15 (zero-based) are direct renders of the game's
+own runtime garment triangles, UVs and equipment palettes. The female thong was
+locally shaped in Blender at the owner's request. No external product photograph
+or previous photograph-derived icon was supplied to make these replacement cells.
+The generic generated athletic-briefs tile was superseded and is not in this atlas.
+
+The weapon cells 11-14 use direct renders of the current game weapon geometry.
+Other inventory cells retain their earlier generated content.
+Sources and file hashes retained in the development repository:
+- ArtSource/UI/UnderwearMeshIcons20261203/render-manifest.json
+- ArtSource/UI/UnderwearMeshIcons20261203/atlas-manifest.json
+- ArtSource/Characters/SixHead/thong-manifest.json
+- ArtSource/Weapons/ServiceSights/manifest.json
+Authoring files are not runtime dependencies and are excluded from the package.
+
+Trader portraits: UI/trader_weapon.png, trader_medical.png, trader_gear.png.
+Written generation history exists in Assets/UI/README.md; original generation
+outputs are recorded as outside the repository. The medical portrait's stated
+character inspiration remains a separate review item, not a claim of independent
+design. Platform/content declarations and final release acceptance remain pending.

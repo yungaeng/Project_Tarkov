@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-03",
+  "method": "Direct unchanged runtime garment geometry and equipment palette; orthographic Cycles render",
+  "external_references": [],
+  "generated_redesign": false,
+  "meshes_modified": false,
+  "representative_female": "CombatMedic; other female roles retain their fitted body proportions",
+  "records": [
+    {
+      "name": "undershirt",
+      "cell": 5,
+      "role": "CombatMedic",
+      "garment_tag": 3,
+      "triangles": 432,
+      "source_mesh": "Assets/Models/Player/CombatMedic/character.mesh",
+      "mesh_sha256": "34e99af95d4363d9991391523e2f4080c0ee3a6f309e29ba814fc583f91416d7",
+      "palette_sha256": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513",
+      "image": "Assets/ArtSource/UI/UnderwearMeshIcons20261203/undershirt.png",
+      "image_sha256": "2b7eef0bc60ca63c00899947f50e82f41ace121dd1cb819e90f1df216fcd4b88"
+    },
+    {
+      "name": "underpants",
+      "cell": 6,
+      "role": "CombatMedic",
+      "garment_tag": 4,
+      "triangles": 133,
+      "source_mesh": "Assets/Models/Player/CombatMedic/character.mesh",
+      "mesh_sha256": "34e99af95d4363d9991391523e2f4080c0ee3a6f309e29ba814fc583f91416d7",
+      "palette_sha256": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513",
+      "image": "Assets/ArtSource/UI/UnderwearMeshIcons20261203/underpants.png",
+      "image_sha256": "37162f3989526958e37a20994c78f313b00f6a81a9bfa56a66417b201c1465c4"
+    },
+    {
+      "name": "trunks",
+      "cell": 15,
+      "role": "KoreanSurvivor",
+      "garment_tag": 4,
+      "triangles": 330,
+      "source_mesh": "Assets/Models/Player/KoreanSurvivor/character.mesh",
+      "mesh_sha256": "604f336e22868d84885d831aba9eb9adf8960fabe69cbd89c2ae4dfe7715e1c2",
+      "palette_sha256": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513",
+      "image": "Assets/ArtSource/UI/UnderwearMeshIcons20261203/trunks.png",
+      "image_sha256": "abe2696833d8a17c83007d31a70565315b3bb36c73d2088a00cdaa9c25ca195a"
+    }
+  ],
+  "game_execution": "not performed"
+}

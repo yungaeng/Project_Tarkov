@@ -80,11 +80,17 @@ void RaidScene::Init()
 void RaidScene::Update(float dt)
 {
     if (raid.Finished()) {
-        if (raid.phase == RaidPhase::Dead && player) {
-            playerVisual.Update(std::clamp(std::isfinite(dt) ? dt : 0.f, 0.f, .1f), *player,
-                {true, false, false, false, 0, 0, combat.HasRifle()});
+        if (retrySettlementSave) {
+            retrySettlementSave = false;
+            if (summary.settlement == RaidSummary::Settlement::PendingSave && hideout.recoveryPendingSave) {
+                if (hideout.Save()) {
+                    summary.settlement = RaidSummary::Settlement::Saved;
+                    summary.saveError.clear();
+                    summary.closeWarning = false;
+                } else summary.saveError = hideout.message;
+            }
         }
-        if (raid.returnToHideout) {
+        if (raid.returnToHideout && summary.settlement == RaidSummary::Settlement::Saved) {
             raid.phase = RaidPhase::Hideout;
             raid.returnToHideout = false;
             raid.remaining = RaidConfig::RaidDuration;
@@ -94,6 +100,10 @@ void RaidScene::Update(float dt)
             raid.recovered = Inventory{};
             raid.recoveredClothing = 0;
             raid.saveMessage.clear();
+            // No carried pointers or raid entities may outlive the old player.
+            combat.Reset();
+            loot.Reset();
+            raidMap.reset();
             EnterHideout();
         }
         return;
@@ -284,6 +294,13 @@ void RaidScene::Render()
     int width = 0, height = 0;
     glfwGetFramebufferSize(glfwGetCurrentContext(), &width, &height);
     if (width <= 0 || height <= 0) return;
+    if (raid.Finished()) {
+        // Present death/MIA with the existing UI context instead of tearing it
+        // down, constructing another HUD and drawing a fresh naked preview.
+        raid.returnToHideout = hud.RenderExtractionSummary(summary, *player, playerVisual,
+            shader, nullptr, nullptr, &retrySettlementSave, false);
+        return;
+    }
     if (raid.phase == RaidPhase::Hideout) {
         RenderHideoutMap(width, height);
         return;
@@ -424,7 +441,16 @@ void RaidScene::FinishRaid(RaidPhase result)
     }
     if (!hideout.message.empty())
         raid.saveMessage = hideout.message;
-    sceneManager.RequestLoad(std::make_unique<RaidResultScene>(sceneManager, std::move(hideout), summary));
+    // Retain the settlement owner and its live UI until the player chooses to
+    // return. Saving is already complete/pending; never run Recover again.
+    retrySettlementSave = false;
+}
+
+bool RaidScene::RequestClose()
+{
+    if (!raid.Finished() || summary.settlement == RaidSummary::Settlement::Saved) return true;
+    summary.closeWarning = true;
+    return false;
 }
 
 void RaidScene::StartRaid()

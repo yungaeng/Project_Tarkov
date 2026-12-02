@@ -19,6 +19,8 @@ const rigNames = new Set(nodes.map(n=>n.name));
 for (const n of required) requireThat(rigNames.has(n), `Missing required joint: ${n}`);
 const roles = ['KoreanSurvivor','CombatMedic','FacilitiesEngineer','FitnessTrainer','GoldenMerchant'];
 const manifest = JSON.parse(read('Assets/ArtSource/Characters/SixHead/runtime-manifest.json'));
+const wardrobePath = path.join(root,'Assets/ArtSource/Characters/SixHead/wardrobe-manifest.json');
+const wardrobe = fs.existsSync(wardrobePath) ? JSON.parse(fs.readFileSync(wardrobePath)) : null;
 requireThat(hash(read(manifest.motion_reference.source))===manifest.motion_reference.sha256,'Motion reference hash differs from export manifest');
 const models = roles.map(role => {
   const b=read(`Assets/Models/Player/${role}/character.mesh`); let offset=8;
@@ -40,11 +42,13 @@ const models = roles.map(role => {
     const ids=Array.from({length:4},(_,i)=>b.readUInt32LE(offset+32+i*4));
     const weights=Array.from({length:4},(_,i)=>b.readFloatLE(offset+48+i*4));
     requireThat(values.every(Number.isFinite)&&ids.every(i=>i<jointCount)&&weights.every(w=>Number.isFinite(w)&&w>=0)&&Math.abs(weights.reduce((a,c)=>a+c,0)-1)<.001,`${role}: vertex ${v}`);
-    requireThat(b.readUInt32LE(offset+64)===0,`${role}: unexpected garment`);
+    requireThat([0,1,2,3,4,6,7,8,10].includes(b.readUInt32LE(offset+64)),`${role}: unexpected garment`);
   }
   requireThat(indexCount%3===0&&offset+indexCount*4===b.length,`${role}: file length`);
   for(let i=0;i<indexCount;i++)requireThat(b.readUInt32LE(offset+i*4)<vertexCount,`${role}: index`);
-  requireThat(manifest.characters.find(c=>c.role===role)?.sha256===hash(b),`${role}: manifest hash`);
+  const clothed=wardrobe?.characters.find(c=>c.role===role);
+  requireThat((clothed?.after_sha256 ?? manifest.characters.find(c=>c.role===role)?.sha256)===hash(b),`${role}: manifest hash`);
+  if(clothed)requireThat(clothed.before_sha256===manifest.characters.find(c=>c.role===role)?.sha256,`${role}: wardrobe base hash`);
   const point=n=>joints.find(j=>j.name===n).pos;
   const distance=(a,c)=>Math.hypot(...a.map((v,i)=>v-c[i]));
   return {role,jointCount,vertexCount,triangles:indexCount/3,sha256:hash(b),
@@ -126,10 +130,10 @@ const additive=[...catalog.matchAll(/Animations_(Characters|Weapons)_\w+\s*=\s*"
   requireThat(tracks.size>0,`${file}: empty motion`);
   return {file,tracks:[...tracks.keys()],sha256:hash(read(file))};
 });
-const report={date:'2026-12-01',scope:'Static binary/hierarchy/track inventory; no C++ build, game, IK solving, or pose quality acceptance',
+const report={date:process.argv[2]??'2026-12-01',scope:'Static binary/hierarchy/track inventory; no C++ build, game, IK solving, or pose quality acceptance',
   rig:{path:rigPath,nodes:nodes.length,sha256:hash(rigBytes)},models,mixamo:motions,
   quaternius:{path:glbPath,requiredTakes:takes,bodyTracks:quatTracks,sha256:hash(glb)},additive,
   remaining:['Assimp runtime clip evaluation and retargeting','All animated poses, hand grips, reload, equip/holster and first-person ADS in game','Frame time and input latency comparison']};
-const output=path.join(root,'.build/character-compatibility-20261201/static-assets.json');
+const output=path.resolve(root,process.argv[3]??'.build/character-compatibility-20261201/static-assets.json');
 fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({output,models:models.length,mixamo:motions.length,quaterniusTakes:takes.length,additiveFiles:additive.length,armLengths:models.map(m=>({role:m.role,cm:m.armLengthCm}))},null,2));

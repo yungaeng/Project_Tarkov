@@ -1,14 +1,16 @@
 # Inventory item photographs
 
-Asset: `items.png`. Created 2026-11-03 with the built-in `image_gen` tool, then edited with the user's supplied black string-thong product reference. The source generation remains outside the repository; this final PNG is the runtime asset. No API/CLI fallback was used.
+Asset: `items.png`. Initially created 2026-11-03 with the built-in `image_gen` tool. On **2026-12-03**, underwear cells 5, 6 and 15 (zero-based) were replaced with direct renders of the actual runtime garment meshes and equipment palettes: female inner top, corrected female thong, and unchanged male trunks. They are not AI reinterpretations or product-photo references.
+
+Current source: [render manifest](../ArtSource/UI/UnderwearMeshIcons20261203/render-manifest.json), [atlas application](../ArtSource/UI/UnderwearMeshIcons20261203/atlas-manifest.json), and `icons.blend` in the same folder. `Tools/UI/render_underwear_icons.py` extracts actual runtime triangle positions and UVs; `PackMeshUnderwearIcons.ps1` packs the three rendered tiles under Windows PowerShell 5.1. Pixel changes outside these three cells are zero; item order and quarter-cell UVs are preserved. The earlier generic briefs generation under `UnderpantsIcon20261203/` is superseded history, absent from the current runtime atlas. Local audit backups remain under `.build/`, outside runtime copy paths. Debug/Release copies and `Assets/RuntimeAssets.json` were updated; final package verification remains pending.
 
 The atlas is an equal 4×4 grid. Cells follow the numeric ItemType order: bandage, water, ammo, shirt; trousers, sports bra, underpants, vest; helmet, backpack, boots, rifle; rifle magazine, pistol, pistol magazine, unused. UI uses normalized quarter-cell UV coordinates. The background is intentionally opaque charcoal; do not enable alpha-cutout processing.
 
-Generation prompt:
+Original generation prompt (historical):
 
 > Use case: product-mockup. Game inventory texture atlas, square 4 by 4 EXACT equal cell grid, no borders, no text. Each object centered fully inside its own cell with generous 15% margins. Realistic detailed isolated studio product photographs, dark charcoal background uniform. Row 1: rolled medical gauze bandage; clear water bottle blue cap; cluster of brass rifle cartridges; multicam combat long sleeve shirt. Row 2: multicam combat trousers; black sports bra garment; black underwear garment; multicam short tactical plate carrier vest. Row 3: multicam ballistic helmet; olive tactical backpack; pair of black combat boots; modern black AK style rifle horizontal. Row 4: curved black rifle magazine; black semiautomatic pistol horizontal; straight black pistol magazine; empty cell. No people, no symbols or icons. Consistent soft studio lighting, realistic fabric metal plastic textures.
 
-Edit prompt (image 1 = generated atlas; image 2 = user reference):
+Retired edit prompt (historical; no longer describes the current tile):
 
 > Edit image 1 inventory atlas only at row 2 column 3: replace black underwear with the garment in image 2 reference, black thin string thong with triangular front, product only no person. Keep EXACT 4x4 grid positions and all other 14 item photographs unchanged. Same dark charcoal background and detailed realistic product rendering. No text.
 

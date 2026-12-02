@@ -18,6 +18,9 @@ uniform vec4 eyeLayout[2]; // centre X/Y and half width/height, bind-space cm
 uniform bool textured;
 uniform bool skinned;
 uniform bool fittedOutfit;
+uniform bool shellWardrobe;
+uniform float shellBootTop;
+uniform float shellTrouserHem;
 uniform bool equipmentTextured;
 uniform sampler2D equipmentTexture;
 uniform bool fittedUnderwear;
@@ -85,7 +88,7 @@ void main()
     // Equipment visibility applies to both textured and solid-color characters.
     if (skinned && hideFarmingClothes &&
         ((Garment >= 1 && Garment <= 4) || Garment == 9 || Garment == 10)) discard;
-    bool hotpantsWorn = fittedUnderwear && (clothingMask & (1 << 8)) != 0;
+    bool hotpantsWorn = (clothingMask & (1 << 8)) != 0;
     if (Garment == 2 && hotpantsWorn) discard;
     if (Garment == 10 && (!hotpantsWorn || (clothingMask & 2) == 0)) discard;
     if (Garment >= 1 && Garment <= 4 && (clothingMask & (1 << (Garment - 1))) == 0) discard;
@@ -97,8 +100,24 @@ void main()
     if (Garment == 9 && (clothingMask & ((1 << 1) | (1 << 3))) != 0) discard;
     if (Garment == 3 && (clothingMask & 1) != 0) discard;
     if (Garment == 4 && (clothingMask & 2) != 0) discard;
+    // The palette body remains unchanged. Hide precisely the bind-space skin
+    // under the fitted shells, including the entire bust under the inner top.
+    // This prevents a second skin contour showing through or below the fabric.
+    if (skinned && shellWardrobe && Garment == 0 && CoverageHeadWeight < .25) {
+        bool torso = abs(BindPosition.x) < 23.5 && abs(BindPosition.z) < 27.0;
+        if ((clothingMask & 1) != 0 && abs(BindPosition.x) < 43.0 &&
+            BindPosition.y >= 105.0 && BindPosition.y <= 147.0) discard;
+        if (torso && (clothingMask & 2) != 0 && BindPosition.y >= (hotpantsWorn ? 80.0 : shellTrouserHem) && BindPosition.y <= 108.0) discard;
+        if (torso && (clothingMask & 4) != 0 && (clothingMask & 1) == 0 &&
+            BindPosition.y >= 119.0 && BindPosition.y <= 144.0) discard;
+        // Female thong geometry sits above intact skin. Do not remove the
+        // entire shorts-shaped region: the hips and buttocks must stay visible.
+        if (torso && maleUnderwear && (clothingMask & 8) != 0 && (clothingMask & 2) == 0 &&
+            BindPosition.y >= 85.0 && BindPosition.y <= 105.0) discard;
+        if ((clothingMask & (1 << 7)) != 0 && BindPosition.y < shellBootTop) discard;
+    }
     // New fitted outfits use body tag 0. Coverage follows bind-space surfaces.
-    if (skinned && fittedOutfit && Garment == 0 && !textured && (!fittedUnderwear || CoverageHeadWeight < .25)) {
+    if (skinned && fittedOutfit && !shellWardrobe && Garment == 0 && !textured && (!fittedUnderwear || CoverageHeadWeight < .25)) {
         bool torso = abs(BindPosition.x) < 24.0 && abs(BindPosition.z) < 26.0;
         float shirtHem = equipmentTextured ? 113.5 : 104.4;
         float trouserWaist = equipmentTextured ? 117.0 : 108.0;

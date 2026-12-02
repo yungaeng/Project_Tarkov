@@ -247,7 +247,8 @@ struct LoadingIndicator::Impl
             return RegisterClassW(&cls);
         }();
         if (!atom) throw std::runtime_error("Loading UI registration failed");
-        const auto window=CreateWindowExW(WS_EX_TOOLWINDOW,L"ProjectTarkovLoadScreen",
+        const DWORD extendedStyle=WS_EX_TOOLWINDOW | (mainAfterLoad ? 0 : WS_EX_NOACTIVATE);
+        const auto window=CreateWindowExW(extendedStyle,L"ProjectTarkovLoadScreen",
             L"프로젝트 타르코프 · 준비",WS_POPUP,0,0,1,1,nullptr,nullptr,instance,this);
         if (!window) throw std::runtime_error("Loading UI window creation failed");
         SetWindowLongPtrW(window,GWLP_HWNDPARENT,reinterpret_cast<LONG_PTR>(game));
@@ -258,7 +259,9 @@ struct LoadingIndicator::Impl
         if (!actionButton) { DestroyWindow(window); throw std::runtime_error("Loading action button creation failed"); }
         animationStarted=GetTickCount64();
         Position(window);
-        if (GetForegroundWindow()==game) SetForegroundWindow(window);
+        // Scene transitions only present progress; keep keyboard focus on the
+        // game. The startup menu alone needs focus for its native button.
+        if (mainAfterLoad && GetForegroundWindow()==game) SetForegroundWindow(window);
         InvalidateRect(window,nullptr,FALSE);
         UpdateWindow(window);
         SetEvent(created); // First frame is visible before the game starts loading.

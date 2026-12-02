@@ -53,8 +53,8 @@ int main() {
         CharacterVisual visual;visual.Init(player.characterId,player.appearance);
         for(bool pistol:{false,true}) {
             WeaponVisual weapon;weapon.Init();weapon.SetPistol(pistol);
-            const auto rear=pistol?glm::vec3(0,.095f,-.024f):WeaponVisual::RearSightPoint();
-            const auto front=pistol?glm::vec3(0,.094f,.157f):WeaponVisual::FrontSightPoint();
+            const auto rear=WeaponVisual::RearSightPoint(pistol);
+            const auto front=WeaponVisual::FrontSightPoint(pistol);
             for(float pitch:{-65.f,0.f,65.f}) {
                 const glm::vec3 eye(0,1.7f,0),direction(0,std::sin(glm::radians(pitch)),std::cos(glm::radians(pitch)));
                 const auto model=weapon.IronSightMatrix(eye,pitch);

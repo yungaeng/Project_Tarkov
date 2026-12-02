@@ -1,0 +1,22 @@
+﻿{
+    "date":  "2026-12-03",
+    "tool":  "built-in image_gen",
+    "references":  [
+
+                   ],
+    "prompt":  "Single original generic charcoal-black full-coverage athletic briefs; broad plain waistband, smooth cotton fabric, no logo, text, lace, strings, thong, person or mannequin. Centered product-only studio rendering on opaque dark charcoal background. Independently designed from text only; no photographs or prior icons as references.",
+    "source":  "Assets/ArtSource/UI/UnderpantsIcon20261203/generated.png",
+    "source_sha256":  "2fb2d93c9ff1677e7f362275b03cf585b2df7d2e05399d2468174913ff0d14bf",
+    "atlas":  "Assets/UI/items.png",
+    "row":  2,
+    "column":  3,
+    "grid":  "4x4",
+    "before_sha256":  "c21a4dbc0ea225a309ad9c7dc985cf4abcd1b1b10e770aa8a1dc8b757eda29d4",
+    "after_sha256":  "09a826090dd103c851e15cbbf2e9486dcea6b88e330098ccc729b2b607387e46",
+    "changed_pixels":  98182,
+    "outside_target_changed_pixels":  0,
+    "uv_and_item_order":  "unchanged",
+    "game_execution":  "not performed",
+    "prior_runtime_validation":  "488 captures precede this icon-only change; no claim of rerun",
+    "final_package":  "pending rebuild; previous validation ZIP remains historical"
+}

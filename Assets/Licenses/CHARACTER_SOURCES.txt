@@ -1,5 +1,16 @@
 Project_Tarkov character source record — 2026-12-01
 
+2026-12-03 update: runtime wardrobe surfaces and equipment palettes were added
+procedurally to these same bodies. Female garment 4 was locally cut into thong
+geometry (front triangle, waist band, narrow rear strip) at the owner's request.
+Other body vertex bytes and joints were preserved; male trunks are unchanged.
+Separate native source: ArtSource/Characters/SixHead/thong-wardrobe.blend.
+Current runtime hashes: ArtSource/Characters/SixHead/wardrobe-manifest.json;
+local preservation audit: ArtSource/Characters/SixHead/thong-manifest.json.
+Inventory underwear cells are rendered from the actual runtime garments, not
+external product photographs. See UI_SOURCES.txt. Runtime execution of this
+latest clothing/shader change is still pending.
+
 Current five visual models: KoreanSurvivor, GoldenMerchant, CombatMedic,
 FacilitiesEngineer and FitnessTrainer. Approved by the project owner in this
 chat and authored procedurally in Blender: angular six-head base bodies,

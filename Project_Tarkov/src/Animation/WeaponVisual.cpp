@@ -65,6 +65,7 @@ void WeaponVisual::Reset()
     visible = wasEquipped = dead = false;
     equipmentInitialized=false;skeletalHandling=false;
     pistol=false;
+    supportInset=0;
 }
 
 void WeaponVisual::SetPistol(bool enabled)
@@ -131,14 +132,14 @@ glm::mat4 WeaponVisual::ModelMatrix(const glm::mat4& shoulder,bool skipHandling)
 glm::mat4 WeaponVisual::IronSightMatrix(const glm::vec3& eye, float pitchDegrees) const
 {
     const float pitch=glm::radians(std::clamp(pitchDegrees,-89.f,89.f));
-    const auto rear=pistol?glm::vec3(0,.095f,-.024f):RearSightPoint();
-    const auto front=pistol?glm::vec3(0,.094f,.157f):FrontSightPoint();
+    const auto rear=RearSightPoint(pistol);
+    const auto front=FrontSightPoint(pistol);
     const auto sightLine=front-rear;
     // The two authored sights have different heights. Rotate the rifle so their
     // actual line, rather than the receiver's +Z axis, matches the camera ray.
     const float correction=std::atan2(sightLine.y,sightLine.z);
     const glm::vec3 forward(0.f,std::sin(pitch),std::cos(pitch));
-    constexpr float eyeRelief=.18f; // Keep the rear sight beyond the 0.1m near plane.
+    const float eyeRelief=EyeRelief(); // Clear near clipping and avoid an oversized first-person receiver.
     auto model=glm::translate(glm::mat4(1),eye+forward*eyeRelief);
     model=glm::rotate(model,-pitch+correction,glm::vec3(1,0,0));
     if (assets && !dead) model*=(pistol?assets->pistolFire:assets->fire).Sample("Weapon",recoilTime).Matrix();
@@ -149,14 +150,19 @@ glm::mat4 WeaponVisual::IronSightMatrix(const glm::vec3& eye, float pitchDegrees
 glm::vec3 WeaponVisual::SupportGrip() const
 {
     // Wrist socket: the palm/fingers extend forward underneath the rear handguard.
-    const glm::vec3 foregrip = pistol ? glm::vec3(.025f,.003f,.037f) : glm::vec3(.035f,.115f,.31f);
+    const glm::vec3 foregrip = pistol ? glm::vec3(.0225f,.00966f,.03748f) : glm::vec3(.035f,.115f,.31f-supportInset);
     if (!assets || reloadTime < 0) return foregrip;
     // The support hand follows the detachable magazine, then returns to the handguard.
     const float blend = (std::min)(std::clamp(reloadTime / 0.25f, 0.f, 1.f),
         std::clamp((1.8f - reloadTime) / 0.35f, 0.f, 1.f));
     const auto magazine = (pistol ? assets->pistolReload : assets->reload).Sample("Magazine", reloadTime).Matrix();
-    const auto magGrip = pistol ? glm::vec4(.025f,-.066f,.012f,1) : glm::vec4(.04f,-.03f,.20f,1);
+    const auto magGrip = pistol ? glm::vec4(.0225f,-.04692f,.01648f,1) : glm::vec4(.04f,-.03f,.20f,1);
     return glm::mix(foregrip, glm::vec3(magazine * magGrip), blend);
+}
+
+void WeaponVisual::SetSupportInset(float metres)
+{
+    supportInset=std::clamp(metres,0.f,.10f);
 }
 
 void WeaponVisual::Render(const glm::mat4& model, Shader& shader, Camera& camera, float width, float height)

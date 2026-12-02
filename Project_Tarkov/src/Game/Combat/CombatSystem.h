@@ -64,6 +64,7 @@ public:
     int RescueProfile() const { return rescue.profileIndex; }
     const Inventory* RescueInventory() const { return HasRecruitedRescue() ? &rescue.inventory : nullptr; }
     int Magazine() const { const auto* w = ActiveWeapon(); return w ? w->rounds : 0; }
+    bool TryReload(Player& player);
     bool Equipped() const { return equipped; }
     bool HasWeapon() const { return carried && (carried->At(-1) || carried->At(-2) || carried->At(-3)); }
     bool HasRifle() const { return carried && (carried->At(-1) || carried->At(-2)); }

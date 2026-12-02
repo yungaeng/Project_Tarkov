@@ -1231,6 +1231,49 @@ float SkeletalAnimation::MinimumHeight(const glm::mat4& model) const
     }
     return minimum;
 }
+void SkeletalAnimation::AimTorso(float pitchDegrees)
+{
+    const auto joint = data->asset->nodeIds.find("Spine1");
+    if (joint == data->asset->nodeIds.end() || !std::isfinite(pitchDegrees)) return;
+    auto root = data->asset->inverseRoot;
+    root.Inverse();
+    auto axis = root * aiVector3D(1, 0, 0) - root * aiVector3D();
+    if (axis.Length() < .00001f) return;
+    axis.Normalize();
+    const aiQuaternion delta(axis, glm::radians(-std::clamp(pitchDegrees, -89.f, 89.f)));
+    const int parent = data->asset->nodes[joint->second].parent;
+    aiVector3D scale, position;
+    aiQuaternion parentRotation;
+    if (parent >= 0) data->globals[parent].Decompose(scale, parentRotation, position);
+    auto inverseParent = parentRotation;
+    inverseParent.Conjugate();
+    auto& pose = data->pose[joint->second];
+    pose.rotation = (inverseParent * delta * parentRotation * pose.rotation).Normalize();
+    data->RefreshPose();
+}
+
+void SkeletalAnimation::PoseHair(float weight)
+{
+    weight=std::clamp(weight,0.f,1.f);
+    if (weight<.001f) return;
+    const auto& nodes=data->asset->nodes;
+    for(size_t i=0;i<nodes.size();++i) {
+        const auto& node=nodes[i];
+        if(node.name.rfind("Hair.",0)!=0 || node.parent<0 || nodes[node.parent].name!="Head") continue;
+        const auto child=std::find_if(nodes.begin(),nodes.end(),[&](const auto& n){return n.parent==static_cast<int>(i);});
+        if(child==nodes.end()) continue;
+        auto direction=NodePosition(child->name)-NodePosition(node.name);
+        if(glm::length(direction)<.00001f) continue;
+        direction=glm::normalize(direction);
+        // Keep the root and strand lengths; lay the free length over the back.
+        const auto swept=glm::normalize(glm::vec3(direction.x*.15f,-.2f,-1.f));
+        auto target=glm::mix(direction,swept,weight);
+        if(glm::length(target)<.001f) target=swept;
+        AimBoneDirection(node.name,child->name,target);
+    }
+    data->RefreshPose();
+}
+
 void SkeletalAnimation::RaiseAboveGround(const glm::vec3& modelScale)
 {
     if (modelScale.y <= 0.f) return;

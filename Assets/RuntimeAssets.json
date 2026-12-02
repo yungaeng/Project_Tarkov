@@ -409,8 +409,8 @@
     },
     {
       "path": "Licenses/CHARACTER_SOURCES.txt",
-      "bytes": 1317,
-      "sha256": "40a2bcc2ffa5db7f1ac6b7d961fc74eebea123456ab9fe379e0de8724e91da10"
+      "bytes": 2064,
+      "sha256": "1a71ffe27c9cfae1a6567b1d4659e884bbdcc73d3d981c413de0ddde75d59295"
     },
     {
       "path": "Licenses/ENVIRONMENT_NOTICES.txt",
@@ -431,6 +431,11 @@
       "path": "Licenses/Quaternius-CC0.txt",
       "bytes": 332,
       "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061"
+    },
+    {
+      "path": "Licenses/UI_SOURCES.txt",
+      "bytes": 1606,
+      "sha256": "a00bf49b1d76b51154a969cb3f05ddf63cc2466e73dcf6435942c46e6ac13c28"
     },
     {
       "path": "Licenses/VEGETATION_NOTICES.txt",
@@ -879,38 +884,38 @@
     },
     {
       "path": "Models/Items/WorldMagazine.obj",
-      "bytes": 532318,
-      "sha256": "0c6e2e1236604e2dbac18a399342872dbfc1e62165ddae35fc47988bb4e2c76c"
+      "bytes": 1131605,
+      "sha256": "0d8365f44493b8177c7430c27b88174cf6594f86e09bd03a3078206d6953fc3d"
     },
     {
       "path": "Models/Items/WorldPistol.obj",
-      "bytes": 1808507,
-      "sha256": "9b26d6ac0ea0bc04f95d59d6fa6e175ec3456b4fdd7ce01aaf3fc1887b8c7527"
+      "bytes": 3547453,
+      "sha256": "ba3eab10bdd4cc26300eeaccac52c0d8246f198233e431d83c5624bea153c504"
     },
     {
       "path": "Models/Items/WorldPistolInsertedMagazine.obj",
-      "bytes": 173564,
-      "sha256": "85fca8d38849811e597bf8183d71c0c5c23abb483ca8f5c7171d1d13d39624f9"
+      "bytes": 368967,
+      "sha256": "85cc8c31c85e217f5c9a6481a74a48d21ba24cbdf5db0fd3790738850b18b72d"
     },
     {
       "path": "Models/Items/WorldPistolMagazine.obj",
-      "bytes": 173646,
-      "sha256": "0462dfb98605f0b8b2f4303e138bd41614f1e56c5983812e8331b9f904da3f29"
+      "bytes": 369388,
+      "sha256": "265d93725c3053482f6ca39e699f64706c87b1d5e0e9cb2a4502bc84319af42b"
     },
     {
       "path": "Models/Items/WorldRifle.obj",
-      "bytes": 4259003,
-      "sha256": "dcb07f75b349a7a2186b2927b7e823a07183daf6f550224ac2199e55b11cd10f"
+      "bytes": 8746070,
+      "sha256": "1c0d4d783df0862a074fab911dd2d8b08cda8c888100636d7b775c847545f526"
     },
     {
       "path": "Models/Items/WorldRifleInsertedMagazine.obj",
-      "bytes": 532052,
-      "sha256": "913b05f49ca332533bd2297ba91b4918196c87a2f1a97be264132d5e0dba64b6"
+      "bytes": 1130033,
+      "sha256": "071b6975029b2bee7dfd04a7276577926912b6cda1f474d42d84368ac58fc85e"
     },
     {
       "path": "Models/Player/CombatMedic/character.mesh",
-      "bytes": 616585,
-      "sha256": "88deb8a86b0f1eddba6dc0092433b455f956ae5f623c71d1ef73a7655915c9a8"
+      "bytes": 1302817,
+      "sha256": "34e99af95d4363d9991391523e2f4080c0ee3a6f309e29ba814fc583f91416d7"
     },
     {
       "path": "Models/Player/CombatMedic/character.png",
@@ -918,9 +923,19 @@
       "sha256": "06312a34728f60f81d2fad3bfe79aa56772714de0c8e5384b6f6f260eccef083"
     },
     {
+      "path": "Models/Player/CombatMedic/equipment.png",
+      "bytes": 310,
+      "sha256": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513"
+    },
+    {
+      "path": "Models/Player/CombatMedic/surface.coverage",
+      "bytes": 31,
+      "sha256": "d489b795f0408faee4fb089c92af131e4830c42795afefd1334707eed1c340bb"
+    },
+    {
       "path": "Models/Player/FacilitiesEngineer/character.mesh",
-      "bytes": 922951,
-      "sha256": "ff06208e11770ff5ee70f3645353debda3c19fc02c34a5caa6889010b11c6fb6"
+      "bytes": 1609183,
+      "sha256": "05b69a3554fa63d9df73f9fc5bd04e3380ddd91dd2d91feebb482381799b3229"
     },
     {
       "path": "Models/Player/FacilitiesEngineer/character.png",
@@ -928,9 +943,19 @@
       "sha256": "ff3b8fff48b9d5e300d8019958d6e2521896c6b5f72898da6b6e3912c1742b90"
     },
     {
+      "path": "Models/Player/FacilitiesEngineer/equipment.png",
+      "bytes": 310,
+      "sha256": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513"
+    },
+    {
+      "path": "Models/Player/FacilitiesEngineer/surface.coverage",
+      "bytes": 31,
+      "sha256": "d489b795f0408faee4fb089c92af131e4830c42795afefd1334707eed1c340bb"
+    },
+    {
       "path": "Models/Player/FitnessTrainer/character.mesh",
-      "bytes": 593385,
-      "sha256": "63261a276cbbd6e2f78a8046aa2bbca3c52e928e7a5ddc57bf33396511aea5da"
+      "bytes": 1279617,
+      "sha256": "7229282771403410456e66cf4bf4ee204d634f4d8d19e98f9f6512c211de9b54"
     },
     {
       "path": "Models/Player/FitnessTrainer/character.png",
@@ -938,14 +963,34 @@
       "sha256": "77e285a684276fcd1d1afbdc9255f29a0acfefbd2f9bd600a8be0f8cbcc56b9b"
     },
     {
+      "path": "Models/Player/FitnessTrainer/equipment.png",
+      "bytes": 310,
+      "sha256": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513"
+    },
+    {
+      "path": "Models/Player/FitnessTrainer/surface.coverage",
+      "bytes": 31,
+      "sha256": "d489b795f0408faee4fb089c92af131e4830c42795afefd1334707eed1c340bb"
+    },
+    {
       "path": "Models/Player/GoldenMerchant/character.mesh",
-      "bytes": 574977,
-      "sha256": "d600a8368692937f43c058f7295da9d66ac5df5de19a0ae701d5392d424cff2f"
+      "bytes": 858801,
+      "sha256": "fa825587d44245cd07a2735ab14efc86e8b69c1307c059e25511ca015df9d81f"
     },
     {
       "path": "Models/Player/GoldenMerchant/character.png",
       "bytes": 167,
       "sha256": "74827f64f7047c332a941e9ae90631b22d13a6afc1677611c9a9a44caf886a13"
+    },
+    {
+      "path": "Models/Player/GoldenMerchant/equipment.png",
+      "bytes": 308,
+      "sha256": "0e1f6080add74518de6bfe14fb698145d0ddacd9502b6bb9ff014e4fe6b61226"
+    },
+    {
+      "path": "Models/Player/GoldenMerchant/surface.coverage",
+      "bytes": 33,
+      "sha256": "ada3db6b790d90eaddb62b114bfcd6e02de2f92670f907f75f068bcb7125ad95"
     },
     {
       "path": "Models/Player/humanoid.rig",
@@ -954,13 +999,23 @@
     },
     {
       "path": "Models/Player/KoreanSurvivor/character.mesh",
-      "bytes": 574977,
-      "sha256": "c6bf1fabcdeda624ef09ab870751179f10449b1e58d5760eab6651f6d8b899e8"
+      "bytes": 1296849,
+      "sha256": "604f336e22868d84885d831aba9eb9adf8960fabe69cbd89c2ae4dfe7715e1c2"
     },
     {
       "path": "Models/Player/KoreanSurvivor/character.png",
       "bytes": 165,
       "sha256": "4d75d1c93289957f8273d45ed035377fa4e0f32ea40083eea35ca4fc1b9f1d68"
+    },
+    {
+      "path": "Models/Player/KoreanSurvivor/equipment.png",
+      "bytes": 310,
+      "sha256": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513"
+    },
+    {
+      "path": "Models/Player/KoreanSurvivor/surface.coverage",
+      "bytes": 31,
+      "sha256": "fb807b6b77483bf55a6dd673546b03e32f32f342d94fa28315e818e5fa339548"
     },
     {
       "path": "Models/Vegetation/fern_02/fern_02.png",
@@ -1139,63 +1194,63 @@
     },
     {
       "path": "Models/Weapons/Bolt.obj",
-      "bytes": 92222,
-      "sha256": "00a1fab52ad3fe1e42cd9bb41ac24dfe921e8ae5f50e35bef9fc162e270e62d2"
+      "bytes": 196672,
+      "sha256": "4c54f431b1f11eb3cb1814036fe1dedae602aa570a4324e2ac889c781c9f72ca"
     },
     {
       "path": "Models/Weapons/K2Palette.png",
-      "bytes": 255,
-      "sha256": "23e771bd837dc8df07cefcc975cfa10e71d64dd966665652a20b3ac4fa312043"
+      "bytes": 298,
+      "sha256": "840adfbff1b790748f9f1f58eca44359228baf35d666fb7ca206bbb00922e626"
     },
     {
       "path": "Models/Weapons/Magazine.obj",
-      "bytes": 530718,
-      "sha256": "7ba6091ceb94c8ba6768045daff0aa14487aeb7914da758f0f3b9f5577057675"
+      "bytes": 1121819,
+      "sha256": "f1d6fd91cf68ebb685d46a70b62513e69e65e1310f7fa4267d2e906b84390b83"
     },
     {
       "path": "Models/Weapons/MuzzleFlash.obj",
-      "bytes": 2727,
-      "sha256": "6d8594d0840c97730ba560cbd696df4a2b9ba9fbac5a90e5f620d1859fe1c17c"
+      "bytes": 29666,
+      "sha256": "76cf99fba41f5c29e504cf79fd58186a2ca227fe24e869874896ae1dee9abd3e"
     },
     {
       "path": "Models/Weapons/Pistol.obj",
-      "bytes": 1244782,
-      "sha256": "105d2ad55737d5d86b00d6b92885e97c48f0940218240588d7779fe66f94842a"
+      "bytes": 2482678,
+      "sha256": "4943cf9ed5de4ef69deb9d8f0fc285984bb6ab2433dee92be56a4877131b9c1e"
     },
     {
       "path": "Models/Weapons/PistolMagazine.obj",
-      "bytes": 173856,
-      "sha256": "5efd638d4db3e22e818b77a61d7176e9e747084aa858e97d98a7db378120d297"
+      "bytes": 366834,
+      "sha256": "50785065af72dd0ce0f7847f89435a2334539eb91f773c06bece2f5b5623d94a"
     },
     {
       "path": "Models/Weapons/PistolMuzzleFlash.obj",
-      "bytes": 2727,
-      "sha256": "6d67896f13cf1ea3f6cbc9e8493dd447fc264f84a17ac4c742b1395558d58013"
+      "bytes": 29666,
+      "sha256": "174be65231348b694988e6528cf2ca7f8a9db4763e16f93cd071cc65e2c6ad4b"
     },
     {
       "path": "Models/Weapons/PistolPalette.png",
-      "bytes": 213,
-      "sha256": "866c7c821f86a883991c0e79a4cd8d014322863c26a7c71ce468a19cb5deb09d"
+      "bytes": 235,
+      "sha256": "cd8cd2a2c807736dc57714f696c924b6661dd3f94b6a0ffb99ec9d30ae3a83c8"
     },
     {
       "path": "Models/Weapons/PistolSlide.obj",
-      "bytes": 542504,
-      "sha256": "33428c28b869e75e1a2ab7b50c3502d67e7079a202de8a02f4319e9102759273"
+      "bytes": 1005161,
+      "sha256": "63b02e9153cbe387002be0007ed576745c6f87575330b52bb96f44ce77382b83"
     },
     {
       "path": "Models/Weapons/Rifle.obj",
-      "bytes": 4139362,
-      "sha256": "bd3f09cb785e2174035700f1c8bfc838c5845f09b10aed15d18c5ff57d1b44a4"
+      "bytes": 8426121,
+      "sha256": "f060f7632e45df127833fb769195fe8b248eaf2de6ba68d60e68c9439b1b719f"
     },
     {
       "path": "Shaders/cube.fs",
-      "bytes": 11827,
-      "sha256": "acdb6c2fecd5db9dfbe964e94cba09b486b1a9f687e203e3524f2ecf39e1e3bd"
+      "bytes": 13154,
+      "sha256": "21e154ef1bfae1c85dfd634dbede4b13f43da9ff2a3a5106b43d89f9646bf313"
     },
     {
       "path": "Shaders/cube.vs",
-      "bytes": 4082,
-      "sha256": "9c624c274c49ee56bfa291618b7ae417b35f9ee7b45547eae54fd497e71e1ccb"
+      "bytes": 4150,
+      "sha256": "518de8cc162ce84b74660bcf4ac383ce72d420ae03739818eda9af716b1435f2"
     },
     {
       "path": "Shaders/fire.fs",
@@ -1329,8 +1384,8 @@
     },
     {
       "path": "UI/items.png",
-      "bytes": 1598233,
-      "sha256": "f3e72d444e51a6b55dd82dd4c7b0354207951c07a345eef9390a8a2c6b9ef663"
+      "bytes": 1636312,
+      "sha256": "2bf7bf323fb200d9d467403f7a42b414e7b95a713d1d82d5b175d9f713929add"
     },
     {
       "path": "UI/loading.png",

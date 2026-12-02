@@ -4,7 +4,7 @@ Windows / C++17 / OpenGL 3.3 기반의 싱글플레이 타르코프형 게임 �
 
 **은신처 장비 준비 → 레이드 → 탐색·루팅·AI 전투 → 탈출 또는 사망/MIA → 결과·저장 → 재출격** 흐름을 구현하고 있습니다.
 
-데모는 **2026년 12월 중순~말 다운로드·플레이 가능한 형태**를 목표로 합니다. [합의된 범위와 진행 방식](docs/PLANNED.md#demo-scope)을 기준으로 개발하며, 정확한 배포일은 미정입니다.
+데모는 **2026년 12월 25일 조건부 배포 판정**을 목표로 합니다. [합의된 범위와 진행 방식](docs/PLANNED.md#demo-scope)을 기준으로 개발하며, 필수 품질·검증이 미달하면 배포일을 조정합니다.
 
 ## 개발 문서
 
@@ -15,9 +15,12 @@ Windows / C++17 / OpenGL 3.3 기반의 싱글플레이 타르코프형 게임 �
 
 구조와 편집 방법은 [프로젝트 구조](docs/ARCHITECTURE.md), [맵 데이터](Assets/Maps/README.md), [제작 도구](Tools/README.md)에 정리했습니다. [과거 변경 이력](docs/IMPLEMENTED.md#change-history)은 현재 사양과 구분해 보존합니다. 구현 여부와 실행 검증 여부도 구분합니다.
 
+판매 준비는 [수익화 비교 및 실행 계획](docs/monetization-plan-2026-12-02.md)에 정리했습니다. DLsite 유사 작품의 공개 판매 자료, Patreon 월 후원과 단품 판매의 수익 비교, 상품·후원 혜택 제안과 단계별 검증 계획을 포함합니다. 가격·혜택은 검토안입니다.
+
 ## 라이선스
 
 - [라이선스 및 상업 배포 준비](docs/licenses/README.md): 캐릭터·모션 교체 계획과 UI 아이콘 수정 대상, 미완료 항목.
+- [내부 검증 준비본 안내](docs/distribution/VALIDATION_README.txt)와 [플레이 확인 순서](docs/distribution/PLAYTEST_CHECKLIST.md): 실행·저장·런타임 및 아직 실행하지 않은 통합 수락 절차.
 - [제3자 라이선스 원문](Open_Source_Licenses.txt): 사용 라이브러리의 고지와 배포 조건.
 
 ## 빠른 시작
@@ -45,4 +48,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\SetupWorkspace.ps1 -
 
 현재 소스는 `Project_Tarkov/src/`, 런타임 자원은 `Assets/`, 제작 도구는 `Tools/`에 있습니다. 현행 모션 취득 원본과 기타 보관 자원은 Assets/_Archive/에 두며 게임 복사 대상에서 제외합니다. 이전 캐릭터 자료는 사용자 요청으로 삭제했고 확정 원본은 [SixHead](Assets/ArtSource/Characters/SixHead/README.md)에 통합했습니다. 외부 모션의 사용 목록은 [게임용 모션 안내](Assets/Animations/Characters/Imported/README.md), 게임에 동봉하는 출처·이용 조건은 [애니메이션 고지](Assets/Licenses/ANIMATION_NOTICES.txt)에 있습니다. [폴더 관계도](docs/ARCHITECTURE.md#파일폴더-관계도)와 [정리 기록](docs/IMPLEMENTED.md#cleanup-history)을 참고하세요.
 
-현재 캐릭터는 확정한 6등신 로우폴리 마네킹 5종입니다. 편집 원본은 Assets/ArtSource/Characters/SixHead/characters.blend, 게임용 파일은 역할별 Assets/Models/Player/ 폴더에 있습니다. 에셋 변환·정적 확인까지 반영했으며 실제 빌드·게임 실행 검증은 별도입니다.
+현재 캐릭터는 확정한 6등신 로우폴리 마네킹 5종입니다. 편집 원본은 Assets/ArtSource/Characters/SixHead/characters.blend, 의상 연결본은 같은 폴더의 wardrobe.blend, 게임용 파일은 역할별 Assets/Models/Player/ 폴더에 있습니다. 4종 의상·상인 평상복과 K2/K5 수정, Debug/Release 빌드 및 488개 캡처의 수치 검사가 반영됐습니다. 정상 레이드·입력 반응·전체 외형 수락은 남아 있으며 [현재 확인 결과](docs/IMPLEMENTED.md#plan-game-review-20261203)와 [남은 작업](docs/spec-demo-2026-12-25.md#remaining-work-20261202)을 기준으로 진행합니다.

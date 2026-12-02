@@ -329,12 +329,13 @@
     },
     {
       "date": "2026-12-02",
-      "phase": "모델",
-      "task": "엔지니어 최종 외형·의상·내보내기 기반",
-      "deliverable": "승인한 몸체·얼굴·헤어와 의상 버전을 정리하고 엔진용 본 매핑·좌표·단위·TKCHAR 내보내기 경로 연결",
-      "review": "목·얼굴·체형과 의상 경계 비교. 리깅본·체형본·분리 의상본이 같은 최종 버전에 통합되는지 확인",
-      "done": "첫 모델의 기준 외형 승인과 재사용 가능한 내보내기 절차가 확보됨. 새 CharacterId·개인 프로필은 다시 만들지 않음",
-      "fallback": "외형/리그 기준 불일치가 남으면 다음 단계의 스키닝을 고정하지 않음"
+      "phase": "호환 수정",
+      "task": "ADS/포복 접촉과 이월 모션·무장 결함 및 검증 작업",
+      "deliverable": "FK 헤어·포복 장전·동시 전환 보완, 408개 수치 회귀·지형/저장·Debug/Release·로컬 패키지",
+      "review": "대표 1인칭/측면/포복 화면의 사용자 시각 확인은 남음",
+      "done": "화면 자동조작 외 배경 작업 완료. 사용자 직접 조작 요청에 따른 화면 검증 보류와 전체 품질 수락은 별도",
+      "fallback": "전체 품질 수락과 분리하고 포복 장전·머리카락 간섭·동시 전환을 후속으로 진행",
+      "progress": "background-work-complete-screen-automation-held-by-user"
     },
     {
       "date": "2026-12-03",
@@ -547,9 +548,9 @@
   "outputSpec": "docs/spec-demo-2026-12-25.md",
   "canvasPath": "C:/Users/kys10/.cursor/projects/f-Git-Repository-Project-Tarkov-Project-Tarkov/canvases/demo-plan-2026-12-25.canvas.tsx",
   "implementationProgress": {
-    "date": "2026-12-01",
-    "headCommit": "b94bd18",
-    "state": "debug-built-runtime-fixture-executed-quality-failed",
+    "date": "2026-12-02",
+    "headCommit": "0e78598",
+    "state": "background-regressions-and-release-package-complete-screen-validation-held",
     "saveVersion": "HIDEOUT 27",
     "tradingVersion": "TRADING 2",
     "scope": [
@@ -561,15 +562,13 @@
       "사용자 확정 6등신 플레이어블 4종+상인과 humanoid.rig/TKCHAR08 교체",
       "GPU 프레임 제출 제한·최신 입력 적용·키/클릭 보존·불투명 draw 조회 감소"
     ],
-    "validationEvidence": "docs/IMPLEMENTED.md와 .build/apartment-merge-20261130/result.json, asset-audit.json에 아파트·저장·충돌/Debug 부분 검증 기록이 존재. 최종 4종 및 Release 전체 수락을 대신하지 않음. 후속 12/1 Debug 빌드 및 OpenGL 진단 112개 캡처, 수치 실패 19개. docs/IMPLEMENTED.md#six-head-runtime-validation 참조.",
+    "validationEvidence": "docs/IMPLEMENTED.md와 .build/apartment-merge-20261130/result.json, asset-audit.json에 아파트·저장·충돌/Debug 부분 검증 기록이 존재. 최종 4종 및 Release 전체 수락을 대신하지 않음. 후속 12/1 Debug 빌드 및 OpenGL 진단 112개 캡처, 수치 실패 19개. docs/IMPLEMENTED.md#six-head-runtime-validation 참조. 12/2 같은 기준·기존 112개 포함 144개에서 실패 0개. docs/IMPLEMENTED.md#six-head-runtime-validation-20261202 참조. 이월 최종: .build/character-backlog-20261202/summary.json, 408/0; Release 로딩/진단 레이드 진입, 기존 프로필4개 무변경.",
     "notVerified": [
-      "새 캐릭터 실제 게임 로딩·전체 모션·무장 IK·1인칭/ADS·게임 내 외형 수락",
-      "레이드 이동·시점 지연 개선과 FPS/CPU/GPU 비교",
-      "현행 v27·중첩 수납·정산/구조/거래/임무 회귀",
-      "최종 Release·배포 환경 수락"
+      "화면 자동조작 재개 요청 후 정상 시점 키/마우스·탈출/귀환·통제된 입력 지연/FPS",
+      "전체 연속 모션/지형 접촉·독립 PC·사용자 최종 외형 수락"
     ],
     "source": "docs/IMPLEMENTED.md",
-    "executionThisRevision": "사용자의 후속 명시 요청으로 Debug x64 빌드·OpenGL 진단 실행·캡처/측정. 전체 게임 플레이·Release 검증은 미수행."
+    "executionThisRevision": "사용자 요청으로 모션/무장 이월 결함 수정, Debug/Release 빌드, OpenGL 408개, 지형/저장 회귀, 로컬 검증 패키지. 화면 자동 조작은 사용자의 보류 요청 이후 중단."
   },
   "scheduleHistory": [
     {
@@ -833,13 +832,13 @@
     }
   ],
   "lastPlannedAtCommit": "625bb82",
-  "revision": 3,
+  "revision": 7,
   "currentSnapshot": {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "repo": "F:/Git Repository/Project_Tarkov",
     "branch": "main",
-    "headCommit": "b94bd18",
-    "nature": "현재 소스·자원·문서·기존 검사 기록을 읽어 재계획. 신규 게임 빌드·테스트·실행 없음.",
+    "headCommit": "0e78598",
+    "nature": "현재 커밋 + ADS/포복 접촉 수정 작업 트리. Debug 빌드·OpenGL 수치 회귀 완료. 전체 모션 시각 수락 대기.",
     "saveVersion": "HIDEOUT 27",
     "tradingVersion": "TRADING 2",
     "codeIntegrated": [
@@ -922,21 +921,22 @@
     }
   },
   "progressUpdate": {
-    "date": "2026-12-01",
-    "commit": "b94bd18",
+    "date": "2026-12-02",
+    "commit": "0e78598",
     "next": [
-      "ADS 손 도달 및 포복 접촉/전환 결함 수정",
-      "해당 조합 재검증 후 전체 레이드·입력 지연·Release로 확대"
+      "사용자 요청이 있기 전 화면 자동 조작은 재개하지 않음",
+      "정상 레이드·탈출/귀환·통제된 입력/표시 지연·독립 PC·최종 시각 수락"
     ],
     "releaseTarget": "2026-12-25",
     "runtimeVerified": false,
-    "dailyPlanNote": "원래 날짜별 제작 배정을 보존. 선행 완료한 모델 제작·채택·내보내기를 반복하지 않고 호환·오류 수정으로 진행. 검증 기간 유지."
+    "dailyPlanNote": "원래 날짜별 제작 배정을 보존. 선행 완료한 모델 제작·채택·내보내기를 반복하지 않고 호환·오류 수정으로 진행. 검증 기간 유지.",
+    "screenAutomationHeld": true
   },
   "compatibilityInspection": {
     "date": "2026-12-01",
     "sourceCommit": "b94bd18",
     "workingTreeChange": "소총/권총 중립 소켓 개별 사전 계산 및 전환 시 선택",
-    "status": "static-audit-passed-debug-runtime-quality-failed",
+    "status": "static-and-debug-numerical-regression-passed-visual-acceptance-pending",
     "models": 5,
     "mixamoFiles": 51,
     "quaterniusTakes": 11,
@@ -950,25 +950,476 @@
     ]
   },
   "runtimeInspection": {
-    "date": "2026-12-01",
-    "authorization": "실제 파지·장전·포복·1인칭 조준 품질 실행 검증 시작",
-    "baseCommit": "b94bd18",
-    "workingTreeFixes": [
-      "접지한 포즈의 본별 경계 기반 Hips 높이 보정",
-      "ADS·가져온 팔 동작을 제외한 무기 파지 도달 위치 보정"
-    ],
-    "build": "Debug x64 passed; no-link-pdb.targets",
-    "scope": "실제 게임 애니메이션/무장/셰이더를 연결한 OpenGL 평면 진단. 상태 직접 주입",
-    "captures": 112,
-    "numericalFailures": 19,
-    "verdict": "failed-quality-acceptance",
-    "report": ".build/character-compatibility-20261201/runtime/result.json",
+    "date": "2026-12-02",
+    "baseCommit": "0e78598",
+    "verdict": "408-numerical-captures-passed-screen-validation-held",
+    "build": "Debug and Release x64 passed",
+    "captures": 408,
+    "numericalFailures": 0,
+    "report": ".build/character-backlog-20261202/summary.json",
+    "scope": "192 base + 216 moving/crouched/scale/full pitch probes; representative generated images reviewed",
     "remaining": [
-      "ADS 손 도달 오류 최대 약 14.5cm",
-      "소총 포복 이동 지면 침범 최대 약 2.35cm와 일부 뜸",
-      "포복 장전 탄창 접촉·긴 머리 간섭",
-      "자세/무장 동시 전환 별도 재현",
-      "메인 루프 조작·전체 레이드·입력 지연/FPS·Release"
+      "화면 자동조작 재개 요청 후 정상 시점 키/마우스·탈출/귀환·통제된 입력 지연/FPS",
+      "전체 연속 모션/지형 접촉·독립 PC·사용자 최종 외형 수락"
     ]
+  },
+  "runtimeInspectionHistory": [
+    {
+      "date": "2026-12-01",
+      "authorization": "실제 파지·장전·포복·1인칭 조준 품질 실행 검증 시작",
+      "baseCommit": "b94bd18",
+      "workingTreeFixes": [
+        "접지한 포즈의 본별 경계 기반 Hips 높이 보정",
+        "ADS·가져온 팔 동작을 제외한 무기 파지 도달 위치 보정"
+      ],
+      "build": "Debug x64 passed; no-link-pdb.targets",
+      "scope": "실제 게임 애니메이션/무장/셰이더를 연결한 OpenGL 평면 진단. 상태 직접 주입",
+      "captures": 112,
+      "numericalFailures": 19,
+      "verdict": "failed-quality-acceptance",
+      "report": ".build/character-compatibility-20261201/runtime/result.json",
+      "remaining": [
+        "ADS 손 도달 오류 최대 약 14.5cm",
+        "소총 포복 이동 지면 침범 최대 약 2.35cm와 일부 뜸",
+        "포복 장전 탄창 접촉·긴 머리 간섭",
+        "자세/무장 동시 전환 별도 재현",
+        "메인 루프 조작·전체 레이드·입력 지연/FPS·Release"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "baseCommit": "0e78598",
+      "verdict": "numerical-suite-passed-visual-acceptance-pending",
+      "build": "Debug x64 passed",
+      "captures": 144,
+      "numericalFailures": 0,
+      "baselineDate": "2026-12-01",
+      "baselineCases": 112,
+      "baselineFailures": 19,
+      "thresholdsUnchanged": true,
+      "report": ".build/character-compatibility-20261202/runtime/result.json",
+      "scope": "OpenGL 평면 진단; 4종×소총/권총, ±65도 ADS·±45도 측면",
+      "remaining": [
+        "포복 장전 탄창 접촉·긴 머리 간섭·동시 자세/무장 전환",
+        "이동/웅크림 ADS·±65도 밖 시점·체형 배율·실제 지형",
+        "메인 루프 입력 지연/FPS·전체 레이드·Release"
+      ]
+    }
+  ],
+  "dailyProgressHistory": {
+    "updatedAt": "2026-12-02",
+    "reason": "모델 제작 선행 완료와 12/1 실행 실패에 따라 당일 작업을 호환 결함 수정으로 갱신",
+    "previous": {
+      "date": "2026-12-02",
+      "phase": "모델",
+      "task": "엔지니어 최종 외형·의상·내보내기 기반",
+      "deliverable": "승인한 몸체·얼굴·헤어와 의상 버전을 정리하고 엔진용 본 매핑·좌표·단위·TKCHAR 내보내기 경로 연결",
+      "review": "목·얼굴·체형과 의상 경계 비교. 리깅본·체형본·분리 의상본이 같은 최종 버전에 통합되는지 확인",
+      "done": "첫 모델의 기준 외형 승인과 재사용 가능한 내보내기 절차가 확보됨. 새 CharacterId·개인 프로필은 다시 만들지 않음",
+      "fallback": "외형/리그 기준 불일치가 남으면 다음 단계의 스키닝을 고정하지 않음"
+    }
+  },
+  "backlogExecution": {
+    "date": "2026-12-02",
+    "authorization": "오늘작업과 미뤄진 작업 전부",
+    "status": "background-work-complete-screen-automation-held-by-user",
+    "summary": ".build/character-backlog-20261202/summary.json",
+    "baseCaptures": 192,
+    "extendedCaptures": 216,
+    "failures": 0,
+    "builds": [
+      "Debug x64 passed",
+      "Release x64 passed with local link-PDB bypass"
+    ],
+    "terrain": "3 non-flat real height-field traversal/jump/landing/ray probes passed",
+    "saveRegression": "passed",
+    "existingProfileFilesChecked": 4,
+    "existingProfileFilesChanged": 0,
+    "package": ".build/character-backlog-20261202/Project_Tarkov-20261202-validation.zip",
+    "screenAutomationHeld": true,
+    "holdSource": "직접 조작 중이니 화면 자동 조작은 보류",
+    "remaining": [
+      "화면 자동조작 재개 요청 후 정상 시점 키/마우스·탈출/귀환·통제된 입력 지연/FPS",
+      "전체 연속 모션/지형 접촉·독립 PC·사용자 최종 외형 수락"
+    ]
+  },
+  "preparation20261203": {
+    "status": "local-preparation-complete-provenance-and-runtime-acceptance-pending",
+    "runtimeAssets": 283,
+    "animationSourceRecords": 52,
+    "releaseDlls": 6,
+    "installedCopyrightPackages": 20,
+    "archiveFiles": 314,
+    "archive": ".build/distribution-preflight-20261203-final/Project_Tarkov-20261203-preflight.zip",
+    "archiveSha256": "99a4e13905619d681d58ae5ae956b6a9504210601fc1ab43f60c644a3228d773",
+    "report": "docs/reviews/distribution-preflight-2026-12-03.json",
+    "playtestChecklist": "docs/distribution/PLAYTEST_CHECKLIST.md",
+    "runtimeReadme": "docs/distribution/VALIDATION_README.txt",
+    "remaining": "Missing acquisition/native-source/portrait evidence, live gameplay and input, post-thong shader acceptance, independent Windows, final release approval",
+    "screenAutomationHeld": true,
+    "buildPerformed": false,
+    "gameExecuted": false,
+    "readyForDistribution": false
+  },
+  "remainingWorkPlan": {
+    "date": "2026-12-02",
+    "sourceCommit": "0e78598 plus current working tree",
+    "source": "docs/spec-demo-2026-12-25.md#remaining-work-20261202",
+    "screenAutomationHeld": true,
+    "tasks": [
+      {
+        "id": "R1",
+        "priority": "P0",
+        "title": "배포 자원 교체·고지 대조",
+        "availability": "화면 없이 진행 가능",
+        "tags": [
+          "지금 준비"
+        ],
+      "work": "12/3 속옷 메시/아이콘 및 고지 갱신. 설치 고지20개·모션출처52개·자원283개·Release DLL6개 대조와 ZIP 원문 동봉 완료. 남은 것은 환경/식생 취득 기록·일부 원본/초상화 증빙 보완, 변경 후 R6 수락과 R8 최종 후보 확인.",
+        "done": "최종 파일과 제작/취득 기록·고지가 일치하고 필수 미확인 출처가 없음",
+        "depends": "최종 플랫폼/지역별 조건은 배포 경로 결정 후 확인",
+        "owner": "Codex 작업·사용자 최종 디자인 확인"
+      },
+      {
+        "id": "R2",
+        "priority": "P0",
+        "title": "정상 레이드 왕복",
+        "availability": "화면 자동 조작 보류",
+        "tags": [
+          "화면 보류"
+        ],
+        "work": "일반 시점 은신처→정상 출격→전투/줍기/치료→탈출→정산→귀환→저장/재시작. 사망·시간 초과·동행자 조건과 반복 출격.",
+        "done": "진단 모드와 개발용 T 이동에 기대지 않는 정상/실패 경로 통과",
+        "depends": "사용자의 화면 자동 조작 재개 요청",
+        "owner": "Codex 실행·사용자 플레이 수락"
+      },
+      {
+        "id": "R3",
+        "priority": "P0",
+        "title": "입력 반응·프레임 시간",
+        "availability": "화면 자동 조작 보류",
+        "tags": [
+          "화면 보류"
+        ],
+        "work": "같은 기기/해상도/일반 카메라/장면/AI 조건에서 이동·시점·짧은 키·포커스 전환과 평균/p95·CPU 구간 측정. 남은 지연 수정·재측정.",
+        "done": "재현/개선과 측정 한계 기록. 예비 초상화 표본·CPU 구간을 실제 입력→표시 지연으로 부르지 않음",
+        "depends": "화면 제어 재개 및 R2 정상 플레이 조건",
+        "owner": "Codex 측정·사용자 체감 확인"
+      },
+      {
+        "id": "R4",
+        "priority": "P0",
+        "title": "소유권·구조·저장 실패 통합",
+        "availability": "자료 준비 가능 / 실조작 보류",
+        "tags": [
+          "지금 준비",
+          "화면 보류"
+        ],
+        "work": "3명 구조/중복/실패와 방 배정, 개인 장비·HP·외형 교대/재시작. SCAV 보관·출격·사망/생환, 가득 찬 창고·중첩 수납, 정산 실패 재시도·복귀/종료 차단.",
+        "done": "물품/루블/해금/보상 소실·복제 없음. 정산 1회와 저장만 재시도 확인",
+        "depends": "화면 제어 재개·R2. 기존 형식 회귀 기록 재사용",
+        "owner": "Codex 시나리오·실행"
+      },
+      {
+        "id": "R5",
+        "priority": "P1",
+        "title": "상인 3명·임무 7개·거래",
+        "availability": "자료 준비 가능 / 실조작 보류",
+        "tags": [
+          "지금 준비",
+          "화면 보류"
+        ],
+        "work": "공용4+개인3 임무의 잠금/진척/납품/보상, 거래 취소·겹침·공간 부족. SCAV 일반 납품과 PMC 전용 처치/정찰, 가방 제한.",
+        "done": "기존 임무·거래 정상/실패 경로와 수량 보존 통과",
+        "depends": "R2/R4 및 화면 제어 재개",
+        "owner": "Codex 시나리오·실행"
+      },
+      {
+        "id": "R6",
+        "priority": "P1",
+        "title": "4종 연속 모션·외형 수락",
+        "availability": "대표 자료 준비 / 사용자 시각 확인",
+        "tags": [
+          "지금 준비",
+          "화면 보류",
+          "환경·승인"
+        ],
+        "work": "1/3인칭·전 방향 이동/점프/포복·사격/장전/피격/사망/수색, 머리·목·손·총·탄창·접지, 미리보기/주민/구조/결과, 지원 체형 범위 검수.",
+      "done": "큰 관통·이탈·가려짐 없이 사용자 수락 기록. 최신 Release 488개 수치 통과와 구분",
+        "depends": "화면 제어 재개·사용자 시각 수락",
+        "owner": "Codex 자료/수정·사용자 승인"
+      },
+      {
+        "id": "R7",
+        "priority": "P1",
+        "title": "환경·AI·카메라 회귀",
+        "availability": "자료 준비 가능 / 실조작 보류",
+        "tags": [
+          "지금 준비",
+          "화면 보류"
+        ],
+        "work": "아파트/계단/비상구·실제 지형/식생/야영지/주야, AI 5~10 인지/엄폐/수색/교전, 동행 탈출과 카메라/발·손 접촉.",
+        "done": "실제 맵 진행 차단·큰 관통 없음. 지형 물리3곳 통과를 전체 시각 수락으로 대체하지 않음",
+        "depends": "R2와 화면 제어 재개",
+        "owner": "Codex 실행/수정·사용자 시각 확인"
+      },
+      {
+        "id": "R8",
+        "priority": "P1",
+        "title": "최종 패키지·독립 PC 실행",
+        "availability": "파일 대조 가능 / 별도 환경 필요",
+        "tags": [
+          "지금 준비",
+          "환경·승인"
+        ],
+      "work": "12/3 최신 자원283개·Release DLL6개·원문/실행안내/플레이양식의 내부 ZIP314파일 구성·ZIP해시 대조 완료. 최종 수정 후 같은 후보 재구성, 저장소 밖·개발 도구 없는 Windows 시작/저장/재시작/레이드 왕복과 최종 승인은 남음.",
+        "done": "개발 저장소 의존 없는 실제 실행과 저장 증거. 개인 Saves/제작 원본 제외",
+        "depends": "R1~R7 최종 변경·독립 실행 환경",
+        "owner": "Codex 패키지·사용자 별도 환경 확인"
+      },
+      {
+        "id": "R9",
+        "priority": "P1",
+        "title": "최종 승인·배포 판정",
+        "availability": "앞선 수락 이후",
+        "tags": [
+          "환경·승인"
+        ],
+        "work": "배포 차단 결함 대조, 사용자 수락, 배포 위치/공개 범위·설명서/제한과 후보 해시 확정.",
+        "done": "승인 후보와 배포 파일 일치. 미달이면 12/25 진행/미완료/새 일정 공개",
+        "depends": "R1~R8 통과와 사용자 배포 결정",
+        "owner": "사용자 최종 결정·Codex 준비"
+      }
+    ],
+    "sequence": "R1/검사 자료 준비 → 화면 제어 재개 후 R2/R3 → R4/R5 → R6/R7 → R8 → R9",
+    "milestones": [
+      "12/17 통합·결함 정리",
+      "12/18~24 최종 후보 검증",
+      "12/25 조건부 배포 판정"
+    ],
+    "excluded": [
+      "신규 가구·장비·추가 모션",
+      "도시/관계/서사·성인 이벤트 확장"
+    ],
+  "reusedEvidence": "Latest Release: 488 numerical captures, zero failures. Earlier terrain/save checks remain scoped evidence. Original/Debug/Release assets: 282 hashes each match. Prior validation ZIP is historical; package folder has 10 missing and 24 changed assets against current manifest.",
+    "note": "추정 완료율·확정 소요일은 산정하지 않음. 화면 보류 요청을 변경하지 않음."
+  },
+  "calendarView": {
+    "month": "2026-12",
+    "asOf": "2026-12-03",
+    "kind": "remaining-work-proposed-date-placement",
+    "screenAutomationHeld": true,
+    "note": "12/3 지정 아이콘 교체 완료. 12/4 이후는 남은 작업의 배정안. 화면 보류가 계속되면 실행 날짜를 순연하고 검증을 생략하지 않음. 12/17·18~24·25 관문은 목표이며 품질 미달 시 배포일 조정.",
+    "days": [
+      {
+        "day": 1,
+        "date": "2026-12-01",
+        "title": "캐릭터·리그 교체",
+        "status": "완료 범위",
+        "detail": "제작본·런타임 자원 교체. 전체 게임 외형 수락은 별도.",
+        "group": "기록"
+      },
+      {
+        "day": 2,
+        "date": "2026-12-02",
+        "title": "의상·총기·488개 수치 검사",
+        "status": "완료 범위",
+        "detail": "의상·K2/K5 반영. 최신 Release 488개 수치 실패 0건. 이전 ZIP은 변경 전 이력이며 재구성 필요. 화면 자동 조작 보류.",
+        "group": "기록"
+      },
+      {
+        "day": 3,
+        "date": "2026-12-03",
+        "title": "속옷 메시·아이콘 3칸 수정",
+        "status": "교체 완료",
+        "detail": "후속 지시로 여성 티팬티 실제 메시 수정·속옷3칸 직접 렌더 적용. 다른 칸 픽셀 변경0·UV/순서 유지. 제작 기록·매니페스트·Debug/Release 갱신. 변경 후 게임 수락/전체 고지/최종 패키지는 별도.",
+        "group": "R1"
+      },
+      {
+        "day": 4,
+        "date": "2026-12-04",
+        "title": "R1 고지·검사 자료 준비",
+        "status": "12/3 선행 처리·증빙 잔여",
+        "detail": "설치 원문20개·자원283개·DLL6개 대조 및 플레이 자료/ZIP 준비 완료. 환경·식생 취득/일부 원본·초상화 증빙 보완은 남음.",
+        "group": "R1"
+      },
+      {
+        "day": 5,
+        "date": "2026-12-05",
+        "title": "R2 정상 레이드 왕복",
+        "status": "화면 보류",
+        "detail": "화면 제어 재개 후 정상 출격→플레이→탈출/사망→정산→귀환 확인.",
+        "group": "R2"
+      },
+      {
+        "day": 6,
+        "date": "2026-12-06",
+        "title": "R3 입력·프레임 측정",
+        "status": "화면 보류",
+        "detail": "정상 시점·같은 조건에서 이동/시점·포커스 복귀와 시간 측정.",
+        "group": "R3"
+      },
+      {
+        "day": 7,
+        "date": "2026-12-07",
+        "title": "R4 구조 3종·방 배정",
+        "status": "화면 보류",
+        "detail": "구조/실패/중복과 기존 2번 방·추가 3/4번 방 배정 확인.",
+        "group": "R4"
+      },
+      {
+        "day": 8,
+        "date": "2026-12-08",
+        "title": "R4 개인 장비·교대",
+        "status": "화면 보류",
+        "detail": "장비/HP/외형·SCAV 보관/출격/사망/생환·재시작 확인.",
+        "group": "R4"
+      },
+      {
+        "day": 9,
+        "date": "2026-12-09",
+        "title": "R4 정산·저장 실패",
+        "status": "화면 보류",
+        "detail": "저장만 재시도·정산 1회·복귀/종료 차단·물품 보존 확인.",
+        "group": "R4"
+      },
+      {
+        "day": 10,
+        "date": "2026-12-10",
+        "title": "R5 거래·공간 부족",
+        "status": "화면 보류",
+        "detail": "상인3명·취소·겹침·가방 내용물·공간 부족과 수량 보존 확인.",
+        "group": "R5"
+      },
+      {
+        "day": 11,
+        "date": "2026-12-11",
+        "title": "R5 임무 7개",
+        "status": "화면 보류",
+        "detail": "잠금/진척/납품/보상과 PMC/SCAV 진척 제한 확인.",
+        "group": "R5"
+      },
+      {
+        "day": 12,
+        "date": "2026-12-12",
+        "title": "R6 캐릭터 4종 검수",
+        "status": "화면 보류",
+        "detail": "전 방향 연속 이동·전투·피격/사망/수색, 1/3인칭 검수.",
+        "group": "R6"
+      },
+      {
+        "day": 13,
+        "date": "2026-12-13",
+        "title": "R6 파지·접지·헤어",
+        "status": "화면 보류",
+        "detail": "모션 간섭·카메라/미리보기와 사용자 외형 수락 자료 확인.",
+        "group": "R6"
+      },
+      {
+        "day": 14,
+        "date": "2026-12-14",
+        "title": "R7 환경·카메라",
+        "status": "화면 보류",
+        "detail": "아파트/계단/비상구·실제 지형/주야·벽/발/손 접촉 확인.",
+        "group": "R7"
+      },
+      {
+        "day": 15,
+        "date": "2026-12-15",
+        "title": "R7 AI·동행 탈출",
+        "status": "화면 보류",
+        "detail": "5~10명 인지/엄폐/수색/교전·구조 대상 동행 조건 확인.",
+        "group": "R7"
+      },
+      {
+        "day": 16,
+        "date": "2026-12-16",
+        "title": "발견 결함 수정·회귀",
+        "status": "계획",
+        "detail": "앞선 확인에서 나온 차단 결함을 수정하고 영향 범위 재검사.",
+        "group": "R2~R7"
+      },
+      {
+        "day": 17,
+        "date": "2026-12-17",
+        "title": "통합·콘텐츠 동결",
+        "status": "관문",
+        "detail": "필수 구현/자원 확정. 새 콘텐츠 추가 없이 남은 차단 결함 대조.",
+        "group": "관문"
+      },
+      {
+        "day": 18,
+        "date": "2026-12-18",
+        "title": "최종 후보 통합 확인",
+        "status": "관문",
+        "detail": "현재 승인 자원의 Debug/Release 시작·핵심 왕복 수락. 이미 통과한 빌드는 변경 영향에 따라 재검사.",
+        "group": "R2~R8"
+      },
+      {
+        "day": 19,
+        "date": "2026-12-19",
+        "title": "저장·정산 최종 회귀",
+        "status": "화면 보류",
+        "detail": "이관·개인 소유권·중첩 수납·저장 실패 UI의 최종 후보 회귀.",
+        "group": "R4"
+      },
+      {
+        "day": 20,
+        "date": "2026-12-20",
+        "title": "구조·거래·임무 회귀",
+        "status": "화면 보류",
+        "detail": "3명 구조·프로필·상인/임무7개를 같은 최종 후보에서 재확인.",
+        "group": "R4/R5"
+      },
+      {
+        "day": 21,
+        "date": "2026-12-21",
+        "title": "모션·외형 최종 수락",
+        "status": "사용자 수락",
+        "detail": "수정된 자세의 연속 화면과 4종 필수 외형 품질 수락.",
+        "group": "R6"
+      },
+      {
+        "day": 22,
+        "date": "2026-12-22",
+        "title": "환경·AI·차단 결함",
+        "status": "화면 보류",
+        "detail": "실제 맵/AI/탈출 조건과 열린 배포 차단 결함의 해소 확인.",
+        "group": "R7"
+      },
+      {
+        "day": 23,
+        "date": "2026-12-23",
+        "title": "R8 최종 패키지 구성",
+        "status": "계획",
+        "detail": "12/3 준비 ZIP314파일·최신 자원 해시 확인 완료. 최종 수정/수락 후보로 재생성 후 EXE/DLL/Assets/고지·해시·설명서·저장 위치 확정.",
+        "group": "R8"
+      },
+      {
+        "day": 24,
+        "date": "2026-12-24",
+        "title": "R8 독립 PC·후보 승인",
+        "status": "별도 환경",
+        "detail": "저장소 밖/별도 Windows에서 시작·저장·재시작·레이드 왕복 및 사용자 수락.",
+        "group": "R8/R9"
+      },
+      {
+        "day": 25,
+        "date": "2026-12-25",
+        "title": "R9 배포 판정",
+        "status": "관문",
+        "detail": "필수 기준 충족 시 승인 후보 배포 판정. 미달이면 진행·미완료·변경 일정 공개.",
+        "group": "R9"
+      }
+    ]
+  },
+  "wardrobeAndServiceSights20261202": {
+    "status": "applied-and-background-verified",
+    "release_checks": 488,
+    "numerical_failures": 0,
+    "screen_automation_held": true,
+    "report": "docs/reviews/wardrobe-service-sights-2026-12-02.json",
+    "scope": "Existing clothing meshes and supplied weapon references; local female chest shape correction; merchant civilian outfit and farming poses",
+    "remaining": "R6 full continuous live gameplay/contact review and user visual acceptance; other R1-R9 tasks unchanged"
   }
 }

@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-03",
+  "source": "wardrobe.blend preserved",
+  "edited_source": "thong-wardrobe.blend",
+  "characters": [
+    {
+      "role": "CombatMedic",
+      "before_sha256": "a550d960ecb8d21eb47ff53e70b5f5d7db22446cdcda1a94f0a7263eda2826ab",
+      "after_sha256": "34e99af95d4363d9991391523e2f4080c0ee3a6f309e29ba814fc583f91416d7",
+      "triangles_before": 284,
+      "triangles_after": 133,
+      "other_vertex_bytes_preserved": true,
+      "joints_preserved": true
+    },
+    {
+      "role": "FacilitiesEngineer",
+      "before_sha256": "d66908fb0fdf986da478468d545de23b4803ffe3398ad5a82a64b32857d7b02d",
+      "after_sha256": "05b69a3554fa63d9df73f9fc5bd04e3380ddd91dd2d91feebb482381799b3229",
+      "triangles_before": 284,
+      "triangles_after": 133,
+      "other_vertex_bytes_preserved": true,
+      "joints_preserved": true
+    },
+    {
+      "role": "FitnessTrainer",
+      "before_sha256": "223712779bb73f92a4e5b7b9759f14b29ed2b34dc38d8328310923b14922a58f",
+      "after_sha256": "7229282771403410456e66cf4bf4ee204d634f4d8d19e98f9f6512c211de9b54",
+      "triangles_before": 284,
+      "triangles_after": 133,
+      "other_vertex_bytes_preserved": true,
+      "joints_preserved": true
+    }
+  ],
+  "game_execution": "not performed"
+}

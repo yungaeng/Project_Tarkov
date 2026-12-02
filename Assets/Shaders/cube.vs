@@ -13,6 +13,7 @@ out vec2 UV;
 out vec3 FragPos;
 out vec3 Normal;
 out float CoverageHeadWeight;
+uniform int coverageHairFirstBone;
 out float CoverageThighWeight;
 uniform int coverageHeadBone;
 uniform int coverageNeckBone;
@@ -63,7 +64,7 @@ void main()
         {
             vec2 influence = texelFetch(skinWeights, aInfluences.x + i).xy;
             int bone = int(influence.x);
-            if (bone == coverageHeadBone || bone == coverageNeckBone) CoverageHeadWeight += influence.y;
+            if (bone == coverageHeadBone || bone == coverageNeckBone || bone >= coverageHairFirstBone) CoverageHeadWeight += influence.y;
             if (bone == coverageLeftUpLeg || bone == coverageRightUpLeg) CoverageThighWeight += influence.y;
             int offset = int(influence.x) * 8;
             position += (paletteMatrix(offset) * vec4(bindPos, 1)).xyz * influence.y;

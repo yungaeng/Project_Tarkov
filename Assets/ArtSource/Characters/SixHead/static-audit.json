@@ -3,108 +3,108 @@
   "characters": [
     {
       "role": "KoreanSurvivor",
-      "vertices": 7956,
-      "triangles": 2652,
+      "vertices": 17982,
+      "triangles": 5994,
       "joints": 66,
       "hair_joints": 0,
       "idle_pose_bounds_m": [
         [
-          -2.457935085296631,
-          -0.3449243545532227,
-          -0.026281468868255616
+          -0.26568267822265623,
+          -0.35468536376953125,
+          -0.028247871398925782
         ],
         [
-          -2.0317416763305665,
-          0.17406612396240234,
-          1.7428128051757812
+          0.18785045623779298,
+          0.19024600982666015,
+          1.7596286010742188
         ]
       ],
       "weights": "normalized",
-      "geometry": "all base surfaces permanent, garment 0"
+      "geometry": "base body 0; detachable clothing tags 1/2/3/4/6/7/8/10; default outfit shown"
     },
     {
       "role": "GoldenMerchant",
-      "vertices": 7956,
-      "triangles": 2652,
+      "vertices": 11898,
+      "triangles": 3966,
       "joints": 66,
       "hair_joints": 0,
       "idle_pose_bounds_m": [
         [
-          -1.357935085296631,
-          -0.3449243545532227,
-          -0.026281468868255616
+          -0.26568267822265623,
+          -0.35468536376953125,
+          -0.028247871398925782
         ],
         [
-          -0.9317416763305665,
-          0.17406612396240234,
+          0.17805438995361328,
+          0.18201963424682618,
           1.7428128051757812
         ]
       ],
       "weights": "normalized",
-      "geometry": "all base surfaces permanent, garment 0"
+      "geometry": "base body 0; detachable clothing tags 1/2/3/4/6/7/8/10; default outfit shown"
     },
     {
       "role": "CombatMedic",
-      "vertices": 8532,
-      "triangles": 2844,
+      "vertices": 18516,
+      "triangles": 6172,
       "joints": 70,
       "hair_joints": 4,
       "idle_pose_bounds_m": [
         [
-          -0.2579351043701172,
-          -0.3449243927001953,
-          -0.026281373500823976
+          -0.265649299621582,
+          -0.35468540191650394,
+          -0.028247778415679933
         ],
         [
-          0.17395706176757814,
-          0.1738179588317871,
-          1.7381387329101563
+          0.18177009582519532,
+          0.18201007843017578,
+          1.7596286010742188
         ]
       ],
       "weights": "normalized",
-      "geometry": "all base surfaces permanent, garment 0"
+      "geometry": "base body 0; detachable clothing tags 1/2/3/4/6/7/8/10; default outfit shown"
     },
     {
       "role": "FacilitiesEngineer",
-      "vertices": 12780,
-      "triangles": 4260,
+      "vertices": 22764,
+      "triangles": 7588,
       "joints": 85,
       "hair_joints": 19,
       "idle_pose_bounds_m": [
         [
-          0.8420648956298828,
-          -0.3449243927001953,
-          -0.026281373500823976
+          -0.265649299621582,
+          -0.35468540191650394,
+          -0.028247778415679933
         ],
         [
-          1.324639015197754,
+          0.22463901519775392,
           0.2501129722595215,
-          1.7381387329101563
+          1.7596286010742188
         ]
       ],
       "weights": "normalized",
-      "geometry": "all base surfaces permanent, garment 0"
+      "geometry": "base body 0; detachable clothing tags 1/2/3/4/6/7/8/10; default outfit shown"
     },
     {
       "role": "FitnessTrainer",
-      "vertices": 8208,
-      "triangles": 2736,
+      "vertices": 18192,
+      "triangles": 6064,
       "joints": 74,
       "hair_joints": 8,
       "idle_pose_bounds_m": [
         [
-          1.942064895629883,
-          -0.3449243927001953,
-          -0.026281373500823976
+          -0.265649299621582,
+          -0.35468540191650394,
+          -0.028247778415679933
         ],
         [
-          2.382499618530274,
+          0.18249961853027344,
           0.2278562927246094,
-          1.7381387329101563
+          1.7596286010742188
         ]
       ],
       "weights": "normalized",
-      "geometry": "all base surfaces permanent, garment 0"
+      "geometry": "base body 0; detachable clothing tags 1/2/3/4/6/7/8/10; default outfit shown"
     }
   ]
 }

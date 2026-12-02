@@ -7,6 +7,8 @@
 #include "WorldClock.h"
 #include "../Game/Config/RaidConfig.h"
 #include <memory>
+#include <fstream>
+#include <cstdlib>
 
 bool Application::Init()
 {
@@ -30,7 +32,10 @@ bool Application::Init()
             loadingIndicator = std::make_unique<LoadingIndicator>(window.GetNative());
     };
     sceneManager.afterLoad = [this](bool success) {
+        // Init has already selected the destination scene's cursor mode.
+        const bool sceneCapturesCursor = Input::IsCursorCaptured();
         if (success && loadingIndicator) {
+            Input::SetCursorCaptured(false); // Start menu and transition presentation.
             // Complete the first real draw and driver uploads before revealing Enter.
             glFinish();
             window.SwapBuffers();
@@ -49,7 +54,7 @@ bool Application::Init()
         if (success && !window.ShouldClose()) {
             glfwFocusWindow(window.GetNative());
             window.PollEvents(); Input::Update();
-            Input::SetCursorCaptured(true);
+            Input::SetCursorCaptured(sceneCapturesCursor);
         }
     };
     sceneManager.Load(std::make_unique<RaidScene>(sceneManager));
@@ -61,22 +66,37 @@ bool Application::Init()
 
 void Application::Run()
 {
+    // Opt-in local diagnostics. No input values or frame data are written unless
+    // the caller supplies an explicit output path for this process.
+    std::ofstream frameMetrics;
+    char* metricsPath=nullptr;size_t metricsPathLength=0;
+    if(_dupenv_s(&metricsPath,&metricsPathLength,"TARKOV_FRAME_METRICS")==0 && metricsPath) {
+        frameMetrics.open(metricsPath);
+        std::free(metricsPath);
+        if(frameMetrics) frameMetrics<<"frame,time_s,focused,wait_ms,poll_ms,update_ms,render_ms,present_ms,frame_ms,input_to_present_cpu_ms,key_edges\n";
+    }
+    unsigned long long frameNumber=0;
+    double pendingWaitMs=0;
     while (running &&
         !window.ShouldClose())
     {
+        const double frameStart=frameMetrics.is_open()?glfwGetTime():0;
         // Retire the preceding GPU frame before polling. A wait after Input::Update
         // would age this frame's movement and camera input before it is rendered.
         if (!window.WaitForFrame()) {
             // Keep the window responsive without submitting more GPU work.
             // Input callbacks retain presses until the next simulation update.
             window.PollEvents();
+            if(frameMetrics) pendingWaitMs+=(glfwGetTime()-frameStart)*1000;
             continue;
         }
         time.Update();
+        const double waitEnd=frameMetrics.is_open()?glfwGetTime():0;
 
         window.PollEvents();
 
         Input::Update();
+        const double inputTime=frameMetrics.is_open()?glfwGetTime():0;
 
         if (Input::GetKeyDown(GLFW_KEY_Q) || window.ShouldClose()) {
             if (sceneManager.RequestClose()) running=false;
@@ -94,10 +114,21 @@ void Application::Run()
             Time::deltaTime);
 
         sceneManager.ApplyPending();
+        const double updateEnd=frameMetrics.is_open()?glfwGetTime():0;
 
         sceneManager.Render();
+        const double renderEnd=frameMetrics.is_open()?glfwGetTime():0;
 
         window.SwapBuffers();
+        if(frameMetrics) {
+            const double presentEnd=glfwGetTime();unsigned edges=0;
+            const int keys[]={GLFW_KEY_W,GLFW_KEY_A,GLFW_KEY_S,GLFW_KEY_D,GLFW_KEY_V,GLFW_KEY_Z,GLFW_KEY_TAB,GLFW_KEY_R,GLFW_KEY_1,GLFW_KEY_2,GLFW_KEY_3,GLFW_KEY_T,GLFW_KEY_ENTER,GLFW_KEY_ESCAPE};
+            for(unsigned k=0;k<14;++k)if(Input::GetKeyDown(keys[k]))edges|=1u<<k;
+            frameMetrics<<frameNumber++<<','<<presentEnd<<','<<Input::IsFocused()<<','<<pendingWaitMs+(waitEnd-frameStart)*1000<<','<<(inputTime-waitEnd)*1000<<','
+                <<(updateEnd-inputTime)*1000<<','<<(renderEnd-updateEnd)*1000<<','<<(presentEnd-renderEnd)*1000<<','
+                <<pendingWaitMs+(presentEnd-frameStart)*1000<<','<<(presentEnd-inputTime)*1000<<','<<edges<<'\n';
+            pendingWaitMs=0;
+        }
     }
 }
 

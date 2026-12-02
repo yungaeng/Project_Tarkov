@@ -55,6 +55,10 @@ public:
     float MinimumHeight(const glm::mat4& model) const;
     // Fit a grounded pose to the actor's support plane using bone envelopes.
     void RaiseAboveGround(const glm::vec3& modelScale);
+    // Rotate the upper torso about the actor's lateral axis for pitched aiming.
+    void AimTorso(float pitchDegrees);
+    // Sweep FK hair behind the actor in prone/strongly pitched poses.
+    void PoseHair(float weight);
     void CreateMesh(Mesh& mesh) const;
     glm::vec3 NodePosition(const std::string& name) const;
     // Static body-surface queries exclude clothing and rigid equipment.

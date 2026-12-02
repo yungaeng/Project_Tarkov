@@ -48,7 +48,8 @@ public:
     void SetHideoutHealthTab(bool health) { hideoutHealthTab = health; }
     void CloseStoredContainer() { storedContainerOpen = false; }
     bool RenderExtractionSummary(const RaidSummary& summary, Player& character, CharacterVisual& visual, Shader& shader,
-        Character* rescuedCharacter = nullptr, CharacterVisual* rescuedVisual = nullptr, bool* retrySave = nullptr);
+        Character* rescuedCharacter = nullptr, CharacterVisual* rescuedVisual = nullptr, bool* retrySave = nullptr,
+        bool showCharacterPreview = true);
     void Shutdown();
 private:
     void RenderRaidStatus(const Player&, const CombatSystem&, const RaidStatus&);

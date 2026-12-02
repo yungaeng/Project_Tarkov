@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-02",
+  "timezone": "Asia/Seoul",
+  "source_commit": "0e785985d59928f4159593e07ef67194a553699d",
+  "working_tree": true,
+  "outcome": "Requested asset/code changes applied; optimized Release background checks passed",
+  "total_release_captures": 488,
+  "numerical_failures": 0,
+  "execution": {
+    "builds": [
+      "Debug x64",
+      "Release x64"
+    ],
+    "validation": "Optimized Release production objects, Release copied assets, hidden OpenGL windows",
+    "screen_automation_held": true,
+    "save_root": "Separate isolated-save under each verification output"
+  },
+  "changes": [
+    "Four playable character wardrobes linked to inventory masks and personal saves",
+    "Female inner top covers skin without a duplicate bust contour",
+    "Only 162 chest-front vertices per female softened; face/hair/other positions, UVs, joints and weights preserved",
+    "Merchant civilian shirt/trousers/shoes; no vest or helmet; farming pose tests only",
+    "Fitted search/kneeling root height to the actual model to keep knees above the support plane",
+    "K2 round aperture and front hood, tapered post and green marker based on supplied references",
+    "K2 charging handle on first-person screen-right",
+    "K5 compact notched sights, rounded slide back and first-person grip/sight alignment",
+    "Both projecting pistol rear control levers and pins removed from actual meshes",
+    "Weapon floor/shelf versions and four inventory cells synchronized; other atlas pixels preserved"
+  ],
+  "tests": {
+    "base": {
+      "captures": 192,
+      "numerical_failures": 0,
+      "visual_review": "pending",
+      "profile": "isolated; no save load or write calls",
+      "result_file": ".build/wardrobe-sights-20261202/verified-base/result.json",
+      "exit_code": 0
+    },
+    "extended": {
+      "captures": 216,
+      "numerical_failures": 0,
+      "visual_review": "pending",
+      "profile": "isolated; no save load or write calls",
+      "result_file": ".build/wardrobe-sights-20261202/verified-extended/result.json",
+      "exit_code": 0
+    },
+    "wardrobe": {
+      "captures": 68,
+      "numerical_failures": 0,
+      "visual_review": "pending",
+      "profile": "isolated; four character wardrobes saved and reloaded",
+      "result_file": ".build/wardrobe-sights-20261202/verified-wardrobe/result.json",
+      "exit_code": 0
+    },
+    "merchant": {
+      "captures": 12,
+      "numerical_failures": 0,
+      "visual_review": "pending",
+      "profile": "isolated; no save load or write calls",
+      "result_file": ".build/wardrobe-sights-20261202/verified-merchant/result.json",
+      "exit_code": 0
+    }
+  },
+  "runtime_copies": [
+    {
+      "configuration": "Debug",
+      "checked": 282,
+      "missing": [],
+      "different": []
+    },
+    {
+      "configuration": "Release",
+      "checked": 282,
+      "missing": [],
+      "different": []
+    }
+  ],
+  "asset_audit": "asset-audit.json",
+  "visual_review": {
+    "scope": "Representative native mesh views and actual runtime captures inspected",
+    "reviewed": [
+      "K2 and K5 first-person ADS",
+      "All three female inner tops from front/profile/oblique angles",
+      "Merchant farming poses including corrected grounded kneel"
+    ],
+    "full_user_art_approval": "pending"
+  },
+  "remaining": [
+    "Normal full raid keyboard/mouse gameplay while screen automation is held",
+    "All terrain/interaction contacts and arbitrary body proportions",
+    "User artistic acceptance"
+  ],
+  "source_assets": {
+    "wardrobe_manifest": "Assets/ArtSource/Characters/SixHead/wardrobe-manifest.json",
+    "weapon_manifest": "Assets/ArtSource/Weapons/ServiceSights/manifest.json"
+  },
+  "executable_sha256": "af3466715021ec5667ff1dfcf3f6724ae369f0c0392588cbb3e762e5a200fc21"
+}

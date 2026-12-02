@@ -27,7 +27,7 @@ def load_mesh(path):
         assert all(math.isfinite(x) for x in v[:8]+v[12:16])
         assert all(0<=j<nj for j in v[8:12])
         assert all(w>=0 for w in v[12:16]) and abs(sum(v[12:16])-1)<1e-5
-        assert v[16]==0 and 0<=v[6]<=1 and 0<=v[7]<=1
+        assert v[16] in (0,1,2,3,4,6,7,8,10) and 0<=v[6]<=1 and 0<=v[7]<=1
         assert abs(Vector(v[3:6]).length-1)<1e-4
     assert max(indices)<nv and min(v[1] for v in verts)>-.01
     return joints,verts,indices
@@ -101,18 +101,30 @@ def run():
             coords=[]
             for v in verts:
                 p=sum((palette[j]@Vector(v[:3])*w for j,w in zip(v[8:12],v[12:16]) if w),Vector())
-                coords.append((offset+p.x*.01,-p.z*.01,p.y*.01))
-            me=bpy.data.meshes.new(role+'.Runtime');me.from_pydata(coords,[],[indices[i:i+3] for i in range(0,len(indices),3)]);me.update()
+                # Keep vertices actor-local like the runtime. Baking the lineup's
+                # metre-scale offset into float32 mesh coordinates collapses
+                # microscopic existing face triangles during Blender import.
+                coords.append((p.x*.01,-p.z*.01,p.y*.01))
+            visible_tags={0,1,2,6,7,8}
+            me=bpy.data.meshes.new(role+'.Runtime');me.from_pydata(coords,[],[indices[i:i+3] for i in range(0,len(indices),3) if verts[indices[i]][16] in visible_tags]);me.update()
             uv=me.uv_layers.new(name='Palette')
             for loop in me.loops:uv.data[loop.index].uv=verts[loop.vertex_index][6:8]
-            ob=bpy.data.objects.new(role+'.Runtime',me);scene.collection.objects.link(ob)
+            ob=bpy.data.objects.new(role+'.Runtime',me);scene.collection.objects.link(ob);ob.location.x=offset
             mat=bpy.data.materials.new(role+'.RuntimePalette');mat.use_nodes=True
             bs=next(n for n in mat.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
             tex=mat.node_tree.nodes.new('ShaderNodeTexImage');tex.image=bpy.data.images.load(str(BASE/role/'character.png'),check_existing=False)
             mat.node_tree.links.new(tex.outputs['Color'],bs.inputs['Base Color']);bs.inputs['Roughness'].default_value=.78;me.materials.append(mat)
+            equipment=BASE/role/'equipment.png'
+            if equipment.exists():
+                cloth=mat.copy();cloth.name=role+'.Equipment'
+                next(n for n in cloth.node_tree.nodes if n.type=='TEX_IMAGE').image=bpy.data.images.load(str(equipment),check_existing=False)
+                me.materials.append(cloth)
+                for poly in me.polygons:
+                    if verts[poly.vertices[0]][16]!=0:poly.material_index=1
             # The exporter stores one flat normal per triangle and fixes winding.
-            assert all(p.area>1e-12 for p in me.polygons)
-            report.append(dict(role=role,vertices=len(verts),triangles=len(indices)//3,joints=len(joints),hair_joints=sum(j['name'].startswith('Hair.') for j in joints),idle_pose_bounds_m=[[min(p[a] for p in coords) for a in range(3)],[max(p[a] for p in coords) for a in range(3)]],weights='normalized',geometry='all base surfaces permanent, garment 0'))
+            tiny=[(p.index,p.area,verts[p.vertices[0]][16]) for p in me.polygons if p.area<=1e-12]
+            assert not tiny,(role,'collapsed idle triangles',tiny[:8])
+            report.append(dict(role=role,vertices=len(verts),triangles=len(indices)//3,joints=len(joints),hair_joints=sum(j['name'].startswith('Hair.') for j in joints),idle_pose_bounds_m=[[min(p[a] for p in coords) for a in range(3)],[max(p[a] for p in coords) for a in range(3)]],weights='normalized',geometry='base body 0; detachable clothing tags 1/2/3/4/6/7/8/10; default outfit shown'))
         for obj in source_scene.objects:
             if obj.type=='LIGHT' or obj.name=='Ground':scene.collection.objects.link(obj)
         cam=bpy.data.objects.new('Runtime.Camera',source_scene.camera.data.copy());scene.collection.objects.link(cam)

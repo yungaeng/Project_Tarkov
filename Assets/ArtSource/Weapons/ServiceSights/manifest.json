@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-02",
+  "references": [
+    "https://vault.armsdirectory.com/wp-content/uploads/2022/02/18092818/K2OPERATION.pdf",
+    "https://www.sntdefense.com/kor/firearms",
+    "https://www.sntmotiv.com/eng/business/catalog/defense.pdf?v=260116",
+    "https://www.forgottenweapons.com/legacy-of-the-k5-daewoo-dp51-through-lionheart-vulcan-9/"
+  ],
+  "scope": "Original exterior game geometry based on reference shapes; not measured engineering dimensions",
+  "inventory": {
+    "cells": [
+      11,
+      12,
+      13,
+      14
+    ],
+    "other_pixels_unchanged": true
+  },
+  "sights": {
+    "K2": {
+      "rear": [
+        0,
+        0.22905586,
+        0.09308453
+      ],
+      "front": [
+        0,
+        0.23011369,
+        0.58074642
+      ]
+    },
+    "K5": {
+      "rear": [
+        0.0,
+        0.0851,
+        -0.013760000000000001
+      ],
+      "front": [
+        0.0,
+        0.0851,
+        0.13828
+      ]
+    }
+  },
+  "files": {
+    "Rifle": "f060f7632e45df127833fb769195fe8b248eaf2de6ba68d60e68c9439b1b719f",
+    "Magazine": "f1d6fd91cf68ebb685d46a70b62513e69e65e1310f7fa4267d2e906b84390b83",
+    "Bolt": "4c54f431b1f11eb3cb1814036fe1dedae602aa570a4324e2ac889c781c9f72ca",
+    "MuzzleFlash": "76cf99fba41f5c29e504cf79fd58186a2ca227fe24e869874896ae1dee9abd3e",
+    "Pistol": "4943cf9ed5de4ef69deb9d8f0fc285984bb6ab2433dee92be56a4877131b9c1e",
+    "PistolSlide": "63b02e9153cbe387002be0007ed576745c6f87575330b52bb96f44ce77382b83",
+    "PistolMagazine": "50785065af72dd0ce0f7847f89435a2334539eb91f773c06bece2f5b5623d94a",
+    "PistolMuzzleFlash": "174be65231348b694988e6528cf2ca7f8a9db4763e16f93cd071cc65e2c6ad4b"
+  }
+}

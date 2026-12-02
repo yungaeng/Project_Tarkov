@@ -438,12 +438,19 @@ bool Inventory::InsertMagazine(StackId magId, StackId weaponId)
 }
 StackId Inventory::BestMagazine(ItemType weapon, std::uint32_t clothing) const
 {
-    if (!(clothing & ClothingBit(ItemType::Vest))) return 0;
     const ItemStack* best = nullptr;
     for (const auto& item : items)
-        if (item.type == MagazineType(weapon) && item.slot >= 12 && item.slot < 18 &&
+        if (IsReloadSource(item.id, weapon, clothing) &&
             (!best || item.rounds > best->rounds)) best = &item;
     return best ? best->id : 0;
+}
+
+bool Inventory::IsReloadSource(StackId magazine, ItemType weapon, std::uint32_t clothing) const
+{
+    const auto* item = Find(magazine);
+    if (storage || !IsWeapon(weapon) || !item || item->type != MagazineType(weapon)) return false;
+    const bool vest = (clothing & ClothingBit(ItemType::Vest)) != 0;
+    return vest ? item->slot >= 12 && item->slot < 18 : item->slot >= 0 && item->slot < 12;
 }
 
 bool Inventory::EjectMagazine(StackId id)

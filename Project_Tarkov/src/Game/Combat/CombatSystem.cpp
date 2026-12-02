@@ -273,6 +273,24 @@ void CombatSystem::DamageEnemy(int index,float amount,const glm::vec3& impact,co
         impact.y-enemy.body.position.y>enemy.body.GetBodyHeight()*.75f?"머리":"몸통"});
 }
 
+bool CombatSystem::TryReload(Player& player)
+{
+    auto& inventory = player.GetInventory();
+    const auto* weapon = ActiveWeapon();
+    if (!player.vitals.Alive() || player.IsLooting() || carried != &inventory ||
+        !equipped || !weapon || handling > 0 || reload > 0) return false;
+    reloadMagazine = inventory.BestMagazine(weapon->type, player.clothingMask);
+    if (!reloadMagazine) {
+        message = (player.clothingMask & ClothingBit(ItemType::Vest))
+            ? "조끼에 호환되는 탄창이 없습니다" : "주머니에 호환되는 탄창이 없습니다";
+        messageTime = 2;
+        return false;
+    }
+    reloadWeapon = weapon->id;
+    reload = 2;
+    return true;
+}
+
 void CombatSystem::Update(float dt, Player& player, Camera& camera, const CollisionWorld& world, LootSystem& loot, bool enabled)
 {
     elapsedSeconds += dt;
@@ -316,17 +334,15 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
     if (reload > 0) {
         reload = (std::max)(0.0f, reload - dt);
         if (reload == 0) {
-            const auto* source = inventory.Find(reloadMagazine);
-            if (weapon && weapon->id == reloadWeapon && source && source->slot >= 12 && source->slot < 18 &&
-                (player.clothingMask & ClothingBit(ItemType::Vest))) inventory.InsertMagazine(reloadMagazine, reloadWeapon);
+            if (weapon && weapon->id == reloadWeapon &&
+                inventory.IsReloadSource(reloadMagazine, weapon->type, player.clothingMask))
+                inventory.InsertMagazine(reloadMagazine, reloadWeapon);
             weapon = inventory.At(activeSlot) ? inventory.Edit(inventory.At(activeSlot)->id) : nullptr;
             magazine = weapon ? weapon->rounds : 0;
         }
     }
     if (enabled && equipped && weapon && handling==0 && Input::GetKeyDown(GLFW_KEY_R) && reload == 0) {
-        reloadMagazine = inventory.BestMagazine(weapon->type, player.clothingMask);
-        if (reloadMagazine) { reloadWeapon = weapon->id; reload = 2; }
-        else { message = "조끼에 호환되는 탄창이 없습니다"; messageTime = 2; }
+        TryReload(player);
     }
     aiming = enabled && equipped && handling==0 && melee==0 && reload == 0 && Input::Mouse(GLFW_MOUSE_BUTTON_RIGHT);
     camera.fieldOfView = aiming ? 50.0f : 75.0f;

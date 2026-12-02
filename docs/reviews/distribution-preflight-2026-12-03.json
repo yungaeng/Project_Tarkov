@@ -1,0 +1,459 @@
+{
+  "date": "2026-12-03",
+  "runtime_assets": 283,
+  "asset_mismatches": [],
+  "animation_source_records": 52,
+  "animation_hash_mismatches": [],
+  "pe_imports": {
+    "Project_Tarkov.exe": [
+      "api-ms-win-crt-convert-l1-1-0.dll",
+      "api-ms-win-crt-environment-l1-1-0.dll",
+      "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-locale-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "api-ms-win-crt-utility-l1-1-0.dll",
+      "assimp-vc143-mt.dll",
+      "gdi32.dll",
+      "gdiplus.dll",
+      "glfw3.dll",
+      "imm32.dll",
+      "kernel32.dll",
+      "msvcp140.dll",
+      "ole32.dll",
+      "shell32.dll",
+      "user32.dll",
+      "vcruntime140.dll",
+      "vcruntime140_1.dll"
+    ],
+    "glfw3.dll": [
+      "api-ms-win-crt-convert-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "api-ms-win-crt-utility-l1-1-0.dll",
+      "gdi32.dll",
+      "kernel32.dll",
+      "shell32.dll",
+      "user32.dll",
+      "vcruntime140.dll"
+    ],
+    "assimp-vc143-mt.dll": [
+      "api-ms-win-crt-convert-l1-1-0.dll",
+      "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "api-ms-win-crt-time-l1-1-0.dll",
+      "kernel32.dll",
+      "minizip.dll",
+      "msvcp140.dll",
+      "poly2tri.dll",
+      "pugixml.dll",
+      "vcruntime140.dll",
+      "vcruntime140_1.dll",
+      "zlib1.dll"
+    ],
+    "zlib1.dll": [
+      "api-ms-win-crt-convert-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "kernel32.dll",
+      "vcruntime140.dll"
+    ],
+    "pugixml.dll": [
+      "api-ms-win-crt-convert-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "kernel32.dll",
+      "msvcp140.dll",
+      "vcruntime140.dll",
+      "vcruntime140_1.dll"
+    ],
+    "poly2tri.dll": [
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "kernel32.dll",
+      "msvcp140.dll",
+      "vcruntime140.dll",
+      "vcruntime140_1.dll"
+    ],
+    "minizip.dll": [
+      "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "api-ms-win-crt-time-l1-1-0.dll",
+      "api-ms-win-crt-utility-l1-1-0.dll",
+      "kernel32.dll",
+      "vcruntime140.dll",
+      "zlib1.dll"
+    ]
+  },
+  "release_libraries": [
+    {
+      "file": "glfw3.dll",
+      "sha256": "d43312e612fe8942fd8d9d50db53d8acaf2e1a21f3f4706b1deee34d6e6c500b",
+      "installed_release_match": true
+    },
+    {
+      "file": "assimp-vc143-mt.dll",
+      "sha256": "a53b261ecd4c88fde504c9ac21e2e95e4fb9f66c5c143b5929cf69d3414e8094",
+      "installed_release_match": true
+    },
+    {
+      "file": "zlib1.dll",
+      "sha256": "a1af0ba4183392ad63b8ce7c1d95031d6cddaa290f12d5c734638f776b766224",
+      "installed_release_match": true
+    },
+    {
+      "file": "pugixml.dll",
+      "sha256": "a361582b4c7e7c9775da36c383de6471df16becbe7c6069443e713e041c599d8",
+      "installed_release_match": true
+    },
+    {
+      "file": "poly2tri.dll",
+      "sha256": "17ed89e1b7332eb7a0c5e58c9a07965bb0b5b7e182ca2a4b646186d5aa2ae1c3",
+      "installed_release_match": true
+    },
+    {
+      "file": "minizip.dll",
+      "sha256": "52f532d33f7977a01c0eb568cd0731bbd986a6f2e0077e871e07f7a6613eecc5",
+      "installed_release_match": true
+    }
+  ],
+  "software_licenses": [
+    {
+      "package": "vcpkg-cmake",
+      "version": "2024-04-23",
+      "source": "vcpkg_installed/x64-windows/share/vcpkg-cmake/copyright",
+      "sha256": "1ee376fc340e0aa6ad6a3581c94126e741468705096ac92263048a21daa86460",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "zlib",
+      "version": "1.3.1",
+      "source": "vcpkg_installed/x64-windows/share/zlib/copyright",
+      "sha256": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "vcpkg-cmake-config",
+      "version": "2024-05-23",
+      "source": "vcpkg_installed/x64-windows/share/vcpkg-cmake-config/copyright",
+      "sha256": "04b60f99a43bfd7fefdc8364b24aac704a2160cef969b75ba6a38b62dc4c4b70",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "utfcpp",
+      "version": "4.0.6",
+      "source": "vcpkg_installed/x64-windows/share/utfcpp/copyright",
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "stb",
+      "version": "2024-07-29",
+      "source": "vcpkg_installed/x64-windows/share/stb/copyright",
+      "sha256": "bebfe904b14301657e4e5d655c811d51fd31b97c455b9cc2d8600d6bac6cff63",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "rapidjson",
+      "version": "2025-02-26",
+      "source": "vcpkg_installed/x64-windows/share/rapidjson/copyright",
+      "sha256": "a140e5d46fe734a1c78f1a3c3ef207871dd75648be71fdda8e309b23ab8b1f32",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "pugixml",
+      "version": "1.15",
+      "source": "vcpkg_installed/x64-windows/share/pugixml/copyright",
+      "sha256": "0d0b3772af2fa45628a548a3b34583707ebcc68bb6f83ec48ca273aab4a510f1",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "polyclipping",
+      "version": "6.4.2",
+      "source": "vcpkg_installed/x64-windows/share/polyclipping/copyright",
+      "sha256": "e3cc0380cc5eb9aedf5a7616fe9fde3710891bced21fd6a20a19194ccd4c1c88",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "vcpkg-cmake-get-vars",
+      "version": "2024-09-22",
+      "source": "vcpkg_installed/x64-windows/share/vcpkg-cmake-get-vars/copyright",
+      "sha256": "1ee376fc340e0aa6ad6a3581c94126e741468705096ac92263048a21daa86460",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "minizip",
+      "version": "1.3.1",
+      "source": "vcpkg_installed/x64-windows/share/minizip/copyright",
+      "sha256": "122719c32ef1763a5f6ba9c8cdefc1d78a76f7156b09e7b6f69b73f968e0dac3",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "kubazip",
+      "version": "0.3.3",
+      "source": "vcpkg_installed/x64-windows/share/kubazip/copyright",
+      "sha256": "6c1643ab0353b42030e903654fdb3845570b741da5ffafcaf9d305e8ec79a4a0",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "jhasse-poly2tri",
+      "version": "2023-12-27",
+      "source": "vcpkg_installed/x64-windows/share/jhasse-poly2tri/copyright",
+      "sha256": "578790e1377a270831ede8c64d7c92d411b6e5a55ce32fbb84a35b376af25ee0",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "draco",
+      "version": "1.5.7",
+      "source": "vcpkg_installed/x64-windows/share/draco/copyright",
+      "sha256": "d3709b0fb4b8a94bbb1d02b8a2e484f258b0d9c5c5a01f940391f3fe662cd1a4",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "assimp",
+      "version": "5.4.3",
+      "source": "vcpkg_installed/x64-windows/share/assimp/copyright",
+      "sha256": "147874443d242b4e2bae97036e26ec9d6b37f706174c1bd5ecfcc8c1294cef51",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "egl-registry",
+      "version": "2024-01-25",
+      "source": "vcpkg_installed/x64-windows/share/egl-registry/copyright",
+      "sha256": "5d77554ffc974ce346430a01a30be8176ca5c46fb1b53a7233291195ded592d3",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "opengl-registry",
+      "version": "2024-02-10",
+      "source": "vcpkg_installed/x64-windows/share/opengl-registry/copyright",
+      "sha256": "c56ffb0cc40bd972c1b2d4759828b89f7860471f5ba52eedde7a4ddb4664cef5",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "glad",
+      "version": "0.1.36",
+      "source": "vcpkg_installed/x64-windows/share/glad/copyright",
+      "sha256": "3d6e8bb9a06887b182a1da966937678b69fb8faeacf05dbf058cec8d0e4dc872",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "glfw3",
+      "version": "3.4",
+      "source": "vcpkg_installed/x64-windows/share/glfw3/copyright",
+      "sha256": "149704059b5d0bf551637e50042dd4de9c2cae921021f6636298911e3a5f9462",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "glm",
+      "version": "1.0.1",
+      "source": "vcpkg_installed/x64-windows/share/glm/copyright",
+      "sha256": "62d2d642c7d054d4fb4c9b42faad617d6c88fcd91e317f8035aa9f277cc159c3",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    },
+    {
+      "package": "imgui",
+      "version": "1.91.9",
+      "source": "vcpkg_installed/x64-windows/share/imgui/copyright",
+      "sha256": "c80c5789748d955c4a650562baa0d750494e2c7128c2ca66aaebe2e3c4e198bf",
+      "present_in_existing_combined_notices": true,
+      "notices": []
+    }
+  ],
+  "vc_runtime_required": [
+    "msvcp140.dll",
+    "vcruntime140.dll",
+    "vcruntime140_1.dll"
+  ],
+  "windows_imports": [
+    "api-ms-win-crt-convert-l1-1-0.dll",
+    "api-ms-win-crt-environment-l1-1-0.dll",
+    "api-ms-win-crt-filesystem-l1-1-0.dll",
+    "api-ms-win-crt-heap-l1-1-0.dll",
+    "api-ms-win-crt-locale-l1-1-0.dll",
+    "api-ms-win-crt-math-l1-1-0.dll",
+    "api-ms-win-crt-runtime-l1-1-0.dll",
+    "api-ms-win-crt-stdio-l1-1-0.dll",
+    "api-ms-win-crt-string-l1-1-0.dll",
+    "api-ms-win-crt-time-l1-1-0.dll",
+    "api-ms-win-crt-utility-l1-1-0.dll",
+    "gdi32.dll",
+    "gdiplus.dll",
+    "imm32.dll",
+    "kernel32.dll",
+    "ole32.dll",
+    "shell32.dll",
+    "user32.dll"
+  ],
+  "archive": ".build/distribution-preflight-20261203-final/Project_Tarkov-20261203-preflight.zip",
+  "archive_bytes": 78453267,
+  "archive_sha256": "99a4e13905619d681d58ae5ae956b6a9504210601fc1ab43f60c644a3228d773",
+  "archived_files": 314,
+  "zip_entries_verified": true,
+  "source_and_saves_excluded": true,
+  "issues": [],
+  "build_performed": false,
+  "game_executed": false,
+  "ready_for_distribution": false,
+  "provenance_gaps": [
+    {
+      "category": "environment-acquisition",
+      "asset": "asphalt_02",
+      "expected": "Assets/ArtSource/Environment/PolyHaven/asphalt_02",
+      "status": "missing-local-acquisition-evidence"
+    },
+    {
+      "category": "environment-acquisition",
+      "asset": "brick_wall_10",
+      "expected": "Assets/ArtSource/Environment/PolyHaven/brick_wall_10",
+      "status": "missing-local-acquisition-evidence"
+    },
+    {
+      "category": "environment-acquisition",
+      "asset": "concrete_wall_006",
+      "expected": "Assets/ArtSource/Environment/PolyHaven/concrete_wall_006",
+      "status": "missing-local-acquisition-evidence"
+    },
+    {
+      "category": "environment-acquisition",
+      "asset": "forest_ground_04",
+      "expected": "Assets/ArtSource/Environment/PolyHaven/forest_ground_04",
+      "status": "missing-local-acquisition-evidence"
+    },
+    {
+      "category": "environment-acquisition",
+      "asset": "rusty_metal_04",
+      "expected": "Assets/ArtSource/Environment/PolyHaven/rusty_metal_04",
+      "status": "missing-local-acquisition-evidence"
+    },
+    {
+      "category": "environment-acquisition",
+      "asset": "wood_planks_dirt",
+      "expected": "Assets/ArtSource/Environment/PolyHaven/wood_planks_dirt",
+      "status": "missing-local-acquisition-evidence"
+    },
+    {
+      "category": "vegetation-acquisition",
+      "asset": "fern_02",
+      "expected": "Assets/ArtSource/Vegetation/PolyHaven/fern_02/acquisition.json",
+      "status": "missing-local-acquisition-record"
+    },
+    {
+      "category": "vegetation-acquisition",
+      "asset": "grass_medium_01",
+      "expected": "Assets/ArtSource/Vegetation/PolyHaven/grass_medium_01/acquisition.json",
+      "status": "missing-local-acquisition-record"
+    },
+    {
+      "category": "vegetation-acquisition",
+      "asset": "pine_tree_01",
+      "expected": "Assets/ArtSource/Vegetation/PolyHaven/pine_tree_01/acquisition.json",
+      "status": "missing-local-acquisition-record"
+    },
+    {
+      "category": "vegetation-acquisition",
+      "asset": "tree_small_02",
+      "expected": "Assets/ArtSource/Vegetation/PolyHaven/tree_small_02/acquisition.json",
+      "status": "missing-local-acquisition-record"
+    },
+    {
+      "category": "hideout-native-source",
+      "expected": "Assets/ArtSource/Hideout/RealismReview/hideout-review.blend",
+      "status": "missing-notice-referenced-native-file"
+    },
+    {
+      "category": "trader-portrait-provenance",
+      "evidence": "Assets/UI/README.md",
+      "status": "written-generation-record-exists-original-generation-files-outside-repository"
+    }
+  ],
+  "vegetation_conversion_checks": [
+    {
+      "asset": "fern_02",
+      "verified_derivatives": 5,
+      "original_crlf_evidence_files": [
+        "lod0.txt",
+        "lod1.txt"
+      ],
+      "source_blend_exists": true,
+      "acquisition_record_exists": false
+    },
+    {
+      "asset": "grass_medium_01",
+      "verified_derivatives": 5,
+      "original_crlf_evidence_files": [
+        "lod0.txt",
+        "lod1.txt"
+      ],
+      "source_blend_exists": true,
+      "acquisition_record_exists": false
+    },
+    {
+      "asset": "pine_tree_01",
+      "verified_derivatives": 14,
+      "original_crlf_evidence_files": [
+        "lod0.txt",
+        "lod1.txt"
+      ],
+      "source_blend_exists": false,
+      "acquisition_record_exists": false
+    },
+    {
+      "asset": "tree_small_02",
+      "verified_derivatives": 11,
+      "original_crlf_evidence_files": [
+        "lod0.txt",
+        "lod1.txt"
+      ],
+      "source_blend_exists": true,
+      "acquisition_record_exists": false
+    }
+  ],
+  "import_audit_scope": "Static normal/delay PE imports; dynamic loading and actual startup remain unverified",
+  "remaining": [
+    "Normal gameplay and input measurement",
+    "Post-thong shader/animation runtime acceptance",
+    "Independent Windows execution and runtime install",
+    "Platform/region decision and user release approval",
+    "Provenance evidence gaps listed separately in docs/licenses/README.md"
+  ]
+}

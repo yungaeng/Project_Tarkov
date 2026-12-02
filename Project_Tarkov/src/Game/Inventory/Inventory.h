@@ -121,6 +121,7 @@ public:
     bool EjectMagazine(StackId weapon);
     void AutoArrange();
     StackId BestMagazine(ItemType weapon, std::uint32_t clothing) const;
+    bool IsReloadSource(StackId magazine, ItemType weapon, std::uint32_t clothing) const;
     bool SlotAllowed(ItemType type, int slot) const;
     bool ConfigureGear(std::uint32_t clothing);
     bool Pickup(ItemStack stack);

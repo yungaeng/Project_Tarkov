@@ -15,13 +15,20 @@ public:
     void Render(const glm::mat4& grip, Shader& shader, Camera& camera, float width, float height);
     glm::mat4 ModelMatrix(const glm::mat4& shoulder,bool skipHandling = false) const;
     glm::mat4 IronSightMatrix(const glm::vec3& eye, float pitchDegrees) const;
-    // Rifle.obj coordinates: rear notch top and front post tip, in metres.
-    static glm::vec3 RearSightPoint() { return {0.f, 0.22905586f, 0.09308453f}; }
-    static glm::vec3 FrontSightPoint() { return {0.f, 0.23011369f, 0.58074642f}; }
+    // Runtime mesh coordinates: K2 aperture centre / K5 notch shoulder height,
+    // and the corresponding front post tip. Shared by ADS and validation.
+    static glm::vec3 RearSightPoint(bool pistol = false) {
+        return pistol ? glm::vec3(0.f,.0851f,-.01376f) : glm::vec3(0.f,.22905586f,.09308453f);
+    }
+    static glm::vec3 FrontSightPoint(bool pistol = false) {
+        return pistol ? glm::vec3(0.f,.0851f,.13828f) : glm::vec3(0.f,.23011369f,.58074642f);
+    }
     static constexpr float ModelScale = .943f / 1.070f;
     float Scale() const {return pistol ? 1.f : ModelScale;}
+    float EyeRelief() const { return pistol ? .22f : .20f; }
     glm::vec3 SupportGrip() const;
-    glm::vec3 FiringGrip() const { return pistol ? glm::vec3(-.028f,.010f,.025f) : glm::vec3(-.035f,.020f,.040f); }
+    void SetSupportInset(float metres);
+    glm::vec3 FiringGrip() const { return pistol ? glm::vec3(-.0252f,.0154f,.0274f) : glm::vec3(-.035f,.020f,.040f); }
     void Reset();
     void SetMagazineInserted(bool inserted) { magazineInserted = inserted; }
     void SetPistol(bool enabled);
@@ -35,4 +42,5 @@ private:
     bool skeletalHandling = false;
     bool equipmentInitialized = false;
     bool pistol = false;
+    float supportInset = 0;
 };
