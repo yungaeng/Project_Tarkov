@@ -1,0 +1,35 @@
+{
+  "provider": "microsoft/TRELLIS.2",
+  "model": "microsoft/TRELLIS.2-4B",
+  "session": "dbaf243078ce4790b45e7e89d123fda6",
+  "asset": "pine",
+  "stages": {
+    "start_session": {
+      "event_id": "2be93b1b37184552867a84fc6b785a1d",
+      "error": "\"404: Not Found\""
+    },
+    "preprocess_image": {
+      "event_id": "f1747f87b1d0410dbb6b1b9b860e3826",
+      "error": "\"404: Not Found\""
+    }
+  },
+  "seed": 20261203,
+  "resolution": "1024",
+  "decimationTarget": 100000,
+  "textureSize": 1024,
+  "status": "interrupted",
+  "backgroundRemoval": "RGBA input; bypass remote BRIA inference",
+  "input": {
+    "path": "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Vegetation\\Trellis2\\References20261203\\pine-lowpoly-v1.png",
+    "sha256": "568773368c2b550fdd385c785de1a2ab284cbd3a7d4c9bcd044c7130bd8d8536"
+  },
+  "upload": {
+    "path": "/tmp/gradio/7e1060ad52cf7f24e275359b8955e462aeab07e26347eedfdcb683d43da80037/pine-lowpoly-v1.png",
+    "orig_name": "pine-lowpoly-v1.png",
+    "mime_type": "image/png",
+    "meta": {
+      "_type": "gradio.FileData"
+    }
+  },
+  "lastError": "Error: preprocess_image: \"404: Not Found\""
+}

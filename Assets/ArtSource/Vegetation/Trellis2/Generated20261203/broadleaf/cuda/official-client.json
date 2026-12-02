@@ -1,0 +1,30 @@
+{
+  "asset": "broadleaf",
+  "provider": "suvadityamuk/trellis2-cuda",
+  "model": "TRELLIS.2 CUDA implementation",
+  "client": "gradio_client",
+  "status": "downloaded",
+  "decimationTarget": 100000,
+  "textureSize": 1024,
+  "seed": 20261203,
+  "session_hash": "7bc7d44d-458e-4be8-8662-a1b50de298fd",
+  "inputSha256": "3191d5c92207f2b88c34e7220f73eac9e4c6b0050febebe9b6bbc328074f7517",
+  "pending_event_ids": [],
+  "result": [
+    {
+      "__type__": "update"
+    },
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Vegetation\\Trellis2\\Generated20261203\\broadleaf\\cuda\\downloads\\2daa7b0eb7f4788225bf1f91bcc77f0617e4f6cbf1c54130292c7f1ac3bddefc\\tmppu0xxou2.glb",
+    {
+      "__type__": "update"
+    },
+    "<div class=\"tc-card tc-cuda\"><div class=\"tc-name\">trellis2-cuda <span>fast build</span></div><div class=\"tc-num\">24.7<small> s</small></div><div class=\"tc-note\">image to GLB \u00b7 2.9 s weight load not counted</div></div>",
+    "<div class=\"tc-card tc-torch\"><div class=\"tc-name\">Official PyTorch <span>eager</span></div><div class=\"tc-num is-word is-dim\">Not run</div><div class=\"tc-note\">Compare runs both</div></div>",
+    "<div class=\"tc-hero\"><h1>One image in.<br><span class=\"tc-x\">A textured 3D model out.</span></h1><p>TRELLIS.2 rebuilt in CUDA C++, no PyTorch at runtime. Compare runs it and the official PyTorch code on this GPU with the same seed, and times both.</p></div>",
+    "<div class=\"tc-run\"><p>GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb; seed 20261203; target 100,000 faces, 1024\u00b2 textures.</p><p>trellis2-cuda: 24.69 s (image \u2192 mesh 23.6 s, mesh \u2192 textured mesh 1.0 s, GLB export 0.0 s); 57,012 vertices, 93,173 faces; weight load 2.9 s, not counted.</p></div>",
+    20261203
+  ],
+  "output": "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Vegetation\\Trellis2\\Generated20261203\\broadleaf\\cuda\\broadleaf-trellis2-original.glb",
+  "sha256": "2daa7b0eb7f4788225bf1f91bcc77f0617e4f6cbf1c54130292c7f1ac3bddefc",
+  "bytes": 3033344
+}

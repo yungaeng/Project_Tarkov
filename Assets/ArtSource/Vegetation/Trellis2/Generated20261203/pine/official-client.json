@@ -1,0 +1,8 @@
+{
+  "asset": "pine",
+  "provider": "microsoft/TRELLIS.2",
+  "client": "gradio_client",
+  "status": "failed",
+  "inputSha256": "568773368c2b550fdd385c785de1a2ab284cbd3a7d4c9bcd044c7130bd8d8536",
+  "error": "AttributeError(\"'Future' object has no attribute 'event_id'\")"
+}

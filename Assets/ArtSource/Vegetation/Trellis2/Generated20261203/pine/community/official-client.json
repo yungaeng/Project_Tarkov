@@ -1,0 +1,15 @@
+{
+  "asset": "pine",
+  "provider": "prithivMLmods/TRELLIS.2-Text-to-3D",
+  "model": "microsoft/TRELLIS.2-4B",
+  "client": "gradio_client",
+  "status": "failed",
+  "resolution": "512",
+  "decimationTarget": 100000,
+  "textureSize": 1024,
+  "seed": 20261203,
+  "session_hash": "6db3088d-be7e-42ec-816e-4674aca1a528",
+  "inputSha256": "568773368c2b550fdd385c785de1a2ab284cbd3a7d4c9bcd044c7130bd8d8536",
+  "pending_event_ids": [],
+  "error": "AppError('The requested GPU duration (240s) is larger than the maximum allowedSubscribe to Hugging Face PRO to allow GPU tasks up to 40 min - https://huggingface.co/subscribe/pro?from=ZeroGPU')"
+}

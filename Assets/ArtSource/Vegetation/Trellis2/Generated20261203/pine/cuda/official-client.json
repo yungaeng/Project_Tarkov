@@ -1,0 +1,30 @@
+{
+  "asset": "pine",
+  "provider": "suvadityamuk/trellis2-cuda",
+  "model": "TRELLIS.2 CUDA implementation",
+  "client": "gradio_client",
+  "status": "downloaded",
+  "decimationTarget": 100000,
+  "textureSize": 1024,
+  "seed": 20261203,
+  "session_hash": "899549aa-cccd-4768-a380-9771b9c2af84",
+  "inputSha256": "568773368c2b550fdd385c785de1a2ab284cbd3a7d4c9bcd044c7130bd8d8536",
+  "pending_event_ids": [],
+  "result": [
+    {
+      "__type__": "update"
+    },
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Vegetation\\Trellis2\\Generated20261203\\pine\\cuda\\downloads\\41c53e7a330a5aba52ce6033a0977361dada12d02a3f8a8b7a76b43adf989781\\tmpmb45_cvd.glb",
+    {
+      "__type__": "update"
+    },
+    "<div class=\"tc-card tc-cuda\"><div class=\"tc-name\">trellis2-cuda <span>fast build</span></div><div class=\"tc-num\">11.6<small> s</small></div><div class=\"tc-note\">image to GLB \u00b7 2.9 s weight load not counted</div></div>",
+    "<div class=\"tc-card tc-torch\"><div class=\"tc-name\">Official PyTorch <span>eager</span></div><div class=\"tc-num is-word is-dim\">Not run</div><div class=\"tc-note\">Compare runs both</div></div>",
+    "<div class=\"tc-hero\"><h1>One image in.<br><span class=\"tc-x\">A textured 3D model out.</span></h1><p>TRELLIS.2 rebuilt in CUDA C++, no PyTorch at runtime. Compare runs it and the official PyTorch code on this GPU with the same seed, and times both.</p></div>",
+    "<div class=\"tc-run\"><p>GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb; seed 20261203; target 100,000 faces, 1024\u00b2 textures.</p><p>trellis2-cuda: 11.61 s (image \u2192 mesh 10.9 s, mesh \u2192 textured mesh 0.7 s, GLB export 0.0 s); 60,867 vertices, 95,538 faces; weight load 2.9 s, not counted.</p></div>",
+    20261203
+  ],
+  "output": "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Vegetation\\Trellis2\\Generated20261203\\pine\\cuda\\pine-trellis2-original.glb",
+  "sha256": "41c53e7a330a5aba52ce6033a0977361dada12d02a3f8a8b7a76b43adf989781",
+  "bytes": 3175160
+}
