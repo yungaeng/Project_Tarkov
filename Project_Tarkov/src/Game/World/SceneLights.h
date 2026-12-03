@@ -20,8 +20,9 @@ namespace SceneLights {
         using namespace EnvironmentLighting;
         if(!append) ClearPoints();
         for(std::size_t i=0;i<CampLocations::camps.size();++i) {
-            float flicker=.88f+.08f*std::sin(time*9.7f+i*3.f)+.04f*std::sin(time*17.3f+i);
-            AddPoint(CampLocations::Fire(i)+offset+glm::vec3(0,.28f,0),7.f,{1.f,.32f,.065f},5.f*flicker);
+            const float phase=6.2831853f*std::fmod(time,4.f)/4.f;
+            const float flicker=1.f+.25f*std::sin(7.f*phase)+.2083f*std::cos(13.f*phase);
+            AddPoint(CampLocations::FireBase(i)+offset+glm::vec3(0,.36f,0),7.f,{1.f,.32f,.065f},5.f*flicker);
         }
     }
 }

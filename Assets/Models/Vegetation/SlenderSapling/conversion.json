@@ -1,0 +1,18 @@
+{
+  "source": "SlenderSapling.blend",
+  "lods": [
+    {
+      "triangles": 1964
+    },
+    {
+      "triangles": 1516
+    }
+  ],
+  "files": {
+    "lod0.bin": "f7b3fc0975b321f2688289b83515664da4eb78792eab599d071639f84097ad22",
+    "lod0.txt": "1456804e884b313f372828fd6b1c73e3dac0dff8f6f4cc40369569e52985d24b",
+    "lod1.bin": "da437deb375213eea5e56c7997b92ec552566acc86c137d3d8f8f6ac86b82640",
+    "lod1.txt": "1d8c8ede9634665e12811e5bb3b379ac31d5f65b67cf4d86923e7abd8c6e5c3f",
+    "palette.png": "44e8914bbb73478eb43529e5c42e3a27db275f91487a010371ea0f89e5233956"
+  }
+}

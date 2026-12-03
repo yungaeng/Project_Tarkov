@@ -1,0 +1,18 @@
+{
+  "source": "GrassTuft.blend",
+  "lods": [
+    {
+      "triangles": 270
+    },
+    {
+      "triangles": 140
+    }
+  ],
+  "files": {
+    "lod0.bin": "4e827066879d48fe738d87814620c74813856a04f46b89f4067639ee34c56806",
+    "lod0.txt": "8737cdbad49b057934a63df4e976f11c5daa636d03409c83804e3733d0ec4479",
+    "lod1.bin": "d6871c20ce00b246d48227665b9592a2ed4f2d2d0c716acdfdc415563a01ddf2",
+    "lod1.txt": "18a0b5dcf554fe05efd29ba58230db063af272d2c60f1224cdfb11d79bba5060",
+    "palette.png": "d61135c0ce33c81a0a97319d67e665f7d1eda6f9c346e22659b560d4b83519a3"
+  }
+}

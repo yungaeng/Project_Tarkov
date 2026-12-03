@@ -59,39 +59,6 @@ namespace WorldGeometry {
                 {-.5f,-.5f,.5f},{.5f,-.5f,.5f},{.5f,.5f,.5f},{-.5f,.5f,.5f}};
             const int faces[][4]={{0,3,2,1},{4,5,6,7},{0,4,7,3},{1,2,6,5},{3,7,6,2},{0,1,5,4}};
             for (auto& f : faces) { tri(v[f[0]],v[f[1]],v[f[2]]); tri(v[f[0]],v[f[2]],v[f[3]]); }
-        } else if (shape==Shape::DrumShell) {
-            constexpr int sides=48;
-            const float heights[]={-.5f,-.48f,-.36f,-.34f,-.31f,.23f,.26f,.29f,.48f,.5f};
-            const float radii[]={.48f,.5f,.5f,.523f,.5f,.5f,.523f,.5f,.5f,.48f};
-            auto ring=[&](int j,float y,float r) {
-                const float a=6.2831853f*j/sides;
-                r+=.005f*std::sin(a*5+y*13)*std::sin(a*3-y*7);
-                return glm::vec3(r*std::cos(a),y,r*std::sin(a));
-            };
-            for(int j=0;j<sides;++j) {
-                for(int k=0;k<9;++k) {
-                    auto a=ring(j,heights[k],radii[k]),b=ring(j+1,heights[k],radii[k]);
-                    auto c=ring(j+1,heights[k+1],radii[k+1]),d=ring(j,heights[k+1],radii[k+1]);
-                    tri(a,d,c);tri(a,c,b);
-                }
-                auto a=ring(j,.5f,.48f),b=ring(j+1,.5f,.48f),c=ring(j+1,.5f,.456f),d=ring(j,.5f,.456f);
-                tri(a,d,c);tri(a,c,b);
-                auto e=ring(j,-.47f,.456f),f=ring(j+1,-.47f,.456f);
-                tri(d,e,f);tri(d,f,c);tri({0,-.47f,0},f,e);
-            }
-        } else if (shape==Shape::TentFabric) {
-            auto point=[](float t,float v,float side) {
-                const float sag=std::sin(t*3.14159265f)*std::sin(v*3.14159265f);
-                return glm::vec3(side*t*.5f,.5f-t-.045f*sag-.025f*std::sin(v*3.14159265f)*(1-t),v- .5f);
-            };
-            for(float side:{-1.f,1.f}) for(int i=0;i<12;++i) for(int j=0;j<20;++j) {
-                auto a=point(i/12.f,j/20.f,side),b=point((i+1)/12.f,j/20.f,side);
-                auto c=point((i+1)/12.f,(j+1)/20.f,side),d=point(i/12.f,(j+1)/20.f,side);
-                if(side>0) {tri(a,d,c);tri(a,c,b);} else {tri(a,b,c);tri(a,c,d);}
-            }
-            // Closed end panels: the existing non-enterable tent collider stays truthful.
-            tri({-.5f,-.5f,-.5f},{0,.5f,-.5f},{.5f,-.5f,-.5f});
-            tri({.5f,-.5f,.5f},{0,.5f,.5f},{-.5f,-.5f,.5f});
         } else if (shape==Shape::Rock) {
             constexpr int sides=9;
             glm::vec3 rings[3][sides];
@@ -138,9 +105,10 @@ namespace WorldGeometry {
         };
         using Key=std::tuple<int,int,int,int,int,int>;
         std::map<Key,Pending> groups;
-        const std::array<std::vector<Vertex>,6> primitives{{Primitive(Shape::Box),Primitive(Shape::Cylinder),Primitive(Shape::Cone),Primitive(Shape::Rock),Primitive(Shape::DrumShell),Primitive(Shape::TentFabric)}};
+        const std::array<std::vector<Vertex>,4> primitives{{Primitive(Shape::Box),Primitive(Shape::Cylinder),Primitive(Shape::Cone),Primitive(Shape::Rock)}};
         for (const auto& block : blocks) {
-            if (block.shape >= Shape::Grass) continue; // Rendered by Vegetation in instanced batches.
+            if ((block.shape >= Shape::BurnBarrel && block.shape <= Shape::Campfire) ||
+                block.shape >= Shape::Grass) continue;
             const auto material=ResolveMaterial(block);
             const Key key{static_cast<int>(std::floor(block.center.x/50)),static_cast<int>(std::floor(block.center.z/50)),
                 static_cast<int>(block.color.r*255),static_cast<int>(block.color.g*255),static_cast<int>(block.color.b*255),static_cast<int>(material)};

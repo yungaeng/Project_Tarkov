@@ -16,6 +16,8 @@ std::shared_ptr<RaidMapResources> RaidMapResources::Acquire()
     IndustrialZone::AddDetails(shared->collision, blocks, importedPlants);
     WorldGeometry::Bake(blocks, shared->batches);
     shared->vegetation.Build(blocks);
+    if (!shared->campProps.Init(blocks))
+        throw std::runtime_error("Unable to load camp prop meshes or shaders");
     cache = shared;
     AssetLifetime::Retain(shared);
     return shared;

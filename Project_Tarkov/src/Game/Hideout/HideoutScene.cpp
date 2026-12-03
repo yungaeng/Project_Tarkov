@@ -634,7 +634,16 @@ void RaidScene::RenderHideoutMap(int width, int height)
     sky.Render(camera,float(width),float(height));
     Renderer::PrepareFrame(shader,camera,float(width),float(height));
     worldMaterials.Render(raidMap->batches,shader,camera,float(width),float(height),CampLocations::raidToHideout);
-    raidMap->vegetation.Render(camera,float(width),float(height),CampLocations::raidToHideout);
+    std::vector<Vegetation::Contact> plantContacts;
+    auto addPlantContact=[&](const Character& actor) {
+        plantContacts.push_back({actor.position,actor.GetBodyHeight(),actor.GetSettings().bodyRadius});
+    };
+    addPlantContact(*player);
+    for(const auto& resident:hideoutResidentNpcs) addPlantContact(*resident);
+    addPlantContact(hideoutMerchant);
+    if(hideoutSwitchNpcAppearance==PlayerAppearance::Male || hideout.scavProfiles[0].unlocked)
+        addPlantContact(hideoutSwitchNpc);
+    raidMap->vegetation.Render(camera,float(width),float(height),plantContacts,CampLocations::raidToHideout);
     worldMaterials.Render(mapBatches,shader,camera,float(width),float(height));
     shader.Bind();
     hideout.floorLoot.Render(shader,cubeMesh,camera,float(width),float(height));
@@ -654,7 +663,7 @@ void RaidScene::RenderHideoutMap(int width, int height)
             float(width),float(height),glm::vec3(1),false);
     }
     hideoutMerchantVisual.Render(hideoutMerchant,shader,camera,float(width),float(height),glm::vec3(1),false);
-    fireEffects.Render(camera,float(width),float(height),time,CampLocations::Fires(CampLocations::raidToHideout));
+    raidMap->campProps.Render(camera,float(width),float(height),time,CampLocations::raidToHideout);
     shader.Bind();
     EnvironmentLighting::current=EnvironmentLighting::State{};
     EnvironmentLighting::ClearPoints();

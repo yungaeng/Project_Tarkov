@@ -40,7 +40,6 @@ void RaidScene::Init()
     worldMaterials.Init();
     worldMaterials.Prepare(raidMap->batches);
     sky.Init();
-    fireEffects.Init();
     raid = RaidStatus{};
     if (!hasProvidedHideout)
         hideout.Load();
@@ -323,13 +322,21 @@ void RaidScene::Render()
     sky.Render(viewCamera, float(sceneWidth), float(height));
     Renderer::PrepareFrame(shader, viewCamera, float(sceneWidth), float(height));
     worldMaterials.Render(raidMap->batches, shader, viewCamera, float(sceneWidth), float(height));
-    raidMap->vegetation.Render(viewCamera, float(sceneWidth), float(height));
+    std::vector<Vegetation::Contact> plantContacts;
+    auto addPlantContact=[&](const Character& actor) {
+        plantContacts.push_back({actor.position,actor.GetBodyHeight(),actor.GetSettings().bodyRadius});
+    };
+    addPlantContact(*player);
+    for(const auto& enemy:combat.Enemies())
+        if(enemy.state!=EnemyState::Dead) addPlantContact(enemy.body);
+    if(const auto* survivor=combat.RescueBody()) addPlantContact(*survivor);
+    raidMap->vegetation.Render(viewCamera, float(sceneWidth), float(height), plantContacts);
     shader.Bind();
     loot.Render(shader, cubeMesh, viewCamera, static_cast<float>(sceneWidth), static_cast<float>(height));
     playerVisual.Render(*player, shader, viewCamera,
         static_cast<float>(sceneWidth), static_cast<float>(height), glm::vec3(0.3f, 0.8f, 0.4f), firstPerson && lootingCorpse < 0);
     combat.Render(shader, viewCamera, static_cast<float>(sceneWidth), static_cast<float>(height));
-    fireEffects.Render(viewCamera, float(sceneWidth), float(height), worldSeconds, CampLocations::Fires());
+    raidMap->campProps.Render(viewCamera, float(sceneWidth), float(height), worldSeconds);
     shader.Bind();
     EnvironmentLighting::current = EnvironmentLighting::State{};
     EnvironmentLighting::ClearPoints();
@@ -554,7 +561,6 @@ void RaidScene::Shutdown()
     raidMap.reset();
     worldMaterials.Clear();
     sky.Reset();
-    fireEffects.Reset();
     collisionWorld.Clear();
     cubeMesh.Reset();
     shader.Reset();

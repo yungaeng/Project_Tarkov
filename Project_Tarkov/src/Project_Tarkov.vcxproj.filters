@@ -128,7 +128,7 @@
     <ClInclude Include="Core\LoadingTimer.h"><Filter>Core</Filter></ClInclude>
     <ClInclude Include="Core\WorldClock.h"><Filter>Core</Filter></ClInclude>
     <ClInclude Include="Graphics\EnvironmentLighting.h"><Filter>Graphics</Filter></ClInclude>
-    <ClInclude Include="Graphics\FireEffects.h"><Filter>Graphics</Filter></ClInclude>
+    <ClInclude Include="Graphics\CampProps.h"><Filter>Graphics</Filter></ClInclude>
     <ClInclude Include="Graphics\Sky.h"><Filter>Graphics</Filter></ClInclude>
     <ClInclude Include="Graphics\Vegetation.h"><Filter>Graphics</Filter></ClInclude>
     <ClInclude Include="Graphics\WorldMaterials.h"><Filter>Graphics</Filter></ClInclude>

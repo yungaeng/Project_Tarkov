@@ -10,7 +10,7 @@
 
 namespace WorldGeometry
 {
-    enum class Shape { Box, Cylinder, Cone, Rock, DrumShell, TentFabric, Terrain, Grass, Fern, Pine, Broadleaf };
+    enum class Shape { Box, Cylinder, Cone, Rock, BurnBarrel, FieldTent, Campfire, Terrain, Grass, Fern, Pine, Broadleaf };
     enum class Material { None, Brick, Concrete, Metal, Wood, Asphalt, Ground, Canvas, Emissive, Glass, PaintedSteel, Meadow, Auto };
     struct Block {
         glm::vec3 center, size, color;

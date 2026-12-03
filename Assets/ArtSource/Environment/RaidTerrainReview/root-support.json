@@ -1,0 +1,13 @@
+{
+  "sourceHashes": {
+    "Assets\\Models\\Vegetation\\SlenderSapling\\lod0.bin": "f7b3fc0975b321f2688289b83515664da4eb78792eab599d071639f84097ad22",
+    "Assets\\Models\\Vegetation\\SlenderSapling\\lod1.bin": "da437deb375213eea5e56c7997b92ec552566acc86c137d3d8f8f6ac86b82640"
+  },
+  "profileCounts": {
+    "SlenderSapling": 47
+  },
+  "rootBandNormalizedHeight": 0.02,
+  "cellWidth": 0.005,
+  "soilInsetMeters": 0.045,
+  "method": "Minimum support over lower-root footprint from both actual mesh LODs, transformed by height and yaw."
+}

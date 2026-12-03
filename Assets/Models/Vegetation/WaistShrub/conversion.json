@@ -1,0 +1,18 @@
+{
+  "source": "WaistShrub.blend",
+  "lods": [
+    {
+      "triangles": 928
+    },
+    {
+      "triangles": 672
+    }
+  ],
+  "files": {
+    "lod0.bin": "efe4d8908bf049fbc7289a942865be2899aad71abb651495a5f1dbb874568462",
+    "lod0.txt": "e71cf776c4827b4a90b5c8f5e63e5c2387623cddda729dfe9ab8b9249d512b89",
+    "lod1.bin": "c9d6eccf80686d6347aa187887478cfdfd278cd67adb047c8f6c10c3b8c5f87f",
+    "lod1.txt": "9d58244ce4eff622fd3fbbeaef12c29630051ce372d07f666c1c452fec7f9421",
+    "palette.png": "d61135c0ce33c81a0a97319d67e665f7d1eda6f9c346e22659b560d4b83519a3"
+  }
+}

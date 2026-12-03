@@ -17,7 +17,8 @@ namespace IndustrialZone
         auto plant = [&](glm::vec3 p, float height, Shape type, float yaw) {
             p.y=RaidTerrain::Height(p.x,p.z);
             if(type==Shape::Pine || type==Shape::Broadleaf)
-                p.y=TreeRootSupport::Base(p,height,type==Shape::Pine,yaw);
+                p.y=TreeRootSupport::Base(p,height,yaw);
+            if(type==Shape::Grass) height*=.42f;
             part(p,glm::vec3(height),glm::vec3(1),type,{0,yaw,0});
         };
         // Deliberately separate broad collision proxies from small visible trim.
@@ -25,45 +26,12 @@ namespace IndustrialZone
             part(p,s,c); world.AddBox({p-s*.5f,p+s*.5f});
         };
         auto drum = [&](glm::vec3 p) {
-            part(p+glm::vec3(0,.6f,0), { .85f,1.2f,.85f }, rust, Shape::DrumShell);
-            part(p+glm::vec3(0,.95f,0),{.74f,.025f,.74f},dark,Shape::Cylinder);
-            blocks.back().material=WorldGeometry::Material::None;
-            for(int hole=0;hole<8;++hole) {
-                const float a=hole*6.2831853f/8;
-                part(p+glm::vec3(std::cos(a)*.425f,.13f,std::sin(a)*.425f),{.055f,.055f,.055f},dark,Shape::Cylinder,{90,0,float(hole*45)});
-                blocks.back().material=WorldGeometry::Material::None;
-            }
+            part(p,glm::vec3(1),glm::vec3(1),Shape::BurnBarrel);
             world.AddBox({p-glm::vec3(.43f,0,.43f),p+glm::vec3(.43f,1.2f,.43f)});
-        };
-        auto burningDrum = [&](glm::vec3 p) {
-            drum(p);
-            for(int log=0;log<4;++log)
-                part(p+glm::vec3((log%2?1.f:-1.f)*.12f,1.02f+(log/2)*.07f,0),{.13f,.6f,.13f},wood,Shape::Cylinder,{0,float(log*41),90});
-            blocks.push_back({p+glm::vec3(0,1.10f,0),{.55f,.025f,.55f},{1,.16f,.015f},Shape::Cylinder,glm::vec3(0),WorldGeometry::Material::Emissive});
         };
         auto tent = [&](glm::vec3 p, float yaw) {
             const float angle = glm::radians(yaw);
-            const glm::vec3 right(std::cos(angle),0,-std::sin(angle));
-            const glm::vec3 khaki(.39f,.39f,.26f), canvas(.31f,.34f,.23f);
-            part(p+glm::vec3(0,.035f,0), {2.5f,.07f,4.0f}, dark);
-            blocks.back().material=WorldGeometry::Material::Canvas;
-            blocks.push_back({p+glm::vec3(0,.8f,0),{2.5f,1.5f,4},khaki,Shape::TentFabric,{0,yaw,0},WorldGeometry::Material::Canvas});
-            auto local=[&](glm::vec3 v){return p+glm::vec3(std::cos(angle)*v.x+std::sin(angle)*v.z,v.y,-std::sin(angle)*v.x+std::cos(angle)*v.z);};
-            auto line=[&](glm::vec3 a,glm::vec3 b,float width,glm::vec3 color) {
-                a=local(a);b=local(b);auto delta=b-a;float length=glm::length(delta);
-                const float pitch=glm::degrees(std::atan2(delta.z,delta.y));
-                const float roll=-glm::degrees(std::asin(std::clamp(delta.x/length,-1.f,1.f)));
-                part((a+b)*.5f,{width,length,width},color,Shape::Cylinder,{pitch,0,roll});
-            };
-            line({0,1.56f,-2.05f},{0,1.56f,2.05f},.045f,steel);
-            for(float z:{-2.01f,2.01f}) {
-                line({0,.07f,z},{0,1.55f,z},.035f,steel);
-                for(float side:{-1.f,1.f}) {
-                    line({side*1.24f,.07f,z},{0,1.55f,z},.018f,{.55f,.48f,.3f});
-                    line({side*.7f,.74f,z},{side*1.72f,.05f,z*1.12f},.012f,{.52f,.48f,.34f});
-                    line({side*1.72f,0,z*1.12f},{side*1.72f,.16f,z*1.12f},.025f,steel);
-                }
-            }
+            part(p,glm::vec3(1),glm::vec3(1),Shape::FieldTent,{0,yaw,0});
             const glm::vec3 half(
                 1.05f*std::abs(std::cos(angle))+1.8f*std::abs(std::sin(angle)),
                 .78f,
@@ -407,7 +375,8 @@ namespace IndustrialZone
         for (std::size_t i=0;i<camps.size();++i) {
             const float yaw=static_cast<float>((i*37)%90)-35.0f;
             tent(camps[i],yaw);
-            burningDrum(camps[i]+glm::vec3(3.0f,0,1.0f));
+            drum(camps[i]+glm::vec3(3,0,1));
+            part(CampLocations::FireBase(i),glm::vec3(1),glm::vec3(1),Shape::Campfire);
             for (int log=0;log<3;++log) {
                 const float angle=glm::radians(float(log*60+i*23));
                 const glm::vec3 offset(std::cos(angle)*4.3f,0,std::sin(angle)*4.3f);

@@ -17,7 +17,6 @@
 #include "../World/RaidMapResources.h"
 #include "../../Graphics/WorldMaterials.h"
 #include "../../Graphics/Sky.h"
-#include "../../Graphics/FireEffects.h"
 #include "RaidStatus.h"
 #include "../Hideout/Hideout.h"
 #include "RaidSummary.h"
@@ -70,7 +69,6 @@ private:
     std::shared_ptr<RaidMapResources> raidMap;
     WorldMaterials worldMaterials;
     Sky sky;
-    FireEffects fireEffects;
     RaidStatus raid;
     Hideout hideout;
     bool deployRequested = false;

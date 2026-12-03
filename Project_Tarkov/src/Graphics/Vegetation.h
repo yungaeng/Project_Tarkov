@@ -8,10 +8,18 @@
 #include <iostream>
 #include <algorithm>
 
-// Imported CC0 assets, drawn in batches with per-instance transforms.
+// Blender foliage in instanced, distance-selected batches.
 // Own shader/state keeps foliage alpha cutouts separate from character materials.
 class Vegetation
 {
+    struct Instance {
+        glm::mat4 model;
+        glm::vec2 bend{0};
+    };
+    struct Plant {
+        Instance instance;
+        glm::vec2 velocity{0};
+    };
     struct Part {
         GLuint vao=0, vertices=0, indices=0, instances=0;
         GLsizei count=0;
@@ -28,12 +36,13 @@ class Vegetation
         glm::vec3 low{0}, high{0};
     };
     struct Resources {
-        Asset assets[4];
+        Asset assets[3];
         Shader shader;
         bool ready=false;
     };
     std::shared_ptr<Resources> resources = std::make_shared<Resources>();
-    std::vector<glm::mat4> transforms[4];
+    std::vector<Plant> transforms[3];
+    double lastFrame=0;
 
     bool Load(Asset& asset, const std::string& name) {
         const std::string base="Models/Vegetation/"+name+"/";
@@ -65,9 +74,12 @@ class Vegetation
                 glGenBuffers(1,&part->instances); glBindBuffer(GL_ARRAY_BUFFER,part->instances);
                 for (GLuint i=0;i<4;++i) {
                     glEnableVertexAttribArray(3+i);
-                    glVertexAttribPointer(3+i,4,GL_FLOAT,GL_FALSE,sizeof(glm::mat4),reinterpret_cast<void*>(sizeof(glm::vec4)*i));
+                    glVertexAttribPointer(3+i,4,GL_FLOAT,GL_FALSE,sizeof(Instance),reinterpret_cast<void*>(sizeof(glm::vec4)*i));
                     glVertexAttribDivisor(3+i,1);
                 }
+                glEnableVertexAttribArray(7);
+                glVertexAttribPointer(7,2,GL_FLOAT,GL_FALSE,sizeof(Instance),reinterpret_cast<void*>(offsetof(Instance,bend)));
+                glVertexAttribDivisor(7,1);
                 part->count=static_cast<GLsizei>(ni);
                 asset.lod[lod].push_back(std::move(part));
             }
@@ -76,6 +88,10 @@ class Vegetation
         return true;
     }
 public:
+    struct Contact {
+        glm::vec3 feet;
+        float height,radius;
+    };
     void Clear() {
         for (auto& placement : transforms) placement.clear();
         resources = std::make_shared<Resources>();
@@ -88,8 +104,8 @@ public:
         }
         if (resources->ready) return true;
         Clear();
-        const char* names[]={"grass_medium_01","fern_02","pine_tree_01","tree_small_02"};
-        for (int i=0;i<4;++i) if (!Load(resources->assets[i],names[i])) {
+        const char* names[]={"GrassTuft","WaistShrub","SlenderSapling"};
+        for (int i=0;i<3;++i) if (!Load(resources->assets[i],names[i])) {
             std::cerr<<"Vegetation asset unavailable: "<<names[i]<<"; using primitive fallback\n";
             Clear(); return false;
         }
@@ -106,34 +122,65 @@ public:
             auto transform=glm::translate(glm::mat4(1),b.center);
             transform=glm::rotate(transform,glm::radians(b.rotation.y),{0,1,0});
             transform=glm::scale(transform,b.size);
-            transforms[index].push_back(transform);
+            transforms[(std::min)(index,2)].push_back({{transform}});
         }
     }
-    void Render(Camera& camera,float width,float height,const glm::vec3& worldOffset=glm::vec3(0)) {
+    void Render(Camera& camera,float width,float height,const std::vector<Contact>& contacts,const glm::vec3& worldOffset=glm::vec3(0)) {
         if(!resources->ready) return;
         const GLboolean cull=glIsEnabled(GL_CULL_FACE), blend=glIsEnabled(GL_BLEND);
         glDisable(GL_CULL_FACE); glDisable(GL_BLEND);
         resources->shader.Bind();
         EnvironmentLighting::Apply(resources->shader);
         resources->shader.SetMat4("view",camera.GetViewMatrix()); resources->shader.SetMat4("projection",camera.GetProjection(width,height));
+        const double now=glfwGetTime();
+        const float dt=static_cast<float>((std::min)(now-lastFrame,.05));
+        lastFrame=now;
         resources->shader.SetVec3("viewPos",camera.position); resources->shader.SetFloat("time",static_cast<float>(glfwGetTime()));
         resources->shader.SetInt("diffuseTexture",0);
-        for(int i=0;i<4;++i) {
-            auto& a=resources->assets[i]; std::vector<glm::mat4> visible[2];
+        for(int i=0;i<3;++i) {
+            auto& a=resources->assets[i]; std::vector<Instance> visible[2];
             const float limit=i<2?65.f:235.f, split=i<2?22.f:70.f;
-            for(const auto& placement:transforms[i]) {
-                auto m=placement;
+            for(auto& plant:transforms[i]) {
+                auto m=plant.instance.model;
                 m[3]+=glm::vec4(worldOffset,0);
                 const float distance=glm::length(camera.position-glm::vec3(m[3]));
-                if(distance>limit || !Renderer::IsVisible(a.low,a.high,m,.3f)) continue;
-                visible[distance>split?1:0].push_back(m);
+                if(distance>limit) {
+                    plant.instance.bend={0,0};
+                    plant.velocity={0,0};
+                    continue;
+                }
+                const float heightScale=glm::length(glm::vec3(m[1]));
+                const float reach=i==2 ? .40f : heightScale*(std::max)(a.high.x,-a.low.x);
+                glm::vec2 target(0);
+                float strongest=0;
+                for(const auto& c:contacts) {
+                    if(c.feet.y+c.height<m[3].y || c.feet.y>m[3].y+heightScale) continue;
+                    const glm::vec2 delta(m[3].x-c.feet.x,m[3].z-c.feet.z);
+                    const float radius=c.radius+reach;
+                    const float squared=glm::dot(delta,delta);
+                    if(squared>=radius*radius) continue;
+                    const float d=std::sqrt(squared);
+                    const float depth=1.f-d/radius;
+                    if(depth<=strongest) continue;
+                    strongest=depth;
+                    const auto away=d>.001f ? delta/d : glm::vec2(1,0);
+                    target=away*depth*(std::min)(heightScale*.55f,.65f);
+                }
+                // Exact damped spring step for a constant target over this frame.
+                const float decay=std::exp(-6.f*dt), wave=std::sin(13.f*dt), phase=std::cos(13.f*dt);
+                const auto error=plant.instance.bend-target;
+                const auto slope=(plant.velocity+6.f*error)/13.f;
+                plant.instance.bend=target+decay*(error*phase+slope*wave);
+                plant.velocity=decay*(plant.velocity*phase-(13.f*error+6.f*slope)*wave);
+                if(!Renderer::IsVisible(a.low,a.high,m,.8f)) continue;
+                visible[distance>split?1:0].push_back({m,plant.instance.bend});
             }
-            resources->shader.SetFloat("windStrength",i<2?.065f:.018f);
+            resources->shader.SetFloat("windStrength",i==0?.15f:i==1?.085f:.018f);
             for(int lod=0;lod<2;++lod) {
                 if(visible[lod].empty()) continue;
                 for(auto& p:a.lod[lod]) {
                     p->diffuse.Bind(); glBindVertexArray(p->vao); glBindBuffer(GL_ARRAY_BUFFER,p->instances);
-                    glBufferData(GL_ARRAY_BUFFER,visible[lod].size()*sizeof(glm::mat4),visible[lod].data(),GL_STREAM_DRAW);
+                    glBufferData(GL_ARRAY_BUFFER,visible[lod].size()*sizeof(Instance),visible[lod].data(),GL_STREAM_DRAW);
                     glDrawElementsInstanced(GL_TRIANGLES,p->count,GL_UNSIGNED_INT,nullptr,static_cast<GLsizei>(visible[lod].size()));
                 }
             }
