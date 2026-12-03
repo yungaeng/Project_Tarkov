@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-03",
+  "commit": "d879b7277430f9b7397d0397eb2206a7ede4ceb9",
+  "scope": "Read-only repository file and saved-record comparison; no build, tests, game execution or screen input",
+  "runtime": {
+    "count": 283,
+    "issues": [
+      {
+        "path": "Animations/Weapons/Aim.anim",
+        "issue": "hash-mismatch"
+      },
+      {
+        "path": "Animations/Weapons/Crouch.anim",
+        "issue": "hash-mismatch"
+      },
+      {
+        "path": "Animations/Weapons/Equip.anim",
+        "issue": "hash-mismatch"
+      },
+      {
+        "path": "Animations/Weapons/Fire.anim",
+        "issue": "hash-mismatch"
+      },
+      {
+        "path": "Animations/Weapons/Holster.anim",
+        "issue": "hash-mismatch"
+      },
+      {
+        "path": "Animations/Weapons/Idle.anim",
+        "issue": "hash-mismatch"
+      },
+      {
+        "path": "Animations/Weapons/Reload.anim",
+        "issue": "hash-mismatch"
+      },
+      {
+        "path": "Animations/Weapons/Run.anim",
+        "issue": "hash-mismatch"
+      },
+      {
+        "path": "Maps/Hideout/Prefabs/bed.parts",
+        "issue": "hash-mismatch"
+      },
+      {
+        "path": "Maps/Hideout/Prefabs/chair.parts",
+        "issue": "hash-mismatch"
+      },
+      {
+        "path": "Maps/Hideout/Prefabs/medicalTable.parts",
+        "issue": "hash-mismatch"
+      },
+      {
+        "path": "Maps/Hideout/Prefabs/refrigerator.parts",
+        "issue": "hash-mismatch"
+      },
+      {
+        "path": "Maps/Hideout/Prefabs/wardrobe.parts",
+        "issue": "hash-mismatch"
+      },
+      {
+        "path": "Maps/Hideout/Prefabs/weaponRack.parts",
+        "issue": "hash-mismatch"
+      },
+      {
+        "path": "Maps/Hideout/shell.layout",
+        "issue": "hash-mismatch"
+      }
+    ],
+    "trellisCandidateIncluded": 0,
+    "lineEndingRepairs": [
+      "Animations/Weapons/Aim.anim",
+      "Animations/Weapons/Crouch.anim",
+      "Animations/Weapons/Equip.anim",
+      "Animations/Weapons/Fire.anim",
+      "Animations/Weapons/Holster.anim",
+      "Animations/Weapons/Idle.anim",
+      "Animations/Weapons/Reload.anim",
+      "Animations/Weapons/Run.anim",
+      "Maps/Hideout/Prefabs/bed.parts",
+      "Maps/Hideout/Prefabs/chair.parts",
+      "Maps/Hideout/Prefabs/medicalTable.parts",
+      "Maps/Hideout/Prefabs/refrigerator.parts",
+      "Maps/Hideout/Prefabs/wardrobe.parts",
+      "Maps/Hideout/Prefabs/weaponRack.parts",
+      "Maps/Hideout/shell.layout"
+    ],
+    "remainingIssues": []
+  },
+  "treeCandidates": [
+    {
+      "asset": "pine",
+      "matchesRecord": true,
+      "sha256": "41c53e7a330a5aba52ce6033a0977361dada12d02a3f8a8b7a76b43adf989781"
+    },
+    {
+      "asset": "broadleaf",
+      "matchesRecord": true,
+      "sha256": "2daa7b0eb7f4788225bf1f91bcc77f0617e4f6cbf1c54130292c7f1ac3bddefc"
+    }
+  ],
+  "localAvailability": {
+    "releaseExe": false,
+    "preparedTreeReport": false,
+    "previousVerifiedPackage": false
+  },
+  "todayPlannedContent": "Underwear mesh and three atlas cells already completed in committed records; game acceptance remains separate",
+  "treeDecision": "Keep evaluation candidates outside runtime; existing source record leaves commercial adoption unresolved"
+}

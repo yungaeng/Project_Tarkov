@@ -6,6 +6,12 @@
 
 ## 현재 상태
 
+### 2026-12-03 R1 후속 증빙 확인
+
+식생 4종의 로컬 소스 파일 40개를 SHA-256으로 목록화했다. 은신처는 13,993,343바이트의 `hideout-review.blend1` 백업을 찾았으며 Blender 4.03 파일 헤더와 해시를 기록했다. 백업의 편집 내용과 현행 런타임의 대응은 미확인이다. [로컬 증빙 목록](../reviews/r1-source-evidence-2026-12-03.json).
+
+Poly Haven의 사이트 자원 CC0 안내는 재확인했다. 개별 파일 API는 이 PC에서 DNS 조회가 실패했고 웹 도구에서도 응답을 확보하지 못했다. 환경 6종과 식생 4종의 공식 원본 해시 대조, 소나무 Blend, 은신처 현행 편집본, 상인 초상화 생성 원본은 후속 항목이다. [Poly Haven 라이선스](https://polyhaven.com/license).
+
 ### 2026-12-03 지금 가능한 파일·고지 대조
 
 [구조화한 대조 결과](../reviews/distribution-preflight-2026-12-03.json)와 [검증 준비본 안내](../distribution/VALIDATION_README.txt)를 추가했다. 설치된 소프트웨어 20개 패키지의 `copyright` 원문이 기존 `Open_Source_Licenses.txt`에 포함되어 있음을 공백 정규화 후 대조했고, 준비본에는 원문 파일도 그대로 별도 동봉했다. Release EXE의 일반/지연 PE import를 따라 필요한 외부 DLL 6개를 수집했으며 모두 설치된 Release DLL과 해시가 일치한다. `msvcp140.dll`, `vcruntime140.dll`, `vcruntime140_1.dll`은 VC++ 런타임 요구 항목으로 기록하고 Windows/VC++ 시스템 DLL을 임의 복사하지 않았다. 동적 로딩과 실제 독립 실행은 아직 확인하지 않았다.

@@ -9,6 +9,9 @@
 __pycache__/
 *.py[cod]
 
+# Blender automatic backups; current .blend sources remain versioned
+*.blend[0-9]*
+
 # Local raid loot records
 **/Saves/
 

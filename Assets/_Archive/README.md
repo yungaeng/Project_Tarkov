@@ -1,5 +1,7 @@
 # 보관용 에셋
 
+2026-12-03: 과거 BuildCopies 메시·이미지·모션, 구형 캐릭터 압축본, 미채택 KayKit/Quaternius 2 모델·모션·이미지를 삭제했다. 라이선스·출처·과거 이동 기록과 현행 Mixamo/Quaternius 1 취득 원본은 유지한다. 기존 인벤토리는 취득 당시 기록이며 현재 파일의 존재를 보장하지 않는다. [삭제 파일·해시·빈 폴더 목록](cleanup-2026-12-03.json)을 참고한다.
+
 게임이 직접 읽지 않는 모션 취득 원본, 미사용 애니메이션과 기타 보관 자료를 유지한다. 이 폴더는 런타임 복사 대상에 포함하지 않는다. 2026-12-01 요청으로 구형 캐릭터 원본·후보·시안·캐릭터 복사본을 삭제했다. 확정 원본과 삭제 인벤토리는 Assets/ArtSource/Characters/SixHead/에 있다.
 
 - `Animations/ThirdParty/`: Quaternius·KayKit·Mixamo·ANIMMADE 취득 원본, 원본 ZIP, 라이선스·해시·목록. 현재 사용본은 `Assets/Animations/Characters/Imported/`에 있다.
