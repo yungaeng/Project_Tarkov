@@ -50,6 +50,13 @@ private:
     std::vector<std::unique_ptr<CharacterVisual>> hideoutResidentVisuals;
     std::vector<int> hideoutResidentRooms;
     std::vector<int> hideoutResidentProfiles;
+    struct ResidentWalk {
+        glm::vec3 target{};
+        float wait = 1.f;
+        bool walking = false;
+    };
+    std::vector<ResidentWalk> residentWalks;
+    std::vector<bool> invitedResidents;
     PlayerAppearance hideoutSwitchNpcAppearance = PlayerAppearance::Male;
     PlayerAppearance hideoutPromptAppearance = PlayerAppearance::Male;
     Shader shader;

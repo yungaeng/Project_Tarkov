@@ -131,11 +131,15 @@ void RaidScene::ConfigureHideoutSwitchNpc()
     hideoutResidentVisuals.clear();
     hideoutResidentRooms.clear();
     hideoutResidentProfiles.clear();
+    residentWalks.clear();
+    invitedResidents.resize(hideout.scavProfiles.size());
     for (int profile=0;profile<static_cast<int>(hideout.scavProfiles.size());++profile) {
         const auto& state=hideout.scavProfiles[profile];
         if (!state.unlocked || (hideout.appearance==PlayerAppearance::Female && profile==hideout.activeScav)) continue;
-        const int room=state.assignedRoom;
+        const int room=invitedResidents[profile] ? 0 : state.assignedRoom;
         auto resident=std::make_unique<Character>();
+        resident->SetCollisionWorld(&collisionWorld);
+        residentWalks.push_back({{},1.f+profile*.7f,false});
         resident->clothingMask=state.clothingMask;
         resident->scale=state.scale;
         resident->position=room>=0 ? glm::vec3(room*6.f+3.f,0.f,-4.5f)
@@ -500,8 +504,33 @@ void RaidScene::UpdateHideout(float dt)
     npcState.hasWeapon = false;
     hideoutSwitchNpcVisual.Update(dt, hideoutSwitchNpc, npcState);
     hideoutMerchantVisual.Update(dt,hideoutMerchant,npcState);
-    for (std::size_t i=0;i<hideoutResidentNpcs.size();++i)
-        hideoutResidentVisuals[i]->Update(dt,*hideoutResidentNpcs[i],npcState);
+    static std::mt19937 wanderRandom{std::random_device{}()};
+    for (std::size_t i=0;i<hideoutResidentNpcs.size();++i) {
+        auto& npc=*hideoutResidentNpcs[i];
+        auto& walk=residentWalks[i];
+        const int room=hideoutResidentRooms[i];
+        if (room>=0 && dt>0.f) {
+            walk.wait-=dt;
+            if (!walk.walking && walk.wait<=0.f) {
+                walk.target={room*6.f+std::uniform_real_distribution<float>(.9f,5.1f)(wanderRandom),
+                    npc.position.y,std::uniform_real_distribution<float>(-6.8f,-1.3f)(wanderRandom)};
+                walk.walking=collisionWorld.CanOccupy(walk.target,npc.GetSettings().bodyRadius,npc.GetBodyHeight());
+                walk.wait=.5f;
+            }
+            if (walk.walking) {
+                auto delta=walk.target-npc.position;
+                delta.y=0.f;
+                npc.SetMovement(delta,(std::min)(.85f,glm::length(delta)/dt));
+            } else npc.StopMovement();
+            npc.Update(dt);
+            if (walk.walking && (glm::distance(npc.position,walk.target)<.12f || npc.GetMoveSpeed()<.1f)) {
+                walk.walking=false;
+                walk.wait=std::uniform_real_distribution<float>(1.5f,4.5f)(wanderRandom);
+                npc.StopMovement();
+            }
+        }
+        hideoutResidentVisuals[i]->Update(dt,npc,npcState);
+    }
     const auto p = player->position;
     const float roomRight=hideout.AvailableRoomCount()*6.f;
     // Use hysteresis at the doorway so small movements do not toggle the view.
@@ -557,6 +586,7 @@ void RaidScene::UpdateHideout(float dt)
     hideoutNearbyScav=-1;
     PlayerAppearance interactionAppearance=hideoutSwitchNpcAppearance;
     int interactionRoom=-1;
+    std::size_t interactionResident=0;
     const float npcDx=p.x-hideoutSwitchNpc.position.x,npcDz=p.z-hideoutSwitchNpc.position.z;
     const float baseNpcDistance=npcDx*npcDx+npcDz*npcDz;
     if (hideoutSwitchNpcAppearance==PlayerAppearance::Male && baseNpcDistance<nearestNpcDistance) {
@@ -572,6 +602,7 @@ void RaidScene::UpdateHideout(float dt)
             nearSwitchNpc=true;
             interactionAppearance=PlayerAppearance::Female;
             interactionRoom=hideoutResidentRooms[i];
+            interactionResident=i;
             hideoutPromptProfile=hideoutResidentProfiles[i];
             hideoutNearbyScav=hideoutPromptProfile;
         }
@@ -596,19 +627,34 @@ void RaidScene::UpdateHideout(float dt)
     }
     hideoutBedTestPrompt=hideoutBedTestRoom>=0;
     if (!hideoutPrompt && hideoutBedTestPrompt && Input::GetKeyDown(GLFW_KEY_F)) {
-        const auto scavProfiles=HideoutBedScavProfiles();
-        if (!scavProfiles.empty()) {
-            hideoutBedSelectionRoom=hideoutBedTestRoom;
-            hideoutBedScavSelectionOpen=true;
-            player->StopMovement();
-            Input::SetCursorCaptured(false);
-        } else BeginHideoutBedPoseTest(hideoutBedTestRoom);
+        hideoutBedSelectionRoom=hideoutBedTestRoom;
+        hideoutBedScavSelectionOpen=true;
+        player->StopMovement();
+        Input::SetCursorCaptured(false);
         return;
     }
     if (!hideoutPrompt && nearSwitchNpc && hideoutFurniture<0 && Input::GetKeyDown(GLFW_KEY_F)) {
         hideoutPrompt = hideoutPromptProfile>=0 ? 3 : 2;
         hideoutPromptAppearance=interactionAppearance;
         hideoutPromptRoom=interactionRoom;
+        if (hideoutPrompt==3) {
+            auto& npc=*hideoutResidentNpcs[interactionResident];
+            npc.StopMovement();
+            npc.Update(0.f);
+            player->StopMovement();
+            player->Update(0.f);
+            auto facing=npc.position-player->position;
+            if (std::hypot(facing.x,facing.z)<.001f)
+                facing={std::sin(glm::radians(player->rotation.y)),0,std::cos(glm::radians(player->rotation.y))};
+            player->rotation.y=glm::degrees(std::atan2(facing.x,facing.z));
+            npc.rotation.y=player->rotation.y+180.f;
+            camera.yaw=glm::degrees(std::atan2(facing.z,facing.x));
+            camera.pitch=0.f;
+            camera.UpdateDirection();
+            cameraController.Follow(camera,*player);
+            camera.position=collisionWorld.ConstrainCamera(cameraFocus,
+                glm::mix(camera.position,playerVisual.FirstPersonCameraPosition(*player),cameraEase));
+        }
         player->StopMovement();
         Input::SetCursorCaptured(false);
     } else if (!hideoutPrompt && !hideoutBedTestPrompt &&
@@ -703,9 +749,20 @@ void RaidScene::RenderHideoutMap(int width, int height)
     const auto bedScavChoices=HideoutBedScavProfiles();
     if (hideoutBedScavSelectionOpen) {
         ImGui::SetNextWindowPos({width*.5f,height*.5f},ImGuiCond_Always,{.5f,.5f});
-        ImGui::Begin("파밍 대상 스캐브 선택",nullptr,ImGuiWindowFlags_AlwaysAutoResize|
+        ImGui::Begin("침대",nullptr,ImGuiWindowFlags_AlwaysAutoResize|
             ImGuiWindowFlags_NoCollapse|ImGuiWindowFlags_NoSavedSettings);
-        ImGui::TextUnformatted("방 2~4에 있는 스캐브를 선택하세요.");
+        if (ImGui::Button("오전 7시까지 수면",{280,36})) {
+            WorldClock::SleepUntilMorning();
+            hideoutBedScavSelectionOpen=false;
+            hideoutBedSelectionRoom=-1;
+            Input::SetCursorCaptured(true);
+        }
+        ImGui::Separator();
+        if (bedScavChoices.empty() && ImGui::Button("파밍 자세 테스트",{280,36})) {
+            Input::SetCursorCaptured(true);
+            BeginHideoutBedPoseTest(hideoutBedSelectionRoom);
+        }
+        if (!bedScavChoices.empty()) ImGui::TextUnformatted("파밍 대상 스캐브 선택");
         for (const int profile : bedScavChoices) {
             const auto& scav=hideout.scavProfiles[profile];
             const auto resident=std::find(hideoutResidentProfiles.begin(),hideoutResidentProfiles.end(),profile);
@@ -763,11 +820,7 @@ void RaidScene::RenderHideoutMap(int width, int height)
             ImGuiWindowFlags_NoSavedSettings|ImGuiWindowFlags_NoInputs|
             ImGuiWindowFlags_AlwaysAutoResize);
         if (hideoutBedPoseActive) ImGui::TextUnformatted("[F/Esc] 자세 종료");
-        else if (!bedScavChoices.empty()) ImGui::TextUnformatted("[F] 파밍할 스캐브 선택");
-        else if (hideoutBedTestRoom==1) ImGui::TextUnformatted("[F] 새 파밍 자세 테스트");
-        else if (hideoutBedTestRoom==2) ImGui::TextUnformatted("[F] 세 번째 고유 모션 테스트");
-        else if (hideoutBedTestRoom==3) ImGui::TextUnformatted("[F] 네 번째 고유 모션 테스트");
-        else ImGui::TextUnformatted("[F] 레이드 파밍 자세 테스트");
+        else ImGui::TextUnformatted("[F] 침대 사용 · 수면 / 파밍");
         if (hideoutBedPoseActive)
             ImGui::TextUnformatted(hideoutBedPoseLooting
                 ? (hideoutBedTestRoom == 1 ? "적: 손·무릎 지지 / 플레이어: 뒤에서 장비 수색" :
@@ -784,7 +837,20 @@ void RaidScene::RenderHideoutMap(int width, int height)
         if (hideoutPrompt==3) {
             bool dialogueOpen=true;
             const auto priorCharacter=hideout.ActiveCharacterId();
-            hud.RenderScavDialogue(hideout,hideoutPromptProfile,dialogueOpen);
+            const int profile=hideoutPromptProfile;
+            if (hud.RenderScavDialogue(hideout,profile,invitedResidents.at(profile),dialogueOpen)) {
+                const auto it=std::find(hideoutResidentProfiles.begin(),hideoutResidentProfiles.end(),profile);
+                if (it!=hideoutResidentProfiles.end()) {
+                    const auto index=static_cast<std::size_t>(it-hideoutResidentProfiles.begin());
+                    invitedResidents[profile]=!invitedResidents[profile];
+                    const int room=invitedResidents[profile] ? 0 : hideout.scavProfiles[profile].assignedRoom;
+                    hideoutResidentRooms[index]=room;
+                    auto& npc=*hideoutResidentNpcs[index];
+                    npc.position={room*6.f+2.f+profile*.8f,0.f,-4.f};
+                    npc.StopMovement();
+                    residentWalks[index]={{},1.5f,false};
+                }
+            }
             if (hideout.ActiveCharacterId()!=priorCharacter) {
                 player->appearance=hideout.appearance;
                 player->characterId=hideout.ActiveCharacterId();

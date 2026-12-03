@@ -496,12 +496,13 @@ void RaidHud::RenderStoredContainer(Hideout& hideout, bool enabled, InventoryCom
     hideout=std::move(next);
 }
 
-void RaidHud::RenderScavDialogue(Hideout& hideout,int profileIndex,bool& panelOpen)
+bool RaidHud::RenderScavDialogue(Hideout& hideout,int profileIndex,bool invited,bool& panelOpen)
 {
-    if(profileIndex<0||profileIndex>=static_cast<int>(hideout.scavProfiles.size())) { panelOpen=false;return; }
+    if(profileIndex<0||profileIndex>=static_cast<int>(hideout.scavProfiles.size())) { panelOpen=false;return false; }
+    bool changeRoom=false;
     const int questId=401+profileIndex;
     const auto profile=hideout.scavProfiles[profileIndex];
-    if (!profile.unlocked) { panelOpen=false; return; }
+    if (!profile.unlocked) { panelOpen=false; return false; }
     const auto defs=hideout.trading.QuestDefs();
     const auto questProgress=hideout.trading.QuestProgresses();
     const auto defIt=std::find_if(defs.begin(),defs.end(),
@@ -531,6 +532,10 @@ void RaidHud::RenderScavDialogue(Hideout& hideout,int profileIndex,bool& panelOp
             } else if(progress.status==Trading::QuestStatus::Completed) ImGui::TextUnformatted("완료됨");
         }
         ImGui::Separator();
+        if(ImGui::Button(invited ? "원래 방으로 돌려보내기" : "1번 방으로 초대",{200,34})) {
+            changeRoom=true;
+            panelOpen=false;
+        }
         if(profile.deployLocked)ImGui::TextColored({.95f,.45f,.4f,1},"출격 대기 중 · PMC 출격 후 다시 선택할 수 있습니다.");
         if(ImGui::Button("이 캐릭터로 전환",{180,34})) {
             if(hideout.SelectScav(profileIndex))panelOpen=false;
@@ -539,6 +544,7 @@ void RaidHud::RenderScavDialogue(Hideout& hideout,int profileIndex,bool& panelOp
         if(ImGui::Button("대화 종료",{140,34}))panelOpen=false;
     }
     ImGui::End();
+    return changeRoom;
 }
 
 void RaidHud::RenderTrading(Hideout& hideout,Trading::TradeSession& session,bool& panelOpen)

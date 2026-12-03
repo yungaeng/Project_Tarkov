@@ -44,7 +44,7 @@ public:
         CharacterVisual& visual, Shader& shader, bool& panelOpen, bool& exitMenuOpen, const CollisionWorld& world);
     void RenderHideoutPauseMenu(bool& exitMenuOpen);
     void RenderTrading(Hideout& hideout, Trading::TradeSession& session, bool& panelOpen);
-    void RenderScavDialogue(Hideout& hideout, int profileIndex, bool& panelOpen);
+    bool RenderScavDialogue(Hideout& hideout, int profileIndex, bool invited, bool& panelOpen);
     void SetHideoutHealthTab(bool health) { hideoutHealthTab = health; }
     void CloseStoredContainer() { storedContainerOpen = false; }
     bool RenderExtractionSummary(const RaidSummary& summary, Player& character, CharacterVisual& visual, Shader& shader,
