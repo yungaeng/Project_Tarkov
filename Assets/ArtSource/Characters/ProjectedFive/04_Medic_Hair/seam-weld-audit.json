@@ -1,0 +1,10 @@
+{
+  "before_vertices": 1881,
+  "after_vertices": 1848,
+  "before_faces": 1764,
+  "after_faces": 1935,
+  "collapsed_sliver_edges": 33,
+  "unsafe_collapses_rejected": 0,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0
+}

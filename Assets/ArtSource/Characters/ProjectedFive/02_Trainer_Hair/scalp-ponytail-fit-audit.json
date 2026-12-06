@@ -1,0 +1,20 @@
+{
+  "body_unchanged": true,
+  "front_strands_unchanged": true,
+  "connected_cap_ponytail_components": [
+    234
+  ],
+  "joined_faces": 197,
+  "root_bridge_faces": 6,
+  "root_or_tail_open_edges": 0,
+  "over_shared_edges": 0,
+  "intentional_scalp_hairline_boundary_edges": 32,
+  "world_scalp_clearance_mm": [
+    2.741,
+    5.5
+  ],
+  "scalp_vertices_inside_head": 0,
+  "visible_hair_faces": 727,
+  "scope": "Local top/back scalp fit and actual ponytail-root connection. Existing front strand geometry preserved.",
+  "design_comparisons": "Review/ScalpFit/comparison-{front,back,left,right}.png: actual mesh left, original reference right."
+}

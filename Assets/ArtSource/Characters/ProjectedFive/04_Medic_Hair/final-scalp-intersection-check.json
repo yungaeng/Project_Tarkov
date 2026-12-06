@@ -1,0 +1,11 @@
+{
+  "before_vertices": 2298,
+  "after_vertices": 2276,
+  "polygons": 2589,
+  "inside_vertices": 0,
+  "crossing_mesh_edges": 0,
+  "nonmanifold_edges": 163,
+  "boundary_edges": 148,
+  "largest_local_contact_push_mm": 0,
+  "parts_welded": false
+}

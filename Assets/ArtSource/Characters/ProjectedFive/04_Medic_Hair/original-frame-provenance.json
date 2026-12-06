@@ -1,0 +1,32 @@
+{
+  "source": "F:\\Git Repository\\Project_Tarkov\\docs\\img\\\uc0c8 \ud3f4\ub354\\04_medic_hair_v2.png",
+  "sha256": "e4e8c64657a5447bf7d8a606f92163e837739c6c273c0520257cd6a100c5e619",
+  "uniform_pixels_per_metre": 1700.0,
+  "anchor": 3089.45,
+  "views": {
+    "Front": {
+      "ink_vertices": 12179,
+      "drawn_cells": 101,
+      "polygon_vertices": 594,
+      "polygon_faces": 703
+    },
+    "Left": {
+      "ink_vertices": 10900,
+      "drawn_cells": 108,
+      "polygon_vertices": 456,
+      "polygon_faces": 535
+    },
+    "Back": {
+      "ink_vertices": 12529,
+      "drawn_cells": 119,
+      "polygon_vertices": 513,
+      "polygon_faces": 618
+    },
+    "Right": {
+      "ink_vertices": 10425,
+      "drawn_cells": 95,
+      "polygon_vertices": 447,
+      "polygon_faces": 533
+    }
+  }
+}

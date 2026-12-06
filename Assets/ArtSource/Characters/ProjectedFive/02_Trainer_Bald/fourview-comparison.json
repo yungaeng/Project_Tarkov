@@ -1,0 +1,18 @@
+{
+  "status": "Does not conform to reference",
+  "alignment": "Central mesh at world origin; four source planes at y=-0.60/+0.60 and x=-0.65/+0.65. Source geometry unmodified, same height and scale.",
+  "checked_views": [
+    "front",
+    "left",
+    "back",
+    "right"
+  ],
+  "observations": [
+    "Side head/chest/buttock/calf profile mismatch",
+    "Front and back limb widths differ",
+    "3D face layout is independent of the source drawing grid",
+    "Side-view arm pose differs from frontal A pose"
+  ],
+  "geometry_modified": false,
+  "reference_planes_preserved": true
+}

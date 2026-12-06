@@ -1,0 +1,19 @@
+{
+  "Front": {
+    "silhouette_iou": 0.9299
+  },
+  "Left": {
+    "silhouette_iou": 0.9182
+  },
+  "Back": {
+    "silhouette_iou": 0.9201
+  },
+  "Right": {
+    "silhouette_iou": 0.9111
+  },
+  "mesh": {
+    "vertices": 1433,
+    "faces": 1262,
+    "nonmanifold_edges": 0
+  }
+}

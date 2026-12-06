@@ -1,0 +1,11 @@
+{
+  "before_vertices": 1236,
+  "after_vertices": 1264,
+  "faces": 1120,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "shoulder_chest_vertices": 95,
+  "groin_section_vertices": 28,
+  "head_body_hair_separate": true,
+  "reference_frames_unchanged": true
+}

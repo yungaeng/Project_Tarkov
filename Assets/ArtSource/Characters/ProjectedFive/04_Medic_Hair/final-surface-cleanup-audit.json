@@ -1,0 +1,75 @@
+{
+  "Medic.Head": {
+    "before": {
+      "vertices": 233,
+      "faces": 187,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    "after": {
+      "vertices": 233,
+      "faces": 187,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "loose_vertices": 0,
+      "loose_edges": 0
+    },
+    "wire_edges_removed": 0,
+    "small_panels_removed": 0,
+    "touching_corners_split": 0,
+    "open_edges_closed": 0,
+    "new_hole_faces": 0,
+    "manual_hair_vertex_positions_changed": null
+  },
+  "Medic.Body": {
+    "before": {
+      "vertices": 1881,
+      "faces": 1764,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    "after": {
+      "vertices": 1881,
+      "faces": 1764,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "loose_vertices": 0,
+      "loose_edges": 0
+    },
+    "wire_edges_removed": 0,
+    "small_panels_removed": 0,
+    "touching_corners_split": 0,
+    "open_edges_closed": 0,
+    "new_hole_faces": 0,
+    "manual_hair_vertex_positions_changed": null
+  },
+  "Medic.Hair": {
+    "before": {
+      "vertices": 2298,
+      "faces": 2591,
+      "boundary_edges": 156,
+      "nonmanifold_edges": 180
+    },
+    "after": {
+      "vertices": 2259,
+      "faces": 2723,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "loose_vertices": 0,
+      "loose_edges": 0
+    },
+    "wire_edges_removed": 24,
+    "small_panels_removed": 6,
+    "touching_corners_split": 0,
+    "open_edges_closed": 138,
+    "new_hole_faces": 138,
+    "manual_hair_vertex_positions_changed": false
+  },
+  "total_vertices": 4373,
+  "part_vertices": {
+    "Medic.Head": 233,
+    "Medic.Body": 1881,
+    "Medic.Hair": 2259
+  },
+  "parts_separate": true
+}

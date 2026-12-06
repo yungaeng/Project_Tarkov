@@ -1,0 +1,38 @@
+{
+  "preserved_reference_hashes": {
+    "Front": "90ecd076fbe376341e2283043fa6599f14428b2dc626a5f2a4bf1c488a4549db",
+    "Back": "d4f373546dd0265dfd0ff81b0067508f987607f24e64671f9a0cb6fb71e6f13b",
+    "Left": "77c58e974ee171e51d0993cdb6673a6445cb79399ed484fafa88f92dd4f2cc53",
+    "Right": "93f32863a99bdba262e9294da9f951280a1b7ce80e5ff1d546c9ef5a480bfcdd"
+  },
+  "projection_residuals": {
+    "Front": {
+      "mean_outer_profile_error_mm_before": 15.47,
+      "mean_outer_profile_error_mm_after": 7.29,
+      "p95_outer_profile_error_mm_after": 16.61
+    },
+    "Back": {
+      "mean_outer_profile_error_mm_before": 14.22,
+      "mean_outer_profile_error_mm_after": 6.42,
+      "p95_outer_profile_error_mm_after": 13.84
+    },
+    "Left": {
+      "mean_outer_profile_error_mm_before": 9.19,
+      "mean_outer_profile_error_mm_after": 6.58,
+      "p95_outer_profile_error_mm_after": 11.45
+    },
+    "Right": {
+      "mean_outer_profile_error_mm_before": 12.03,
+      "mean_outer_profile_error_mm_after": 6.66,
+      "p95_outer_profile_error_mm_after": 10.7
+    }
+  },
+  "vertices": 3174,
+  "faces": 2622,
+  "nonmanifold_edges": 0,
+  "notes": [
+    "Mean of opposing source outlines used where drawings differ.",
+    "Source side arms are posed down; frontal A-pose retained.",
+    "Interior drawing-cell topology is a reference, not identical output topology."
+  ]
+}

@@ -394,6 +394,8 @@ Saves/hideout.txt의 헤더는 HIDEOUT 24다. CHARACTERS 1 절에 활성 ID·체
 
 ### 12.1 현재 외형과 데이터
 
+2026-12-06 트레이너 교체: 현재 제작 중인 투영 기반 캐릭터에 공통 리그 호환 스키닝을 적용해 `FitnessTrainer/character.mesh/png`를 교체했다. 현재 트레이너 편집본은 [TrainerRigged/trainer-rigged.blend](../Assets/ArtSource/Characters/ProjectedFive/TrainerRigged/trainer-rigged.blend), 내보내기·복구·검토 절차는 [제작 안내](../Assets/ArtSource/Characters/ProjectedFive/TrainerRigged/README.md)에 있다. 기존 80개 관절 ID와 착용 태그를 유지하고 의상 표면을 새 체형에 맞췄다. 원본 몸·현재 헤어·틀의 기하와 다른 캐릭터·공통 리그·세이브는 보존했다. 머리카락 제작은 중단하고 현재 형상에 Head 가중치만 적용했다. 실제 출력 파일을 다시 읽은 대기·걷기·달리기·웅크리기 4개 표본의 오프라인 스키닝/렌더를 확인했으며 Blender/런타임 몸 정점 최대 오차는 0.003mm 미만이다. Debug/Release의 기존 실행 폴더 자원도 동기화한다. 빌드·게임 실행·연속 동작·파지·착용 전환의 인게임 수락은 수행하지 않았다. 아래 6등신 트레이너 설명과 이전 수량은 교체 전 이력이며, 다른 네 캐릭터의 기존 제작본은 유지한다.
+
 2026-12-01 사용자 확정 모델로 게임 외형 5종을 교체했다. 한국생존자는 짙은 크롭컷 남성, 상인은 금발 크롭컷 남성, 의무병은 갈색 단발 여성, 엔지니어는 긴 흑발·둥근테 안경 여성, 트레이너는 적갈색 포니테일 여성이다. 캐릭터 ID·성별·프로필·역할은 유지한다. 몸체는 의상 없는 각진 마네킹이며 키 1.8m/머리 0.3m의 6등신, 얼굴은 점·선 메시다. 머리카락 포함 높이는 약 1.82m다.
 
 편집 원본은 [SixHead/characters.blend](../Assets/ArtSource/Characters/SixHead/characters.blend)에 통합했다. [런타임 폴더/형식](../Assets/Models/Player/README.md), [제작 출처/유지 방법](../Assets/ArtSource/Characters/SixHead/README.md)을 기준으로 관리한다. 기존 PMX/VRM/Meshy 메시·텍스처를 현재 외형에 사용하지 않는다.

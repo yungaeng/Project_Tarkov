@@ -1,0 +1,38 @@
+{
+  "hands": {
+    "L": {
+      "fingers": [
+        "Thumb",
+        "Index",
+        "Middle",
+        "Ring",
+        "Little"
+      ],
+      "wrist_ring_vertices": 7,
+      "net_added_vertices": 20,
+      "palm_width_m": 0.058,
+      "middle_finger_length_m": 0.079,
+      "construction": "Shared quad palm, four webbed finger roots, side thumb root, closed tip pads; wrist stitched to existing body."
+    },
+    "R": {
+      "fingers": [
+        "Thumb",
+        "Index",
+        "Middle",
+        "Ring",
+        "Little"
+      ],
+      "wrist_ring_vertices": 10,
+      "net_added_vertices": 20,
+      "palm_width_m": 0.058,
+      "middle_finger_length_m": 0.079,
+      "construction": "Shared quad palm, four webbed finger roots, side thumb root, closed tip pads; wrist stitched to existing body."
+    }
+  },
+  "body_vertices": 1881,
+  "body_faces": 1764,
+  "preexisting_boundary_edges_closed": 0,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "head_and_user_hair_preserved": true
+}

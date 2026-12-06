@@ -1,0 +1,24 @@
+{
+  "separate_parts": [
+    "Medic.Head",
+    "Medic.Body",
+    "Medic.Hair"
+  ],
+  "vertices": {
+    "Medic.Head": 233,
+    "Medic.Body": 1294,
+    "Medic.Hair": 2298
+  },
+  "total_vertices": 3825,
+  "user_hair_edit_retained": true,
+  "body_checks": {
+    "Medic.Head": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    "Medic.Body": {
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    }
+  }
+}

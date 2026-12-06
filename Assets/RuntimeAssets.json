@@ -969,13 +969,13 @@
     },
     {
       "path": "Models/Player/FitnessTrainer/character.mesh",
-      "bytes": 1279617,
-      "sha256": "7229282771403410456e66cf4bf4ee204d634f4d8d19e98f9f6512c211de9b54"
+      "bytes": 2981907,
+      "sha256": "94cc9b1149e8d8e0c3a660569307b6474508e4b737d79e071a3354a43007bb35"
     },
     {
       "path": "Models/Player/FitnessTrainer/character.png",
-      "bytes": 167,
-      "sha256": "77e285a684276fcd1d1afbdc9255f29a0acfefbd2f9bd600a8be0f8cbcc56b9b"
+      "bytes": 144,
+      "sha256": "f9ff703346cd6ed9ab3536b5251bf874a9e03ead0c157df80b377a60239589dd"
     },
     {
       "path": "Models/Player/FitnessTrainer/equipment.png",

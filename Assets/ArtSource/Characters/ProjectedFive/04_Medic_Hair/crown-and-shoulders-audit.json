@@ -1,0 +1,9 @@
+{
+  "head_degenerate_seams_removed": 2,
+  "crown_inner_closure_vertices_added": 242,
+  "hair_manual_exterior_positions_preserved": true,
+  "shoulder_transition_vertices_faired": 220,
+  "shoulder_max_change_mm": 13.000033862769188,
+  "body_boundary_edges": 0,
+  "body_nonmanifold_edges": 0
+}

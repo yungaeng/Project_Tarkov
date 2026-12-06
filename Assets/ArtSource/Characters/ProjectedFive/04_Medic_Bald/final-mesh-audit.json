@@ -1,0 +1,13 @@
+{
+  "vertices": 1433,
+  "faces": 1262,
+  "components": 1,
+  "removed_isolated_vertices": 20,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "max_edge_m": 0.1869247555732727,
+  "source_frames_unchanged": true,
+  "remaining": "Exact lateral cell topology differs from the source grids.",
+  "opposing_outline_intersection_constraint": "Bounded local correction; no transfer across anatomical gaps.",
+  "max_hull_correction_mm": 10.909090909090924
+}

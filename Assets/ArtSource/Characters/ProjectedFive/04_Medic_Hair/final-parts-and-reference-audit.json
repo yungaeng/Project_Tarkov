@@ -1,0 +1,49 @@
+{
+  "parts": {
+    "Medic.Head": {
+      "vertices": 233,
+      "polygons": 187,
+      "triangles": 462,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    "Medic.Body": {
+      "vertices": 1294,
+      "polygons": 1153,
+      "triangles": 2584,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    "Medic.Hair": {
+      "vertices": 2298,
+      "polygons": 2591,
+      "triangles": 4380,
+      "boundary_edges": 156,
+      "nonmanifold_edges": 180
+    }
+  },
+  "source_frames": {
+    "Front": {
+      "vertices": 12179,
+      "max_source_pixel_rounding_error": 0.00010128021222044481,
+      "original_png_sha256": "e4e8c64657a5447bf7d8a606f92163e837739c6c273c0520257cd6a100c5e619"
+    },
+    "Left": {
+      "vertices": 10900,
+      "max_source_pixel_rounding_error": 0.00010128021222044481,
+      "original_png_sha256": "e4e8c64657a5447bf7d8a606f92163e837739c6c273c0520257cd6a100c5e619"
+    },
+    "Back": {
+      "vertices": 12529,
+      "max_source_pixel_rounding_error": 0.00010128021222044481,
+      "original_png_sha256": "e4e8c64657a5447bf7d8a606f92163e837739c6c273c0520257cd6a100c5e619"
+    },
+    "Right": {
+      "vertices": 10425,
+      "max_source_pixel_rounding_error": 0.00010128021222044481,
+      "original_png_sha256": "e4e8c64657a5447bf7d8a606f92163e837739c6c273c0520257cd6a100c5e619"
+    }
+  },
+  "not_joined": true,
+  "total_vertices": 3825
+}

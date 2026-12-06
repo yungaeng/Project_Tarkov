@@ -1,0 +1,22 @@
+{
+  "patches": {
+    "Front": {
+      "vertices": 716,
+      "faces": 905
+    },
+    "Left": {
+      "vertices": 612,
+      "faces": 707
+    },
+    "Back": {
+      "vertices": 572,
+      "faces": 669
+    },
+    "Right": {
+      "vertices": 598,
+      "faces": 711
+    }
+  },
+  "body_coordinates_preserved": true,
+  "method": "Source polygon planes -> complementary curved source-cell patches -> 2mm inward volume"
+}

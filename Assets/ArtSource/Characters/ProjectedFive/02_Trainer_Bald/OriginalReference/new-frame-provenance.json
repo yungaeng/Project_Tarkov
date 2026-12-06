@@ -1,0 +1,26 @@
+{
+  "Front": {
+    "vertices": 8248,
+    "edges": 7205,
+    "faces": 0,
+    "type": "Original drawing ink traced as a flat edge mesh"
+  },
+  "Left": {
+    "vertices": 4659,
+    "edges": 4207,
+    "faces": 0,
+    "type": "Original drawing ink traced as a flat edge mesh"
+  },
+  "Back": {
+    "vertices": 8478,
+    "edges": 7390,
+    "faces": 0,
+    "type": "Original drawing ink traced as a flat edge mesh"
+  },
+  "Right": {
+    "vertices": 4369,
+    "edges": 3995,
+    "faces": 0,
+    "type": "Original drawing ink traced as a flat edge mesh"
+  }
+}

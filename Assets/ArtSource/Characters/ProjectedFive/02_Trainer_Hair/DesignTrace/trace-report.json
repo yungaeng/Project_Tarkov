@@ -1,0 +1,26 @@
+{
+  "Front": {
+    "points": 587,
+    "triangles": 1014,
+    "drawn_cells": 85,
+    "outline_loops": 1
+  },
+  "Left": {
+    "points": 687,
+    "triangles": 1195,
+    "drawn_cells": 97,
+    "outline_loops": 1
+  },
+  "Back": {
+    "points": 529,
+    "triangles": 911,
+    "drawn_cells": 77,
+    "outline_loops": 1
+  },
+  "Right": {
+    "points": 691,
+    "triangles": 1185,
+    "drawn_cells": 99,
+    "outline_loops": 1
+  }
+}

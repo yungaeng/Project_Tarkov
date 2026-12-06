@@ -1,0 +1,271 @@
+{
+  "source": "F:\\Git Repository\\Project_Tarkov\\docs\\img\\\uc0c8 \ud3f4\ub354\\02_trainer_hair_v2.png",
+  "source_sha256": "2d6b4f86cbbca00f1be8592185564f8843291b22a387edabc1f089e0882c1c70",
+  "source_size": [
+    2172,
+    724
+  ],
+  "pixel_scale": 1250.0,
+  "placement": [
+    1.05,
+    0,
+    0
+  ],
+  "body_geometry_unchanged": true,
+  "frames": {
+    "Front": {
+      "vertices": 7343,
+      "edges": 7273,
+      "location": [
+        1.05,
+        -0.38,
+        0
+      ]
+    },
+    "Left": {
+      "vertices": 10384,
+      "edges": 10356,
+      "location": [
+        0.73,
+        0,
+        0
+      ]
+    },
+    "Back": {
+      "vertices": 8681,
+      "edges": 8653,
+      "location": [
+        1.05,
+        0.4,
+        0
+      ]
+    },
+    "Right": {
+      "vertices": 10306,
+      "edges": 10251,
+      "location": [
+        1.37,
+        0,
+        0
+      ]
+    }
+  },
+  "hair_objects": [
+    "Hair.Scalp_OpenFace",
+    "Hair.Fringe.Swept_Left",
+    "Hair.Fringe.Left_Outer",
+    "Hair.Left.Middle",
+    "Hair.Left.Inner_Long",
+    "Hair.Left.Split_Tip",
+    "Hair.Right.Outer",
+    "Hair.Right.Middle",
+    "Hair.Right.Inner_Long",
+    "Hair.ScalpFlow.-1.0",
+    "Hair.ScalpFlow.-1.1",
+    "Hair.ScalpFlow.-1.2",
+    "Hair.ScalpFlow.-1.3",
+    "Hair.ScalpFlow.1.0",
+    "Hair.ScalpFlow.1.1",
+    "Hair.ScalpFlow.1.2",
+    "Hair.ScalpFlow.1.3",
+    "Hair.Ponytail.Centre",
+    "Hair.Ponytail.Left",
+    "Hair.Ponytail.Right",
+    "Hair.Ponytail.Left_Outer",
+    "Hair.Ponytail.Right_Outer",
+    "Hair.Ponytail.Rear_Overlay",
+    "Hair.Ponytail.Tie"
+  ],
+  "faces": 1132,
+  "vertices": 1265,
+  "open_boundaries": "Scalp lower edge is intentionally open; locks and tie are closed volumes.",
+  "status": "Four-view source overlay reviewed; solid low-poly ponytail, separated front/cheek locks and fitted scalp surfaces. Individual lock curvature is an approximation of the drawn strands.",
+  "current_faces": 1564,
+  "current_visible_objects": [
+    "Hair.Scalp_OpenFace",
+    "Hair.Fringe.Swept_Left",
+    "Hair.Fringe.Left_Outer",
+    "Hair.Left.Middle",
+    "Hair.Left.Inner_Long",
+    "Hair.Left.Split_Tip",
+    "Hair.Right.Outer",
+    "Hair.Right.Middle",
+    "Hair.Right.Inner_Long",
+    "Hair.ScalpFlow.-1.0",
+    "Hair.ScalpFlow.-1.1",
+    "Hair.ScalpFlow.-1.2",
+    "Hair.ScalpFlow.-1.3",
+    "Hair.ScalpFlow.1.0",
+    "Hair.ScalpFlow.1.1",
+    "Hair.ScalpFlow.1.2",
+    "Hair.ScalpFlow.1.3",
+    "Hair.Ponytail.Left",
+    "Hair.Ponytail.Right",
+    "Hair.Ponytail.Left_Outer",
+    "Hair.Ponytail.Right_Outer",
+    "Hair.Ponytail.Rear_Overlay",
+    "Hair.Ponytail.Tie",
+    "Hair.Ponytail.MainVolume",
+    "Hair.Scalp.SideSurface.-1",
+    "Hair.Scalp.SideSurface.1"
+  ],
+  "topology": [
+    {
+      "name": "Hair.Scalp_OpenFace",
+      "faces": 168,
+      "boundary_edges": 24,
+      "nonmanifold_edges": 24
+    },
+    {
+      "name": "Hair.Fringe.Swept_Left",
+      "faces": 42,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.Fringe.Left_Outer",
+      "faces": 42,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.Left.Middle",
+      "faces": 42,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.Left.Inner_Long",
+      "faces": 50,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.Left.Split_Tip",
+      "faces": 42,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.Right.Outer",
+      "faces": 42,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.Right.Middle",
+      "faces": 42,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.Right.Inner_Long",
+      "faces": 42,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.ScalpFlow.-1.0",
+      "faces": 34,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.ScalpFlow.-1.1",
+      "faces": 34,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.ScalpFlow.-1.2",
+      "faces": 34,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.ScalpFlow.-1.3",
+      "faces": 34,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.ScalpFlow.1.0",
+      "faces": 34,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.ScalpFlow.1.1",
+      "faces": 34,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.ScalpFlow.1.2",
+      "faces": 34,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.ScalpFlow.1.3",
+      "faces": 34,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.Ponytail.Left",
+      "faces": 42,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.Ponytail.Right",
+      "faces": 42,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.Ponytail.Left_Outer",
+      "faces": 34,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.Ponytail.Right_Outer",
+      "faces": 34,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.Ponytail.Rear_Overlay",
+      "faces": 34,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.Ponytail.Tie",
+      "faces": 120,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.Ponytail.MainVolume",
+      "faces": 114,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.Scalp.SideSurface.-1",
+      "faces": 180,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    {
+      "name": "Hair.Scalp.SideSurface.1",
+      "faces": 180,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    }
+  ],
+  "fit_bust": "Hair.FitBust.ReferenceOnly is fitting reference geometry, separate from hair and original body."
+}

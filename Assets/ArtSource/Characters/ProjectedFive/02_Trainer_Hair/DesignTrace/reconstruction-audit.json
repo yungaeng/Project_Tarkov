@@ -1,0 +1,39 @@
+{
+  "source_sha256": "2d6b4f86cbbca00f1be8592185564f8843291b22a387edabc1f089e0882c1c70",
+  "patches": {
+    "Front": {
+      "source_points": 587,
+      "source_triangles": 1014,
+      "volume_faces": 2186,
+      "max_primary_coordinate_error_px": 0.0
+    },
+    "Left": {
+      "source_points": 687,
+      "source_triangles": 1195,
+      "volume_faces": 2567,
+      "max_primary_coordinate_error_px": 0.0
+    },
+    "Back": {
+      "source_points": 529,
+      "source_triangles": 911,
+      "volume_faces": 1967,
+      "max_primary_coordinate_error_px": 0.0
+    },
+    "Right": {
+      "source_points": 691,
+      "source_triangles": 1185,
+      "volume_faces": 2567,
+      "max_primary_coordinate_error_px": 0.0
+    }
+  },
+  "body_unchanged": true,
+  "original_frames_unchanged": true,
+  "reference_hashes": {
+    "Hair.Frame.Front": "b8959e6aa9f6d183aa98d4c5e2df8e7835d9fb52f25486eacd84517df9012d26",
+    "Hair.Frame.Left": "f8d8f7076c96e62e57dd31209617f4b7ea9de0671d1fd1ff0a86f5e741af43f3",
+    "Hair.Frame.Back": "952c55940a11c7835bf3fcb1229197ac59ae30ba97786522bc2862476cc51d57",
+    "Hair.Frame.Right": "359d23e164d98ccbcb0c4fbbe82f90947beb4bb416bd8ee99e8dd25c10e5ee50"
+  },
+  "method": "Four constrained 2D source meshes lifted into curved, closed thickness surfaces. No guessed hair primitives.",
+  "status": "Source-coordinate geometry rebuilt; cross-view and independent render review pending."
+}

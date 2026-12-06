@@ -1,6 +1,6 @@
 # 프로젝트 구조와 작업 경계
 
-폴더·경로 갱신일: 2026-12-03. 현재 소스와 프로젝트 설정을 설명한다. 빌드 출력은 기존 `Project_Tarkov/x64/Debug/`와 `Release/`를 유지한다.
+폴더·경로 갱신일: 2026-12-06. 현재 소스와 프로젝트 설정을 설명한다. 빌드 출력은 기존 `Project_Tarkov/x64/Debug/`와 `Release/`를 유지한다.
 
 2026-12-03 정리: 과거 에셋 복사본·미채택 팩·자동 백업·오래된 검증 산출물 127개(515.91 MiB), 빈 폴더 31개를 삭제했다. `.build/` 전체·설치 의존성·세이브·참고 자료는 유지했다. `Project_Tarkov/Project_Tarkov/`는 과거 세이브와 사용자 설정이 남아 있으므로 유지한다. 파일별 사유·SHA-256과 삭제한 폴더는 [정리 목록](../Assets/_Archive/cleanup-2026-12-03.json)에 있다. `Tools/CleanupUnusedFiles.ps1`은 삭제 전 미리보기, `-Apply`는 기록 후 삭제를 수행하며 기존 기록을 덮어쓰지 않는다.
 
@@ -36,6 +36,7 @@ Project_Tarkov/                     저장소 루트
 ├─ Assets/                         관리하는 런타임 자원
 │  ├─ Animations/  Maps/  Models/
 │  ├─ ArtSource/Characters/         확정 몸체·별도 의상 편집본·미리보기, 배포 제외
+│  │  └─ ProjectedFive/TrainerRigged/ 현행 트레이너 리깅본·교체 전 복구본·오프라인 자세 검토
 │  ├─ ArtSource/Weapons/ServiceSights/ K2/K5 편집본·사용자 참고·검토 렌더, 배포 제외
 │  ├─ ArtSource/UI/UnderpantsIcon20261203/ 독립 생성 아이콘 원본·제작 해시, 배포 제외
 │  ├─ ArtSource/UI/UnderwearMeshIcons20261203/ 현행 속옷 메시 직접 렌더·장면·적용 해시, 배포 제외
@@ -60,7 +61,7 @@ Project_Tarkov/                     저장소 루트
 
 `Project_Tarkov.sln` → `Project_Tarkov/src/Project_Tarkov.vcxproj` → `Project_Tarkov/<Platform>/<Configuration>/`이 빌드 연결이다. x64 Debug의 실제 출력은 위 트리와 같이 `Project_Tarkov/x64/Debug/`다. 개발 실행은 루트 `Assets/`를 우선 사용하고, 배포 시 실행 파일 옆 `Assets/`를 사용한다. 세이브 선택 규칙은 아래 절을 따른다.
 
-현재 캐릭터 편집 원본·미리보기·변환/삭제 인벤토리는 Assets/ArtSource/Characters/SixHead/에 통합한다. 몸체는 characters.blend, 추가 의상 표면/가중치는 별도 wardrobe.blend에 보존한다. 게임은 Models/Player/의 역할별 character.mesh/png, equipment.png, surface.coverage와 공통 humanoid.rig를 사용한다. runtime-manifest.json은 승인 몸체, wardrobe-manifest.json은 의상 추가 전후 해시와 부위 수량이다. 구형 원본·시안·복구용 외형·제작 도구·캐릭터 빌드 복사본은 2026-12-01 사용자 요청으로 삭제했다. 현행 모션·세이브·그 외 빌드 자료는 보존하며 .build/ 전체를 일괄 삭제하지 않는다.
+기존 캐릭터 편집 원본·미리보기·변환/삭제 인벤토리는 Assets/ArtSource/Characters/SixHead/에 보존한다. 몸체는 characters.blend, 추가 의상 표면/가중치는 별도 wardrobe.blend에 있다. 2026-12-06 교체한 트레이너의 현행 편집본은 ProjectedFive/TrainerRigged/trainer-rigged.blend이며, 같은 폴더에 runtime-manifest.json과 PreviousRuntime 복구본·자세 렌더를 둔다. 게임은 Models/Player/의 역할별 character.mesh/png, equipment.png, surface.coverage와 공통 humanoid.rig를 사용한다. SixHead의 runtime-manifest.json은 기존 승인 몸체, wardrobe-manifest.json은 당시 의상 추가 전후 해시와 부위 수량이다. 구형 원본·시안·복구용 외형·제작 도구·캐릭터 빌드 복사본은 2026-12-01 사용자 요청으로 삭제했다. 현행 모션·세이브·그 외 빌드 자료는 보존하며 .build/ 전체를 일괄 삭제하지 않는다.
 
 `docs/distribution/`에는 준비본 실행 안내와 R2~R9 플레이 확인 양식을 둔다. `Tools/Distribution/prepare_validation_package.py`의 생성물은 `.build/distribution-preflight-*/`이며, ZIP/패키지/해시 보고서는 생성물이다. 버전 관리용 요약 근거는 `docs/reviews/distribution-preflight-2026-12-03.json`에 보존한다. `Assets/Licenses/UI_SOURCES.txt`는 런타임에 포함하는 UI 출처 기록이다.
 

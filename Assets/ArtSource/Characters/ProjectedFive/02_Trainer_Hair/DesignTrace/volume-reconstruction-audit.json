@@ -1,0 +1,16 @@
+{
+  "method": "Occlusion-aware intersection of four immutable original alpha silhouettes, outside the fixed original body.",
+  "grid_spacing_m": 0.002,
+  "grid_dimensions": [
+    207,
+    253,
+    295
+  ],
+  "occupied_samples": 2209467,
+  "raw_boundary_faces": 303974,
+  "vertices": 2469,
+  "faces": 6257,
+  "nonmanifold_edges": 789,
+  "body_unchanged": true,
+  "status": "Actual solid reconstructed; visible silhouette coverage and render comparison pending."
+}

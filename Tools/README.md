@@ -24,6 +24,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\SetupWorkspace.ps1 -
 
 ## 현재 캐릭터
 
+2026-12-06 트레이너 예외: `Characters/rig_projected_trainer.py`는 현재 투영 기반 몸·헤어 원본을 보존하며 게임용 리그/가중치를 적용하고 FitnessTrainer만 내보낸다. `fit_projected_trainer_outfit.py`로 기존 착용 항목을 새 몸 표면에 맞춘다. `preview_projected_trainer_rig.py`는 실제 런타임 파일과 기존 모션 4개 표본을 오프라인으로 비교한다. [현행 트레이너 원본과 절차](../Assets/ArtSource/Characters/ProjectedFive/TrainerRigged/README.md)를 따르며, 아래 SixHead 일괄 exporter로 이 트레이너를 덮어쓰지 않는다. 게임 빌드/실행 도구가 아니다.
+
 2026-12-01 확정한 6등신 마네킹 5종의 편집 원본은 [characters.blend](../Assets/ArtSource/Characters/SixHead/characters.blend)다. 역할·출처·검증 범위는 [원본 안내](../Assets/ArtSource/Characters/SixHead/README.md), 바이너리 형식은 [게임용 안내](../Assets/Models/Player/README.md)에 있다.
 
 - `Characters/export_six_head_runtime.py`: 블렌더에서 확정 원본을 열고 실행한다. 저장소의 Assimp DLL과 사용 중인 Mixamo idle.fbx에서 메시 없는 공통 리그를 만들고 5종을 TKCHAR08과 sRGB 팔레트로 내보낸다. 팔의 T 포즈 베이크는 내보내기에만 적용하고 원본 A 포즈를 복원한다. 헤어 본과 안경 가중치를 포함한다.

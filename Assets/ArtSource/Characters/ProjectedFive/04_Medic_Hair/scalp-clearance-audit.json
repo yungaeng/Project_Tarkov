@@ -1,0 +1,33 @@
+{
+  "regions": [
+    {
+      "vertices": 598,
+      "axis": 0,
+      "sign": -1
+    },
+    {
+      "vertices": 602,
+      "axis": 0,
+      "sign": 1
+    },
+    {
+      "vertices": 10,
+      "axis": 0,
+      "sign": 1
+    },
+    {
+      "vertices": 716,
+      "axis": 1,
+      "sign": -1
+    },
+    {
+      "vertices": 572,
+      "axis": 1,
+      "sign": 1
+    }
+  ],
+  "max_depth_adjustment_mm": 26.00000048314149,
+  "nonmanifold_edges": 0,
+  "boundary_edges": 0,
+  "body_sha256": "a9a7a411a187d94fbd565d7cad9c30245f5a9216fd61d8fd1400467edb987ebf"
+}

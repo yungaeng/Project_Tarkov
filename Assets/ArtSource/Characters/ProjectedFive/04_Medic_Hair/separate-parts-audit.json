@@ -1,0 +1,29 @@
+{
+  "parts": {
+    "Medic.Head": {
+      "vertices": 233,
+      "polygons": 187,
+      "triangles": 462,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    "Medic.Body": {
+      "vertices": 1236,
+      "polygons": 1095,
+      "triangles": 2468,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    "Medic.Hair": {
+      "vertices": 2488,
+      "polygons": 2980,
+      "triangles": 4972,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    }
+  },
+  "neck_plane_z_m": 1.455,
+  "head_body_welded": false,
+  "hair_joined_to_body": false,
+  "removed_hair_ink_fragment_vertices": 10
+}

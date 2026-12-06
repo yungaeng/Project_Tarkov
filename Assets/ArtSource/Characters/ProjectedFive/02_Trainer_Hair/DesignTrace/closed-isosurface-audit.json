@@ -1,0 +1,11 @@
+﻿{
+  "method": "Consistent six-tetrahedra isosurface of unchanged four-view occupancy",
+  "source_volume": "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\ProjectedFive\\02_Trainer_Hair\\DesignTrace\\four-view-occupancy.npz",
+  "vertices": 1039900,
+  "triangles": 2079780,
+  "cut_cubes": 303193,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "blender_render_verified": false,
+  "status": "Topology checked offline; Blender reduction and blueprint render review still required"
+}

@@ -2,6 +2,8 @@
 
 확정 외형과 제작 원본은 [SixHead 안내](../../ArtSource/Characters/SixHead/README.md)에 있다.
 
+2026-12-06 트레이너는 현재 제작 중인 투영 기반 캐릭터의 리깅본으로 교체했다. 이 캐릭터의 현행 원본·재내보내기·오프라인 모션 확인·남은 인게임 확인은 [TrainerRigged 안내](../../ArtSource/Characters/ProjectedFive/TrainerRigged/README.md)를 따른다. 다른 네 캐릭터는 기존 제작본을 유지한다. SixHead 5종 일괄 exporter로 새 트레이너를 덮어쓰지 않는다.
+
 - `KoreanSurvivor/`: 짙은 크롭컷 남성, PMC/생존자.
 - `GoldenMerchant/`: 금발 크롭컷 남성, 상인.
 - `CombatMedic/`: 갈색 단발 여성, 의무병.

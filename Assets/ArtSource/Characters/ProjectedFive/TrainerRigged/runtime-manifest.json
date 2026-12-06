@@ -1,0 +1,125 @@
+{
+  "source": "02_Trainer_Hair/trainer-design-alignment.blend",
+  "runtime": "Assets/Models/Player/FitnessTrainer",
+  "joints": 80,
+  "triangles": 13793,
+  "garment_triangles": {
+    "0": 7950,
+    "7": 315,
+    "4": 121,
+    "1": 1165,
+    "2": 2146,
+    "3": 267,
+    "6": 327,
+    "8": 572,
+    "10": 930
+  },
+  "source_geometry_unchanged": true,
+  "reference_geometry_unchanged": true,
+  "common_rig_unchanged": true,
+  "other_characters_unchanged": true,
+  "hair": "Existing geometry, rigid Head weights; hair modeling paused by user",
+  "body_weights": "Anatomical regions, blended joints, individual finger chains; four normalized influences",
+  "rest": "Authored A-pose preserved; rigged game copy baked to T-pose",
+  "objects": [
+    {
+      "source": "Trainer_Bald.ConnectedMesh",
+      "triangles": 6352
+    },
+    {
+      "source": "Attached.Hair.Fringe.Left_Outer",
+      "triangles": 92
+    },
+    {
+      "source": "Attached.Hair.Fringe.Swept_Left",
+      "triangles": 92
+    },
+    {
+      "source": "Attached.Hair.Left.Inner_Long",
+      "triangles": 108
+    },
+    {
+      "source": "Attached.Hair.Left.Middle",
+      "triangles": 92
+    },
+    {
+      "source": "Attached.Hair.Left.Split_Tip",
+      "triangles": 92
+    },
+    {
+      "source": "Attached.Hair.Ponytail.Left",
+      "triangles": 92
+    },
+    {
+      "source": "Attached.Hair.Ponytail.Left_Outer",
+      "triangles": 76
+    },
+    {
+      "source": "Attached.Hair.Ponytail.Rear_Overlay",
+      "triangles": 76
+    },
+    {
+      "source": "Attached.Hair.Ponytail.Right",
+      "triangles": 92
+    },
+    {
+      "source": "Attached.Hair.Ponytail.Right_Outer",
+      "triangles": 76
+    },
+    {
+      "source": "Attached.Hair.Right.Inner_Long",
+      "triangles": 92
+    },
+    {
+      "source": "Attached.Hair.Right.Middle",
+      "triangles": 92
+    },
+    {
+      "source": "Attached.Hair.Right.Outer",
+      "triangles": 92
+    },
+    {
+      "source": "Attached.Hair.Scalp_Ponytail_Connected",
+      "triangles": 434
+    }
+  ],
+  "sha256": "94cc9b1149e8d8e0c3a660569307b6474508e4b737d79e071a3354a43007bb35",
+  "original_sha256": "fa31ecf39dc3d7ab17fe283d81c871b41d1808e8794840789bc2d8d5fbd085e3",
+  "game_build_run": false,
+  "pending": "In-game movement, inventory garment switching and weapon-grip acceptance; build/game run not performed",
+  "offline_pose_review": [
+    {
+      "clip": "idle",
+      "time_seconds": 0.15,
+      "frame": 1,
+      "native_runtime_max_error_mm": 0.0012449382885816945
+    },
+    {
+      "clip": "walk forward",
+      "time_seconds": 0.3,
+      "frame": 16,
+      "native_runtime_max_error_mm": 0.0018059936881793868
+    },
+    {
+      "clip": "run forward",
+      "time_seconds": 0.22,
+      "frame": 31,
+      "native_runtime_max_error_mm": 0.002685890386707794
+    },
+    {
+      "clip": "idle crouching",
+      "time_seconds": 0.15,
+      "frame": 46,
+      "native_runtime_max_error_mm": 0.0012420812835797492
+    }
+  ],
+  "wardrobe": "Existing equipment palette/categories; fitted shells share new body topology and weights; retained fitted thong and helmet",
+  "runtime_copies": [
+    "Project_Tarkov\\x64\\Debug\\Assets\\Models\\Player\\FitnessTrainer",
+    "Project_Tarkov\\x64\\Release\\Assets\\Models\\Player\\FitnessTrainer"
+  ],
+  "asset_manifest_updated": [
+    "Models/Player/FitnessTrainer/character.mesh",
+    "Models/Player/FitnessTrainer/character.png"
+  ]
+}

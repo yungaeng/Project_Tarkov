@@ -1,0 +1,38 @@
+{
+  "Front": {
+    "stroke_vertices": 5145,
+    "stroke_edges": 4965,
+    "silhouette_quads": 13926,
+    "origin": [
+      279,
+      987.0
+    ]
+  },
+  "Left": {
+    "stroke_vertices": 3208,
+    "stroke_edges": 3129,
+    "silhouette_quads": 8308,
+    "origin": [
+      600,
+      987.0
+    ]
+  },
+  "Back": {
+    "stroke_vertices": 5059,
+    "stroke_edges": 4882,
+    "silhouette_quads": 14458,
+    "origin": [
+      976,
+      987.0
+    ]
+  },
+  "Right": {
+    "stroke_vertices": 3206,
+    "stroke_edges": 3128,
+    "silhouette_quads": 8373,
+    "origin": [
+      1305,
+      987.0
+    ]
+  }
+}

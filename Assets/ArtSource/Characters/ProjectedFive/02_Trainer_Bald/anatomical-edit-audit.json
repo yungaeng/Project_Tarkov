@@ -1,0 +1,36 @@
+{
+  "source_sha256": "90c4e2b76cc36816e990b897a7a428653252f07a57ed8a3efda23133015efaf4",
+  "reference_geometry_unchanged": true,
+  "reference_hashes": {
+    "Front.FlatTrace": "ec17bafa2728cd7b5726968518349170c21f9c1fa6e70d0f3dcd2c46d4ac698e",
+    "Left.FlatTrace": "e5de154af5e4880ce0ee60a7631305943b099596a0af2c463ec2b2588dd84f38",
+    "Back.FlatTrace": "d8ff98274222a7674d8274ec88864303fea98bcffb80d75831d01b949c0839ba",
+    "Right.FlatTrace": "c88bb482b0348f98b295e8293c8aa8c638a8804e27de72af49b7369c75037e10"
+  },
+  "vertices": 3174,
+  "faces": 2622,
+  "nonmanifold_edges": 0,
+  "max_vertex_displacement_mm": 26.4,
+  "mean_vertex_displacement_mm": 5.77,
+  "visual_review": {
+    "views": [
+      "front",
+      "left",
+      "back",
+      "right",
+      "three_quarter"
+    ],
+    "reference": "Exact packed source PNG overlaid with actual mesh using orthographic cameras",
+    "corrected": [
+      "Shoulder/upper arm positions",
+      "Thigh/knee/calf/ankle envelopes",
+      "Pelvis junction spikes",
+      "Torso and head depth"
+    ],
+    "remaining_source_disagreements": [
+      "Opposing profiles have different foot length and torso depth",
+      "Arm pose differs between frontal and lateral drawings"
+    ],
+    "status": "Reviewed correction pass; does not assert identical four inconsistent drawings."
+  }
+}

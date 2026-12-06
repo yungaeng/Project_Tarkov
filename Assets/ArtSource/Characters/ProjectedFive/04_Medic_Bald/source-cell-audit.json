@@ -1,0 +1,31 @@
+{
+  "source_sha256": "0b25ffa14e6c26d7ad21b0f19345ff7c837a1c6a92b139ee7f57139dda9efa05",
+  "reference_frames_unwarped": true,
+  "source_cell_graphs": {
+    "Front": {
+      "cells": 346,
+      "vertices": 832,
+      "faces": 393
+    },
+    "Left": {
+      "cells": 217,
+      "vertices": 458,
+      "faces": 254
+    },
+    "Back": {
+      "cells": 326,
+      "vertices": 818,
+      "faces": 376
+    },
+    "Right": {
+      "cells": 217,
+      "vertices": 490,
+      "faces": 270
+    }
+  },
+  "central_vertices": 1657,
+  "central_faces": 1164,
+  "nonmanifold_edges": 1,
+  "fallback_vertices": 171,
+  "status": "Front cell low-poly shell. Four-view topology correspondence under review."
+}

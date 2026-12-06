@@ -1,0 +1,10 @@
+{
+  "vertices": 1433,
+  "regions": {
+    "bust": 68,
+    "hips": 52
+  },
+  "front_rear_vertex_coordinates_preserved": true,
+  "max_depth_change_mm": 35.0,
+  "reference_frames_changed": false
+}

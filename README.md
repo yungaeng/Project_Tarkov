@@ -49,3 +49,5 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\SetupWorkspace.ps1 -
 현재 소스는 `Project_Tarkov/src/`, 런타임 자원은 `Assets/`, 제작 도구는 `Tools/`에 있습니다. 현행 모션 취득 원본과 기타 보관 자원은 Assets/_Archive/에 두며 게임 복사 대상에서 제외합니다. 이전 캐릭터 자료는 사용자 요청으로 삭제했고 확정 원본은 [SixHead](Assets/ArtSource/Characters/SixHead/README.md)에 통합했습니다. 외부 모션의 사용 목록은 [게임용 모션 안내](Assets/Animations/Characters/Imported/README.md), 게임에 동봉하는 출처·이용 조건은 [애니메이션 고지](Assets/Licenses/ANIMATION_NOTICES.txt)에 있습니다. [폴더 관계도](docs/ARCHITECTURE.md#파일폴더-관계도)와 [정리 기록](docs/IMPLEMENTED.md#cleanup-history)을 참고하세요.
 
 현재 캐릭터는 확정한 6등신 로우폴리 마네킹 5종입니다. 편집 원본은 Assets/ArtSource/Characters/SixHead/characters.blend, 의상 연결본은 같은 폴더의 wardrobe.blend, 게임용 파일은 역할별 Assets/Models/Player/ 폴더에 있습니다. 4종 의상·상인 평상복과 K2/K5 수정, Debug/Release 빌드 및 488개 캡처의 수치 검사가 반영됐습니다. 정상 레이드·입력 반응·전체 외형 수락은 남아 있으며 [현재 확인 결과](docs/IMPLEMENTED.md#plan-game-review-20261203)와 [남은 작업](docs/spec-demo-2026-12-25.md#remaining-work-20261202)을 기준으로 진행합니다.
+
+2026-12-06 트레이너는 현재 제작 중인 투영 기반 캐릭터에 리깅을 적용해 교체했습니다. 이 캐릭터의 현행 원본은 [TrainerRigged](Assets/ArtSource/Characters/ProjectedFive/TrainerRigged/README.md)에 있으며 기존 모션 4개 표본을 오프라인 확인했습니다. 머리 제작과 인게임 실행 검증은 완료 범위에 포함하지 않습니다.

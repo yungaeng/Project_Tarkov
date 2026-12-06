@@ -1,0 +1,85 @@
+{
+  "vertices": 3174,
+  "faces": 2622,
+  "boundary_edges": 0,
+  "non_manifold_edges": 0,
+  "components": [
+    3174
+  ],
+  "union_log": [
+    {
+      "part": "Trainer.L.Leg_FourPatches.001",
+      "joined": true
+    },
+    {
+      "part": "Trainer.L.Arm_FourPatches.001",
+      "joined": true
+    },
+    {
+      "part": "Trainer.L.Palm_FourPatches.001",
+      "joined": true
+    },
+    {
+      "part": "Trainer.L.Finger1.001",
+      "joined": true
+    },
+    {
+      "part": "Trainer.L.Finger2.001",
+      "joined": true
+    },
+    {
+      "part": "Trainer.L.Finger3.001",
+      "joined": true
+    },
+    {
+      "part": "Trainer.L.Finger4.001",
+      "joined": true
+    },
+    {
+      "part": "Trainer.L.Finger5.001",
+      "joined": true
+    },
+    {
+      "part": "Trainer.L.Ear.001",
+      "joined": true
+    },
+    {
+      "part": "Trainer.R.Leg_FourPatches.001",
+      "joined": true
+    },
+    {
+      "part": "Trainer.R.Arm_FourPatches.001",
+      "joined": true
+    },
+    {
+      "part": "Trainer.R.Palm_FourPatches.001",
+      "joined": true
+    },
+    {
+      "part": "Trainer.R.Finger1.001",
+      "joined": true
+    },
+    {
+      "part": "Trainer.R.Finger2.001",
+      "joined": true
+    },
+    {
+      "part": "Trainer.R.Finger3.001",
+      "joined": true
+    },
+    {
+      "part": "Trainer.R.Finger4.001",
+      "joined": true
+    },
+    {
+      "part": "Trainer.R.Finger5.001",
+      "joined": true
+    },
+    {
+      "part": "Trainer.R.Ear.001",
+      "joined": true
+    }
+  ],
+  "method": "Four plane silhouettes -> matched front/back/side profiles -> four quarter patches -> welded seams -> exact limb junction union",
+  "reference": "F:\\Git Repository\\Project_Tarkov\\output\\character_turnarounds\\02_trainer_bald_v2.png"
+}

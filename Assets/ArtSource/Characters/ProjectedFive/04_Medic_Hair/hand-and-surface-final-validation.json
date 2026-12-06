@@ -1,0 +1,36 @@
+{
+  "parts": {
+    "Medic.Head": {
+      "vertices": 231,
+      "faces": 241,
+      "triangles": 458,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "loose_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Medic.Body": {
+      "vertices": 1835,
+      "faces": 2016,
+      "triangles": 3666,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "loose_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Medic.Hair": {
+      "vertices": 2501,
+      "faces": 2983,
+      "triangles": 4990,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "loose_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "parts_kept_separate": true,
+  "digits_per_hand": 5,
+  "manual_hair_exterior_preserved": true,
+  "total_vertices": 4567,
+  "head_render_internal_transparent_pixels": 97
+}
