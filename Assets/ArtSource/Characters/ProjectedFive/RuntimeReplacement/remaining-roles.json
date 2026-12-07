@@ -1,0 +1,23 @@
+[
+  {
+    "role": "KoreanSurvivor",
+    "source": "SixHead/wardrobe.blend",
+    "joints": 66,
+    "triangles": 5994,
+    "sha256": "11986b891d492db657c630c8fe345d457cb5ea0a7a20691005e49c732b8223e6"
+  },
+  {
+    "role": "GoldenMerchant",
+    "source": "SixHead/wardrobe.blend",
+    "joints": 66,
+    "triangles": 3966,
+    "sha256": "90f8189820781c6bfee0dbb14013997d3dcfc2f7cf08abf00dd492b708a58dc8"
+  },
+  {
+    "role": "FacilitiesEngineer",
+    "source": "SixHead/wardrobe.blend",
+    "joints": 85,
+    "triangles": 7588,
+    "sha256": "0a738657c7ff7ed26c1a0678594438ad0b38f4fd081b04eadf84ce698cf6d668"
+  }
+]

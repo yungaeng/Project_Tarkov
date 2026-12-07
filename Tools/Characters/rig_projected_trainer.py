@@ -266,6 +266,8 @@ def run():
     (OUT/'runtime-manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     from fit_projected_trainer_outfit import run as fit_outfit
     fit_outfit()
+    from fit_projected_helmets import run as fit_helmet
+    fit_helmet('FitnessTrainer')
     bpy.context.scene['trainer_runtime_manifest']=str(OUT/'runtime-manifest.json')
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'trainer-rigged.blend'))
     print(json.dumps(report,ensure_ascii=False))

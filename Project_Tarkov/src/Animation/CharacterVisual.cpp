@@ -95,6 +95,7 @@ struct CharacterVisual::Assets
     Texture equipmentTexture;
     bool equipmentTextured = false;
     bool shellWardrobe = false;
+    bool shellBraCoversTorso = true;
     float shellBootTop = 25.f, shellTrouserHem = 12.f;
     int coverageHairFirstBone = 256;
     bool fittedUnderwear = false, maleUnderwear = false;
@@ -210,13 +211,19 @@ void CharacterVisual::Init(PlayerAppearance appearance, const std::string& model
             std::string magic;int male=0;
             if (!(shell>>magic>>male>>shared->shellBootTop>>shared->shellTrouserHem>>
                 shared->coverageBones[0]>>shared->coverageBones[1]>>shared->coverageBones[2]>>shared->coverageBones[3]>>shared->coverageHairFirstBone) ||
-                magic!="TKSHELL1" || (male!=0 && male!=1) || !shared->equipmentTextured ||
+                (magic!="TKSHELL1" && magic!="TKSHELL2") || (male!=0 && male!=1) || !shared->equipmentTextured ||
                 !std::isfinite(shared->shellBootTop) || !std::isfinite(shared->shellTrouserHem) ||
                 shared->shellBootTop<5.f || shared->shellBootTop>30.f || shared->shellTrouserHem<5.f || shared->shellTrouserHem>30.f ||
                 shared->coverageHairFirstBone<0 || shared->coverageHairFirstBone>static_cast<int>(animation.BoneCount()) ||
                 std::any_of(shared->coverageBones.begin(),shared->coverageBones.end(),
                     [&](int bone){return bone<0 || bone>=static_cast<int>(animation.BoneCount());}))
                 throw std::runtime_error("Invalid shell wardrobe coverage");
+            if (magic=="TKSHELL2") {
+                int coverBra=0;
+                if (!(shell>>coverBra) || (coverBra!=0 && coverBra!=1))
+                    throw std::runtime_error("Invalid bra skin coverage");
+                shared->shellBraCoversTorso=coverBra!=0;
+            }
             shared->shellWardrobe=true;shared->maleUnderwear=male!=0;
         }
         std::ifstream wardrobe(RuntimePaths::Asset(folder + "wardrobe.material"));
@@ -874,6 +881,7 @@ void CharacterVisual::Render(const Character& character, Shader& shader, Camera&
     // This flag enables skinning, independently of image texture use.
     shader.SetInt("fittedOutfit", animation.HasDetachableClothing() ? 1 : 0);
     shader.SetInt("shellWardrobe",assets->shellWardrobe ? 1 : 0);
+    shader.SetInt("shellBraCoversTorso",assets->shellBraCoversTorso ? 1 : 0);
     shader.SetFloat("shellBootTop",assets->shellBootTop);
     shader.SetFloat("shellTrouserHem",assets->shellTrouserHem);
     shader.SetInt("coverageHairFirstBone",assets->coverageHairFirstBone);

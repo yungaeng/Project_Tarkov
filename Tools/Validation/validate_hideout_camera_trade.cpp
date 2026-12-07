@@ -8,6 +8,7 @@
 
 // Persistence is round-tripped in memory; this test must never write a profile.
 bool Hideout::Save(bool) { std::abort(); }
+void LootSystem::Spawn(glm::vec3, ItemStack) { std::abort(); }
 
 int main()
 {

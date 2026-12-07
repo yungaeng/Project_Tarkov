@@ -1,0 +1,115 @@
+{
+  "source": "04_Medic_Hair/medic-final-for-rigging.blend",
+  "runtime": "Assets/Models/Player/CombatMedic",
+  "joints": 76,
+  "triangles": 14867,
+  "garment_triangles": {
+    "0": 8643,
+    "1": 1022,
+    "2": 908,
+    "6": 519,
+    "8": 463,
+    "10": 340,
+    "7": 768,
+    "3": 1356,
+    "4": 848
+  },
+  "source_geometry_unchanged": true,
+  "reference_geometry_unchanged": true,
+  "common_rig_unchanged": true,
+  "other_characters_unchanged": true,
+  "hair": "User-edited geometry preserved; Head and four side-chain bones; independent head/body/hair parts",
+  "body_weights": "Anatomical regions, blended joints, individual finger chains; four normalized influences",
+  "rest": "Authored A-pose preserved; rigged game copy baked to T-pose",
+  "objects": [
+    {
+      "source": "Medic.Body",
+      "triangles": 3665
+    },
+    {
+      "source": "Medic.Head",
+      "triangles": 458
+    },
+    {
+      "source": "Medic.Hair",
+      "triangles": 4520
+    }
+  ],
+  "sha256": "a28483852bc579af4894931e6026041f9f7e19756b9ec4dc4114c1b68e447918",
+  "original_sha256": "e4faeb5444567630aecfc9bea8dcdd9d12ab4416276c72b3f87c134a6171811b",
+  "pending": "Full user-controlled raid, all terrain contacts and continuous-motion visual acceptance",
+  "wardrobe": "Existing equipment palette/categories; fitted shells share new body topology and weights; retained fitted thong and helmet",
+  "offline_pose_review": [
+    {
+      "clip": "idle",
+      "time_seconds": 0.15,
+      "frame": 1,
+      "native_runtime_max_error_mm": 0.0011263937466719303
+    },
+    {
+      "clip": "walk forward",
+      "time_seconds": 0.3,
+      "frame": 16,
+      "native_runtime_max_error_mm": 0.0010705009135998373
+    },
+    {
+      "clip": "run forward",
+      "time_seconds": 0.22,
+      "frame": 31,
+      "native_runtime_max_error_mm": 0.0020759729615266987
+    },
+    {
+      "clip": "idle crouching",
+      "time_seconds": 0.15,
+      "frame": 46,
+      "native_runtime_max_error_mm": 0.0010771179418862583
+    }
+  ],
+  "helmet": "Closed 32-segment shell fitted over authored hair; only tag 7 changed",
+  "non_helmet_records_sha256": "afeb54509949597c2a312e61d506a8a329ec9504031d196e6ea34118d36c048f",
+  "builds": {
+    "Debug": "passed",
+    "Release": "passed"
+  },
+  "production_renderer_review": "Five roles, front/both profiles/rear, walking/running/crouch/helmet; 40 captures",
+  "weapon_pose_regression": {
+    "captures": 48,
+    "numerical_failures": 0
+  },
+  "wardrobe_regression": "Four roles: visibility, hotpants swap, inner-layer suppression, isolated save/reload passed",
+  "game_application_launched": false,
+  "underwear_repair": {
+    "tags": {
+      "3": {
+        "triangles": 1356,
+        "boundary_edges": 0
+      },
+      "4": {
+        "triangles": 848,
+        "boundary_edges": 0
+      }
+    },
+    "all_non_underwear_records_preserved": true,
+    "non_underwear_sha256": "002fa2e39cd4595797dfa6b09c8f2f546b0b40e5637772b72f843d304a8de665",
+    "body_geometry_unchanged": true,
+    "skin_coverage": "Intact shoulders, arms and torso beneath open bra areas; no rectangular bra skin deletion",
+    "design": "Sleeveless scoop-front sports bra, shoulder straps and racerback; continuous waist band, tapered front and narrow rear thong strip",
+    "sha256": "fb93032f3d0685d09ce765c685c4b22a65c725ebde1afce7974be824358ab997"
+  },
+  "current_native": "medic-crown-fixed.blend",
+  "underwear_repair_verification": "underwear-repair-verification.json",
+  "crown_repair": {
+    "repair": "Upper crown only: remove overlapping/inverted thin shells above 1.685m and close with one fitted envelope",
+    "lower_hair_vertices_preserved": 1912,
+    "hair_vertices_before": 2969,
+    "hair_vertices_after": 2270,
+    "hair_triangles_after": 4520,
+    "head_body_underwear_equipment_and_joints_preserved": true,
+    "non_hair_runtime_records_sha256": "ab1d2cbb0b73ae77a153fcb533fee7f3b1c81473ae63fa1c47a1842cd58b8abe",
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "sha256": "a28483852bc579af4894931e6026041f9f7e19756b9ec4dc4114c1b68e447918",
+    "native": "medic-crown-fixed.blend"
+  },
+  "crown_repair_verification": "crown-repair-verification.json"
+}

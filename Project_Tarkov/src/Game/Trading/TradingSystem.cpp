@@ -6,20 +6,56 @@
 #include <limits>
 #include <ostream>
 #include <random>
+#include <cmath>
 
 namespace Trading {
 namespace {
 constexpr int ItemId(ItemType item) { return static_cast<int>(item); }
+int AddCount(int a, int b) { return static_cast<int>((std::min)(std::int64_t(MarketCountLimit), std::int64_t(a) + b)); }
+int TraderReference(ItemType type) {
+    switch(type) {
+    case ItemType::Ammo: return 79;
+    case ItemType::Bandage: return 18;
+    case ItemType::Water: return 7;
+    case ItemType::Food: return 6;
+    case ItemType::Magazine: case ItemType::PistolMagazine: return 3;
+    default: return 2;
+    }
+}
+int RaidReference(ItemType type) {
+    switch(type) {
+    case ItemType::Ammo: return 350; // Loose, magazine and enemy rifle rounds.
+    case ItemType::Bandage: case ItemType::Water: case ItemType::Rifle: return 6;
+    case ItemType::Magazine: return 11;
+    case ItemType::Shirt: case ItemType::Trousers: case ItemType::Boots:
+    case ItemType::Vest: return 6;
+    default: return 1;
+    }
+}
 bool QuestOwnerAvailable(const QuestDef& quest, const Hideout& hideout) {
     return quest.personalOwner < 0 ||
         (quest.personalOwner < static_cast<int>(hideout.scavProfiles.size()) &&
          hideout.scavProfiles[quest.personalOwner].unlocked);
 }
+
+}
+
+void AddMarketSupply(MarketSupply& supply, const ItemStack& item) {
+    if (!IsActiveItemType(item.type) || item.quantity <= 0) return;
+    supply[ItemId(item.type)] = AddCount(supply[ItemId(item.type)], item.quantity);
+    if (IsWeapon(item.type) || IsMagazine(item.type)) {
+        const int rounds = (std::max)(0, (std::min)(item.rounds, MagazineCapacity(item.type)));
+        supply[ItemId(ItemType::Ammo)] = AddCount(supply[ItemId(ItemType::Ammo)], rounds * item.quantity);
+        if (IsWeapon(item.type) && item.magazineInserted)
+            supply[ItemId(MagazineType(item.type))] = AddCount(supply[ItemId(MagazineType(item.type))], item.quantity);
+    }
+    for (const auto& child : item.contents) AddMarketSupply(supply, child);
 }
 
 TradingSystem::TradingSystem() { InitializeDefaults(); }
 
 void TradingSystem::InitializeDefaults() {
+    marketCycle_ = 0; marketSeed_ = 0; market_ = {}; history_ = {};
     traders_[0] = {TraderId::WeaponAmmo, "무기·탄약 상인", "trader_weapon", 1, {}};
     traders_[1] = {TraderId::MedicalFood, "의료·식량 상인", "trader_medical", 1, {}};
     traders_[2] = {TraderId::ClothingGear, "의류·장구 상인", "trader_gear", 1, {}};
@@ -34,6 +70,10 @@ void TradingSystem::InitializeDefaults() {
     questDefs_.push_back({401,TraderId::MedicalFood,0,"응급 처치 물자","붕대 2개를 가져다주십시오.","다친 사람을 치료할 붕대가 필요해요.","붕대를 찾았나요?","덕분에 동료를 살릴 수 있겠어요.",Objective::DeliverItem,ItemType::Bandage,2,8000,2,ItemType::Food});
     questDefs_.push_back({402,TraderId::WeaponAmmo,1,"위협 제거","PMC로 적대 인원 2명을 처치하십시오.","복도 밖의 적을 정리해 주세요.","아직 안심할 수 없어요.","이제 조금은 안전하겠네요.",Objective::KillEnemies,ItemType::Ammo,2,10000,1,ItemType::Magazine});
     questDefs_.push_back({403,TraderId::ClothingGear,2,"공장 외곽 정찰","PMC로 중앙 공장 주변을 확인하고 생환하십시오.","공장 외곽의 접근로를 확인해 주세요.","정찰 결과를 기다리고 있어요.","정보가 큰 도움이 되겠어요.",Objective::VisitLocation,ItemType::Ammo,1,12000,1,ItemType::Helmet,0.f,0.f,30.f});
+    for(auto& def:questDefs_) {
+        def.raidLimit=def.id==102?3:(def.id==101||def.id==201||def.id==402?2:1);
+        def.failurePenalty=def.raidLimit;
+    }
     questProgress_.clear();
     for (const auto& def : questDefs_) questProgress_.push_back({def.id,QuestStatus::Available,0});
     ResetAllTradersRandom(20261113u);
@@ -62,9 +102,86 @@ void TradingSystem::ResetAllTradersRandom(std::uint32_t seed) {
 
 QuestProgress* TradingSystem::FindProgress(int id) { for (auto& p:questProgress_) if (p.questId==id) return &p; return nullptr; }
 const QuestProgress* TradingSystem::FindProgress(int id) const { for (const auto& p:questProgress_) if (p.questId==id) return &p; return nullptr; }
-int TradingSystem::Price(const ItemStack& item) const { return GetItemDefinition(item.type).price * item.quantity; }
-int TradingSystem::BuyTotal(const TradeSession& s) const { int total=0;for(const auto& i:s.buy) total+=Price(i.stack);return total; }
-int TradingSystem::SellTotal(const TradeSession& s) const { int total=0;for(const auto& i:s.sell) total+=Price(i.stack);return total; }
+std::int64_t TradingSystem::Price(const ItemStack& item) const {
+    MarketSupply units{}; AddMarketSupply(units, item);
+    std::int64_t total = 0;
+    for(int i=0;i<ItemTypeCount;++i)
+        total += std::int64_t(GetItemDefinition(static_cast<ItemType>(i)).price) * market_[i].factorBps / 10000 * units[i];
+    return total;
+}
+int TradingSystem::TrustBenefitBps(TraderId trader) const {
+    const int level=TrustLevel(trader);
+    if(level<0) return level*500;
+    constexpr int benefits[]={0,0,200,500,800,1000};
+    return benefits[level];
+}
+int TradingSystem::TrustLevel(TraderId trader) const {
+    const int score=GetTrader(trader).loyalty;
+    if(score<=-6) return -3;
+    if(score<=-3) return -2;
+    if(score<0) return -1;
+    if(score>=11) return 5;
+    if(score>=8) return 4;
+    if(score>=5) return 3;
+    if(score>=3) return 2;
+    return 1;
+}
+const char* TradingSystem::TrustName(TraderId trader) const {
+    switch(TrustLevel(trader)) {
+    case -3:return "적대";case -2:return "불신";case -1:return "경계";
+    case 2:return "안면";case 3:return "단골";case 4:return "신뢰";case 5:return "동맹";
+    default:return "초면";
+    }
+}
+int TradingSystem::NextTrustThreshold(TraderId trader) const {
+    switch(TrustLevel(trader)) {
+    case -3:return -5;case -2:return -2;case -1:return 0;
+    case 1:return 3;case 2:return 5;case 3:return 8;default:return 11;
+    }
+}
+std::int64_t TradingSystem::Quote(const ItemStack& item, TraderId trader, bool buying) const {
+    // Round each physical unit, so splitting stacks cannot change the quote.
+    MarketSupply units{}; AddMarketSupply(units, item);
+    const int benefit = TrustBenefitBps(trader);
+    const int rate = buying ? 11000 * (10000-benefit) / 10000 : 7000 * (10000+benefit) / 10000;
+    std::int64_t total = 0;
+    for(int i=0;i<ItemTypeCount;++i) {
+        const auto numerator = std::int64_t(GetItemDefinition(static_cast<ItemType>(i)).price) * market_[i].factorBps * rate;
+        const auto unit = buying ? (numerator + 99999999) / 100000000 : numerator / 100000000;
+        total += unit * units[i];
+    }
+    return total;
+}
+std::int64_t TradingSystem::BuyTotal(const TradeSession& s) const { std::int64_t total=0;for(const auto& i:s.buy) total+=Quote(i.stack,s.trader,true);return total; }
+std::int64_t TradingSystem::SellTotal(const TradeSession& s) const { std::int64_t total=0;for(const auto& i:s.sell) total+=Quote(i.stack,s.trader,false);return total; }
+
+bool TradingSystem::AdvanceMarketCycle(std::uint64_t cycle, std::uint32_t seed, const MarketSupply& raidSupply) {
+    if(cycle == marketCycle_) return true;
+    if(marketCycle_ == (std::numeric_limits<std::uint64_t>::max)() || cycle != marketCycle_ + 1) return false;
+    for(int count : raidSupply) if(count < 0 || count > MarketCountLimit) return false;
+    MarketSupply closing{}, opening{};
+    for(const auto& trader : traders_) for(const auto& item : trader.stash.Items()) AddMarketSupply(closing,item);
+    ResetAllTradersRandom(seed);
+    for(const auto& trader : traders_) for(const auto& item : trader.stash.Items()) AddMarketSupply(opening,item);
+    for(int i=0;i<ItemTypeCount;++i) {
+        int bought=0, sold=0;
+        for(auto& trader : history_) {
+            auto& h=trader[i];
+            h.recentBought=AddCount(h.recentBought/2,h.bought);
+            h.recentSold=AddCount(h.recentSold/2,h.sold);
+            h.bought=h.sold=0;
+            bought=AddCount(bought,h.recentBought); sold=AddCount(sold,h.recentSold);
+        }
+        const auto type=static_cast<ItemType>(i);
+        const double stockRatio=std::clamp((.75*opening[i]+.25*closing[i])/TraderReference(type),0.,3.);
+        const double raidRatio=std::clamp(double(raidSupply[i])/RaidReference(type),0.,3.);
+        const int flow=static_cast<int>(std::lround(1000.*std::clamp(double(bought-sold)/TraderReference(type),-1.,1.)));
+        const int factor=std::clamp(static_cast<int>(std::lround(10000.+6000.*(.65*(1.-stockRatio)+.35*(1.-raidRatio))))+flow,6000,18000);
+        market_[i]={factor,market_[i].factorBps,closing[i],opening[i],raidSupply[i],flow};
+    }
+    marketCycle_=cycle; marketSeed_=seed;
+    return true;
+}
 
 bool TradingSystem::CanPlace(const std::vector<StagedItem>& stage,int x,int y,int w,int h) {
     if(x<0||y<0||w<1||h<1||x+w>StageColumns||y+h>StageRows)return false;
@@ -124,6 +241,16 @@ bool TradingSystem::Commit(TradeSession& s,Hideout& hideout) {
     auto& trader=updated.trading.GetTrader(s.trader).stash;
     for(auto item:s.sell){item.stack.slot=-100;if(!trader.TryAdd(item.stack)){s.message="상인 창고에 판매 물품을 넣을 공간이 없습니다.";return false;}}
     updated.rubles-=net;
+    // Reservation and rollback never touch history. Persist it with the money/items.
+    auto record=[&](const std::vector<StagedItem>& stage,bool buying) {
+        MarketSupply units{}; for(const auto& item:stage) AddMarketSupply(units,item.stack);
+        for(int i=0;i<ItemTypeCount;++i) {
+            auto& h=updated.trading.history_[static_cast<int>(s.trader)][i];
+            if(buying) h.bought=AddCount(h.bought,units[i]);
+            else h.sold=AddCount(h.sold,units[i]);
+        }
+    };
+    record(s.buy,true); record(s.sell,false);
     if(!updated.Save()){s.message=updated.message;return false;}
     hideout=std::move(updated);s.buy.clear();s.sell.clear();s.message="거래를 완료했습니다.";return true;
 }
@@ -131,8 +258,8 @@ bool TradingSystem::Commit(TradeSession& s,Hideout& hideout) {
 bool TradingSystem::AcceptQuest(int id,Hideout& h) {
     const auto definition=std::find_if(questDefs_.begin(),questDefs_.end(),[&](const auto& q){return q.id==id;});
     if (definition==questDefs_.end() || !QuestOwnerAvailable(*definition,h)) return false;
-    auto* progress=FindProgress(id);if(!progress||progress->status!=QuestStatus::Available)return false;
-    Hideout updated=h;auto* p=updated.trading.FindProgress(id);p->status=QuestStatus::Active;p->count=0;
+    auto* progress=FindProgress(id);if(!progress||(progress->status!=QuestStatus::Available&&progress->status!=QuestStatus::Failed))return false;
+    Hideout updated=h;auto* p=updated.trading.FindProgress(id);p->status=QuestStatus::Active;p->count=0;p->raidsUsed=0;
     if(!updated.Save())return false;h=std::move(updated);return true;
 }
 bool TradingSystem::DeliverQuest(int id,Hideout& h) {
@@ -188,20 +315,75 @@ void TradingSystem::OnRaidFailed(){
     }
 }
 
+std::vector<const QuestDef*> TradingSystem::ExpiringQuests() const {
+    std::vector<const QuestDef*> result;
+    for(const auto& p:questProgress_) {
+        if(p.status!=QuestStatus::Active) continue;
+        const auto def=std::find_if(questDefs_.begin(),questDefs_.end(),[&](const auto& q){return q.id==p.questId;});
+        if(def!=questDefs_.end()&&p.raidsUsed>=def->raidLimit) result.push_back(&*def);
+    }
+    return result;
+}
+
+void TradingSystem::OnQuestDeparture() {
+    // The last return still allows delivery/reporting. Only committing the next
+    // eligible (PMC) departure expires an unfinished objective.
+    for(auto& p:questProgress_) {
+        if(p.status!=QuestStatus::Active) continue;
+        const auto def=std::find_if(questDefs_.begin(),questDefs_.end(),[&](const auto& q){return q.id==p.questId;});
+        if(def==questDefs_.end()) continue;
+        if(p.raidsUsed>=def->raidLimit) {
+            p.status=QuestStatus::Failed;
+            auto& trader=GetTrader(def->trader);
+            trader.loyalty=(std::max)(-1000,trader.loyalty-def->failurePenalty);
+        } else ++p.raidsUsed;
+    }
+}
+
+void TradingSystem::CompleteRaidQuests(Hideout& hideout) {
+    for(auto& p:questProgress_) {
+        if(p.status!=QuestStatus::ReadyToComplete) continue;
+        const auto def=std::find_if(questDefs_.begin(),questDefs_.end(),[&](const auto& q){return q.id==p.questId;});
+        if(def==questDefs_.end() || def->objective==Objective::DeliverItem) continue;
+        if(hideout.rubles>(std::numeric_limits<std::int64_t>::max)()-def->rewardRubles) continue;
+        if(def->rewardItemCount>0 && !hideout.storage.TryAdd({def->rewardItem,def->rewardItemCount}))
+            hideout.floorLoot.Spawn({3.f,.2f,2.f},{def->rewardItem,def->rewardItemCount});
+        hideout.rubles+=def->rewardRubles;
+        auto& trader=GetTrader(def->trader);trader.loyalty=(std::min)(1000,trader.loyalty+1);
+        p.status=QuestStatus::Completed;
+    }
+}
+
 bool TradingSystem::Write(std::ostream& out) const {
     auto writeInventory=[&](const Inventory& inv){out<<inv.SlotCapacity()<<' '<<inv.Items().size()<<'\n';for(const auto& i:inv.Items()){out<<ItemId(i.type)<<' '<<i.quantity<<' '<<i.slot<<' '<<i.rounds<<' '<<i.magazineInserted<<' '<<static_cast<int>(i.fireMode)<<'\n';WriteItemContents(out,i);}};
-    out<<"TRADING 2\n";
+    out<<"TRADING 3\n";
     for(const auto& t:traders_){out<<t.loyalty<<'\n';writeInventory(t.stash);}
-    out<<questProgress_.size()<<'\n';for(const auto& p:questProgress_)out<<p.questId<<' '<<static_cast<int>(p.status)<<' '<<p.count<<'\n';
+    out<<questProgress_.size()<<'\n';for(const auto& p:questProgress_)out<<p.questId<<' '<<static_cast<int>(p.status)<<' '<<p.count<<' '<<p.raidsUsed<<'\n';
+    out<<"MARKET 1 "<<marketCycle_<<' '<<marketSeed_<<'\n';
+    for(const auto& m:market_) out<<m.factorBps<<' '<<m.previousBps<<' '<<m.closingStock<<' '<<m.openingStock<<' '<<m.raidSupply<<' '<<m.flowBps<<'\n';
+    for(const auto& trader:history_) for(const auto& h:trader) out<<h.bought<<' '<<h.sold<<' '<<h.recentBought<<' '<<h.recentSold<<'\n';
     return static_cast<bool>(out);
 }
 bool TradingSystem::Read(std::istream& in) {
-    std::string marker;int version=0;if(!(in>>marker>>version)||marker!="TRADING"||(version!=1&&version!=2))return false;
-    auto readInventory=[&](Inventory& inv){int capacity=0,count=0;if(!(in>>capacity>>count)||capacity<LegacyTraderStashCapacity||count<0||count>10000)return false;inv=Inventory{};if(!inv.SetSlotCapacity(capacity))return false;for(int n=0;n<count;++n){int type,slot,inserted,mode;ItemStack item{ItemType::Bandage,0};if(!(in>>type>>item.quantity>>slot>>item.rounds>>inserted>>mode)||type<0||type>=ItemTypeCount||item.quantity<1||item.quantity>GetItemDefinition(static_cast<ItemType>(type)).maxStack||inserted<0||inserted>1||mode<0||mode>2)return false;item.type=static_cast<ItemType>(type);item.slot=slot;item.magazineInserted=inserted!=0;item.fireMode=static_cast<FireMode>(mode);if((version==2&&!ReadItemContents(in,item))||inv.Covering(slot)||!inv.TryAdd(item))return false;}return inv.SetSlotCapacity((std::max)(capacity,TraderStashCapacity));};
-    for(auto& t:traders_){if(!(in>>t.loyalty)||t.loyalty<1||t.loyalty>1000||!readInventory(t.stash))return false;}
+    std::string marker;int version=0;if(!(in>>marker>>version)||marker!="TRADING"||(version<1||version>3))return false;
+    auto readInventory=[&](Inventory& inv){int capacity=0,count=0;if(!(in>>capacity>>count)||capacity<LegacyTraderStashCapacity||count<0||count>10000)return false;inv=Inventory{};if(!inv.SetSlotCapacity(capacity))return false;for(int n=0;n<count;++n){int type,slot,inserted,mode;ItemStack item{ItemType::Bandage,0};if(!(in>>type>>item.quantity>>slot>>item.rounds>>inserted>>mode)||type<0||type>=ItemTypeCount||item.quantity<1||item.quantity>GetItemDefinition(static_cast<ItemType>(type)).maxStack||inserted<0||inserted>1||mode<0||mode>2)return false;item.type=static_cast<ItemType>(type);item.slot=slot;item.magazineInserted=inserted!=0;item.fireMode=static_cast<FireMode>(mode);if((version>=2&&!ReadItemContents(in,item))||inv.Covering(slot)||!inv.TryAdd(item))return false;}return inv.SetSlotCapacity((std::max)(capacity,TraderStashCapacity));};
+    for(auto& t:traders_){if(!(in>>t.loyalty)||t.loyalty<(version>=3?-1000:1)||t.loyalty>1000||!readInventory(t.stash))return false;}
     int count=0;if(!(in>>count)||count!=static_cast<int>(questDefs_.size()))return false;
     std::vector<QuestProgress> progress;progress.reserve(count);
-    for(int n=0;n<count;++n){int id,status,value;if(!(in>>id>>status>>value)||status<0||status>static_cast<int>(QuestStatus::Completed)||value<0)return false;const auto def=std::find_if(questDefs_.begin(),questDefs_.end(),[&](const auto& q){return q.id==id;});if(def==questDefs_.end()||value>def->required)return false;progress.push_back({id,static_cast<QuestStatus>(status),value});}
+    for(int n=0;n<count;++n){int id,status,value;if(!(in>>id>>status>>value)||status<0||status>static_cast<int>(version>=3?QuestStatus::Failed:QuestStatus::Completed)||value<0)return false;const auto def=std::find_if(questDefs_.begin(),questDefs_.end(),[&](const auto& q){return q.id==id;});if(def==questDefs_.end()||value>def->required)return false;int raids=0;if(version>=3&&(!(in>>raids)||raids<0||raids>def->raidLimit))return false;if(std::any_of(progress.begin(),progress.end(),[&](const auto& p){return p.questId==id;}))return false;progress.push_back({id,static_cast<QuestStatus>(status),value,raids});}
+    marketCycle_=0;marketSeed_=0;market_={};history_={};
+    if(version>=3) {
+        int marketVersion=0;
+        if(!(in>>marker>>marketVersion>>marketCycle_>>marketSeed_)||marker!="MARKET"||marketVersion!=1) return false;
+        auto validCount=[](int value){return value>=0&&value<=MarketCountLimit;};
+        for(auto& m:market_) {
+            if(!(in>>m.factorBps>>m.previousBps>>m.closingStock>>m.openingStock>>m.raidSupply>>m.flowBps)||
+                m.factorBps<6000||m.factorBps>18000||m.previousBps<6000||m.previousBps>18000||
+                !validCount(m.closingStock)||!validCount(m.openingStock)||!validCount(m.raidSupply)||m.flowBps< -1000||m.flowBps>1000) return false;
+        }
+        for(auto& trader:history_) for(auto& h:trader)
+            if(!(in>>h.bought>>h.sold>>h.recentBought>>h.recentSold)||!validCount(h.bought)||!validCount(h.sold)||!validCount(h.recentBought)||!validCount(h.recentSold)) return false;
+    }
     questProgress_=std::move(progress);return true;
 }
 }

@@ -1,5 +1,7 @@
 # Project_Tarkov
 
+2026-12-07 캐릭터 교체: 의무병은 머리카락·손가락 포함 리깅본, 트레이너는 투영 기반 제작본, 한국 생존자·상인·엔지니어는 지정한 의상 원본을 사용합니다. 최신 게임 실행은 루트 `Play.cmd`를 사용하세요. [의무병 및 검증 범위](Assets/ArtSource/Characters/ProjectedFive/MedicRigged/README.md)에 기록했습니다.
+
 Windows / C++17 / OpenGL 3.3 기반의 싱글플레이 타르코프형 게임 프로젝트입니다.
 
 **은신처 장비 준비 → 레이드 → 탐색·루팅·AI 전투 → 탈출 또는 사망/MIA → 결과·저장 → 재출격** 흐름을 구현하고 있습니다.

@@ -1,0 +1,32 @@
+[
+  {
+    "role": "KoreanSurvivor",
+    "joints": 66,
+    "triangles": 5994,
+    "max_influences": 2
+  },
+  {
+    "role": "GoldenMerchant",
+    "joints": 66,
+    "triangles": 3966,
+    "max_influences": 2
+  },
+  {
+    "role": "CombatMedic",
+    "joints": 76,
+    "triangles": 13918,
+    "max_influences": 4
+  },
+  {
+    "role": "FacilitiesEngineer",
+    "joints": 85,
+    "triangles": 7588,
+    "max_influences": 2
+  },
+  {
+    "role": "FitnessTrainer",
+    "joints": 80,
+    "triangles": 13793,
+    "max_influences": 4
+  }
+]

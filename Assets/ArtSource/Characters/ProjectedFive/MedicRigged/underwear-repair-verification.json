@@ -1,0 +1,47 @@
+{
+  "geometry": {
+    "tags": {
+      "3": {
+        "triangles": 1356,
+        "boundary_edges": 0
+      },
+      "4": {
+        "triangles": 848,
+        "boundary_edges": 0
+      }
+    },
+    "all_non_underwear_records_preserved": true,
+    "non_underwear_sha256": "002fa2e39cd4595797dfa6b09c8f2f546b0b40e5637772b72f843d304a8de665",
+    "body_geometry_unchanged": true,
+    "skin_coverage": "Intact shoulders, arms and torso beneath open bra areas; no rectangular bra skin deletion",
+    "design": "Sleeveless scoop-front sports bra, shoulder straps and racerback; continuous waist band, tapered front and narrow rear thong strip",
+    "sha256": "fb93032f3d0685d09ce765c685c4b22a65c725ebde1afce7974be824358ab997"
+  },
+  "silhouette_regression": {
+    "four_views": true,
+    "lost_body_pixels": 0,
+    "gl_errors": 0,
+    "user_saves_modified": false
+  },
+  "wardrobe_regression": {
+    "captures": 68,
+    "numerical_failures": 0,
+    "visual_review": "pending",
+    "profile": "isolated; four character wardrobes saved and reloaded"
+  },
+  "builds": {
+    "Debug": "passed",
+    "Release": "passed"
+  },
+  "joints_body_head_hair_other_garments_byte_preserved": true,
+  "native_file": "Assets/ArtSource/Characters/ProjectedFive/MedicRigged/medic-underwear-fixed.blend",
+  "visual_review": "Inspected native Blender front/rear/both sides, production four views, shoulder closeups, walking and crouch samples",
+  "source_debug_release_hashes": {
+    "character.mesh": "fb93032f3d0685d09ce765c685c4b22a65c725ebde1afce7974be824358ab997",
+    "character.png": "d11e821a9df37c4ae0f549184910e7485e21bf03527f29a95c9e722a87d5f243",
+    "equipment.png": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513",
+    "surface.coverage": "a302d0a3a5815b30a3709f7096756cd4eec4d87d01e3f17dda76ec13998e52b4"
+  },
+  "user_saves_modified": false,
+  "continuous_raid_played": false
+}

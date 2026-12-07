@@ -63,6 +63,7 @@ public:
     PlayerAppearance RescueAppearance() const { return rescue.appearance; }
     int RescueProfile() const { return rescue.profileIndex; }
     const Inventory* RescueInventory() const { return HasRecruitedRescue() ? &rescue.inventory : nullptr; }
+    const Inventory* SpawnedRescueInventory() const { return rescue.available ? &rescue.inventory : nullptr; }
     int Magazine() const { const auto* w = ActiveWeapon(); return w ? w->rounds : 0; }
     bool TryReload(Player& player);
     bool Equipped() const { return equipped; }

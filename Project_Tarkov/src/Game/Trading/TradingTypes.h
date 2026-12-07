@@ -18,7 +18,21 @@ constexpr int StageRows = 8;
 enum class TraderId : int { WeaponAmmo, MedicalFood, ClothingGear };
 enum class Tab : int { Trade, Quests };
 enum class Objective : int { DeliverItem, KillEnemies, VisitLocation, ExtractSuccess };
-enum class QuestStatus : int { Available, Active, ReadyToComplete, Completed };
+enum class QuestStatus : int { Available, Active, ReadyToComplete, Completed, Failed };
+
+using MarketSupply = std::array<int, ItemTypeCount>;
+inline constexpr int MarketCountLimit = 1000000;
+struct MarketItemState {
+    int factorBps = 10000, previousBps = 10000;
+    int closingStock = 0, openingStock = 0, raidSupply = 0, flowBps = 0;
+};
+struct MarketTradeHistory {
+    int bought = 0, sold = 0; // Confirmed player purchases/sales this cycle.
+    int recentBought = 0, recentSold = 0; // Decay by half at each departure.
+};
+
+// Counts physical units, including nested contents and loaded ammunition.
+void AddMarketSupply(MarketSupply& supply, const ItemStack& item);
 
 struct TraderState {
     TraderId id = TraderId::WeaponAmmo;
@@ -38,12 +52,14 @@ struct QuestDef {
     int required = 1, rewardRubles = 0, rewardItemCount = 0;
     ItemType rewardItem = ItemType::Bandage;
     float targetX = 0.f, targetZ = 0.f, targetRadius = 10.f;
+    int raidLimit = 1, failurePenalty = 1;
 };
 
 struct QuestProgress {
     int questId = 0;
     QuestStatus status = QuestStatus::Available;
     int count = 0;
+    int raidsUsed = 0;
 };
 
 struct StagedItem {

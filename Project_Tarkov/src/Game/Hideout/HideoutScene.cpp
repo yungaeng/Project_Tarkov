@@ -424,8 +424,8 @@ void RaidScene::UpdateHideout(float dt)
         const float pitch=glm::radians(BedPoseCameraPitch);
         camera.position=center+BedPoseCameraRadius*glm::vec3(std::cos(pitch)*std::sin(yaw),
             std::sin(pitch),std::cos(pitch)*std::cos(yaw));
-        // This authored inspection view must keep its fixed framing in every room.
-        // Furniture/wall sweeps would pull it toward the bed and change the angle.
+        // The inspection view must obey the same ceiling/wall sweep as orbiting.
+        camera.position=collisionWorld.ConstrainCamera(center,camera.position);
         camera.front=glm::normalize(center-camera.position);
         camera.up={0,1,0};
         camera.fieldOfView=BedPoseCameraFieldOfView;
@@ -865,9 +865,12 @@ void RaidScene::RenderHideoutMap(int width, int height)
             }
         } else {
         ImGui::SetNextWindowPos({width*.5f,height*.5f},ImGuiCond_Always,{.5f,.5f});
+        if(hideoutPrompt==1) ImGui::SetNextWindowSizeConstraints({400,0},{(std::min)(680.f,width-32.f),height-40.f});
         ImGui::Begin("은신처 상호작용",nullptr,ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoCollapse);
         const auto nextAppearance = hideoutPromptAppearance;
-        ImGui::TextUnformatted(hideoutPrompt==1 ? "레이드에 진입하시겠습니까?" :
+        const auto expiring=hideoutPrompt==1&&hideout.appearance==PlayerAppearance::Male
+            ?hideout.trading.ExpiringQuests():std::vector<const Trading::QuestDef*>{};
+        ImGui::TextUnformatted(hideoutPrompt==1 ? "출격 확인" :
             hideoutPrompt==4 ? "거래소에서 상인과 거래하시겠습니까?" :
             nextAppearance == PlayerAppearance::Male ? "PMC로 전환하시겠습니까?" : "SCAV로 전환하시겠습니까?");
         if (hideoutPrompt == 1) {
@@ -876,9 +879,22 @@ void RaidScene::RenderHideoutMap(int width, int height)
                 : "PMC: 현재 착용 장비와 휴대품을 가지고 출격합니다.");
             if (hideout.appearance == PlayerAppearance::Female)
                 ImGui::TextUnformatted("창고 공간이 부족하면 출격할 수 없습니다.");
+            if(!expiring.empty()) {
+                ImGui::Separator();
+                ImGui::TextColored({1.f,.55f,.35f,1.f},"이번 출격 시 실패할 미션: 총 %d개",static_cast<int>(expiring.size()));
+                ImGui::BeginChild("##ExpiringMissions",{0,(std::min)(180.f,expiring.size()*58.f+8.f)},true);
+                for(const auto* mission:expiring) {
+                    ImGui::PushTextWrapPos(ImGui::GetCursorPosX()+600.f);
+                    ImGui::TextWrapped("[%s] %s",hideout.trading.GetTrader(mission->trader).name.c_str(),mission->title.c_str());
+                    ImGui::TextDisabled("허용 레이드 %d회 소진 · 신뢰도 -%d",mission->raidLimit,mission->failurePenalty);
+                    ImGui::PopTextWrapPos();
+                }
+                ImGui::EndChild();
+                ImGui::TextWrapped("해당 미션이 실패됩니다. 정말로 출격하시겠습니까?");
+            } else ImGui::TextUnformatted("레이드에 진입하시겠습니까?");
         }
         ImGui::BeginDisabled(!Input::IsFocused());
-        if(ImGui::Button(hideoutPrompt==1?"확인":"예",{120,36})) {
+        if(ImGui::Button(hideoutPrompt==1?"출격":"예",{120,36})) {
             if(hideoutPrompt==1) deployRequested=true;
             else if(hideoutPrompt==4) {
                 tradeSession=Trading::TradeSession{};

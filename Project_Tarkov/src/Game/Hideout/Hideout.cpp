@@ -875,6 +875,7 @@ bool Hideout::Depart()
     }
     // Persist only safe stash contents. Raid gear is recovered on extraction;
     // closing the game during a raid must not duplicate the issued kit.
+    if(!isScav) departing.trading.OnQuestDeparture();
     Hideout away = departing;
     away.loadout = Inventory{};
     away.rifle = false;
@@ -946,6 +947,8 @@ bool Hideout::Recover(const Inventory& items, bool weapon, int rounds, std::uint
             ++updated.rescuedSurvivors; // Extra rooms, not total recruited profiles.
         }
     }
+    if(updated.ActiveCharacterId()==CharacterId::KoreanSurvivor)
+        updated.trading.CompleteRaidQuests(updated);
     // Apply once, then retry only the file write on the result screen.
     updated.recoveryPendingSave=true;
     const bool saved=updated.Save();

@@ -509,7 +509,7 @@ bool RaidHud::RenderScavDialogue(Hideout& hideout,int profileIndex,bool invited,
         [&](const auto& q){return q.id==questId;});
     const auto progressIt=std::find_if(questProgress.begin(),questProgress.end(),
         [&](const auto& p){return p.questId==questId;});
-    ImGui::SetNextWindowSize({540,360},ImGuiCond_Always);
+    ImGui::SetNextWindowSize({580,440},ImGuiCond_Always);
     ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(),ImGuiCond_Always,{.5f,.5f});
     if(ImGui::Begin(profile.name,&panelOpen,ImGuiWindowFlags_NoCollapse)) {
         if(defIt!=defs.end()&&progressIt!=questProgress.end()) {
@@ -517,14 +517,20 @@ bool RaidHud::RenderScavDialogue(Hideout& hideout,int profileIndex,bool invited,
             const auto& progress=*progressIt;
             const char* line=progress.status==Trading::QuestStatus::Available?def.intro.c_str():
                 progress.status==Trading::QuestStatus::Active?def.active.c_str():
-                progress.status==Trading::QuestStatus::ReadyToComplete?def.complete.c_str():"고마워요. 덕분에 한결 나아졌어요.";
+                progress.status==Trading::QuestStatus::ReadyToComplete?def.complete.c_str():
+                progress.status==Trading::QuestStatus::Failed?"약속한 기한을 넘겼어요. 다시 맡아 주시겠어요?":"고마워요. 덕분에 한결 나아졌어요.";
             ImGui::TextWrapped("\"%s\"",line);
             ImGui::Spacing();ImGui::Separator();
             ImGui::Text("개인 임무: %s",def.title.c_str());
             ImGui::TextWrapped("%s",def.description.c_str());
             ImGui::Text("진행도: %d / %d",progress.count,def.required);
-            if(progress.status==Trading::QuestStatus::Available) {
-                if(ImGui::Button("개인 임무 수락"))hideout.trading.AcceptQuest(questId,hideout);
+            ImGui::Text("PMC 레이드 %d회 제한 · 실패 시 상인 신뢰 -%d",def.raidLimit,def.failurePenalty);
+            if(progress.status==Trading::QuestStatus::Active) {
+                if(progress.raidsUsed>=def.raidLimit) ImGui::TextWrapped("마지막 보고 기회: 다음 PMC 출격 시 실패합니다.");
+                else ImGui::Text("남은 출격 %d회",def.raidLimit-progress.raidsUsed);
+            }
+            if(progress.status==Trading::QuestStatus::Available||progress.status==Trading::QuestStatus::Failed) {
+                if(ImGui::Button(progress.status==Trading::QuestStatus::Failed?"개인 임무 재수락":"개인 임무 수락"))hideout.trading.AcceptQuest(questId,hideout);
             } else if(progress.status==Trading::QuestStatus::Active&&def.objective==Trading::Objective::DeliverItem) {
                 if(ImGui::Button("물품 전달"))hideout.trading.DeliverQuest(questId,hideout);
             } else if(progress.status==Trading::QuestStatus::ReadyToComplete) {
@@ -603,8 +609,16 @@ void RaidHud::RenderTrading(Hideout& hideout,Trading::TradeSession& session,bool
     if(questTabActive)ImGui::PopStyleColor();
     ImGui::Separator();
     auto& currentTrader=hideout.trading.GetTrader(session.trader);
+    const int trustLevel=hideout.trading.TrustLevel(session.trader);
+    const int trustBenefit=hideout.trading.TrustBenefitBps(session.trader);
+    ImGui::Text("신뢰 %d단계 · %s · 점수 %d",trustLevel,hideout.trading.TrustName(session.trader),currentTrader.loyalty);
+    if(trustLevel<5) {
+        ImGui::SameLine();ImGui::TextDisabled("다음 단계까지 %d점",hideout.trading.NextTrustThreshold(session.trader)-currentTrader.loyalty);
+    }
+    ImGui::TextDisabled(trustBenefit>=0?"구매 할인 %.0f%% / 판매 우대 %.0f%%":"구매 할증 %.0f%% / 판매 감액 %.0f%%",
+        std::abs(trustBenefit)/100.f,std::abs(trustBenefit)/100.f);
     if(session.tab==Trading::Tab::Quests) {
-        ImGui::Text("%s · 충성도 %d",currentTrader.name.c_str(),currentTrader.loyalty);
+        ImGui::TextUnformatted(currentTrader.name.c_str());
         ImGui::BeginChild("##TraderQuestList",{0,ImGui::GetContentRegionAvail().y-55},true);
         const auto questDefs=hideout.trading.QuestDefs();
         const auto questProgresses=hideout.trading.QuestProgresses();
@@ -615,7 +629,15 @@ void RaidHud::RenderTrading(Hideout& hideout,Trading::TradeSession& session,bool
             const auto& p=*pIt;
             ImGui::PushID(def.id);ImGui::TextUnformatted(def.title.c_str());ImGui::TextWrapped("%s",def.description.c_str());
             ImGui::Text("진행도 %d / %d · 보상 %d RUB + %s x%d",p.count,def.required,def.rewardRubles,displayName({def.rewardItem,def.rewardItemCount}),def.rewardItemCount);
-            if(p.status==Trading::QuestStatus::Available) { if(ImGui::Button("수락"))hideout.trading.AcceptQuest(def.id,hideout); }
+            ImGui::TextWrapped("%s · PMC 레이드 %d회 제한 · 실패 시 신뢰 -%d",def.raidLimit==1?"쉬움":def.raidLimit==2?"보통":"어려움",def.raidLimit,def.failurePenalty);
+            if(p.status==Trading::QuestStatus::Active) {
+                if(p.raidsUsed>=def.raidLimit) ImGui::TextWrapped("마지막 보고 기회: 다음 PMC 출격 시 미완료 임무가 실패합니다.");
+                else ImGui::Text("남은 출격 %d회",def.raidLimit-p.raidsUsed);
+            }
+            if(p.status==Trading::QuestStatus::Available||p.status==Trading::QuestStatus::Failed) {
+                if(p.status==Trading::QuestStatus::Failed) ImGui::TextUnformatted("기한 초과로 실패 · 신뢰도 하락 반영됨");
+                if(ImGui::Button(p.status==Trading::QuestStatus::Failed?"재수락":"수락"))hideout.trading.AcceptQuest(def.id,hideout);
+            }
             else if(p.status==Trading::QuestStatus::Active&&def.objective==Trading::Objective::DeliverItem) { if(ImGui::Button("창고 물품 납품"))hideout.trading.DeliverQuest(def.id,hideout); }
             else if(p.status==Trading::QuestStatus::Active) ImGui::TextUnformatted("PMC 레이드에서 목표를 수행하세요.");
             else if(p.status==Trading::QuestStatus::ReadyToComplete) { if(ImGui::Button("완료 및 보상 수령"))hideout.trading.CompleteQuest(def.id,hideout); }
@@ -624,6 +646,7 @@ void RaidHud::RenderTrading(Hideout& hideout,Trading::TradeSession& session,bool
         }
         ImGui::EndChild();
     } else {
+        ImGui::Text("시세 주기 %llu · 다음 출격 시 갱신",static_cast<unsigned long long>(hideout.trading.MarketCycle()));
         const float areaHeight=(std::max)(220.f,ImGui::GetContentRegionAvail().y-30.f);
         const float totalWidth=ImGui::GetContentRegionAvail().x;
         const float outerWidth=(totalWidth-24.f)*.35f;
@@ -633,7 +656,7 @@ void RaidHud::RenderTrading(Hideout& hideout,Trading::TradeSession& session,bool
             ImGui::BeginChild(id,{panelWidth,areaHeight},true);
             ImGui::TextUnformatted(source==0?"상점 재고":"창고");
             ImGui::SameLine();
-            if(source==0)ImGui::TextDisabled("충성도 %d",currentTrader.loyalty);
+            if(source==0)ImGui::TextDisabled("%s",hideout.trading.TrustName(session.trader));
             else ImGui::TextColored({.8f,.76f,.55f,1},"%lld RUB",static_cast<long long>(hideout.rubles));
             ImGui::Separator();
             ImGui::BeginChild("##StockScroll",{0,0},false,ImGuiWindowFlags_HorizontalScrollbar);
@@ -657,11 +680,18 @@ void RaidHud::RenderTrading(Hideout& hideout,Trading::TradeSession& session,bool
                 ImGui::InvisibleButton("##StockItem",size);
                 InventoryUi::Picture(draw,texture,item.type,p,size);
                 draw->AddRect(p,{p.x+size.x,p.y+size.y},IM_COL32(119,122,95,190));
-                const auto price=std::to_string(hideout.trading.Price(item));
+                const auto price=std::to_string(hideout.trading.Quote(item,session.trader,source==0));
                 draw->AddText({p.x+2,p.y+1},IM_COL32(235,229,202,255),price.c_str());
                 const auto quantity=std::to_string(item.quantity);
                 draw->AddText({p.x+size.x-ImGui::CalcTextSize(quantity.c_str()).x-3,p.y+size.y-ImGui::GetFontSize()},IM_COL32(238,238,220,255),quantity.c_str());
-                if(ImGui::IsItemHovered())ImGui::SetTooltip("%s x%d\n%s RUB\n거래판으로 드래그",displayName(item),item.quantity,price.c_str());
+                if(ImGui::IsItemHovered()) {
+                    const auto& market=hideout.trading.Market(item.type);
+                    const auto& history=hideout.trading.History(session.trader,item.type);
+                    ImGui::SetTooltip("%s x%d\n%s 가격 %s RUB\n기준가 %d RUB / 시세 %+.1f%% / 이전 주기 대비 %+.1f%%\n상인 물량 %d → %d / 레이드 공급 %d\n최근 거래 보정 %+.1f%%\n이번 주기 구매 %d / 판매 %d\n거래판으로 드래그",
+                        displayName(item),item.quantity,source==0?"구매":"판매",price.c_str(),GetItemDefinition(item.type).price,
+                        (market.factorBps-10000)/100.f,(market.factorBps-market.previousBps)*100.f/market.previousBps,
+                        market.closingStock,market.openingStock,market.raidSupply,market.flowBps/100.f,history.bought,history.sold);
+                }
                 beginDrag(source,i);ImGui::PopID();
             }
             ImGui::SetCursorScreenPos(origin);ImGui::Dummy({cell*10,cell*rows});
@@ -672,8 +702,8 @@ void RaidHud::RenderTrading(Hideout& hideout,Trading::TradeSession& session,bool
         ImGui::BeginChild("##TradeStage",{middleWidth,areaHeight},true);
         ImGui::TextColored({.85f,.79f,.51f,1},"거래 대기");
         ImGui::Separator();
-        const int buyTotal=hideout.trading.BuyTotal(session),sellTotal=hideout.trading.SellTotal(session);
-        ImGui::Text("구매 %d  /  판매 %d RUB",buyTotal,sellTotal);
+        const auto buyTotal=hideout.trading.BuyTotal(session),sellTotal=hideout.trading.SellTotal(session);
+        ImGui::Text("구매 %lld  /  판매 %lld RUB",static_cast<long long>(buyTotal),static_cast<long long>(sellTotal));
         ImGui::Text("정산 후 %lld RUB",static_cast<long long>(hideout.rubles)-buyTotal+sellTotal);
         if(ImGui::Button("거래하기",{-1,36}))hideout.trading.Commit(session,hideout);
         if(ImGui::Button("모두 원위치",{-1,26}))hideout.trading.Rollback(session,hideout.storage);
@@ -715,7 +745,8 @@ void RaidHud::RenderTrading(Hideout& hideout,Trading::TradeSession& session,bool
                     draw->AddText({p.x+3,p.y+3},IM_COL32(240,236,207,255),quantity.c_str());
                     const auto mouse=ImGui::GetIO().MousePos;
                     if(ImGui::IsWindowHovered()&&mouse.x>=p.x&&mouse.x<p.x+size.x&&mouse.y>=p.y&&mouse.y<p.y+size.y) {
-                        ImGui::SetTooltip("%s · %s x%d\n우클릭: 원위치",buyGrid?"구매":"판매",displayName(item.stack),item.stack.quantity);
+                        ImGui::SetTooltip("%s · %s x%d\n%lld RUB\n우클릭: 원위치",buyGrid?"구매":"판매",displayName(item.stack),item.stack.quantity,
+                            static_cast<long long>(hideout.trading.Quote(item.stack,session.trader,buyGrid)));
                         if(ImGui::IsMouseClicked(ImGuiMouseButton_Right)) {
                             if(buyGrid)hideout.trading.UnstageBuy(session,i);
                             else hideout.trading.UnstageSell(session,hideout.storage,i);

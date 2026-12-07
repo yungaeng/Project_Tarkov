@@ -1,5 +1,11 @@
 # 게임 캐릭터 5종
 
+의무병 속옷/어깨 후속 수정: `CombatMedic/surface.coverage`의 `TKSHELL2`는 `TKSHELL1` 필드 뒤 브라 피부 가림 여부(0/1)를 추가한다. 0이면 어깨·상완·목선·암홀의 원래 피부를 유지한다. 다른 역할의 기존 형식은 그대로 읽는다. `repair_medic_underwear.py`가 새 스포츠 브라와 연속된 티팬티 메시를 생성하며 다른 부위 정점 기록은 보존한다.
+
+2026-12-07 현재: 의무병은 [MedicRigged](../../ArtSource/Characters/ProjectedFive/MedicRigged/README.md)의 별도 몸·머리·헤어 리깅본, 트레이너는 투영 기반 포니테일 제작본을 사용한다. 한국 생존자·상인·엔지니어는 사용자가 지정한 `SixHead/wardrobe-front.png`의 실제 원본 `wardrobe.blend`에서 메시와 승인 팔레트를 복원했다. 나머지 세 역할의 재내보내기는 `restore_wardrobe_remaining.py`를 사용한다. 이전 일괄 exporter는 새 의무병/트레이너 덮어쓰기를 차단한다.
+
+루트의 `Play.cmd`는 최신 Release 실행 파일과 저장소 `Assets` 경로를 명시한다. 2026-12-07 검사는 생산 렌더러의 5종·40개 시점, 의무병/트레이너 무기·자세 각 48개 표본, 4종 의상 전환·레이어 억제·격리 프로필 저장/복원을 포함한다. 실제 레이드 전체 플레이를 완료했다는 뜻은 아니다. 이후 내용은 이전 제작 이력이다.
+
 확정 외형과 제작 원본은 [SixHead 안내](../../ArtSource/Characters/SixHead/README.md)에 있다.
 
 2026-12-06 트레이너는 현재 제작 중인 투영 기반 캐릭터의 리깅본으로 교체했다. 이 캐릭터의 현행 원본·재내보내기·오프라인 모션 확인·남은 인게임 확인은 [TrainerRigged 안내](../../ArtSource/Characters/ProjectedFive/TrainerRigged/README.md)를 따른다. 다른 네 캐릭터는 기존 제작본을 유지한다. SixHead 5종 일괄 exporter로 새 트레이너를 덮어쓰지 않는다.

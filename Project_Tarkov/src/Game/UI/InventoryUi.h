@@ -78,7 +78,7 @@ inline void Cell(const ItemStack* item, int source, int slot, ImTextureID textur
         if (hovered) {
             const auto& definition = GetItemDefinition(item->type);
             if (showPrice)
-                ImGui::SetTooltip("%s\n수량 %d | 잔탄 %d/%d%s\n개당 가격 %d RUB | 묶음 가격 %lld RUB",
+                ImGui::SetTooltip("%s\n수량 %d | 잔탄 %d/%d%s\n개당 기준가 %d RUB | 묶음 기준가 %lld RUB\n실제 거래 가격은 상점에서 확인",
                     definition.name, item->quantity, item->rounds, MagazineCapacity(item->type),
                     IsWeapon(item->type) && !item->magazineInserted ? " | 탄창 없음" : "",
                     definition.price, static_cast<long long>(definition.price) * item->quantity);

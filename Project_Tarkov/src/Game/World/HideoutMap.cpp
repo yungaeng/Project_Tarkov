@@ -44,6 +44,9 @@ void Build(CollisionWorld& world, std::vector<WorldGeometry::Batch>& batches,
             auto block=blocks[i];
             block.center.y+=floor*3.2f;
             blocks.push_back(block);
+            if (floor>0 && block.shape==WorldGeometry::Shape::Box &&
+                block.rotation==glm::vec3(0))
+                world.AddCameraBox({block.center-block.size*.5f,block.center+block.size*.5f});
         }
     }
     for(int room=0;room<availableRoomCount;++room) {

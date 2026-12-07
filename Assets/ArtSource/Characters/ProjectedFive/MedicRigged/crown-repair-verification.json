@@ -1,0 +1,37 @@
+{
+  "camera": {
+    "camera_sweeps": 3696,
+    "ceiling_collision": true,
+    "original_missing_ceiling_reproduced": true,
+    "camera_only_boxes": 184,
+    "user_saves_modified": false
+  },
+  "crown": {
+    "repair": "Upper crown only: remove overlapping/inverted thin shells above 1.685m and close with one fitted envelope",
+    "lower_hair_vertices_preserved": 1912,
+    "hair_vertices_before": 2969,
+    "hair_vertices_after": 2270,
+    "hair_triangles_after": 4520,
+    "head_body_underwear_equipment_and_joints_preserved": true,
+    "non_hair_runtime_records_sha256": "ab1d2cbb0b73ae77a153fcb533fee7f3b1c81473ae63fa1c47a1842cd58b8abe",
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "sha256": "a28483852bc579af4894931e6026041f9f7e19756b9ec4dc4114c1b68e447918",
+    "native": "medic-crown-fixed.blend"
+  },
+  "builds": {
+    "Debug": "passed",
+    "Release": "passed"
+  },
+  "native_visual_review": "Actual saved mesh inspected front, rear, both profiles, upper front and directly above",
+  "runtime_visual_review": "Six high-angle crown views and three ceiling collision views; compared against prior installed mesh",
+  "joints_and_all_non_hair_records_byte_identical": true,
+  "source_debug_release_hashes": {
+    "character.mesh": "a28483852bc579af4894931e6026041f9f7e19756b9ec4dc4114c1b68e447918",
+    "character.png": "d11e821a9df37c4ae0f549184910e7485e21bf03527f29a95c9e722a87d5f243",
+    "equipment.png": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513",
+    "surface.coverage": "a302d0a3a5815b30a3709f7096756cd4eec4d87d01e3f17dda76ec13998e52b4"
+  },
+  "user_saves_modified": false,
+  "continuous_gameplay_acceptance": false
+}

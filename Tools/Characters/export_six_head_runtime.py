@@ -55,6 +55,9 @@ def png_palette(path,colors):
                      chunk(b'sRGB',b'\0')+chunk(b'IDAT',zlib.compress((b'\0'+row)*height))+chunk(b'IEND',b''))
 
 def run():
+    replacements=ROOT/'Assets/ArtSource/Characters/ProjectedFive'
+    if any((replacements/d/'runtime-manifest.json').exists() for d in ('TrainerRigged','MedicRigged')):
+        raise RuntimeError('Medic/trainer now use projected sources. Use rig_projected_medic.py or rig_projected_trainer.py for those roles, and restore_wardrobe_remaining.py for the three wardrobe roles. The legacy batch export would overwrite the installed replacements.')
     SOURCE.mkdir(parents=True,exist_ok=True);RUNTIME.mkdir(parents=True,exist_ok=True)
     scene=bpy.context.scene
     for _,name in VARIANTS:

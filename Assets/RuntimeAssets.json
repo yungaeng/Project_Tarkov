@@ -508,6 +508,11 @@
       "sha256": "441fd5fe48ff19800ad074491898792dac91c4c093b22390dfc0eb54a4cebc62"
     },
     {
+      "path": "Models/Hideout/mat00_class0.bin",
+      "bytes": 150824,
+      "sha256": "9b68596f69ca3efa17f757c28147582e6c96189e6e5be42b490dc36d97e41637"
+    },
+    {
       "path": "Models/Hideout/mat00/Diffuse.png",
       "bytes": 195,
       "sha256": "107363f02e91b87b65cbec65c699ea901b552fa1317406c70437d523dd0d27a0"
@@ -523,29 +528,9 @@
       "sha256": "09bd15b5f2a729a6e58be8aa6b41fde8c59b7202c3723061196ab92ddc0b21d5"
     },
     {
-      "path": "Models/Hideout/mat00_class0.bin",
-      "bytes": 150824,
-      "sha256": "9b68596f69ca3efa17f757c28147582e6c96189e6e5be42b490dc36d97e41637"
-    },
-    {
       "path": "Models/Hideout/mat01_class0.bin",
       "bytes": 372872,
       "sha256": "7510695283bcc300d52dfbcb7d9a5aa94b9ccbc354adf2bdb161bfea20b83b32"
-    },
-    {
-      "path": "Models/Hideout/mat02/Diffuse.png",
-      "bytes": 326,
-      "sha256": "f876771c0f7dc7b0da13c6aa3ad02eedfedebebd4921fe8c1c0a2219a3726d1f"
-    },
-    {
-      "path": "Models/Hideout/mat02/Normal.png",
-      "bytes": 4515,
-      "sha256": "62402baeef92eeda8b67dcdd8e90705e9591a7a421608a4a7509c08c18f91e04"
-    },
-    {
-      "path": "Models/Hideout/mat02/Roughness.png",
-      "bytes": 323,
-      "sha256": "25f5e9f9f353d911030d0f5fa946c8bcc79644d18b3728a3d2baf1e3eef3abc6"
     },
     {
       "path": "Models/Hideout/mat02_class0.bin",
@@ -583,6 +568,26 @@
       "sha256": "e545c73cd9e67098ec10a2a281437020bb1647523a7180fea2ed07048e7a66c1"
     },
     {
+      "path": "Models/Hideout/mat02/Diffuse.png",
+      "bytes": 326,
+      "sha256": "f876771c0f7dc7b0da13c6aa3ad02eedfedebebd4921fe8c1c0a2219a3726d1f"
+    },
+    {
+      "path": "Models/Hideout/mat02/Normal.png",
+      "bytes": 4515,
+      "sha256": "62402baeef92eeda8b67dcdd8e90705e9591a7a421608a4a7509c08c18f91e04"
+    },
+    {
+      "path": "Models/Hideout/mat02/Roughness.png",
+      "bytes": 323,
+      "sha256": "25f5e9f9f353d911030d0f5fa946c8bcc79644d18b3728a3d2baf1e3eef3abc6"
+    },
+    {
+      "path": "Models/Hideout/mat03_class0.bin",
+      "bytes": 3436968,
+      "sha256": "14354452375fc8ad65d60a9b7058b31fa5d89b882d88bb7e6f6a6c843ffc4136"
+    },
+    {
       "path": "Models/Hideout/mat03/Diffuse.png",
       "bytes": 319,
       "sha256": "98a82beae4a0e9c465f9d9d890a4acf2474371031f775d0a2b4c1664df7836eb"
@@ -598,9 +603,9 @@
       "sha256": "ed576afc1e0fe452688b2e05e0953797693a7f6b1907ead1f6bd746459aa166f"
     },
     {
-      "path": "Models/Hideout/mat03_class0.bin",
-      "bytes": 3436968,
-      "sha256": "14354452375fc8ad65d60a9b7058b31fa5d89b882d88bb7e6f6a6c843ffc4136"
+      "path": "Models/Hideout/mat04_class0.bin",
+      "bytes": 29096,
+      "sha256": "86dd37a23f4c4e2f6e7ee84614a3640165a678dafe0a2eeb2b598365f4252b17"
     },
     {
       "path": "Models/Hideout/mat04/Diffuse.png",
@@ -618,9 +623,14 @@
       "sha256": "8ef34ae8dec88a2d8eb64acc50317b50ae794534b5209f5e78cec25cc506f878"
     },
     {
-      "path": "Models/Hideout/mat04_class0.bin",
-      "bytes": 29096,
-      "sha256": "86dd37a23f4c4e2f6e7ee84614a3640165a678dafe0a2eeb2b598365f4252b17"
+      "path": "Models/Hideout/mat05_class0.bin",
+      "bytes": 308744,
+      "sha256": "de069de4c04e6b31fd172f7495012f1c95edea5463c89236e97c24a7822d9ff0"
+    },
+    {
+      "path": "Models/Hideout/mat05_class1.bin",
+      "bytes": 231224,
+      "sha256": "faa143a294cde47c28c760a0e342ad75b40c7f84e4569562bf92c390775cbb3d"
     },
     {
       "path": "Models/Hideout/mat05/Diffuse.png",
@@ -638,14 +648,9 @@
       "sha256": "0aa7c19ffc8f54be4c68387b452d00166f1b09ebfe52edcc826f32969fd8a322"
     },
     {
-      "path": "Models/Hideout/mat05_class0.bin",
-      "bytes": 308744,
-      "sha256": "de069de4c04e6b31fd172f7495012f1c95edea5463c89236e97c24a7822d9ff0"
-    },
-    {
-      "path": "Models/Hideout/mat05_class1.bin",
-      "bytes": 231224,
-      "sha256": "faa143a294cde47c28c760a0e342ad75b40c7f84e4569562bf92c390775cbb3d"
+      "path": "Models/Hideout/mat06_class1.bin",
+      "bytes": 116360,
+      "sha256": "d78f42c0475ff713eec855dc91217ee812832f79c3da3676f10652930ab5fc21"
     },
     {
       "path": "Models/Hideout/mat06/Diffuse.png",
@@ -663,9 +668,9 @@
       "sha256": "444be59d11673d4f06dfb2d192882c3e2fa9739a7f5b5a4c29d83d0635405c2f"
     },
     {
-      "path": "Models/Hideout/mat06_class1.bin",
-      "bytes": 116360,
-      "sha256": "d78f42c0475ff713eec855dc91217ee812832f79c3da3676f10652930ab5fc21"
+      "path": "Models/Hideout/mat07_class1.bin",
+      "bytes": 119272,
+      "sha256": "b931d4ef97e8ca6d8774205b6ab6b2d1ca3c0a0a5ef4bc42556650770a15587b"
     },
     {
       "path": "Models/Hideout/mat07/Diffuse.png",
@@ -683,9 +688,9 @@
       "sha256": "09bd15b5f2a729a6e58be8aa6b41fde8c59b7202c3723061196ab92ddc0b21d5"
     },
     {
-      "path": "Models/Hideout/mat07_class1.bin",
-      "bytes": 119272,
-      "sha256": "b931d4ef97e8ca6d8774205b6ab6b2d1ca3c0a0a5ef4bc42556650770a15587b"
+      "path": "Models/Hideout/mat08_class1.bin",
+      "bytes": 106120,
+      "sha256": "e215acda97d176e7c0eb5b3357a41da1160c9aa37cac2e7460487ac6080fc0a6"
     },
     {
       "path": "Models/Hideout/mat08/Diffuse.png",
@@ -703,9 +708,9 @@
       "sha256": "862eb7d3fd0f5d81c202bf281836af09fa6b6064e664aa7bd4c1fa624f8f052c"
     },
     {
-      "path": "Models/Hideout/mat08_class1.bin",
-      "bytes": 106120,
-      "sha256": "e215acda97d176e7c0eb5b3357a41da1160c9aa37cac2e7460487ac6080fc0a6"
+      "path": "Models/Hideout/mat09_class2.bin",
+      "bytes": 491976,
+      "sha256": "c0a280e7d3ad1d9b5a4b14925b4d2f61009b366e188a09300849f102f771e206"
     },
     {
       "path": "Models/Hideout/mat09/Diffuse.png",
@@ -723,9 +728,9 @@
       "sha256": "3ff9759ae3743c20b9e1664ad5f7761b4b0e78245df1282afae9df8770b9a792"
     },
     {
-      "path": "Models/Hideout/mat09_class2.bin",
-      "bytes": 491976,
-      "sha256": "c0a280e7d3ad1d9b5a4b14925b4d2f61009b366e188a09300849f102f771e206"
+      "path": "Models/Hideout/mat10_class3.bin",
+      "bytes": 340008,
+      "sha256": "5967fa0906ab6ca6e7ca04037a9c2389c3818d667ed5ee892ea0f8ebdcf12a42"
     },
     {
       "path": "Models/Hideout/mat10/Diffuse.png",
@@ -743,9 +748,9 @@
       "sha256": "0175a6ab7c1a9d2fb1a0611725b96f35322d9dd6f1ff6a99760541e429c9de2c"
     },
     {
-      "path": "Models/Hideout/mat10_class3.bin",
-      "bytes": 340008,
-      "sha256": "5967fa0906ab6ca6e7ca04037a9c2389c3818d667ed5ee892ea0f8ebdcf12a42"
+      "path": "Models/Hideout/mat11_class3.bin",
+      "bytes": 149800,
+      "sha256": "e8520e10bc20583614b7fc1fafdbe7526a4abb6340e9c013948f7adc71a2dfa5"
     },
     {
       "path": "Models/Hideout/mat11/Diffuse.png",
@@ -761,26 +766,6 @@
       "path": "Models/Hideout/mat11/Roughness.png",
       "bytes": 196,
       "sha256": "3135c3f83019d99d0dd70838b2d9c7fcd2a0445c04ad4ad14e133050c4c7efcc"
-    },
-    {
-      "path": "Models/Hideout/mat11_class3.bin",
-      "bytes": 149800,
-      "sha256": "e8520e10bc20583614b7fc1fafdbe7526a4abb6340e9c013948f7adc71a2dfa5"
-    },
-    {
-      "path": "Models/Hideout/mat12/Diffuse.png",
-      "bytes": 184,
-      "sha256": "8447fcb79b5bfdc9b290ebae36546f09347e5f367805902e4f31aa07ba81f0f7"
-    },
-    {
-      "path": "Models/Hideout/mat12/Normal.png",
-      "bytes": 4515,
-      "sha256": "62402baeef92eeda8b67dcdd8e90705e9591a7a421608a4a7509c08c18f91e04"
-    },
-    {
-      "path": "Models/Hideout/mat12/Roughness.png",
-      "bytes": 184,
-      "sha256": "8447fcb79b5bfdc9b290ebae36546f09347e5f367805902e4f31aa07ba81f0f7"
     },
     {
       "path": "Models/Hideout/mat12_class0.bin",
@@ -813,19 +798,19 @@
       "sha256": "819eb2e2f8889609f9a28180a3456ce1ad88aedb568ab33a706b824f3013d821"
     },
     {
-      "path": "Models/Hideout/mat13/Diffuse.png",
-      "bytes": 196,
-      "sha256": "bd221fd59d6e128dcd0c9da28b38d2d9490daeee2c233fe5c4c68577a560f958"
+      "path": "Models/Hideout/mat12/Diffuse.png",
+      "bytes": 184,
+      "sha256": "8447fcb79b5bfdc9b290ebae36546f09347e5f367805902e4f31aa07ba81f0f7"
     },
     {
-      "path": "Models/Hideout/mat13/Normal.png",
-      "bytes": 196,
-      "sha256": "eb5909700fb95f82d9847fc12c1fa2db8336010ea4e8fee509bc845c523213ab"
+      "path": "Models/Hideout/mat12/Normal.png",
+      "bytes": 4515,
+      "sha256": "62402baeef92eeda8b67dcdd8e90705e9591a7a421608a4a7509c08c18f91e04"
     },
     {
-      "path": "Models/Hideout/mat13/Roughness.png",
-      "bytes": 195,
-      "sha256": "2514ae7ccfd573778da8ec96013fda20a0052c58bd012d08789af6fd8a27b005"
+      "path": "Models/Hideout/mat12/Roughness.png",
+      "bytes": 184,
+      "sha256": "8447fcb79b5bfdc9b290ebae36546f09347e5f367805902e4f31aa07ba81f0f7"
     },
     {
       "path": "Models/Hideout/mat13_class4.bin",
@@ -848,6 +833,26 @@
       "sha256": "26e6329fac7da2cdf85f34d0fcb239ecd28119c9ae9271a6e520d8dbb308948b"
     },
     {
+      "path": "Models/Hideout/mat13/Diffuse.png",
+      "bytes": 196,
+      "sha256": "bd221fd59d6e128dcd0c9da28b38d2d9490daeee2c233fe5c4c68577a560f958"
+    },
+    {
+      "path": "Models/Hideout/mat13/Normal.png",
+      "bytes": 196,
+      "sha256": "eb5909700fb95f82d9847fc12c1fa2db8336010ea4e8fee509bc845c523213ab"
+    },
+    {
+      "path": "Models/Hideout/mat13/Roughness.png",
+      "bytes": 195,
+      "sha256": "2514ae7ccfd573778da8ec96013fda20a0052c58bd012d08789af6fd8a27b005"
+    },
+    {
+      "path": "Models/Hideout/mat14_class0.bin",
+      "bytes": 2152520,
+      "sha256": "8a8edfee7bdcdbf614b675a38124e5b9baf50a5d877e0f7bab3b657c26eea45f"
+    },
+    {
       "path": "Models/Hideout/mat14/Diffuse.png",
       "bytes": 387573,
       "sha256": "b0faef62a11f2c9b60e124f483971202117365422ca839f0716a8d934abf1ccb"
@@ -861,11 +866,6 @@
       "path": "Models/Hideout/mat14/Roughness.png",
       "bytes": 210496,
       "sha256": "ddb4915b7566a97ba4496a98b6eea27504c405d453438e754bbc5212529b3e51"
-    },
-    {
-      "path": "Models/Hideout/mat14_class0.bin",
-      "bytes": 2152520,
-      "sha256": "8a8edfee7bdcdbf614b675a38124e5b9baf50a5d877e0f7bab3b657c26eea45f"
     },
     {
       "path": "Models/Hideout/scene.txt",
@@ -929,13 +929,13 @@
     },
     {
       "path": "Models/Player/CombatMedic/character.mesh",
-      "bytes": 1302817,
-      "sha256": "34e99af95d4363d9991391523e2f4080c0ee3a6f309e29ba814fc583f91416d7"
+      "bytes": 3213763,
+      "sha256": "a28483852bc579af4894931e6026041f9f7e19756b9ec4dc4114c1b68e447918"
     },
     {
       "path": "Models/Player/CombatMedic/character.png",
-      "bytes": 166,
-      "sha256": "06312a34728f60f81d2fad3bfe79aa56772714de0c8e5384b6f6f260eccef083"
+      "bytes": 181,
+      "sha256": "d11e821a9df37c4ae0f549184910e7485e21bf03527f29a95c9e722a87d5f243"
     },
     {
       "path": "Models/Player/CombatMedic/equipment.png",
@@ -944,13 +944,13 @@
     },
     {
       "path": "Models/Player/CombatMedic/surface.coverage",
-      "bytes": 31,
-      "sha256": "d489b795f0408faee4fb089c92af131e4830c42795afefd1334707eed1c340bb"
+      "bytes": 33,
+      "sha256": "a302d0a3a5815b30a3709f7096756cd4eec4d87d01e3f17dda76ec13998e52b4"
     },
     {
       "path": "Models/Player/FacilitiesEngineer/character.mesh",
-      "bytes": 1609183,
-      "sha256": "05b69a3554fa63d9df73f9fc5bd04e3380ddd91dd2d91feebb482381799b3229"
+      "bytes": 1641799,
+      "sha256": "0a738657c7ff7ed26c1a0678594438ad0b38f4fd081b04eadf84ce698cf6d668"
     },
     {
       "path": "Models/Player/FacilitiesEngineer/character.png",
@@ -969,8 +969,8 @@
     },
     {
       "path": "Models/Player/FitnessTrainer/character.mesh",
-      "bytes": 2981907,
-      "sha256": "94cc9b1149e8d8e0c3a660569307b6474508e4b737d79e071a3354a43007bb35"
+      "bytes": 3079755,
+      "sha256": "5d41c47bf514d3c40452509952761c6c71d01297f7987ccede4d5f9c666076cf"
     },
     {
       "path": "Models/Player/FitnessTrainer/character.png",
@@ -990,7 +990,7 @@
     {
       "path": "Models/Player/GoldenMerchant/character.mesh",
       "bytes": 858801,
-      "sha256": "fa825587d44245cd07a2735ab14efc86e8b69c1307c059e25511ca015df9d81f"
+      "sha256": "90f8189820781c6bfee0dbb14013997d3dcfc2f7cf08abf00dd492b708a58dc8"
     },
     {
       "path": "Models/Player/GoldenMerchant/character.png",
@@ -1015,7 +1015,7 @@
     {
       "path": "Models/Player/KoreanSurvivor/character.mesh",
       "bytes": 1296849,
-      "sha256": "604f336e22868d84885d831aba9eb9adf8960fabe69cbd89c2ae4dfe7715e1c2"
+      "sha256": "11986b891d492db657c630c8fe345d457cb5ea0a7a20691005e49c732b8223e6"
     },
     {
       "path": "Models/Player/KoreanSurvivor/character.png",
@@ -1169,8 +1169,8 @@
     },
     {
       "path": "Shaders/cube.fs",
-      "bytes": 13154,
-      "sha256": "21e154ef1bfae1c85dfd634dbede4b13f43da9ff2a3a5106b43d89f9646bf313"
+      "bytes": 13211,
+      "sha256": "d70b8fc807760c181cddf9ff8f4c2385ac10cf00a86156357c9972641cde116f"
     },
     {
       "path": "Shaders/cube.vs",

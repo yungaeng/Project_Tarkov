@@ -18,6 +18,7 @@ class CollisionWorld
 {
 private:
     std::vector<StaticBox> boxes;
+    std::vector<StaticBox> cameraBoxes;
     float (*groundSampler)(float,float)=nullptr;
     static float Component(const glm::vec3& v, int axis)
     {
@@ -50,7 +51,16 @@ public:
                 return;
         boxes.push_back(box);
     }
-    void Clear() { boxes.clear();groundSampler=nullptr; }
+    // Rendered upper floors can obstruct the camera without changing the
+    // walkable floor/stair collision used by characters.
+    void AddCameraBox(const StaticBox& box)
+    {
+        for (int axis=0;axis<3;++axis)
+            if (!std::isfinite(Component(box.min,axis)) || !std::isfinite(Component(box.max,axis)) ||
+                Component(box.min,axis)>=Component(box.max,axis)) return;
+        cameraBoxes.push_back(box);
+    }
+    void Clear() { boxes.clear();cameraBoxes.clear();groundSampler=nullptr; }
     void SetGroundSampler(float (*sample)(float,float)) {groundSampler=sample;}
     float GroundHeight(float x,float z) const {return groundSampler?groundSampler(x,z):-std::numeric_limits<float>::infinity();}
     bool RayGround(glm::vec3 origin,glm::vec3 direction,float limit,float& hit) const {
@@ -69,6 +79,7 @@ public:
         return false;
     }
     const std::vector<StaticBox>& GetBoxes() const { return boxes; }
+    const std::vector<StaticBox>& GetCameraBoxes() const { return cameraBoxes; }
 
     // Sweep a padded camera from its focus to the desired orbit position.
     // Expanding the boxes also keeps the near plane clear at wall corners.
@@ -80,11 +91,15 @@ public:
         if (distance < .000001f) return focus;
         const auto direction = offset / distance;
         const glm::vec3 padding((std::max)(0.f, radius));
-        for (const auto& box : boxes) {
-            float hit = 0.f;
-            if (RayBox(focus, direction, box.min - padding, box.max + padding, distance, hit))
-                distance = (std::min)(distance, (std::max)(0.f, hit - .01f));
-        }
+        const auto constrain=[&](const std::vector<StaticBox>& obstacles) {
+            for (const auto& box : obstacles) {
+                float hit = 0.f;
+                if (RayBox(focus, direction, box.min - padding, box.max + padding, distance, hit))
+                    distance = (std::min)(distance, (std::max)(0.f, hit - .01f));
+            }
+        };
+        constrain(boxes);
+        constrain(cameraBoxes);
         float terrainHit=0;
         if(RayGround(focus,direction,distance,terrainHit))distance=(std::min)(distance,(std::max)(0.f,terrainHit-radius));
         return focus + direction * distance;

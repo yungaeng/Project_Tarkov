@@ -2,10 +2,10 @@
   "source": "02_Trainer_Hair/trainer-design-alignment.blend",
   "runtime": "Assets/Models/Player/FitnessTrainer",
   "joints": 80,
-  "triangles": 13793,
+  "triangles": 14246,
   "garment_triangles": {
     "0": 7950,
-    "7": 315,
+    "7": 768,
     "4": 121,
     "1": 1165,
     "2": 2146,
@@ -83,10 +83,9 @@
       "triangles": 434
     }
   ],
-  "sha256": "94cc9b1149e8d8e0c3a660569307b6474508e4b737d79e071a3354a43007bb35",
+  "sha256": "5d41c47bf514d3c40452509952761c6c71d01297f7987ccede4d5f9c666076cf",
   "original_sha256": "fa31ecf39dc3d7ab17fe283d81c871b41d1808e8794840789bc2d8d5fbd085e3",
-  "game_build_run": false,
-  "pending": "In-game movement, inventory garment switching and weapon-grip acceptance; build/game run not performed",
+  "pending": "Full user-controlled raid, all terrain contacts and continuous-motion visual acceptance",
   "offline_pose_review": [
     {
       "clip": "idle",
@@ -121,5 +120,19 @@
   "asset_manifest_updated": [
     "Models/Player/FitnessTrainer/character.mesh",
     "Models/Player/FitnessTrainer/character.png"
-  ]
+  ],
+  "helmet": "Closed 32-segment shell fitted over authored hair; only tag 7 changed",
+  "non_helmet_records_sha256": "e9648fdaf695004d165af1e596f7368ca6fe9450ad005ba50f7e468f6c9a5c6d",
+  "builds": {
+    "Debug": "passed",
+    "Release": "passed"
+  },
+  "production_renderer_review": "Five roles, front/both profiles/rear, walking/running/crouch/helmet; 40 captures",
+  "weapon_pose_regression": {
+    "captures": 48,
+    "numerical_failures": 0
+  },
+  "wardrobe_regression": "Four roles: visibility, hotpants swap, inner-layer suppression, isolated save/reload passed",
+  "game_application_launched": false,
+  "current_native": "trainer-runtime-20261207.blend"
 }

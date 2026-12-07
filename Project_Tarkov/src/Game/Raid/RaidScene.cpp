@@ -43,12 +43,6 @@ void RaidScene::Init()
     raid = RaidStatus{};
     if (!hasProvidedHideout)
         hideout.Load();
-    else {
-        const auto seed=static_cast<std::uint32_t>(std::chrono::high_resolution_clock::now().time_since_epoch().count());
-        Hideout before=hideout;
-        hideout.trading.ResetAllTradersRandom(seed);
-        if(!hideout.Save()) { const auto failure=hideout.message;hideout=std::move(before);hideout.message=failure; }
-    }
     player = std::make_unique<Player>();
     player->appearance = hideout.appearance;
     player->characterId = hideout.ActiveCharacterId();
@@ -461,13 +455,52 @@ bool RaidScene::RequestClose()
 
 void RaidScene::StartRaid()
 {
-    if (!hideout.ready) return;
+    if (!hideout.ready || raid.phase != RaidPhase::Hideout) return;
     if (!hideout.vitals.Alive()) {
         hideout.message = "건강 탭에서 피격 부위를 치료한 뒤 출격하세요.";
         return;
     }
-    if (!hideout.Depart()) return;
-    sceneManager.RunLoading([this] { LoadRaid(); }, [this] { Render(); });
+    hideout.trading.Rollback(tradeSession,hideout.storage);
+    if(!tradeSession.buy.empty() || !tradeSession.sell.empty()) {
+        hideout.message="거래 대기 물품을 원위치한 뒤 출격하세요.";
+        return;
+    }
+    sceneManager.RunLoading([this] {
+        // Generate the actual supply before saving departure. A rejected/failed
+        // departure never commits stock, history, cycle number or prices.
+        static std::mt19937 randomEngine(std::random_device{}());
+        Hideout departing=hideout;
+        departing.spawn=std::uniform_int_distribution<int>(0,static_cast<int>(IndustrialZone::Spawns().size())-1)(randomEngine);
+        LootSystem preparedLoot;
+        preparedLoot.Init();
+        preparedLoot.PrepareAssets();
+        combat.Init(raidMap->collision,IndustrialZone::Spawns()[departing.spawn]);
+        if(departing.appearance==PlayerAppearance::Male) {
+            for(int i=0;i<static_cast<int>(departing.scavProfiles.size());++i)
+                if(!departing.scavProfiles[i].unlocked) {
+                    combat.SpawnRescueSurvivor(IndustrialZone::Spawns()[departing.spawn],raidMap->collision,i);break;
+                }
+        }
+        Trading::MarketSupply supply{};
+        for(const auto& item:preparedLoot.WorldItems()) Trading::AddMarketSupply(supply,item.stack);
+        for(const auto& enemy:combat.Enemies()) {
+            for(const auto& item:enemy.inventory.Items()) Trading::AddMarketSupply(supply,item);
+            for(const auto& item:enemy.wornEquipment.Items()) Trading::AddMarketSupply(supply,item);
+            for(int slot=0;slot<ClothingSlotCount;++slot)
+                if(enemy.body.clothingMask&(1u<<slot)) Trading::AddMarketSupply(supply,{ClothingType(slot),1});
+            if(enemy.rifle) Trading::AddMarketSupply(supply,{ItemType::Rifle,1,0,30,true});
+        }
+        if(const auto* inventory=combat.SpawnedRescueInventory())
+            for(const auto& item:inventory->Items()) Trading::AddMarketSupply(supply,item);
+        if(!departing.trading.AdvanceMarketCycle(departing.trading.MarketCycle()+1,static_cast<std::uint32_t>(randomEngine()),supply)) {
+            combat.Reset();hideout.message="시세 주기를 갱신할 수 없습니다.";return;
+        }
+        if(!departing.Depart()) { combat.Reset();hideout.message=departing.message;return; }
+        hideout=std::move(departing);
+        loot=std::move(preparedLoot);
+        tradeSession.open=false;
+        LoadRaid();
+    }, [this] { Render(); });
 }
 
 void RaidScene::LoadRaid()
@@ -480,8 +513,6 @@ void RaidScene::LoadRaid()
     raid = RaidStatus{};
     hud.ResetRaidStatus();
     raid.phase = RaidPhase::Active;
-    static std::mt19937 randomEngine(std::random_device{}());
-    hideout.spawn = std::uniform_int_distribution<int>(0, static_cast<int>(IndustrialZone::Spawns().size()) - 1)(randomEngine);
     raid.assignedExit = hideout.spawn;
     player = std::make_unique<Player>();
     player->appearance = hideout.appearance;
@@ -498,9 +529,6 @@ void RaidScene::LoadRaid()
     camera = Camera{};
     FollowCamera(camera);
     actions.Cancel();
-    loot.Init();
-    loot.PrepareAssets();
-    combat.Init(collisionWorld, player->position);
     combat.SetLoadout(player->GetInventory());
     rescuePromptOpen=false;
     rescueRequested=false;
@@ -508,13 +536,6 @@ void RaidScene::LoadRaid()
     lootingCorpse=-1;
     corpseTarget=-1;
     questKillCountSeen=0;
-    if (hideout.appearance==PlayerAppearance::Male) {
-        for (int i=0;i<static_cast<int>(hideout.scavProfiles.size());++i)
-            if (!hideout.scavProfiles[i].unlocked) {
-                combat.SpawnRescueSurvivor(player->position,collisionWorld,i);
-                break;
-            }
-    }
     summary = RaidSummary{};
     playerVisual.Reset();
     playerVisual.Init(hideout.ActiveCharacterId(),hideout.appearance);

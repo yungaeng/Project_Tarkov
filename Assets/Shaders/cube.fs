@@ -19,6 +19,7 @@ uniform bool textured;
 uniform bool skinned;
 uniform bool fittedOutfit;
 uniform bool shellWardrobe;
+uniform bool shellBraCoversTorso;
 uniform float shellBootTop;
 uniform float shellTrouserHem;
 uniform bool equipmentTextured;
@@ -108,7 +109,7 @@ void main()
         if ((clothingMask & 1) != 0 && abs(BindPosition.x) < 43.0 &&
             BindPosition.y >= 105.0 && BindPosition.y <= 147.0) discard;
         if (torso && (clothingMask & 2) != 0 && BindPosition.y >= (hotpantsWorn ? 80.0 : shellTrouserHem) && BindPosition.y <= 108.0) discard;
-        if (torso && (clothingMask & 4) != 0 && (clothingMask & 1) == 0 &&
+        if (shellBraCoversTorso && torso && (clothingMask & 4) != 0 && (clothingMask & 1) == 0 &&
             BindPosition.y >= 119.0 && BindPosition.y <= 144.0) discard;
         // Female thong geometry sits above intact skin. Do not remove the
         // entire shorts-shaped region: the hips and buttocks must stay visible.

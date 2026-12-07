@@ -1,5 +1,7 @@
 # 트레이너 리깅 및 런타임 교체 · 2026-12-06
 
+2026-12-07 후속: 현재 게임용 리그 복사본은 `trainer-runtime-20261207.blend`다. 원래 몸·헤어·가중치는 유지하고 헬멧(tag 7)만 닫힌 셸로 다시 맞췄다. 기존 `trainer-rigged.blend`와 수작업 입력은 보존했다. Debug/Release를 갱신했고 생산 게임 렌더러의 트레이너 4방향 표시·이동·헬멧, 무기/자세 48개 표본, 4종 의상 전환/격리 프로필 검사가 통과했다. `Play.cmd`는 최신 Release와 저장소 Assets 경로를 지정한다. 과거 미반영 보고의 실행 경로는 확인되지 않아 원인을 단정하지 않는다. 전체 레이드 플레이는 미실시다. 이후 문단의 미실행 표기는 12월 6일 당시 기록이다.
+
 현재 제작 중인 몸과 머리카락에 리깅을 적용해 `Assets/Models/Player/FitnessTrainer/character.mesh`와 `character.png`를 교체했다. 캐릭터 ID, 방 배정, 세이브, 공통 `humanoid.rig`, 기존 모션과 다른 네 캐릭터는 변경하지 않았다. 머리카락 제작은 사용자 요청으로 중단했으며 현재 형상에 Head 가중치만 적용한다.
 
 - 편집본: [trainer-rigged.blend](trainer-rigged.blend). `FitnessTrainer.Rig`와 별도 몸·헤어·착용 항목별 메시가 있다.
