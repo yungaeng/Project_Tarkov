@@ -77,13 +77,13 @@ void Character::Update(float dt)
         return;
 
     // Bound work after a debugger pause; substeps improve diagonal and edge behaviour.
-    const glm::vec3 previousPosition = position;
     const float elapsed = (std::min)(dt, 1.0f);
     const int steps = static_cast<int>(std::ceil(elapsed * 120.0f));
     const float step = elapsed / steps;
     const float bodyHeight = GetBodyHeight();
     if (collisionWorld)
         collisionWorld->ResolveOverlap(position, settings.bodyRadius, bodyHeight);
+    const glm::vec3 previousPosition = position;
     for (int i = 0; i < steps; ++i)
     {
         const float dx = moveDirection.x * moveSpeed * step;
@@ -102,7 +102,7 @@ void Character::Update(float dt)
         {
             position.x += dx;
             position.z += dz;
-            position.y += verticalVelocity * step;
+            verticalVelocity = 0.f;
             grounded = false;
         }
     }

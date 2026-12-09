@@ -24,7 +24,8 @@ Project_Tarkov/                     저장소 루트
 │  │  ├─ Game/                     게임 규칙과 UI
 │  │  │  ├─ Character/  Combat/  Config/
 │  │  │  ├─ Hideout/    Inventory/  Raid/
-│  │  │  ├─ Trading/    UI/         World/
+│  │  │  ├─ Dialogue/   Relationship/ Trading/
+│  │  │  ├─ UI/         World/
 │  │  ├─ Animation/  Graphics/
 │  │  └─ Physics/    Scene/
 │  ├─ x64/Debug/                   생성되는 실행·빌드 결과
@@ -34,7 +35,7 @@ Project_Tarkov/                     저장소 루트
 │  │  └─ Saves/                    사용자 저장 데이터
 │  └─ Project_Tarkov/Saves/        과거 저장 경로, 보존 대상
 ├─ Assets/                         관리하는 런타임 자원
-│  ├─ Animations/  Maps/  Models/
+│  ├─ Animations/  Dialogue/  Maps/  Models/
 │  ├─ ArtSource/Characters/         확정 몸체·별도 의상 편집본·미리보기, 배포 제외
 │  │  └─ ProjectedFive/TrainerRigged/ 현행 트레이너 리깅본·교체 전 복구본·오프라인 자세 검토
 │  ├─ ArtSource/Weapons/ServiceSights/ K2/K5 편집본·사용자 참고·검토 렌더, 배포 제외
@@ -124,7 +125,7 @@ Project_Tarkov/                     저장소 루트
 3. EXE 옆에 프로필이 없으면 저장소 루트 `Saves`, 예전 `Project_Tarkov/Project_Tarkov/Saves`, `Project_Tarkov/Saves`를 탐색한다. 하나면 그대로 사용하고, 둘 이상이면 경로 지정이 필요하다.
 4. 기존 파일이 없으면 EXE 옆 Saves를 사용한다.
 
-탐색 과정은 프로필을 이동·병합·변환하지 않는다. 게임이 프로필을 로드하고 저장할 때 기존 버전 변환과 저장 동작이 수행된다. 현재 저장 헤더는 `HIDEOUT 27`이다. 인벤토리·바닥 아이템·상점의 가방/조끼 내용물을 재귀적으로 저장한다. 현재 분기의 v24/v26 평면 아이템도 읽을 수 있다. `LegacySave25.h`가 이전 분기의 v25 및 `TRADING 2`/개인 장비 구조를 쓰는 v24를 해석한다. 현재 분기의 `CHARACTERS 1` v24와 섹션 마커로 구별하고, 원본을 버전별 백업한 뒤 현재 형식으로 원자적 저장한다. 이전 v25의 중첩 내용물도 현재 형식으로 보존하며, 잘못된 슬롯·겹침·과도한 중첩이나 미래 버전은 원본을 변경하지 않고 호환 오류를 표시한다. 이전 프로필을 수동으로 옮기려면 게임을 종료하고 파일을 백업한 뒤 경로를 지정한다. 두 프로필을 자동 병합하는 기능은 없다.
+탐색 과정은 프로필을 이동·병합·변환하지 않는다. 게임이 프로필을 로드하고 저장할 때 기존 버전 변환과 저장 동작이 수행된다. 현재 저장 헤더는 `HIDEOUT 28`이다. 인벤토리·바닥 아이템·상점의 가방/조끼 내용물을 재귀적으로 저장하고 관계 데이터를 별도 섹션에 보존한다. 이전 v1~v27 저장은 원본을 버전별 백업한 뒤 현재 형식으로 원자적 저장한다. `TRADING 4`는 상인·임무·시세·거래 이력 행 개수를 저장해 미래 항목을 건너뛰고 새 항목은 기본값으로 초기화한다. 잘못된 슬롯·겹침·과도한 중첩이나 미래 버전은 원본을 변경하지 않고 호환 오류를 표시한다. 이전 프로필을 수동으로 옮기려면 게임을 종료하고 파일을 백업한 뒤 경로를 지정한다. 두 프로필을 자동 병합하는 기능은 없다.
 
 ## 추가 파일을 넣을 때
 

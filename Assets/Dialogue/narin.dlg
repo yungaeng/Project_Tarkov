@@ -1,0 +1,265 @@
+# 나린 — 조용하고 관찰력이 좋은 분석형. 말수가 적고 건조한 농담을 한다. 처음엔 간결한 존댓말, 가까워지면 속마음을 천천히 드러낸다.
+# 호감도 구간 접미사: _h(-10..-7) _c(-6..-3) _n(-2..2) _f(3..6) _k(7..10)  /  묶음: _c(-10..-3) _n(-2..2) _p(3..10)
+character narin
+profile 2
+name 나린
+likes Ammo Food
+dislikes Bandage
+
+menu main
+  choice 이야기한다 -> talk_menu if affinity -6..10
+  choice 선물한다 -> @gift if daily gift
+  choice 선물한다 -> gift_limit if nodaily gift
+  choice 함께 시간을 보낸다 -> together? if affinity -2..10 if daily together
+  choice 함께 시간을 보낸다 -> together_done if affinity -2..10 if nodaily together
+  choice 개인 임무에 대해 묻는다 -> @quest
+  choice 내 방으로 초대한다 -> invite_ok? if affinity -2..10 if noflag invited
+  choice 내 방으로 초대한다 -> invite_no if affinity -10..-3 if noflag invited
+  choice 원래 방으로 돌아가 달라고 한다 -> @invite if flag invited
+  choice 이 사람으로 전환한다 -> @switch
+  choice 대화를 마친다 -> bye?
+
+node entry_first
+  when noflag narin_met
+  face neutral
+  say 나린이에요. 공장 외곽을 오래 지켜봤어요. 사람이 올 거라고 예상은 못 했는데, 계산이 틀렸네요.
+  say 도움이 필요하면 말해요. 지켜보는 건 자신 있으니까요.
+  effect flag narin_met
+  effect affinity +1
+  goto hub
+
+node entry_h
+  when affinity -10..-7
+  face angry
+  say 용건만요.
+  use main
+
+node entry_c
+  when affinity -6..-3
+  face neutral
+  say 돌아왔군요. 오늘 이동 경로는 제 쪽에서도 대충 봤어요.
+  use main
+
+node entry_n
+  when affinity -2..2
+  face neutral
+  say 왔어요? 오전에 외곽 쪽 연기가 하나 줄었어요. 참고하세요.
+  use main
+
+node entry_f
+  when affinity 3..6
+  face smile
+  say 왔네요. 발소리가 평소보다 느려서, 오늘은 힘들었나 했어요.
+  use main
+
+node entry_k
+  when affinity 7..10
+  face smile
+  say 돌아왔구나. 창가에서 한 시간 넘게 길을 봤어. 관찰이라고 해 두자.
+  use main
+
+node hub
+  face neutral
+  say 또 있어요?
+  use main
+
+node talk_menu
+  face neutral
+  say 무슨 이야기요?
+  choice 오늘 있었던 일 -> talk_day?
+  choice 나린이 보는 바깥 풍경 -> talk_view? if affinity -2..10
+  choice 나린의 속마음 -> talk_heart? if affinity 3..10
+  choice 이야기를 그만한다 -> hub
+
+node talk_day_c
+  when affinity -10..-3
+  face neutral
+  say 특이한 일은 없었어요. 보고할 게 있으면 따로 말할게요.
+  goto talk_menu
+
+node talk_day_n
+  when affinity -2..2
+  face neutral
+  say 오후에 바람 방향이 바뀌었어요. 외곽 쪽 소리가 평소보다 멀리까지 들려서 한참 귀를 기울였어요.
+  say 의미는 없었어요. 습관이에요.
+  effect affinity +1 daily talk
+  goto talk_menu
+
+node talk_day_p
+  when affinity 3..10
+  face shy
+  say 오늘은 관측 기록 대신 다른 걸 적었어요. …당신이 돌아온 시간이에요. 오차는 십 분 안쪽이에요.
+  say 이상하죠. 아무도 시킨 적 없는데.
+  effect affinity +1 daily talk
+  goto talk_menu
+
+node talk_view_n
+  when affinity -2..2
+  face neutral
+  say 공장 지붕에서 보면 도시 불빛이 줄어드는 게 보여요. 하루에 하나씩, 꺼진 곳을 세는 습관이 생겼어요.
+  say 숫자를 세고 있으면 불안이 줄어요. 그것뿐이에요.
+  effect affinity +1 daily talk
+  goto talk_menu
+
+node talk_view_p
+  when affinity 3..10
+  face smile
+  say 저기, 산등성이 너머에 아직 켜진 불빛 하나 보여요? 저 불이 꺼지지 않는 한 우리 탈출 계산도 유효해요.
+  say 같이 보면 덜 외로운 풍경이네요. 처음 알았어요.
+  effect affinity +1 daily talk
+  goto talk_menu
+
+node talk_heart_f
+  when affinity 3..6
+  face shy
+  say 사람들 속에 섞이는 건 서툴러요. 그래서 멀리서 보는 게 편했는데… 당신은 가까이서 봐도 괜찮네요.
+  effect affinity +1 daily talk
+  goto talk_menu
+
+node talk_heart_k
+  when affinity 7..10
+  face smile
+  say 나는 계획을 세우는 사람이었는데, 요즘은 계획에 당신 자리를 먼저 넣고 있어.
+  say 이건 계산이 아니라서 틀릴 수도 있어. 그래도 지우고 싶진 않아.
+  effect affinity +1 daily talk
+  goto talk_menu
+
+node gift_like_c
+  when affinity -10..-3
+  face neutral
+  say {item}이군요. 유용하겠네요. 받아 둘게요.
+  effect affinity +2 daily gift
+  goto hub
+
+node gift_like_n
+  when affinity -2..2
+  face smile
+  say 정확히 필요한 거였어요. 어떻게 아셨죠? …고마워요.
+  effect affinity +2 daily gift
+  goto hub
+
+node gift_like_p
+  when affinity 3..10
+  face smile
+  say 내 취향을 관찰한 건 당신 쪽이었군요. 기분 좋은 역전이에요. 고마워요.
+  effect affinity +2 daily gift
+  goto hub
+
+node gift_mid_c
+  when affinity -10..-3
+  face neutral
+  say 받아 둘게요.
+  effect affinity +1 daily gift
+  goto hub
+
+node gift_mid_n
+  when affinity -2..2
+  face neutral
+  say 고마워요. 쓸모를 찾아볼게요.
+  effect affinity +1 daily gift
+  goto hub
+
+node gift_mid_p
+  when affinity 3..10
+  face smile
+  say 고마워요. 이런 건 계산 밖이라 더 기뻐요.
+  effect affinity +1 daily gift
+  goto hub
+
+node gift_bad_c
+  when affinity -10..-3
+  face angry
+  say 필요 없어요. 가져가요.
+  effect affinity -1 daily gift
+  goto hub
+
+node gift_bad_n
+  when affinity -2..2
+  face worry
+  say 그건 제게 좋은 기억을 떠올리게 하지 않아요. 거두어 주세요.
+  effect affinity -1 daily gift
+  goto hub
+
+node gift_bad_p
+  when affinity 3..10
+  face sad
+  say 그건 좀… 아니에요, 괜찮아요. 몰랐을 테니까요. 다음엔 다른 걸로요.
+  goto hub
+
+node gift_limit
+  face neutral
+  say 오늘은 이미 받았어요. 같은 날에 두 번은 효율이 떨어져요.
+  goto hub
+
+node gift_cancel
+  face neutral
+  say 괜찮아요. 필요하면 다음에요.
+  goto hub
+
+node together_n
+  when affinity -2..2
+  face neutral
+  say 같이 있자고요? 좋아요. 창가 쪽이 시야가 넓어요. 말 없이 있어도 괜찮다면요.
+  say (두 사람은 말없이 창밖의 노을을 지켜보았다.)
+  effect affinity +1 daily together
+  goto hub
+
+node together_p
+  when affinity 3..10
+  face smile
+  say 오늘은 기록 말고 이야기를 하죠. 질문하면 대답할게요. 단, 하나씩이에요.
+  say (나린은 평소보다 길게 이야기했고, 헤어질 때쯤엔 조금 웃고 있었다.)
+  effect affinity +1 daily together
+  goto hub
+
+node together_done
+  face neutral
+  say 오늘 분량은 충분했어요. 내일 또 하죠.
+  goto hub
+
+node invite_ok_n
+  when affinity -2..2
+  face neutral
+  say 당신 방이요. …좋아요. 환기 경로만 확인하고 갈게요.
+  goto @invite
+
+node invite_ok_p
+  when affinity 3..10
+  face smile
+  say 좋아요. 마침 조용한 곳이 필요했어요. 당신 곁이라면 더 좋고요.
+  goto @invite
+
+node invite_no
+  face neutral
+  say 아직은 아니에요. 신뢰 데이터가 부족해요.
+  goto hub
+
+node bye_h
+  when affinity -10..-7
+  face neutral
+  say 이만.
+  goto @end
+
+node bye_c
+  when affinity -6..-3
+  face neutral
+  say 조심해서 다녀와요.
+  goto @end
+
+node bye_n
+  when affinity -2..2
+  face neutral
+  say 다녀와요. 돌아오는 경로는 외곽 쪽으로 피하세요.
+  goto @end
+
+node bye_f
+  when affinity 3..6
+  face smile
+  say 다녀와요. 창가에서 보고 있을게요.
+  goto @end
+
+node bye_k
+  when affinity 7..10
+  face smile
+  say 조심해. 돌아오면 제일 먼저 내가 알아볼 거야.
+  goto @end

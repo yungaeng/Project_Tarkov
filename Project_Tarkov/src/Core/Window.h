@@ -103,6 +103,7 @@ public:
     // F11 ��üȭ�� ���
     void ToggleFullscreen()
     {
+        if (!handle) return;
         fullscreen = !fullscreen;
 
         if (fullscreen)
@@ -150,8 +151,7 @@ public:
 
     bool ShouldClose()
     {
-        return glfwWindowShouldClose(
-            handle);
+        return !handle || glfwWindowShouldClose(handle);
     }
 
     void PollEvents()
@@ -161,6 +161,7 @@ public:
 
     void SwapBuffers()
     {
+        if (!handle) return;
         // Mark the submitted scene before presentation. Wait for it before
         // sampling the next frame's input, rather than queuing stale frames.
         if (frameFence) glDeleteSync(frameFence); // Loading can present outside Run().
@@ -171,6 +172,7 @@ public:
 
     bool WaitForFrame()
     {
+        if (!handle) return true;
         if (!frameFence) return true;
         // Bound a single wait so a stalled driver cannot freeze event handling.
         // Normal frames retire here; very slow frames get another chance next time.
@@ -192,6 +194,7 @@ public:
         int& w,
         int& h)
     {
+        if (!handle) { w = 0; h = 0; return; }
         glfwGetFramebufferSize(
             handle,
             &w,

@@ -3,6 +3,8 @@
 #include "../Raid/RaidScene.h"
 #include "../World/SceneLights.h"
 #include "../../Core/WorldClock.h"
+#include "../../Core/Logger.h"
+#include "../../Core/RuntimePaths.h"
 #include "../Raid/RaidResultScene.h"
 #include "../World/HideoutMap.h"
 #include "../World/HideoutLayout.h"
@@ -26,12 +28,263 @@
 #include <utility>
 #include <string>
 #include <vector>
+#include <array>
 
 namespace {
 constexpr float BedPoseCameraYaw = 90.f;
 constexpr float BedPoseCameraPitch = 22.f;
 constexpr float BedPoseCameraRadius = 3.f;
 constexpr float BedPoseCameraFieldOfView = 40.f;
+
+const std::array<const char*,Relationship::PersonCount> DialogueScripts{
+    "seoyun","jia","narin"
+};
+
+const std::vector<Relationship::EventDef>& HideoutDialogueEvents()
+{
+    static const std::vector<Relationship::EventDef> events{
+        {0,0,7,"","seoyun_01"},
+        {1,0,7,"","jia_01"},
+        {2,0,7,"","narin_01"}
+    };
+    return events;
+}
+
+struct GiftDefinition {
+    const char* key;
+    ItemType type;
+};
+
+constexpr std::array<GiftDefinition,3> GiftDefinitions{{
+    {"Food",ItemType::Food},
+    {"Bandage",ItemType::Bandage},
+    {"Ammo",ItemType::Ammo}
+}};
+}
+
+Dialogue::Context RaidScene::BuildDialogueContext(int profile) const
+{
+    Dialogue::Context context;
+    context.affinity=hideout.relations.Affinity(profile);
+    context.hour=WorldClock::Hour();
+    context.hasFlag=[this,profile](const std::string& flag) {
+        if(flag=="invited")
+            return profile>=0 && profile<static_cast<int>(invitedResidents.size()) &&
+                invitedResidents[static_cast<std::size_t>(profile)];
+        return hideout.relations.HasFlag(flag);
+    };
+    context.dailyAvailable=[this,profile](const std::string& key) {
+        return hideout.relations.DailyAvailable(profile,key);
+    };
+    return context;
+}
+
+void RaidScene::ApplyDialogueEffect(int profile,const Dialogue::Effect& effect)
+{
+    switch(effect.kind) {
+    case Dialogue::Effect::Kind::Affinity:
+        if(effect.daily.empty() || hideout.relations.DailyAvailable(profile,effect.daily)) {
+            hideout.relations.Add(profile,effect.amount);
+            if(!effect.daily.empty()) hideout.relations.MarkDaily(profile,effect.daily);
+        }
+        break;
+    case Dialogue::Effect::Kind::SetFlag:
+        hideout.relations.SetFlag(effect.key);
+        break;
+    case Dialogue::Effect::Kind::UnlockEvent:
+        hideout.relations.EvaluateEvents(HideoutDialogueEvents());
+        break;
+    }
+}
+
+Dialogue::Portrait RaidScene::GetDialoguePortrait(int profile,const std::string& face)
+{
+    if(profile<0 || profile>=static_cast<int>(DialogueScripts.size())) return {};
+    const std::string character=DialogueScripts[static_cast<std::size_t>(profile)];
+    const bool cg=face.rfind("cg/",0)==0;
+    const std::string asset= cg
+        ? "Dialogue/CG/"+face.substr(3)+".png"
+        : "Dialogue/Portraits/"+character+"_"+face+".png";
+    auto found=dialoguePortraits.find(asset);
+    if(found==dialoguePortraits.end()) {
+        const auto path=RuntimePaths::Asset(asset);
+        if(!std::filesystem::exists(path)) {
+            dialoguePortraits.emplace(asset,nullptr);
+            return {};
+        }
+        auto texture=std::make_unique<Texture>();
+        if(!texture->Load(asset.c_str(),false)) {
+            dialoguePortraits.emplace(asset,nullptr);
+            return {};
+        }
+        found=dialoguePortraits.emplace(asset,std::move(texture)).first;
+    }
+    if(!found->second) return {};
+    return {found->second->id,found->second->width,found->second->height};
+}
+
+bool RaidScene::BeginScavDialogue(int profile)
+{
+    if(profile<0 || profile>=static_cast<int>(DialogueScripts.size()) ||
+        profile>=static_cast<int>(hideout.scavProfiles.size()) ||
+        !hideout.scavProfiles[static_cast<std::size_t>(profile)].unlocked) {
+        hideout.message="대화를 시작할 수 없는 인물입니다.";
+        hideoutPrompt=0;
+        Input::SetCursorCaptured(true);
+        return false;
+    }
+    auto found=dialogueScripts.find(profile);
+    if(found==dialogueScripts.end()) {
+        Dialogue::Script script;
+        std::string error;
+        const auto path=RuntimePaths::Asset(
+            std::string("Dialogue/")+DialogueScripts[static_cast<std::size_t>(profile)]+".dlg");
+        if(!script.LoadFromFile(path,error)) {
+            Logger::Error(error);
+            hideout.message=error;
+            hideoutPrompt=0;
+            Input::SetCursorCaptured(true);
+            return false;
+        }
+        found=dialogueScripts.emplace(profile,std::move(script)).first;
+    }
+    dialoguePerson=profile;
+    if(!dialogue.Start(found->second,BuildDialogueContext(profile),"entry",
+        [this,profile](const Dialogue::Effect& effect){ ApplyDialogueEffect(profile,effect); })) {
+        hideout.message=dialogue.LastError();
+        dialoguePerson=-1;
+        hideoutPrompt=0;
+        Input::SetCursorCaptured(true);
+        return false;
+    }
+    pendingDialogueInput={};
+    pendingGiftInput={};
+    dialoguePortraits.clear();
+    player->StopMovement();
+    playerController.SetInputBlocked(true);
+    Input::SetCursorCaptured(false);
+    return true;
+}
+
+void RaidScene::ToggleResidentInvite(int profile)
+{
+    if(profile<0 || profile>=static_cast<int>(invitedResidents.size()) ||
+        profile>=static_cast<int>(hideout.scavProfiles.size())) return;
+    const auto it=std::find(hideoutResidentProfiles.begin(),hideoutResidentProfiles.end(),profile);
+    if(it==hideoutResidentProfiles.end()) return;
+    const auto index=static_cast<std::size_t>(it-hideoutResidentProfiles.begin());
+    if(index>=hideoutResidentRooms.size() || index>=hideoutResidentNpcs.size()) return;
+    invitedResidents[static_cast<std::size_t>(profile)]=!invitedResidents[static_cast<std::size_t>(profile)];
+    const int room=invitedResidents[static_cast<std::size_t>(profile)]
+        ? 0 : hideout.scavProfiles[static_cast<std::size_t>(profile)].assignedRoom;
+    hideoutResidentRooms[index]=room;
+    auto& npc=*hideoutResidentNpcs[index];
+    npc.position={room*6.f+2.f+profile*.8f,0.f,-4.f};
+    npc.StopMovement();
+    residentWalks[index]={{},1.5f,false};
+}
+
+void RaidScene::FinishScavDialogue(Dialogue::FollowUp followUp)
+{
+    const int profile=dialoguePerson;
+    bool keepQuestOpen=followUp==Dialogue::FollowUp::Quest;
+    switch(followUp) {
+    case Dialogue::FollowUp::Quest:
+        scavQuestPanelOpen=true;
+        break;
+    case Dialogue::FollowUp::Invite:
+        ToggleResidentInvite(profile);
+        break;
+    case Dialogue::FollowUp::Switch:
+        if(hideout.SelectScav(profile)) {
+            player->appearance=hideout.appearance;
+            player->characterId=hideout.ActiveCharacterId();
+            player->scale=hideout.activeScale;
+            player->clothingMask=hideout.clothingMask;
+            player->GetInventory()=hideout.loadout;
+            playerVisual.Reset();
+            playerVisual.Init(hideout.ActiveCharacterId(),hideout.appearance);
+            ConfigureHideoutSwitchNpc();
+        }
+        break;
+    case Dialogue::FollowUp::Ending:
+        hideout.message="이야기가 완료되었습니다.";
+        break;
+    case Dialogue::FollowUp::None:
+        break;
+    }
+    hideout.relations.EvaluateEvents(HideoutDialogueEvents());
+    if(!hideout.Save()) hideout.message="대화 상태를 저장하지 못했습니다: "+hideout.message;
+    dialoguePortraits.clear();
+    pendingDialogueInput={};
+    pendingGiftInput={};
+    playerController.SetInputBlocked(false);
+    Input::SetCursorCaptured(!keepQuestOpen);
+    if(!keepQuestOpen) {
+        dialoguePerson=-1;
+        hideoutPrompt=0;
+    }
+}
+
+void RaidScene::UpdateDialogue()
+{
+    if(!dialogue.Active()) return;
+    if(Input::GetKeyDown(GLFW_KEY_ESCAPE)) {
+        if(dialogue.WaitingForGift()) {
+            dialogue.GiftChosen("","");
+            return;
+        }
+        dialogue.Stop();
+        FinishScavDialogue(dialogue.TakeFollowUp());
+        return;
+    }
+    if(dialogue.WaitingForGift()) {
+        if(pendingGiftInput.cancelled) dialogue.GiftChosen("","");
+        else if(pendingGiftInput.chosen && pendingGiftInput.index>=0 &&
+            pendingGiftInput.index<static_cast<int>(GiftDefinitions.size())) {
+            const auto& gift=GiftDefinitions[static_cast<std::size_t>(pendingGiftInput.index)];
+            if(hideout.storage.Take(gift.type,1)==1)
+                dialogue.GiftChosen(gift.key,GetItemDefinition(gift.type).name);
+            else
+                dialogue.GiftChosen("","");
+        }
+        pendingGiftInput={};
+    } else if(pendingDialogueInput.choice>=0) {
+        dialogue.Choose(pendingDialogueInput.choice);
+        pendingDialogueInput={};
+    } else if(pendingDialogueInput.advance) {
+        dialogue.Advance();
+        pendingDialogueInput={};
+    }
+    if(!dialogue.Active()) FinishScavDialogue(dialogue.TakeFollowUp());
+}
+
+void RaidScene::ApplyScavQuestAction()
+{
+    if(!scavQuestPanelOpen) return;
+    const auto action=pendingScavQuestAction;
+    pendingScavQuestAction=RaidHud::ScavQuestAction::None;
+    if(action==RaidHud::ScavQuestAction::Close) {
+        scavQuestPanelOpen=false;
+        dialoguePerson=-1;
+        hideoutPrompt=0;
+        Input::SetCursorCaptured(true);
+        return;
+    }
+    const int questId=401+dialoguePerson;
+    switch(action) {
+    case RaidHud::ScavQuestAction::Accept:
+        hideout.trading.AcceptQuest(questId,hideout);
+        break;
+    case RaidHud::ScavQuestAction::Deliver:
+        hideout.trading.DeliverQuest(questId,hideout);
+        break;
+    case RaidHud::ScavQuestAction::Complete:
+        hideout.trading.CompleteQuest(questId,hideout);
+        break;
+    default:
+        break;
+    }
 }
 
 void RaidScene::RebuildHideout(int activeBedRoom)
@@ -389,6 +642,42 @@ void RaidScene::EndHideoutBedPoseTest()
 void RaidScene::UpdateHideout(float dt)
 {
     dt = std::clamp(std::isfinite(dt) ? dt : 0.f, 0.f, .1f);
+    if(!hideout.ready) {
+        if(pendingRecoveryBackup>=0) {
+            const auto backup=static_cast<std::size_t>(pendingRecoveryBackup);
+            pendingRecoveryBackup=-1;
+            if(hideout.RestoreBackup(backup)) EnterHideout();
+        }
+        return;
+    }
+    if(sleepRequested) {
+        sleepRequested=false;
+        hideoutBedScavSelectionOpen=false;
+        hideoutBedSelectionRoom=-1;
+        WorldClock::SleepUntilMorning();
+        hideout.relations.NextDay();
+        hideout.relations.EvaluateEvents(HideoutDialogueEvents());
+        hideout.Save();
+        Input::SetCursorCaptured(true);
+        return;
+    }
+    if(dialogue.Active()) {
+        player->StopMovement();
+        UpdateDialogue();
+        return;
+    }
+    if(scavQuestPanelOpen) {
+        player->StopMovement();
+        if(Input::GetKeyDown(GLFW_KEY_ESCAPE)) {
+            pendingScavQuestAction=RaidHud::ScavQuestAction::Close;
+        }
+        ApplyScavQuestAction();
+        return;
+    }
+    if(hideoutPrompt==3 && dialoguePerson<0) {
+        BeginScavDialogue(hideoutPromptProfile);
+        return;
+    }
     if (hideoutBedScavSelectionOpen) {
         if (Input::GetKeyDown(GLFW_KEY_ESCAPE)) {
             hideoutBedScavSelectionOpen=false;
@@ -489,6 +778,7 @@ void RaidScene::UpdateHideout(float dt)
         Input::SetCursorCaptured(false);
         return;
     }
+#ifdef _DEBUG
     if (Input::GetKeyDown(GLFW_KEY_Y) &&
         hideout.HasRescuedSurvivor(Hideout::InitialRoomCount) &&
         hideout.ChangeAppearance(hideout.appearance,Hideout::InitialRoomCount)) {
@@ -496,6 +786,7 @@ void RaidScene::UpdateHideout(float dt)
         ConfigureHideoutSwitchNpc();
         return;
     }
+#endif
     if (Input::IsFocused()) cameraController.Rotate(camera, Input::GetMouseDelta());
     playerController.UpdateMovement(*player, camera);
     player->Update(dt);
@@ -746,16 +1037,36 @@ void RaidScene::RenderHideoutMap(int width, int height)
     const int worldMinutes=WorldClock::Minutes();
     ImGui::Text("은신처 · 현지 시각 %02d:%02d",worldMinutes/60,worldMinutes%60);
     ImGui::End();
+    if(!hideout.ready) {
+        ImGui::SetNextWindowPos({width*.5f,height*.5f},ImGuiCond_Always,{.5f,.5f});
+        ImGui::SetNextWindowSize({(std::min)(640.f,width-32.f),0.f},ImGuiCond_Always);
+        ImGui::Begin("은신처 저장 복구",nullptr,ImGuiWindowFlags_AlwaysAutoResize|
+            ImGuiWindowFlags_NoCollapse|ImGuiWindowFlags_NoSavedSettings);
+        ImGui::TextWrapped("%s",hideout.message.c_str());
+        ImGui::Spacing();
+        const auto backups=hideout.RecoveryBackups();
+        if(backups.empty()) {
+            ImGui::TextWrapped("사용 가능한 백업이 없습니다. 저장 파일은 변경되지 않았습니다.");
+        } else {
+            ImGui::TextUnformatted("복원할 백업을 선택하세요. 현재 손상된 저장 파일은 별도 파일로 보존됩니다.");
+            for(std::size_t i=0;i<backups.size();++i) {
+                const std::string label="백업 복구: "+backups[i];
+                if(ImGui::Button(label.c_str(),{500,36}))
+                    pendingRecoveryBackup=static_cast<int>(i);
+            }
+        }
+        ImGui::End();
+        ImGui::Render();
+        ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+        return;
+    }
     const auto bedScavChoices=HideoutBedScavProfiles();
     if (hideoutBedScavSelectionOpen) {
         ImGui::SetNextWindowPos({width*.5f,height*.5f},ImGuiCond_Always,{.5f,.5f});
         ImGui::Begin("침대",nullptr,ImGuiWindowFlags_AlwaysAutoResize|
             ImGuiWindowFlags_NoCollapse|ImGuiWindowFlags_NoSavedSettings);
         if (ImGui::Button("오전 7시까지 수면",{280,36})) {
-            WorldClock::SleepUntilMorning();
-            hideoutBedScavSelectionOpen=false;
-            hideoutBedSelectionRoom=-1;
-            Input::SetCursorCaptured(true);
+            sleepRequested=true;
         }
         ImGui::Separator();
         if (bedScavChoices.empty() && ImGui::Button("파밍 자세 테스트",{280,36})) {
@@ -835,33 +1146,25 @@ void RaidScene::RenderHideoutMap(int width, int height)
     }
     if (hideoutPrompt) {
         if (hideoutPrompt==3) {
-            bool dialogueOpen=true;
-            const auto priorCharacter=hideout.ActiveCharacterId();
-            const int profile=hideoutPromptProfile;
-            if (hud.RenderScavDialogue(hideout,profile,invitedResidents.at(profile),dialogueOpen)) {
-                const auto it=std::find(hideoutResidentProfiles.begin(),hideoutResidentProfiles.end(),profile);
-                if (it!=hideoutResidentProfiles.end()) {
-                    const auto index=static_cast<std::size_t>(it-hideoutResidentProfiles.begin());
-                    invitedResidents[profile]=!invitedResidents[profile];
-                    const int room=invitedResidents[profile] ? 0 : hideout.scavProfiles[profile].assignedRoom;
-                    hideoutResidentRooms[index]=room;
-                    auto& npc=*hideoutResidentNpcs[index];
-                    npc.position={room*6.f+2.f+profile*.8f,0.f,-4.f};
-                    npc.StopMovement();
-                    residentWalks[index]={{},1.5f,false};
+            const int profile=dialoguePerson>=0?dialoguePerson:hideoutPromptProfile;
+            if(scavQuestPanelOpen) {
+                pendingScavQuestAction=hud.RenderScavDialogue(hideout,profile);
+            } else if(dialogue.Active()) {
+                if(dialogue.WaitingForGift()) {
+                    std::vector<Dialogue::GiftOption> choices;
+                    choices.reserve(GiftDefinitions.size());
+                    for(const auto& gift:GiftDefinitions) {
+                        choices.push_back({gift.key,GetItemDefinition(gift.type).name,
+                            hideout.storage.Count(gift.type)});
+                    }
+                    pendingGiftInput=dialogueView.DrawGiftPicker(
+                        dialogue.DisplayName(),choices);
+                } else {
+                    pendingDialogueInput=dialogueView.Draw(dialogue,
+                        [this,profile](const std::string& face) {
+                            return GetDialoguePortrait(profile,face);
+                        },Time::deltaTime);
                 }
-            }
-            if (hideout.ActiveCharacterId()!=priorCharacter) {
-                player->appearance=hideout.appearance;
-                player->characterId=hideout.ActiveCharacterId();
-                player->scale=hideout.activeScale;
-                player->clothingMask=hideout.clothingMask;
-                playerVisual.Reset();playerVisual.Init(hideout.ActiveCharacterId(),hideout.appearance);
-                ConfigureHideoutSwitchNpc();
-            }
-            if (!dialogueOpen) {
-                hideoutPrompt=0;
-                Input::SetCursorCaptured(true);
             }
         } else {
         ImGui::SetNextWindowPos({width*.5f,height*.5f},ImGuiCond_Always,{.5f,.5f});
@@ -869,7 +1172,7 @@ void RaidScene::RenderHideoutMap(int width, int height)
         ImGui::Begin("은신처 상호작용",nullptr,ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoCollapse);
         const auto nextAppearance = hideoutPromptAppearance;
         const auto expiring=hideoutPrompt==1&&hideout.appearance==PlayerAppearance::Male
-            ?hideout.trading.ExpiringQuests():std::vector<const Trading::QuestDef*>{};
+            ?hideout.trading.ExpiringQuests(hideout):std::vector<const Trading::QuestDef*>{};
         ImGui::TextUnformatted(hideoutPrompt==1 ? "출격 확인" :
             hideoutPrompt==4 ? "거래소에서 상인과 거래하시겠습니까?" :
             nextAppearance == PlayerAppearance::Male ? "PMC로 전환하시겠습니까?" : "SCAV로 전환하시겠습니까?");

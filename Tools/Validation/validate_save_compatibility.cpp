@@ -70,7 +70,7 @@ int main(int argc,char** argv) {
     assert(h.vitals.BodyHealth()[1]==60 && h.vitals.BodyHealth()[2]==0 && h.vitals.Hydration()==80);
     assert(h.trading.FindProgress(101)->status==Trading::QuestStatus::Completed);
     assert(Read(RuntimePaths::Save("hideout.v25.backup.txt"))==original);
-    auto canonical=Read(RuntimePaths::Save("hideout.txt"));assert(canonical.rfind("HIDEOUT 27",0)==0);
+    auto canonical=Read(RuntimePaths::Save("hideout.txt"));assert(canonical.rfind("HIDEOUT 28",0)==0);
     Hideout second;second.Load();assert(second.ready && second.Save());
     assert(Read(RuntimePaths::Save("hideout.txt"))==canonical);
     // A failed atomic migration must retain the old file, never a fresh profile.
@@ -81,6 +81,11 @@ int main(int argc,char** argv) {
     Hideout invalid;invalid.Load();assert(!invalid.ready && Read(RuntimePaths::Save("hideout.txt"))==truncated);
     auto future=original;future.replace(0,10,"HIDEOUT 99");Write(future);
     Hideout unknown;unknown.Load();assert(!unknown.ready && Read(RuntimePaths::Save("hideout.txt"))==future);
+    const auto recoveryBackups=unknown.RecoveryBackups();
+    assert(!recoveryBackups.empty());
+    assert(unknown.RestoreBackup(0) && unknown.ready);
+    assert(Read(RuntimePaths::Save("hideout.txt")).rfind("HIDEOUT 28",0)==0);
+    assert(Read(RuntimePaths::Save("hideout.corrupt.0.txt"))==future);
     // Current flat saves have no child-count fields, including trader stock.
     std::ostringstream flat;
     flat<<"HIDEOUT 26\n2 0 543210 2 3 0\n80 1\n17 1 0 0 0 0\n12 0\n";
@@ -98,7 +103,7 @@ int main(int argc,char** argv) {
         Hideout previous;previous.Load();assert(previous.ready && previous.rubles==543210);
         assert(previous.storage.Count(ItemType::Hotpants)==1 && previous.vitals.Hydration()==80);
         assert(Read(RuntimePaths::Save("hideout.v"+std::to_string(version)+".backup.txt"))==previousSave);
-        assert(Read(RuntimePaths::Save("hideout.txt")).rfind("HIDEOUT 27",0)==0);
+        assert(Read(RuntimePaths::Save("hideout.txt")).rfind("HIDEOUT 28",0)==0);
     }
     auto legacy24=original;legacy24.replace(0,10,"HIDEOUT 24");Write(legacy24);
     Hideout sibling; sibling.Load();assert(sibling.ready && sibling.rubles==543210);

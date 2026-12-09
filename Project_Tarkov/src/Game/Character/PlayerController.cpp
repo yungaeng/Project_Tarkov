@@ -15,12 +15,13 @@ void PlayerController::UpdateInterface()
 
 bool PlayerController::IsGameplayInputEnabled() const
 {
-    return !inventoryOpen && Input::IsFocused();
+    return !inputBlocked && !inventoryOpen && Input::IsFocused();
 }
 
 void PlayerController::Reset()
 {
     inventoryOpen = false;
+    inputBlocked = false;
     Input::SetCursorCaptured(true);
 }
 

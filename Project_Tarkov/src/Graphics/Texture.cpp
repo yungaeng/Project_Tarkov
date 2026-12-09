@@ -1,6 +1,6 @@
 #include "../Core/RuntimePaths.h"
 #include "Texture.h"
-#include "../Core/AssetLifetime.h"
+#include "../Core/Logger.h"
 #include <unordered_map>
 #include <utility>
 
@@ -17,7 +17,14 @@ bool Texture::Load(const char* path, bool srgb)
     {
         resource = std::move(shared);
         id = resource->id;
+        width = resource->width;
+        height = resource->height;
+        GLint activeTexture = GL_TEXTURE0, previousTexture = 0;
+        glGetIntegerv(GL_ACTIVE_TEXTURE, &activeTexture);
+        glGetIntegerv(GL_TEXTURE_BINDING_2D, &previousTexture);
         glBindTexture(GL_TEXTURE_2D, id);
+        glBindTexture(GL_TEXTURE_2D, static_cast<GLuint>(previousTexture));
+        glActiveTexture(static_cast<GLenum>(activeTexture));
         return true;
     }
     int w, h, c;
@@ -25,13 +32,20 @@ bool Texture::Load(const char* path, bool srgb)
     unsigned char* data =
         stbi_load(resolved.c_str(), &w, &h, &c, 4);
 
-    if (!data)
+    if (!data) {
+        Logger::Error("Texture load failed: " + resolved);
         return false;
+    }
 
     Reset();
     resource = std::make_shared<Resource>();
+    resource->width = width = w;
+    resource->height = height = h;
     glGenTextures(1, &id);
     resource->id = id;
+    GLint activeTexture = GL_TEXTURE0, previousTexture = 0;
+    glGetIntegerv(GL_ACTIVE_TEXTURE, &activeTexture);
+    glGetIntegerv(GL_TEXTURE_BINDING_2D, &previousTexture);
     glBindTexture(GL_TEXTURE_2D, id);
 
     glTexImage2D(
@@ -44,12 +58,19 @@ bool Texture::Load(const char* path, bool srgb)
 
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
     glGenerateMipmap(
         GL_TEXTURE_2D);
+    glBindTexture(GL_TEXTURE_2D, static_cast<GLuint>(previousTexture));
+    glActiveTexture(static_cast<GLenum>(activeTexture));
 
     stbi_image_free(data);
     cache[key] = resource;
-    AssetLifetime::Retain(resource);
+    for (auto it = cache.begin(); it != cache.end();) {
+        if (it->second.expired()) it = cache.erase(it);
+        else ++it;
+    }
 
     return true;
 }

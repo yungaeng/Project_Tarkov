@@ -1,0 +1,265 @@
+# 지아 — 겁이 많고 소리에 예민하다. 처음엔 경계하며 짧은 존댓말, 친해질수록 장난기와 반말이 늘어난다.
+# 호감도 구간 접미사: _h(-10..-7) _c(-6..-3) _n(-2..2) _f(3..6) _k(7..10)  /  묶음: _c(-10..-3) _n(-2..2) _p(3..10)
+character jia
+profile 1
+name 지아
+likes Water Food
+dislikes Ammo
+
+menu main
+  choice 이야기한다 -> talk_menu if affinity -6..10
+  choice 선물한다 -> @gift if daily gift
+  choice 선물한다 -> gift_limit if nodaily gift
+  choice 함께 시간을 보낸다 -> together? if affinity -2..10 if daily together
+  choice 함께 시간을 보낸다 -> together_done if affinity -2..10 if nodaily together
+  choice 개인 임무에 대해 묻는다 -> @quest
+  choice 내 방으로 초대한다 -> invite_ok? if affinity -2..10 if noflag invited
+  choice 내 방으로 초대한다 -> invite_no if affinity -10..-3 if noflag invited
+  choice 원래 방으로 돌아가 달라고 한다 -> @invite if flag invited
+  choice 이 사람으로 전환한다 -> @switch
+  choice 대화를 마친다 -> bye?
+
+node entry_first
+  when noflag jia_met
+  face worry
+  say 아… 사람? 진짜 사람이에요? 쏘지 마세요, 저는 그냥… 숨어 있었어요.
+  say 지아예요. 이름이라도 말해야 믿어 줄 것 같아서요. 따라가도 되는 거죠?
+  effect flag jia_met
+  effect affinity +1
+  goto hub
+
+node entry_h
+  when affinity -10..-7
+  face angry
+  say 뭐예요. 용건만 말해요.
+  use main
+
+node entry_c
+  when affinity -6..-3
+  face worry
+  say 아, 왔어요? 소리는 안 났어요. 아무 일도 없었어요.
+  use main
+
+node entry_n
+  when affinity -2..2
+  face neutral
+  say 어서 와요. 오늘은 복도 쪽에서 소리가 안 났어요. 아마도요.
+  use main
+
+node entry_f
+  when affinity 3..6
+  face smile
+  say 왔다! 문 열리는 소리 들었어요. 이제 발소리로 구분돼요, 누가 오는지.
+  use main
+
+node entry_k
+  when affinity 7..10
+  face smile
+  say 늦었잖아. …아니, 걱정한 건 아니고. 그냥 시계를 좀 봤을 뿐이야.
+  use main
+
+node hub
+  face neutral
+  say 또 뭐 있어요?
+  use main
+
+node talk_menu
+  face neutral
+  say 무슨 얘기요?
+  choice 오늘 있었던 일 -> talk_day?
+  choice 무서워하는 것 -> talk_fear? if affinity -2..10
+  choice 지아의 속마음 -> talk_heart? if affinity 3..10
+  choice 그만 이야기한다 -> hub
+
+node talk_day_c
+  when affinity -10..-3
+  face worry
+  say 별일 없었어요. …진짜예요.
+  goto talk_menu
+
+node talk_day_n
+  when affinity -2..2
+  face worry
+  say 복도 끝에서 쥐가 지나갔어요. 총소리인 줄 알고 침대 밑에 들어갔다가 나오는 데 한참 걸렸어요.
+  say 웃지 마요. 진짜 무서웠다고요.
+  effect affinity +1 daily talk
+  goto talk_menu
+
+node talk_day_p
+  when affinity 3..10
+  face shy
+  say 오늘은 하루 종일 창고에서 통조림을 세어 봤어. 열일곱 개였나? 아니, 열여덟 개.
+  say 이런 거 세고 있으면 의외로 마음이 편해져. 다음엔 같이 세 줄래?
+  effect affinity +1 daily talk
+  goto talk_menu
+
+node talk_fear_n
+  when affinity -2..2
+  face worry
+  say 총소리를 들으면 몸이 먼저 굳어요. 머리는 도망가라는데 다리가 안 움직이는 거예요.
+  say 그래서 당신이 밖에 나갈 때마다… 괜히 손에 땀이 나요.
+  effect affinity +1 daily talk
+  goto talk_menu
+
+node talk_fear_p
+  when affinity 3..10
+  face shy
+  say 예전엔 소리가 나면 숨었는데, 요즘은 문 쪽부터 봐. 네가 오는 소리일까 봐.
+  say 이상하지? 무서운 소리가 이제는 기다리는 소리가 됐어.
+  effect affinity +1 daily talk
+  goto talk_menu
+
+node talk_heart_f
+  when affinity 3..6
+  face shy
+  say 사실 처음엔 따라오긴 했지만 반쯤은 도망칠 생각이었어요. 근데 지금은… 여기가 제일 안전해요.
+  effect affinity +1 daily talk
+  goto talk_menu
+
+node talk_heart_k
+  when affinity 7..10
+  face smile
+  say 나 원래 겁쟁이잖아. 근데 네 옆에 있으면 겁이 좀 작아져. 이유는 나도 몰라.
+  say 그러니까 다치지 마. 부탁이야. 이건 진짜 부탁이야.
+  effect affinity +1 daily talk
+  goto talk_menu
+
+node gift_like_c
+  when affinity -10..-3
+  face worry
+  say 이거… 나 줘도 되는 거예요? 일단 받을게요. …고마워요.
+  effect affinity +2 daily gift
+  goto hub
+
+node gift_like_n
+  when affinity -2..2
+  face smile
+  say {item}! 이거 진짜 필요했는데. 어떻게 알았어요? 고마워요!
+  effect affinity +2 daily gift
+  goto hub
+
+node gift_like_p
+  when affinity 3..10
+  face smile
+  say 와, 내가 좋아하는 거잖아. 기억하고 있었구나. …고마워. 아껴 먹을게.
+  effect affinity +2 daily gift
+  goto hub
+
+node gift_mid_c
+  when affinity -10..-3
+  face worry
+  say 아, 네. 받을게요. 고마워요.
+  effect affinity +1 daily gift
+  goto hub
+
+node gift_mid_n
+  when affinity -2..2
+  face neutral
+  say 고마워요. 잘 쓸게요.
+  effect affinity +1 daily gift
+  goto hub
+
+node gift_mid_p
+  when affinity 3..10
+  face smile
+  say 오, 고마워. 이런 거 챙겨 주는 사람 너밖에 없어.
+  effect affinity +1 daily gift
+  goto hub
+
+node gift_bad_c
+  when affinity -10..-3
+  face angry
+  say 이게 뭐예요. 지금 저 놀리는 거예요? 가져가세요.
+  effect affinity -1 daily gift
+  goto hub
+
+node gift_bad_n
+  when affinity -2..2
+  face worry
+  say 그건… 소리랑 냄새가 떠올라서 싫어요. 미안해요, 치워 주세요.
+  effect affinity -1 daily gift
+  goto hub
+
+node gift_bad_p
+  when affinity 3..10
+  face sad
+  say 아, 그건 좀 무서워서… 괜찮아, 마음만 받을게. 다음엔 다른 거 줘.
+  goto hub
+
+node gift_limit
+  face neutral
+  say 오늘은 이미 받았잖아요. 계속 주면 오히려 부담스러워요.
+  goto hub
+
+node gift_cancel
+  face neutral
+  say 아, 안 줘도 돼요. 괜찮아요.
+  goto hub
+
+node together_n
+  when affinity -2..2
+  face worry
+  say 같이 있자고요? …좋아요. 대신 문은 열어 둬요. 그래야 마음이 놓여요.
+  say (둘 다 말없이 앉아 있었다. 이상하게도 시간이 천천히 흘렀다.)
+  effect affinity +1 daily together
+  goto hub
+
+node together_p
+  when affinity 3..10
+  face smile
+  say 좋아, 오늘은 내가 이야기할게. 어제 창고에서 발견한 이상한 통조림 얘기 해 줄까?
+  say (지아는 한참을 쉬지 않고 떠들다가 어느새 어깨에 기대어 잠들었다.)
+  effect affinity +1 daily together
+  goto hub
+
+node together_done
+  face neutral
+  say 오늘은 많이 같이 있었잖아요. 내일 또 해요.
+  goto hub
+
+node invite_ok_n
+  when affinity -2..2
+  face worry
+  say 당신 방이요? …알겠어요. 대신 금방 돌아올게요.
+  goto @invite
+
+node invite_ok_p
+  when affinity 3..10
+  face smile
+  say 응, 가자! 혼자 있으면 소리만 자꾸 들려서 마침 싫었어.
+  goto @invite
+
+node invite_no
+  face worry
+  say 아직은 안 돼요. 미안해요.
+  goto hub
+
+node bye_h
+  when affinity -10..-7
+  face neutral
+  say …네.
+  goto @end
+
+node bye_c
+  when affinity -6..-3
+  face worry
+  say 조심해서 다녀와요.
+  goto @end
+
+node bye_n
+  when affinity -2..2
+  face neutral
+  say 다녀오세요. 문은 제가 잠가 둘게요.
+  goto @end
+
+node bye_f
+  when affinity 3..6
+  face smile
+  say 조심해요! 돌아오면 아까 그 얘기 마저 해요.
+  goto @end
+
+node bye_k
+  when affinity 7..10
+  face smile
+  say 빨리 와. 안 오면 내가 찾으러 나갈 거야. 무서워도.
+  goto @end

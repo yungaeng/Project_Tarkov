@@ -41,18 +41,19 @@ public:
     bool AcceptQuest(int id, Hideout& hideout);
     bool DeliverQuest(int id, Hideout& hideout);
     bool CompleteQuest(int id, Hideout& hideout);
-    void OnQuestDeparture();
-    std::vector<const QuestDef*> ExpiringQuests() const;
+    void OnQuestDeparture(const Hideout& hideout);
+    void ResetOwnerQuests(int person);
+    std::vector<const QuestDef*> ExpiringQuests(const Hideout& hideout) const;
     void CompleteRaidQuests(Hideout& hideout);
-    void OnRaidEnemyKilled();
-    void OnRaidPosition(float x, float z);
-    void OnRaidExtracted();
-    void OnRaidFailed();
+    void OnRaidEnemyKilled(const Hideout& hideout);
+    void OnRaidPosition(float x, float z, const Hideout& hideout);
+    void OnRaidExtracted(const Hideout& hideout);
+    void OnRaidFailed(const Hideout& hideout);
     bool Write(std::ostream& out) const;
     bool Read(std::istream& in);
 private:
     static bool CanPlace(const std::vector<StagedItem>& stage, int x, int y, int w, int h);
-    void Advance(Objective objective, int amount = 1);
+    void Advance(Objective objective, int amount, const Hideout& hideout);
     std::array<TraderState, TraderCount> traders_;
     std::vector<QuestDef> questDefs_;
     std::vector<QuestProgress> questProgress_;

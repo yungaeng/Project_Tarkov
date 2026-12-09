@@ -14,6 +14,7 @@ std::shared_ptr<RaidMapResources> RaidMapResources::Acquire()
     IndustrialZone::Build(shared->collision, blocks);
     const bool importedPlants = shared->vegetation.Init();
     IndustrialZone::AddDetails(shared->collision, blocks, importedPlants);
+    shared->collision.BuildIndex();
     WorldGeometry::Bake(blocks, shared->batches);
     shared->vegetation.Build(blocks);
     if (!shared->campProps.Init(blocks))

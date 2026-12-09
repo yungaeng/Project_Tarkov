@@ -216,11 +216,13 @@ void RaidScene::Update(float dt)
         cameraController.Rotate(freeLook ? previewCamera : camera, Input::GetMouseDelta());
     if (lootingCorpse < 0) playerController.UpdateMovement(*player, camera);
     else { player->StopMovement(); player->SetSprinting(false); }
+#ifdef _DEBUG
     if (canLook &&
         Input::GetKeyDown(GLFW_KEY_T)) {
         player->position = IndustrialZone::Exits()[raid.assignedExit].position;
         player->StopMovement();
     }
+#endif
     if (lootingCorpse < 0) player->Update(dt);
     player->vitals.Update(dt, player->IsSprinting() && player->IsMoving());
     if (player->position.y < -30) player->vitals.Damage(100);
@@ -228,10 +230,10 @@ void RaidScene::Update(float dt)
     combat.Update(dt, *player, camera, collisionWorld, loot, canLook);
     if (player->characterId==CharacterId::KoreanSurvivor) {
         while (questKillCountSeen<combat.KillRecords().size()) {
-            hideout.trading.OnRaidEnemyKilled();
+            hideout.trading.OnRaidEnemyKilled(hideout);
             ++questKillCountSeen;
         }
-        hideout.trading.OnRaidPosition(player->position.x,player->position.z);
+        hideout.trading.OnRaidPosition(player->position.x,player->position.z,hideout);
     }
     if (player->vitals.Alive() && combat.Equipped() && lootingCorpse < 0)
         player->rotation.y = glm::degrees(std::atan2(camera.front.x, camera.front.z));
@@ -359,14 +361,14 @@ void RaidScene::FinishRaid(RaidPhase result)
     player->StopMovement();
     Input::SetCursorCaptured(false);
     if(result!=RaidPhase::Extracted&&player->characterId==CharacterId::KoreanSurvivor)
-        hideout.trading.OnRaidFailed();
+        hideout.trading.OnRaidFailed(hideout);
     bool settlementSaved=false;
     if (result == RaidPhase::Extracted) {
         raid.recovered = player->GetInventory();
         raid.recoveredClothing = player->clothingMask;
         const bool rescueAttempted=combat.HasRecruitedRescue();
         const int unlockedBefore=static_cast<int>(std::count_if(hideout.scavProfiles.begin(),hideout.scavProfiles.end(),[](const auto& p){return p.unlocked;}));
-        if (player->characterId==CharacterId::KoreanSurvivor) hideout.trading.OnRaidExtracted();
+        if (player->characterId==CharacterId::KoreanSurvivor) hideout.trading.OnRaidExtracted(hideout);
         const bool saved=hideout.Recover(raid.recovered,combat.HasRifle(),combat.Magazine(),
             player->clothingMask,rescueAttempted,combat.RescueBody(),combat.RescueAppearance(),
             combat.RescueProfile(),combat.RescueInventory());

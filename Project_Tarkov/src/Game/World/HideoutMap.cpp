@@ -159,5 +159,6 @@ void Build(CollisionWorld& world, std::vector<WorldGeometry::Batch>& batches,
         WorldGeometry::Bake(visual,batches);
         HideoutModels::Append(batches,availableRoomCount,rescuedRoomMask,activeBedRoom);
     } else WorldGeometry::Bake(blocks,batches);
+    world.BuildIndex();
 }
 }

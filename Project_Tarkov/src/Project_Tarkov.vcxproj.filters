@@ -7,7 +7,9 @@
     <Filter Include="Game\Character" />
     <Filter Include="Game\Combat" />
     <Filter Include="Game\Config" />
+    <Filter Include="Game\Dialogue" />
     <Filter Include="Game\Hideout" />
+    <Filter Include="Game\Relationship" />
     <Filter Include="Game\Inventory" />
     <Filter Include="Game\Raid" />
     <Filter Include="Game\Trading" />
@@ -144,6 +146,16 @@
   <ItemGroup>
     <ClCompile Include="Animation\CharacterFarmingContact.cpp"><Filter>Animation</Filter></ClCompile>
     <ClInclude Include="Animation\FarmingContact.h"><Filter>Animation</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Game\Dialogue\DialogueScript.cpp"><Filter>Game\Dialogue</Filter></ClCompile>
+    <ClInclude Include="Game\Dialogue\DialogueScript.h"><Filter>Game\Dialogue</Filter></ClInclude>
+    <ClCompile Include="Game\Dialogue\DialogueSession.cpp"><Filter>Game\Dialogue</Filter></ClCompile>
+    <ClInclude Include="Game\Dialogue\DialogueSession.h"><Filter>Game\Dialogue</Filter></ClInclude>
+    <ClCompile Include="Game\Dialogue\DialogueView.cpp"><Filter>Game\Dialogue</Filter></ClCompile>
+    <ClInclude Include="Game\Dialogue\DialogueView.h"><Filter>Game\Dialogue</Filter></ClInclude>
+    <ClCompile Include="Game\Relationship\Relationship.cpp"><Filter>Game\Relationship</Filter></ClCompile>
+    <ClInclude Include="Game\Relationship\Relationship.h"><Filter>Game\Relationship</Filter></ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Game\World\HideoutEmergencyExit.h"><Filter>Game\World</Filter></ClInclude>

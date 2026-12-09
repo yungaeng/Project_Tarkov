@@ -21,6 +21,11 @@
 #include "../Hideout/Hideout.h"
 #include "RaidSummary.h"
 #include "../Trading/TradingTypes.h"
+#include "../Dialogue/DialogueSession.h"
+#include "../Dialogue/DialogueView.h"
+#include "../../Graphics/Texture.h"
+#include <map>
+#include <string>
 #include <vector>
 
 class SceneManager;
@@ -34,6 +39,11 @@ public:
     void Render() override;
     void Shutdown() override;
     bool RequestClose() override;
+    bool BlocksQuitKey() const override {
+        return rescuePromptOpen || hideoutPrompt != 0 || hideoutExitMenu ||
+            hideoutPanel || hideoutStoragePanel || hideoutTradingPanel || lootingCorpse >= 0 ||
+            dialogue.Active() || scavQuestPanelOpen || !hideout.ready;
+    }
 
 private:
     // Declared before the player so the collision world outlives it.
@@ -86,6 +96,17 @@ private:
     RaidSummary summary;
     bool retrySettlementSave = false;
     Trading::TradeSession tradeSession;
+    std::map<int, Dialogue::Script> dialogueScripts;
+    Dialogue::Session dialogue;
+    Dialogue::View dialogueView;
+    Dialogue::ViewInput pendingDialogueInput;
+    Dialogue::GiftInput pendingGiftInput;
+    std::map<std::string, std::unique_ptr<Texture>> dialoguePortraits;
+    RaidHud::ScavQuestAction pendingScavQuestAction = RaidHud::ScavQuestAction::None;
+    bool scavQuestPanelOpen = false;
+    bool sleepRequested = false;
+    int dialoguePerson = -1;
+    int pendingRecoveryBackup = -1;
     std::size_t questKillCountSeen = 0;
     int lootingCorpse = -1, corpseTarget = -1;
     bool corpseLootPanelOpen = false;
@@ -112,6 +133,14 @@ private:
     void EndHideoutBedPoseTest();
     void UpdateHideout(float dt);
     void RenderHideoutMap(int width, int height);
+    bool BeginScavDialogue(int profile);
+    void UpdateDialogue();
+    void FinishScavDialogue(Dialogue::FollowUp followUp);
+    Dialogue::Context BuildDialogueContext(int profile) const;
+    void ApplyDialogueEffect(int profile, const Dialogue::Effect& effect);
+    Dialogue::Portrait GetDialoguePortrait(int profile, const std::string& face);
+    void ToggleResidentInvite(int profile);
+    void ApplyScavQuestAction();
     bool hideoutPanel = false;
     bool hideoutStoragePanel = false;
     bool hideoutTradingPanel = false;
