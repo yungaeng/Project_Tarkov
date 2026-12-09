@@ -393,6 +393,26 @@
       "sha256": "0fcde857e1a6b57695392c4d2d5955d844f30db3300791967e78c3ac5e8e3885"
     },
     {
+      "path": "Dialogue/guard.dlg",
+      "bytes": 1322,
+      "sha256": "e62e55decce6219f76cd65a38e4c83172b43125302a6024b966fbf7db6612371"
+    },
+    {
+      "path": "Dialogue/jia.dlg",
+      "bytes": 7594,
+      "sha256": "28b9a730cacecbdd736af8712326fb2a496b2458a1e2a13623e443a651dc9e93"
+    },
+    {
+      "path": "Dialogue/narin.dlg",
+      "bytes": 7701,
+      "sha256": "936e291587ac2d706706e6b6ee664a7d44fbaa15238626a3e11c422447994f60"
+    },
+    {
+      "path": "Dialogue/seoyun.dlg",
+      "bytes": 9276,
+      "sha256": "53300a64f4dca2ee2a93744c133048cd149a97be0f3160657df781b85cf67926"
+    },
+    {
       "path": "Licenses/ANIMATION_NOTICES.txt",
       "bytes": 1875,
       "sha256": "cc70ea5c42805f561602b740ce2265085f5f1c466d5bea7f564174a713ce75a2"

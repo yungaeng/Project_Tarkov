@@ -24,6 +24,7 @@ namespace InventoryCommands { struct Command; }
 class RaidHud
 {
 public:
+    enum class ScavQuestAction { None, Accept, Deliver, Complete, Close };
     RaidHud();
     ~RaidHud();
     RaidHud(const RaidHud&) = delete;
@@ -44,7 +45,7 @@ public:
         CharacterVisual& visual, Shader& shader, bool& panelOpen, bool& exitMenuOpen, const CollisionWorld& world);
     void RenderHideoutPauseMenu(bool& exitMenuOpen);
     void RenderTrading(Hideout& hideout, Trading::TradeSession& session, bool& panelOpen);
-    bool RenderScavDialogue(Hideout& hideout, int profileIndex, bool invited, bool& panelOpen);
+    ScavQuestAction RenderScavDialogue(const Hideout& hideout, int profileIndex);
     void SetHideoutHealthTab(bool health) { hideoutHealthTab = health; }
     void CloseStoredContainer() { storedContainerOpen = false; }
     bool RenderExtractionSummary(const RaidSummary& summary, Player& character, CharacterVisual& visual, Shader& shader,

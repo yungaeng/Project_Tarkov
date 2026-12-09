@@ -98,7 +98,7 @@ void Application::Run()
         Input::Update();
         const double inputTime=frameMetrics.is_open()?glfwGetTime():0;
 
-        if (Input::GetKeyDown(GLFW_KEY_Q) || window.ShouldClose()) {
+        if ((Input::GetKeyDown(GLFW_KEY_Q) && !sceneManager.BlocksQuitKey()) || window.ShouldClose()) {
             if (sceneManager.RequestClose()) running=false;
             else glfwSetWindowShouldClose(window.GetNative(), GLFW_FALSE);
         }

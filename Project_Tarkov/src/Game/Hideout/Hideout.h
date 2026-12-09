@@ -3,6 +3,7 @@
 #include "../Inventory/Inventory.h"
 #include "../Character/PlayerVitals.h"
 #include "../Combat/LootSystem.h"
+#include "../Relationship/Relationship.h"
 #include "../Trading/TradingSystem.h"
 #include <array>
 #include <cstdint>
@@ -87,6 +88,7 @@ public:
     // The selected SCAV's cooldown is mirrored here for existing HUD callers.
     bool scavDeployLocked = false;
     Trading::TradingSystem trading;
+    Relationship::System relations;
     std::array<Trading::ScavProfile, 3> scavProfiles{{
         {"서윤", false, false, -1}, {"지아", false, false, -1}, {"나린", false, false, -1}
     }};
@@ -100,6 +102,8 @@ public:
     void CaptureActiveProfile();
     void RestoreActiveProfile();
     void Load();
+    std::vector<std::string> RecoveryBackups() const;
+    bool RestoreBackup(std::size_t index);
     bool ChangeAppearance(PlayerAppearance next, int releasedSurvivorRoom = -1);
     bool Save(bool requireStashSpace = false);
     void ApplyInventoryCommand(const InventoryCommands::Command& command, int storageRoom = -1, int storageFurniture = -1);

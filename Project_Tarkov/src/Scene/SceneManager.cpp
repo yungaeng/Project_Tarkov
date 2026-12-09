@@ -6,13 +6,27 @@
 
 void SceneManager::Load(std::unique_ptr<Scene> newScene)
 {
+    if (initializingScene) {
+        RequestLoad(std::move(newScene));
+        return;
+    }
+
+    auto candidate = std::move(newScene);
     RunLoading([&] {
+        initializingScene = true;
+        try {
+            if (candidate) candidate->Init();
+        } catch (...) {
+            initializingScene = false;
+            throw;
+        }
+        initializingScene = false;
+
         if (currentScene) {
             currentScene->Shutdown();
             currentScene.reset();
         }
-        currentScene = std::move(newScene);
-        if (currentScene) currentScene->Init();
+        currentScene = std::move(candidate);
     }, [this] { if (currentScene) currentScene->Render(); });
 }
 

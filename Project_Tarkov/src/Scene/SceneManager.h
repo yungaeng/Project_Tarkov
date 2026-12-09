@@ -9,6 +9,7 @@ private:
     std::unique_ptr<Scene> currentScene;
     std::unique_ptr<Scene> pendingScene;
     bool loading = false;
+    bool initializingScene = false;
 
 public:
     // Presentation callbacks also cover transitions within a scene.
@@ -25,4 +26,5 @@ public:
 
     void Shutdown();
     bool RequestClose();
+    bool BlocksQuitKey() const { return currentScene && currentScene->BlocksQuitKey(); }
 };

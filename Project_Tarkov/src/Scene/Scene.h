@@ -8,6 +8,7 @@ public:
     virtual void Render() {}
     virtual void Shutdown() {}
     virtual bool RequestClose() { return true; }
+    virtual bool BlocksQuitKey() const { return false; }
 
     virtual ~Scene() {}
 };

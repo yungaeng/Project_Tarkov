@@ -7,6 +7,7 @@
 #include <ostream>
 #include <random>
 #include <cmath>
+#include <sstream>
 
 namespace Trading {
 namespace {
@@ -116,14 +117,14 @@ int TradingSystem::TrustBenefitBps(TraderId trader) const {
     return benefits[level];
 }
 int TradingSystem::TrustLevel(TraderId trader) const {
-    const int score=GetTrader(trader).loyalty;
+    const int score=(std::clamp)(GetTrader(trader).loyalty,-10,10);
     if(score<=-6) return -3;
     if(score<=-3) return -2;
     if(score<0) return -1;
-    if(score>=11) return 5;
-    if(score>=8) return 4;
-    if(score>=5) return 3;
-    if(score>=3) return 2;
+    if(score>=10) return 5;
+    if(score>=7) return 4;
+    if(score>=4) return 3;
+    if(score>=2) return 2;
     return 1;
 }
 const char* TradingSystem::TrustName(TraderId trader) const {
@@ -136,7 +137,7 @@ const char* TradingSystem::TrustName(TraderId trader) const {
 int TradingSystem::NextTrustThreshold(TraderId trader) const {
     switch(TrustLevel(trader)) {
     case -3:return -5;case -2:return -2;case -1:return 0;
-    case 1:return 3;case 2:return 5;case 3:return 8;default:return 11;
+    case 1:return 2;case 2:return 4;case 3:return 7;default:return 10;
     }
 }
 std::int64_t TradingSystem::Quote(const ItemStack& item, TraderId trader, bool buying) const {
@@ -277,66 +278,77 @@ bool TradingSystem::CompleteQuest(int id,Hideout& h) {
     updated.rubles+=it->rewardRubles;
     if(it->rewardItemCount>0&&!updated.storage.TryAdd({it->rewardItem,it->rewardItemCount})){h.message="보상 아이템을 넣을 창고 공간이 없습니다.";return false;}
     auto* progress=updated.trading.FindProgress(id);progress->status=QuestStatus::Completed;
-    auto& trader=updated.trading.GetTrader(it->trader);trader.loyalty=(std::min)(1000,trader.loyalty+1);
+    auto& trader=updated.trading.GetTrader(it->trader);trader.loyalty=(std::clamp)(trader.loyalty+1,-10,10);
     if(!updated.Save())return false;h=std::move(updated);return true;
 }
 
-void TradingSystem::Advance(Objective objective,int amount) {
+void TradingSystem::Advance(Objective objective,int amount,const Hideout& hideout) {
     for(auto& p:questProgress_) {
         if(p.status!=QuestStatus::Active)continue;
         const auto it=std::find_if(questDefs_.begin(),questDefs_.end(),[&](const auto& q){return q.id==p.questId;});
-        if(it==questDefs_.end()||it->objective!=objective)continue;
+        if(it==questDefs_.end()||!QuestOwnerAvailable(*it,hideout)||it->objective!=objective)continue;
         p.count=(std::min)(it->required,p.count+amount);
         if(p.count>=it->required)p.status=QuestStatus::ReadyToComplete;
     }
 }
-void TradingSystem::OnRaidEnemyKilled(){Advance(Objective::KillEnemies);}
-void TradingSystem::OnRaidPosition(float x,float z) {
+void TradingSystem::OnRaidEnemyKilled(const Hideout& hideout){Advance(Objective::KillEnemies,1,hideout);}
+void TradingSystem::OnRaidPosition(float x,float z,const Hideout& hideout) {
     for(auto& p:questProgress_) {
         if(p.status!=QuestStatus::Active)continue;
         const auto it=std::find_if(questDefs_.begin(),questDefs_.end(),[&](const auto& q){return q.id==p.questId;});
-        if(it==questDefs_.end()||it->objective!=Objective::VisitLocation||p.count)continue;
+        if(it==questDefs_.end()||!QuestOwnerAvailable(*it,hideout)||it->objective!=Objective::VisitLocation||p.count)continue;
         const float dx=x-it->targetX,dz=z-it->targetZ;if(dx*dx+dz*dz<=it->targetRadius*it->targetRadius)p.count=1;
     }
 }
-void TradingSystem::OnRaidExtracted(){
-    Advance(Objective::ExtractSuccess);
+void TradingSystem::OnRaidExtracted(const Hideout& hideout){
+    Advance(Objective::ExtractSuccess,1,hideout);
     for(auto& p:questProgress_) {
         if(p.status!=QuestStatus::Active||p.count==0)continue;
         const auto it=std::find_if(questDefs_.begin(),questDefs_.end(),[&](const auto& q){return q.id==p.questId;});
-        if(it!=questDefs_.end()&&it->objective==Objective::VisitLocation)p.status=QuestStatus::ReadyToComplete;
+        if(it!=questDefs_.end()&&QuestOwnerAvailable(*it,hideout)&&it->objective==Objective::VisitLocation)p.status=QuestStatus::ReadyToComplete;
     }
 }
-void TradingSystem::OnRaidFailed(){
+void TradingSystem::OnRaidFailed(const Hideout& hideout){
     for(auto& p:questProgress_) {
         if(p.status!=QuestStatus::Active||p.count==0)continue;
         const auto it=std::find_if(questDefs_.begin(),questDefs_.end(),[&](const auto& q){return q.id==p.questId;});
-        if(it!=questDefs_.end()&&it->objective==Objective::VisitLocation)p.count=0;
+        if(it!=questDefs_.end()&&QuestOwnerAvailable(*it,hideout)&&it->objective==Objective::VisitLocation)p.count=0;
     }
 }
 
-std::vector<const QuestDef*> TradingSystem::ExpiringQuests() const {
+std::vector<const QuestDef*> TradingSystem::ExpiringQuests(const Hideout& hideout) const {
     std::vector<const QuestDef*> result;
     for(const auto& p:questProgress_) {
         if(p.status!=QuestStatus::Active) continue;
         const auto def=std::find_if(questDefs_.begin(),questDefs_.end(),[&](const auto& q){return q.id==p.questId;});
-        if(def!=questDefs_.end()&&p.raidsUsed>=def->raidLimit) result.push_back(&*def);
+        if(def!=questDefs_.end()&&QuestOwnerAvailable(*def,hideout)&&p.raidsUsed>=def->raidLimit) result.push_back(&*def);
     }
     return result;
 }
 
-void TradingSystem::OnQuestDeparture() {
+void TradingSystem::OnQuestDeparture(const Hideout& hideout) {
     // The last return still allows delivery/reporting. Only committing the next
     // eligible (PMC) departure expires an unfinished objective.
     for(auto& p:questProgress_) {
         if(p.status!=QuestStatus::Active) continue;
         const auto def=std::find_if(questDefs_.begin(),questDefs_.end(),[&](const auto& q){return q.id==p.questId;});
-        if(def==questDefs_.end()) continue;
+        if(def==questDefs_.end()||!QuestOwnerAvailable(*def,hideout)) continue;
         if(p.raidsUsed>=def->raidLimit) {
             p.status=QuestStatus::Failed;
             auto& trader=GetTrader(def->trader);
-            trader.loyalty=(std::max)(-1000,trader.loyalty-def->failurePenalty);
+            trader.loyalty=(std::clamp)(trader.loyalty-def->failurePenalty,-10,10);
         } else ++p.raidsUsed;
+    }
+}
+
+void TradingSystem::ResetOwnerQuests(int person) {
+    for (auto& progress : questProgress_) {
+        const auto definition=std::find_if(questDefs_.begin(),questDefs_.end(),
+            [&](const auto& quest){return quest.id==progress.questId;});
+        if (definition==questDefs_.end() || definition->personalOwner!=person) continue;
+        progress.status=QuestStatus::Available;
+        progress.count=0;
+        progress.raidsUsed=0;
     }
 }
 
@@ -344,46 +356,184 @@ void TradingSystem::CompleteRaidQuests(Hideout& hideout) {
     for(auto& p:questProgress_) {
         if(p.status!=QuestStatus::ReadyToComplete) continue;
         const auto def=std::find_if(questDefs_.begin(),questDefs_.end(),[&](const auto& q){return q.id==p.questId;});
-        if(def==questDefs_.end() || def->objective==Objective::DeliverItem) continue;
+        if(def==questDefs_.end() || !QuestOwnerAvailable(*def,hideout) || def->objective==Objective::DeliverItem) continue;
         if(hideout.rubles>(std::numeric_limits<std::int64_t>::max)()-def->rewardRubles) continue;
         if(def->rewardItemCount>0 && !hideout.storage.TryAdd({def->rewardItem,def->rewardItemCount}))
             hideout.floorLoot.Spawn({3.f,.2f,2.f},{def->rewardItem,def->rewardItemCount});
         hideout.rubles+=def->rewardRubles;
-        auto& trader=GetTrader(def->trader);trader.loyalty=(std::min)(1000,trader.loyalty+1);
+        auto& trader=GetTrader(def->trader);trader.loyalty=(std::clamp)(trader.loyalty+1,-10,10);
         p.status=QuestStatus::Completed;
     }
 }
 
 bool TradingSystem::Write(std::ostream& out) const {
     auto writeInventory=[&](const Inventory& inv){out<<inv.SlotCapacity()<<' '<<inv.Items().size()<<'\n';for(const auto& i:inv.Items()){out<<ItemId(i.type)<<' '<<i.quantity<<' '<<i.slot<<' '<<i.rounds<<' '<<i.magazineInserted<<' '<<static_cast<int>(i.fireMode)<<'\n';WriteItemContents(out,i);}};
-    out<<"TRADING 3\n";
+    out<<"TRADING 4\n";
+    out<<"TRADERS "<<traders_.size()<<'\n';
     for(const auto& t:traders_){out<<t.loyalty<<'\n';writeInventory(t.stash);}
-    out<<questProgress_.size()<<'\n';for(const auto& p:questProgress_)out<<p.questId<<' '<<static_cast<int>(p.status)<<' '<<p.count<<' '<<p.raidsUsed<<'\n';
-    out<<"MARKET 1 "<<marketCycle_<<' '<<marketSeed_<<'\n';
+    out<<"QUESTS "<<questProgress_.size()<<'\n';
+    for(const auto& p:questProgress_)out<<p.questId<<' '<<static_cast<int>(p.status)<<' '<<p.count<<' '<<p.raidsUsed<<'\n';
+    out<<"MARKET 2 "<<marketCycle_<<' '<<marketSeed_<<' '<<market_.size()<<'\n';
     for(const auto& m:market_) out<<m.factorBps<<' '<<m.previousBps<<' '<<m.closingStock<<' '<<m.openingStock<<' '<<m.raidSupply<<' '<<m.flowBps<<'\n';
+    out<<"HISTORY "<<history_.size()<<' '<<history_[0].size()<<'\n';
     for(const auto& trader:history_) for(const auto& h:trader) out<<h.bought<<' '<<h.sold<<' '<<h.recentBought<<' '<<h.recentSold<<'\n';
     return static_cast<bool>(out);
 }
 bool TradingSystem::Read(std::istream& in) {
-    std::string marker;int version=0;if(!(in>>marker>>version)||marker!="TRADING"||(version<1||version>3))return false;
-    auto readInventory=[&](Inventory& inv){int capacity=0,count=0;if(!(in>>capacity>>count)||capacity<LegacyTraderStashCapacity||count<0||count>10000)return false;inv=Inventory{};if(!inv.SetSlotCapacity(capacity))return false;for(int n=0;n<count;++n){int type,slot,inserted,mode;ItemStack item{ItemType::Bandage,0};if(!(in>>type>>item.quantity>>slot>>item.rounds>>inserted>>mode)||type<0||type>=ItemTypeCount||item.quantity<1||item.quantity>GetItemDefinition(static_cast<ItemType>(type)).maxStack||inserted<0||inserted>1||mode<0||mode>2)return false;item.type=static_cast<ItemType>(type);item.slot=slot;item.magazineInserted=inserted!=0;item.fireMode=static_cast<FireMode>(mode);if((version>=2&&!ReadItemContents(in,item))||inv.Covering(slot)||!inv.TryAdd(item))return false;}return inv.SetSlotCapacity((std::max)(capacity,TraderStashCapacity));};
-    for(auto& t:traders_){if(!(in>>t.loyalty)||t.loyalty<(version>=3?-1000:1)||t.loyalty>1000||!readInventory(t.stash))return false;}
-    int count=0;if(!(in>>count)||count!=static_cast<int>(questDefs_.size()))return false;
-    std::vector<QuestProgress> progress;progress.reserve(count);
-    for(int n=0;n<count;++n){int id,status,value;if(!(in>>id>>status>>value)||status<0||status>static_cast<int>(version>=3?QuestStatus::Failed:QuestStatus::Completed)||value<0)return false;const auto def=std::find_if(questDefs_.begin(),questDefs_.end(),[&](const auto& q){return q.id==id;});if(def==questDefs_.end()||value>def->required)return false;int raids=0;if(version>=3&&(!(in>>raids)||raids<0||raids>def->raidLimit))return false;if(std::any_of(progress.begin(),progress.end(),[&](const auto& p){return p.questId==id;}))return false;progress.push_back({id,static_cast<QuestStatus>(status),value,raids});}
-    marketCycle_=0;marketSeed_=0;market_={};history_={};
-    if(version>=3) {
-        int marketVersion=0;
-        if(!(in>>marker>>marketVersion>>marketCycle_>>marketSeed_)||marker!="MARKET"||marketVersion!=1) return false;
-        auto validCount=[](int value){return value>=0&&value<=MarketCountLimit;};
-        for(auto& m:market_) {
-            if(!(in>>m.factorBps>>m.previousBps>>m.closingStock>>m.openingStock>>m.raidSupply>>m.flowBps)||
-                m.factorBps<6000||m.factorBps>18000||m.previousBps<6000||m.previousBps>18000||
-                !validCount(m.closingStock)||!validCount(m.openingStock)||!validCount(m.raidSupply)||m.flowBps< -1000||m.flowBps>1000) return false;
+    std::string marker;int version=0;if(!(in>>marker>>version)||marker!="TRADING"||(version<1||version>4))return false;
+    TradingSystem next;
+    auto readInventory=[&](Inventory& inv){
+        int capacity=0,count=0;
+        if(!(in>>capacity>>count)||capacity<LegacyTraderStashCapacity||count<0||count>10000)return false;
+        inv=Inventory{};
+        if(!inv.SetSlotCapacity(capacity))return false;
+        for(int n=0;n<count;++n){
+            int type,slot,inserted,mode;
+            ItemStack item{ItemType::Bandage,0};
+            if(!(in>>type>>item.quantity>>slot>>item.rounds>>inserted>>mode)||type<0||type>=ItemTypeCount||
+                item.quantity<1||item.quantity>GetItemDefinition(static_cast<ItemType>(type)).maxStack||
+                inserted<0||inserted>1||mode<0||mode>2)return false;
+            item.type=static_cast<ItemType>(type);item.slot=slot;item.magazineInserted=inserted!=0;
+            item.fireMode=static_cast<FireMode>(mode);
+            if((version>=2&&!ReadItemContents(in,item))||inv.Covering(slot)||!inv.TryAdd(item))return false;
         }
-        for(auto& trader:history_) for(auto& h:trader)
-            if(!(in>>h.bought>>h.sold>>h.recentBought>>h.recentSold)||!validCount(h.bought)||!validCount(h.sold)||!validCount(h.recentBought)||!validCount(h.recentSold)) return false;
+        return inv.SetSlotCapacity((std::max)(capacity,TraderStashCapacity));
+    };
+    auto validCount=[](int value){return value>=0&&value<=MarketCountLimit;};
+
+    if(version>=4) {
+        int traderCount=0;
+        if(!(in>>marker>>traderCount)||marker!="TRADERS"||traderCount<0||traderCount>64)return false;
+        for(int i=0;i<traderCount;++i) {
+            int loyalty=0;
+            Inventory stash;
+            if(!(in>>loyalty)||!readInventory(stash))return false;
+            if(i<TraderCount) {
+                next.traders_[i].loyalty=(std::clamp)(loyalty,-10,10);
+                next.traders_[i].stash=std::move(stash);
+            }
+        }
+
+        int questCount=0;
+        if(!(in>>marker>>questCount)||marker!="QUESTS"||questCount<0||questCount>10000)return false;
+        next.questProgress_.clear();
+        for(const auto& def:next.questDefs_) next.questProgress_.push_back({def.id,QuestStatus::Available,0,0});
+        std::vector<int> seenQuestIds;
+        for(int i=0;i<questCount;++i) {
+            int id=0,status=0,value=0,raids=0;
+            if(!(in>>id>>status>>value>>raids)||status<0||status>static_cast<int>(QuestStatus::Failed)||
+                value<0||raids<0||std::find(seenQuestIds.begin(),seenQuestIds.end(),id)!=seenQuestIds.end())return false;
+            seenQuestIds.push_back(id);
+            const auto def=std::find_if(next.questDefs_.begin(),next.questDefs_.end(),[&](const auto& q){return q.id==id;});
+            if(def==next.questDefs_.end())continue;
+            auto progress=std::find_if(next.questProgress_.begin(),next.questProgress_.end(),[&](const auto& p){return p.questId==id;});
+            progress->status=static_cast<QuestStatus>(status);
+            progress->count=(std::min)(value,def->required);
+            progress->raidsUsed=(std::min)(raids,def->raidLimit);
+        }
+
+        int marketVersion=0,itemCount=0;
+        if(!(in>>marker>>marketVersion>>next.marketCycle_>>next.marketSeed_>>itemCount)||
+            marker!="MARKET"||marketVersion!=2||itemCount<0||itemCount>10000)return false;
+        next.market_={};
+        for(int i=0;i<itemCount;++i) {
+            MarketItemState state;
+            if(!(in>>state.factorBps>>state.previousBps>>state.closingStock>>state.openingStock>>state.raidSupply>>state.flowBps)||
+                state.factorBps<6000||state.factorBps>18000||state.previousBps<6000||state.previousBps>18000||
+                !validCount(state.closingStock)||!validCount(state.openingStock)||!validCount(state.raidSupply)||
+                state.flowBps< -1000||state.flowBps>1000)return false;
+            if(i<ItemTypeCount)next.market_[i]=state;
+        }
+
+        int historyTraders=0,historyItems=0;
+        if(!(in>>marker>>historyTraders>>historyItems)||marker!="HISTORY"||
+            historyTraders<0||historyTraders>64||historyItems<0||historyItems>10000)return false;
+        next.history_={};
+        for(int trader=0;trader<historyTraders;++trader)
+            for(int item=0;item<historyItems;++item) {
+                MarketTradeHistory state;
+                if(!(in>>state.bought>>state.sold>>state.recentBought>>state.recentSold)||
+                    !validCount(state.bought)||!validCount(state.sold)||
+                    !validCount(state.recentBought)||!validCount(state.recentSold))return false;
+                if(trader<TraderCount&&item<ItemTypeCount)next.history_[trader][item]=state;
+            }
+    } else {
+        for(auto& t:next.traders_){
+            if(!(in>>t.loyalty)||t.loyalty<(version>=3?-1000:1)||t.loyalty>1000||!readInventory(t.stash))return false;
+            t.loyalty=(std::clamp)(t.loyalty,-10,10);
+        }
+        int count=0;
+        if(!(in>>count)||count<0||count>10000)return false;
+        std::vector<int> seenQuestIds;
+        for(int n=0;n<count;++n){
+            int id,status,value;
+            if(!(in>>id>>status>>value)||status<0||status>static_cast<int>(version>=3?QuestStatus::Failed:QuestStatus::Completed)||value<0)return false;
+            if(std::find(seenQuestIds.begin(),seenQuestIds.end(),id)!=seenQuestIds.end())return false;
+            seenQuestIds.push_back(id);
+            const auto def=std::find_if(next.questDefs_.begin(),next.questDefs_.end(),[&](const auto& q){return q.id==id;});
+            int raids=0;
+            if(version>=3&&(!(in>>raids)||raids<0))return false;
+            if(def==next.questDefs_.end())continue;
+            if(value>def->required||(version>=3&&raids>def->raidLimit))return false;
+            auto progress=std::find_if(next.questProgress_.begin(),next.questProgress_.end(),
+                [&](const auto& p){return p.questId==id;});
+            if(progress!=next.questProgress_.end()) {
+                progress->status=static_cast<QuestStatus>(status);
+                progress->count=value;
+                progress->raidsUsed=raids;
+            }
+        }
+        next.marketCycle_=0;next.marketSeed_=0;next.market_={};next.history_={};
+        if(version>=3) {
+            int marketVersion=0;
+            if(!(in>>marker>>marketVersion>>next.marketCycle_>>next.marketSeed_)||marker!="MARKET"||marketVersion!=1)return false;
+            std::string line;
+            std::getline(in,line);
+            bool readingHistory=false;
+            int marketRows=0,historyRows=0;
+            while(true) {
+                const auto lineStart=in.tellg();
+                if(!std::getline(in,line))return false;
+                std::istringstream row(line);
+                std::vector<int> values;
+                for(int value=0;row>>value;)values.push_back(value);
+                if(!row.eof())return false;
+                if(values.empty())continue;
+                if(values.size()==1) {
+                    in.clear();
+                    in.seekg(lineStart);
+                    if(!in)return false;
+                    break;
+                }
+                if(values.size()==6&&!readingHistory) {
+                    MarketItemState state{values[0],values[1],values[2],values[3],values[4],values[5]};
+                    if(state.factorBps<6000||state.factorBps>18000||state.previousBps<6000||
+                        state.previousBps>18000||!validCount(state.closingStock)||!validCount(state.openingStock)||
+                        !validCount(state.raidSupply)||state.flowBps< -1000||state.flowBps>1000)return false;
+                    if(marketRows<ItemTypeCount)next.market_[marketRows]=state;
+                    ++marketRows;
+                    if(marketRows>10000)return false;
+                    continue;
+                }
+                if(values.size()==4) {
+                    if(marketRows==0)return false;
+                    readingHistory=true;
+                    MarketTradeHistory state{values[0],values[1],values[2],values[3]};
+                    if(!validCount(state.bought)||!validCount(state.sold)||
+                        !validCount(state.recentBought)||!validCount(state.recentSold))return false;
+                    const int trader=historyRows/marketRows;
+                    const int item=historyRows%marketRows;
+                    if(trader<TraderCount&&item<ItemTypeCount)next.history_[trader][item]=state;
+                    ++historyRows;
+                    if(historyRows>64*marketRows)return false;
+                    continue;
+                }
+                return false;
+            }
+            if(marketRows==0)return false;
+        }
     }
-    questProgress_=std::move(progress);return true;
+    *this=std::move(next);
+    return true;
 }
 }
