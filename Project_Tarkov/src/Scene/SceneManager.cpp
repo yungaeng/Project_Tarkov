@@ -13,6 +13,12 @@ void SceneManager::Load(std::unique_ptr<Scene> newScene)
 
     auto candidate = std::move(newScene);
     RunLoading([&] {
+        // Scene render backends share the window's ImGui/OpenGL state.
+        if (currentScene) {
+            currentScene->Shutdown();
+            currentScene.reset();
+        }
+
         initializingScene = true;
         try {
             if (candidate) candidate->Init();
@@ -22,10 +28,6 @@ void SceneManager::Load(std::unique_ptr<Scene> newScene)
         }
         initializingScene = false;
 
-        if (currentScene) {
-            currentScene->Shutdown();
-            currentScene.reset();
-        }
         currentScene = std::move(candidate);
     }, [this] { if (currentScene) currentScene->Render(); });
 }
