@@ -68,7 +68,9 @@ def main():
                 # Preserve 2.4m tent doors along its long axis and side bypasses.
                 box(cp['id']+'_island_corner',cp,(side*4.5,.525,z),(2,1.05,.65),'concrete')
     # Piers are genuinely walkable structures over the sea; cranes/cargo explain use.
-    box('harbour_quay',harbour,(0,-.18,15),(32,.36,30))
+    # Keep the quay above the shared terrain face; equal tops cause depth
+    # fighting along the waterfront at grazing camera angles.
+    box('harbour_quay',harbour,(0,-.155,15),(32,.36,30))
     for x in [-11,11]:
         box('harbour_pier',harbour,(x,.04,43),(7,.44,34))
         for z in [29,43,57]:

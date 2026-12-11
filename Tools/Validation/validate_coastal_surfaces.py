@@ -57,8 +57,29 @@ def main():
                 concrete += color == (117,117,107)
         cursor += count*32
     assert asphalt and concrete, 'Missing road/sidewalk verification coverage'
+    harbour = next(cp for cp in design['checkpoints'] if cp['id'] == 'CP7')
+    angle = math.radians(harbour['yaw'])
+    cosine, sine = math.cos(angle), math.sin(angle)
+    harbourQuayTop = 0.025
+    quayVertices = 0
+    cursor = 12
+    for _ in range(groups):
+        r, g, b, count = struct.unpack_from('<3fI', mesh, cursor)
+        cursor += 16
+        color = tuple(round(v*255) for v in (r,g,b))
+        for i in range(count):
+            x, y, z = struct.unpack_from('<3f', mesh, cursor+i*32)
+            dx, dz = x-harbour['position'][0], z-harbour['position'][2]
+            u = dx*cosine-dz*sine
+            v = dx*sine+dz*cosine
+            if color == (117,117,107) and abs(u) < 18 and 0 < v < 32:
+                if y >= harbourQuayTop-.001:
+                    quayVertices += 1
+        cursor += count*32
+    assert quayVertices, 'Missing separated harbour quay surface'
     report = dict(passed=True, roadShoulderProbes=probes, asphaltTriangles=asphalt,
-                  loweredSidewalkTriangles=concrete, roadCount=len(design['roads']))
+                  loweredSidewalkTriangles=concrete, harbourQuayVertices=quayVertices,
+                  harbourQuayMinimumHeight=harbourQuayTop, roadCount=len(design['roads']))
     out = ROOT / '.build/coastal-city-20261211/surface-validation.json'
     out.write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
     print(json.dumps(report))

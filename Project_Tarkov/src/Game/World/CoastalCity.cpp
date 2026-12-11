@@ -158,6 +158,18 @@ void AppendMeshes(std::vector<WorldGeometry::Batch>& batches) {
             std::array<float,8> v;in.read(reinterpret_cast<char*>(v.data()),sizeof(v));
             if(!in||!std::all_of(v.begin(),v.end(),[](float f){return std::isfinite(f);}))throw std::runtime_error("Invalid coastal vertex");
             Vertex vertex{{v[0],v[1],v[2]},{v[3],v[4],v[5]},{v[6],v[7]}};
+            // Lift only harbour concrete surfaces above the shared quay/terrain
+            // plane. Without this separation, terrain and concrete triangles
+            // produce depth fighting at the waterfront camera angle.
+            const float dx=v[0]-2.511f,dz=v[2]-150.922f;
+            const float c=std::cos(glm::radians(-36.031877f));
+            const float s=std::sin(glm::radians(-36.031877f));
+            const float localX=dx*c-dz*s;
+            const float localZ=dx*s+dz*c;
+            const bool harbourConcrete=
+                std::abs(color.x-.459f)<.004f&&std::abs(color.y-.459f)<.004f&&std::abs(color.z-.420f)<.004f &&
+                std::abs(localX)<18.f&&localZ>0.f&&localZ<32.f&&v[1]>=-.005f&&v[1]<.03f;
+            if(harbourConcrete)vertex.pos.y=.025f;
             low=glm::min(low,vertex.pos);high=glm::max(high,vertex.pos);vertices.push_back(vertex);
         }
         batches.emplace_back();auto& batch=batches.back();batch.color=color;batch.low=low;batch.high=high;batch.mesh.Create(vertices);
