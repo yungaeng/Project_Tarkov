@@ -52,9 +52,9 @@ public:
         }
         for(const auto& block:blocks) {
             using Shape=WorldGeometry::Shape;
-            if(block.shape==Shape::BurnBarrel) placements.push_back({0,block.center,block.rotation.y});
-            if(block.shape==Shape::FieldTent) placements.push_back({1,block.center,block.rotation.y});
-            if(block.shape==Shape::Campfire) placements.push_back({2,block.center,block.rotation.y});
+            if(block.shape==Shape::BurnBarrel) placements.push_back({0,block.center,block.worldYaw+block.rotation.y});
+            if(block.shape==Shape::FieldTent) placements.push_back({1,block.center,block.worldYaw+block.rotation.y});
+            if(block.shape==Shape::Campfire) placements.push_back({2,block.center,block.worldYaw+block.rotation.y});
         }
         return true;
     }

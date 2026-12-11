@@ -1,5 +1,13 @@
 # 게임 캐릭터 5종
 
+2026-12-12 파밍 후속 수정·실행 확인: 한쪽 무릎의 오른발 지지, 새 몸의 침대 높이, 침대 휴식 루트 단위, Euler 분기 전환 중 팔 튐, 대상에 맞춘 상체/손 접촉을 게임 코드에서 수정했다. 세 캐릭터의 모든 수행자/대상 조합을 포함한 고정 지지면 51조건을 실제 게임 렌더링·IK로 검사했고 Debug/Release 빌드에 반영했다. [실행 결과와 제한](../../ArtSource/Characters/RemainingCharactersFinal20261211/README.md#파밍-자세접촉-실행-검사--2026-12-12)을 따른다. 아래 외형 교체 기록의 미실행 표시는 당시 검사 단계다.
+
+2026-12-12 남캐 후속 수정: 가슴·어깨·상완의 연결과 과한 광배 깊이를 정리하고, 실제 메시 단면을 사용해 복부·다리 비례를 다시 맞췄다. 팔이 붙어 한 실루엣이 되는 높이의 전체 폭을 가슴 폭으로 쓰지 않는다. 수정한 상인·생존자에 리그·의상을 다시 피팅했다. 상인은 최종 요청대로 비무장 걷기·파밍만, 엔지니어·생존자는 기존 네 모션과 착용 상태를 오프라인 확인했다. 최신 세 역할 원본과 검증/설치 기록은 [최종 제작 안내](../../ArtSource/Characters/RemainingCharactersFinal20261211/README.md)에 있다. 게임 빌드·실행은 수행하지 않았다.
+
+2026-12-11 나머지 세 역할 교체: 엔지니어·상인·한국 생존자의 새 몸·머리·헤어에 리그와 의상을 적용해 `FacilitiesEngineer`, `GoldenMerchant`, `KoreanSurvivor` 패키지를 교체했다. 남캐의 가슴·어깨·광배·상완 연결과 생존자의 헤어/두개골 관통을 정리했다. 현행 편집본·리깅본·원본 4면도·교체 전 복구본과 확인 범위는 [RemainingCharactersFinal20261211 안내](../../ArtSource/Characters/RemainingCharactersFinal20261211/README.md)를 따른다. 저장소와 Debug/Release 자원을 동기화했으며 의무병·트레이너·공통 리그는 보존했다. 대기/걷기/달리기/웅크리기 12개 표본과 32개 착용 상태를 오프라인 확인했다. 게임 빌드·실행은 수행하지 않았다. 아래 2026-12-07의 나머지 세 역할 복원 설명은 교체 전 이력이다.
+
+2026-12-11 트레이너의 브라·팬티를 의무병과 같은 패널 구조로 체형에 맞춰 수정했다. 현재 편집본은 `ProjectedFive/TrainerRigged/trainer-underwear-fixed.blend`이며 [제작 안내](../../ArtSource/Characters/ProjectedFive/TrainerRigged/README.md)에 비교와 재내보내기 절차가 있다. `FitnessTrainer/surface.coverage`는 의무병과 같은 `TKSHELL2` 마지막 필드 0을 사용해 열린 브라 부위의 피부를 보존한다. 몸·헤어·다른 의상 및 다른 캐릭터는 보존한다.
+
 의무병 속옷/어깨 후속 수정: `CombatMedic/surface.coverage`의 `TKSHELL2`는 `TKSHELL1` 필드 뒤 브라 피부 가림 여부(0/1)를 추가한다. 0이면 어깨·상완·목선·암홀의 원래 피부를 유지한다. 다른 역할의 기존 형식은 그대로 읽는다. `repair_medic_underwear.py`가 새 스포츠 브라와 연속된 티팬티 메시를 생성하며 다른 부위 정점 기록은 보존한다.
 
 2026-12-07 현재: 의무병은 [MedicRigged](../../ArtSource/Characters/ProjectedFive/MedicRigged/README.md)의 별도 몸·머리·헤어 리깅본, 트레이너는 투영 기반 포니테일 제작본을 사용한다. 한국 생존자·상인·엔지니어는 사용자가 지정한 `SixHead/wardrobe-front.png`의 실제 원본 `wardrobe.blend`에서 메시와 승인 팔레트를 복원했다. 나머지 세 역할의 재내보내기는 `restore_wardrobe_remaining.py`를 사용한다. 이전 일괄 exporter는 새 의무병/트레이너 덮어쓰기를 차단한다.

@@ -51,7 +51,7 @@ void Build(CollisionWorld& world, std::vector<WorldGeometry::Batch>& batches,
     }
     for(int room=0;room<availableRoomCount;++room) {
         if(room>=Hideout::InitialRoomCount && !(rescuedRoomMask&(1u<<(room-Hideout::InitialRoomCount)))) continue;
-        HideoutLayout::AppendFurniture(room,room!=activeBedRoom,world,blocks);
+        HideoutLayout::AppendFurniture(room,activeBedRoom!=-2 && room!=activeBedRoom,world,blocks);
     }
     auto lamp=[&](glm::vec3 position,float length) {
         blocks.push_back({position+glm::vec3(0,.055f,0),{length+.16f,.09f,.38f},{.22f,.25f,.24f},WorldGeometry::Shape::Box,glm::vec3(0),WorldGeometry::Material::Metal});
@@ -117,6 +117,8 @@ void Build(CollisionWorld& world, std::vector<WorldGeometry::Batch>& batches,
     for(int floor=-3;floor<=2;++floor) {
         const float y=floor*3.2f;
         box({28.275f,y-.15f,1.9f},{4.55f,.3f,4.2f},concrete);
+        // Upper landing slabs roof the exchange as well as the corridor.
+        if(floor>0) world.AddCameraBox({{26.f,y-.3f,-.2f},{30.55f,y,4.f}});
         box({28.275f,y+.3f,4.f},{4.55f,.6f,.18f},concrete);
         box({28.275f,y+1.05f,4.f},{4.55f,.08f,.08f},metal);
         box({30.55f,y+.3f,1.9f},{.18f,.6f,4.2f},concrete);
@@ -156,6 +158,12 @@ void Build(CollisionWorld& world, std::vector<WorldGeometry::Batch>& batches,
         visual.insert(visual.end(),blocks.begin()+emergencyStart,blocks.end());
         visual.insert(visual.end(),blocks.begin()+guardStart,blocks.begin()+guardEnd);
         visual.insert(visual.end(),blocks.begin()+corridorLampStart,blocks.begin()+corridorLampEnd);
+        // Interaction props are authored independently of the apartment mesh.
+        for(int room=0;room<availableRoomCount;++room) {
+            std::vector<WorldGeometry::Block> props;CollisionWorld unused;
+            HideoutLayout::AppendFurniture(room,true,unused,props);
+            for(const auto& b:props)if(b.center.x>room*6.f+4.5f)visual.push_back(b);
+        }
         WorldGeometry::Bake(visual,batches);
         HideoutModels::Append(batches,availableRoomCount,rescuedRoomMask,activeBedRoom);
     } else WorldGeometry::Bake(blocks,batches);

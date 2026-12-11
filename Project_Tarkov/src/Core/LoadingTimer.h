@@ -1,3 +1,4 @@
+#include "Logger.h"
 #pragma once
 #include <chrono>
 #include <iostream>
@@ -8,7 +9,7 @@ class LoadingTimer {
 public:
     explicit LoadingTimer(const char* label) : label(label) {}
     ~LoadingTimer() {
-        std::cout << "[Loading] " << label << ": "
+        Logger::Stream() << "[Loading] " << label << ": "
             << std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - start).count()
             << " ms\n";
     }

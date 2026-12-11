@@ -31,6 +31,7 @@ bool Character::SetProne(bool value)
 
 void Character::SetCollisionWorld(const CollisionWorld* world)
 {
+    if(collisionWorld==world)return;
     collisionWorld = world;
     verticalVelocity = 0;
     grounded = false;
@@ -88,11 +89,11 @@ void Character::Update(float dt)
     {
         const float dx = moveDirection.x * moveSpeed * step;
         const float dz = moveDirection.z * moveSpeed * step;
-        verticalVelocity = (std::max)(verticalVelocity - settings.gravity * step, -settings.terminalSpeed);
+        verticalVelocity = collisionWorld ? (std::max)(verticalVelocity - settings.gravity * step, -settings.terminalSpeed) : 0.f;
         if (collisionWorld)
         {
-            collisionWorld->MoveAxis(position, settings.bodyRadius, bodyHeight, 0, dx);
-            collisionWorld->MoveAxis(position, settings.bodyRadius, bodyHeight, 2, dz);
+            const bool canStep=grounded&&!prone&&verticalVelocity<=0;
+            collisionWorld->MoveWalkingHorizontal(position, settings.bodyRadius, bodyHeight, {dx,0,dz},canStep);
             if (collisionWorld->MoveAxis(position, settings.bodyRadius, bodyHeight, 1, verticalVelocity * step))
                 verticalVelocity = 0;
             grounded = verticalVelocity <= 0 && collisionWorld->IsSupported(position, settings.bodyRadius, bodyHeight);
@@ -108,6 +109,6 @@ void Character::Update(float dt)
     }
     const glm::vec3 displacement = position - previousPosition;
     actualMoveSpeed = glm::length(glm::vec3(displacement.x, 0, displacement.z)) / elapsed;
-    moving = grounded && glm::length(glm::vec3(displacement.x, 0, displacement.z)) > 0.00001f;
-    if (moving) rotation.y = glm::degrees(std::atan2(displacement.x, displacement.z));
+    moving = grounded && moveSpeed > 0.f && glm::dot(moveDirection,moveDirection) > .00001f && actualMoveSpeed > .00001f;
+    if (moving) rotation.y = glm::degrees(std::atan2(moveDirection.x, moveDirection.z));
 }

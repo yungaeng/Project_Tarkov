@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "roadShoulderProbes": 16932,
+  "asphaltTriangles": 64,
+  "loweredSidewalkTriangles": 50,
+  "roadCount": 25
+}

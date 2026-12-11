@@ -7,10 +7,11 @@ likes Ammo Food
 dislikes Bandage
 
 menu main
+  choice 함께했던 날을 돌아본다 -> memory_01 if affinity 7..10 if noflag seen_narin_01
   choice 이야기한다 -> talk_menu if affinity -6..10
   choice 선물한다 -> @gift if daily gift
   choice 선물한다 -> gift_limit if nodaily gift
-  choice 함께 시간을 보낸다 -> together? if affinity -2..10 if daily together
+  choice 함께 시간을 보낸다 -> together? if affinity -2..10 if daily together if noflag invited
   choice 함께 시간을 보낸다 -> together_done if affinity -2..10 if nodaily together
   choice 개인 임무에 대해 묻는다 -> @quest
   choice 내 방으로 초대한다 -> invite_ok? if affinity -2..10 if noflag invited
@@ -201,21 +202,21 @@ node together_n
   face neutral
   say 같이 있자고요? 좋아요. 창가 쪽이 시야가 넓어요. 말 없이 있어도 괜찮다면요.
   say (두 사람은 말없이 창밖의 노을을 지켜보았다.)
-  effect affinity +1 daily together
-  goto hub
+
+  goto @invite
 
 node together_p
   when affinity 3..10
   face smile
   say 오늘은 기록 말고 이야기를 하죠. 질문하면 대답할게요. 단, 하나씩이에요.
   say (나린은 평소보다 길게 이야기했고, 헤어질 때쯤엔 조금 웃고 있었다.)
-  effect affinity +1 daily together
-  goto hub
+
+  goto @invite
 
 node together_done
   face neutral
   say 오늘 분량은 충분했어요. 내일 또 하죠.
-  goto hub
+  goto @invite
 
 node invite_ok_n
   when affinity -2..2
@@ -262,4 +263,10 @@ node bye_k
   when affinity 7..10
   face smile
   say 조심해. 돌아오면 제일 먼저 내가 알아볼 거야.
+  goto @end
+
+node memory_01
+  face smile
+  say 나린은 짧은 운동을 마친 뒤 창밖을 바라봤다. 어깨의 긴장이 조금 풀려 있었다.
+  say 오늘도 살아 돌아왔네요. 내일도 이렇게 마주칠 수 있으면 좋겠어요.
   goto @end

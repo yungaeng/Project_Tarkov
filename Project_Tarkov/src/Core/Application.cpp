@@ -1,6 +1,7 @@
 #include "Application.h"
 #include "AssetLifetime.h"
-#include "../Game/Raid/RaidScene.h"
+#include "GameAudio.h"
+#include "../Game/Hideout/HideoutScene.h"
 #include "Input.h"
 #include "../Graphics/Renderer.h"
 #include "Logger.h"
@@ -19,6 +20,8 @@ bool Application::Init()
 
     Renderer::Init();
     Input::Init(window.GetNative());
+    GameSettings::Load();
+    GameAudio::Get().Init();
     Time::Init();
     WorldClock::Configure(RaidConfig::RaidStartHour,RaidConfig::DayNightCycleSeconds);
 
@@ -26,6 +29,7 @@ bool Application::Init()
     // first GPU draw finish; Game Start then accepts entry into the ready scene.
     Input::SetCursorCaptured(false);
     loadingIndicator = std::make_unique<LoadingIndicator>(window.GetNative(),true);
+    sceneManager.toggleFullscreen=[this]{window.ToggleFullscreen();};
     sceneManager.beforeLoad = [this] {
         Input::SetCursorCaptured(false);
         if (!loadingIndicator)
@@ -57,7 +61,7 @@ bool Application::Init()
             Input::SetCursorCaptured(sceneCapturesCursor);
         }
     };
-    sceneManager.Load(std::make_unique<RaidScene>(sceneManager));
+    sceneManager.Load(std::make_unique<HideoutScene>(sceneManager));
 
     Time::Init(); // Exclude startup loading from the first simulation step.
     Logger::Info("Application Init Complete");
@@ -98,10 +102,11 @@ void Application::Run()
         Input::Update();
         const double inputTime=frameMetrics.is_open()?glfwGetTime():0;
 
-        if ((Input::GetKeyDown(GLFW_KEY_Q) && !sceneManager.BlocksQuitKey()) || window.ShouldClose()) {
+        if (window.ShouldClose()) {
             if (sceneManager.RequestClose()) running=false;
             else glfwSetWindowShouldClose(window.GetNative(), GLFW_FALSE);
         }
+        if(!running)break;
 
         if (Input::GetKeyDown(GLFW_KEY_F11))
         {
@@ -138,6 +143,7 @@ void Application::Shutdown()
     shutdown = true;
     loadingIndicator.reset();
     sceneManager.Shutdown();
+    GameAudio::Get().Shutdown();
     AssetLifetime::Clear();
     Input::Shutdown();
     window.Destroy();

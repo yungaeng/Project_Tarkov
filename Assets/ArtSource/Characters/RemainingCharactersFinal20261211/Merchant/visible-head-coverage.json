@@ -1,0 +1,38 @@
+{
+  "Front": {
+    "skin_pixels_in_original_hair_mask": 575,
+    "bbox_source_pixels": [
+      155,
+      349,
+      410,
+      527
+    ]
+  },
+  "Left": {
+    "skin_pixels_in_original_hair_mask": 113,
+    "bbox_source_pixels": [
+      802,
+      451,
+      826,
+      492
+    ]
+  },
+  "Back": {
+    "skin_pixels_in_original_hair_mask": 49,
+    "bbox_source_pixels": [
+      1264,
+      533,
+      1422,
+      543
+    ]
+  },
+  "Right": {
+    "skin_pixels_in_original_hair_mask": 75,
+    "bbox_source_pixels": [
+      1760,
+      306,
+      1995,
+      537
+    ]
+  }
+}

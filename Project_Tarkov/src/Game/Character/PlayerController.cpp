@@ -1,14 +1,17 @@
 #include "PlayerController.h"
 #include "Player.h"
+#include "../../Core/GameAudio.h"
 #include "../../Graphics/Camera.h"
 #include "../../Core/Input.h"
 #include <glm/geometric.hpp>
 
 void PlayerController::UpdateInterface()
 {
+    if (inputBlocked || !Input::IsFocused()) return;
     if (Input::GetKeyDown(GLFW_KEY_TAB))
     {
         inventoryOpen = !inventoryOpen;
+        GameAudio::Get().Play(GameSound::Gear,.22f);
         Input::SetCursorCaptured(!inventoryOpen);
     }
 }

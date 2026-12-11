@@ -16,7 +16,7 @@ void Hideout::ApplyInventoryCommand(const InventoryCommands::Command& command, i
             hideout.TransferFurnitureItem(storageRoom,furnitureKind,command.item.id,
                 command.item.source==0,command.slot);
         } else {
-            auto before=hideout;
+
             bool executed=false;
             if (furnitureMode && command.item.source==furnitureSource) {
                 auto localCommand=command;
@@ -35,7 +35,7 @@ void Hideout::ApplyInventoryCommand(const InventoryCommands::Command& command, i
             }
             if (!executed)
                 hideout.message="이동/사용 불가: 빈 공간, 장비 종류, 탄약을 확인하세요.";
-            else if (!hideout.Save()) { const auto failure=hideout.message; hideout=std::move(before); hideout.message=failure; }
+            else hideout.MarkChanged();
         }
     }
 }

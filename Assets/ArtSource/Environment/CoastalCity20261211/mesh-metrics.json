@@ -1,0 +1,50 @@
+{
+  "facade_closed": {
+    "triangles": 204,
+    "triangleBudget": 1200,
+    "withinBudget": true,
+    "meshObjects": 17
+  },
+  "shop_lobby": {
+    "triangles": 600,
+    "triangleBudget": 2400,
+    "withinBudget": true,
+    "meshObjects": 34
+  },
+  "house_explore": {
+    "triangles": 1532,
+    "triangleBudget": 5500,
+    "withinBudget": true,
+    "meshObjects": 86
+  },
+  "military_tent_24": {
+    "triangles": 1244,
+    "triangleBudget": 2500,
+    "withinBudget": true,
+    "meshObjects": 99
+  },
+  "barbed_wire": {
+    "triangles": 1204,
+    "triangleBudget": 1800,
+    "withinBudget": true,
+    "meshObjects": 53
+  },
+  "jersey_barrier": {
+    "triangles": 64,
+    "triangleBudget": 200,
+    "withinBudget": true,
+    "meshObjects": 4
+  },
+  "military_tent_command": {
+    "triangles": 740,
+    "triangleBudget": 2500,
+    "withinBudget": true,
+    "meshObjects": 57
+  },
+  "military_tent_storage": {
+    "triangles": 2204,
+    "triangleBudget": 2500,
+    "withinBudget": true,
+    "meshObjects": 179
+  }
+}

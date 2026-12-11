@@ -1,0 +1,211 @@
+{
+  "name": "Survivor",
+  "role": "KoreanSurvivor",
+  "staged_runtime": "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Survivor\\Runtime",
+  "source_native": "survivor-fourview-work.blend",
+  "rigged_native": "survivor-rigged.blend",
+  "rig_object": "KoreanSurvivor.Rig",
+  "native_objects": [
+    "KoreanSurvivor.Body",
+    "KoreanSurvivor.Head",
+    "KoreanSurvivor.Hair",
+    "KoreanSurvivor.Garment.1",
+    "KoreanSurvivor.Garment.2",
+    "KoreanSurvivor.Garment.6",
+    "KoreanSurvivor.Garment.8",
+    "KoreanSurvivor.Garment.10",
+    "KoreanSurvivor.Garment.4",
+    "KoreanSurvivor.Garment.7"
+  ],
+  "source_objects": [
+    "Survivor.Body.Final.002",
+    "Survivor.Head.Fitted.002",
+    "Survivor.Hair.Rebuilt_From_Original.002"
+  ],
+  "objects": [
+    {
+      "source": "Survivor.Body.Final.002",
+      "native": "KoreanSurvivor.Body",
+      "triangles": 3660
+    },
+    {
+      "source": "Survivor.Head.Fitted.002",
+      "native": "KoreanSurvivor.Head",
+      "triangles": 458
+    },
+    {
+      "source": "Survivor.Hair.Rebuilt_From_Original.002",
+      "native": "KoreanSurvivor.Hair",
+      "triangles": 7740
+    }
+  ],
+  "joints": 76,
+  "vertices": 64842,
+  "triangles": 21614,
+  "garment_triangles": {
+    "0": 11858,
+    "1": 2412,
+    "2": 2172,
+    "6": 1212,
+    "8": 1032,
+    "10": 1068,
+    "4": 964,
+    "7": 896
+  },
+  "source_geometry_unchanged": true,
+  "reference_geometry_unchanged": true,
+  "common_rig_unchanged": true,
+  "medic_trainer_unchanged": true,
+  "runtime_installed": true,
+  "source_geometry_hashes": {
+    "Survivor.Body.Final.002": "33c9f4c5c0782c891677ed7e27a4d3b3a6b32a113680ce7f4b86c1955770a895",
+    "Survivor.Head.Fitted.002": "2b03964042093643e0c8204aa3e3647f3d11a45c6a95948ef02207e52511b787",
+    "Survivor.Hair.Rebuilt_From_Original.002": "fdeda40e4d8ed7f2e430d27cd3d64736fdbd6de9919fcbf9bcfd16c40d9ca1eb"
+  },
+  "reference_geometry_hashes": {
+    "Survivor.Body.Front.SourceCells.002": "af2137998d79e4fb5d6a5af001955c9392ea00013d3b642b48e3ee7c6436734c",
+    "Survivor.05_survivor.png.003.Front.OriginalPNG.002": "db77edb95048119132fdfc482bd0d3c4a331e03e0ddb255cefc8093408e65fc5",
+    "Survivor.Body.Left.SourceCells.002": "a040d9e62ac8006be2e60827c7fe5f9e1c392ff4e9c7e6dbac770d270d63fe6f",
+    "Survivor.05_survivor.png.003.Left.OriginalPNG.002": "cf47c1d21db5d754c6d29527c24a83122addadc2a2e97a173498a855b0becfd9",
+    "Survivor.Body.Back.SourceCells.002": "173c9b248c5124e9903ec343ca6b1a1291f6711e6d47c23ca294b8a46923f76f",
+    "Survivor.05_survivor.png.003.Back.OriginalPNG.002": "6c5de9b5c5225059f5a4a7c60eeff8238274fe0c93af432debc0780b219a1d79",
+    "Survivor.Body.Right.SourceCells.002": "58960a36b419f53d698d67bea6ec7114d478434109b1d1b145f77880bf2eb56a",
+    "Survivor.05_survivor.png.003.Right.OriginalPNG.002": "d523c1321fd75b9954e8f2096fc01c5c02987e42f8ca51148b4f39214d41bf9f",
+    "Survivor.Hair.Front.OriginalStrokes.002": "1bbcbbba8ee1d5b3d06e9451169b8fefebb037c8ffec2089bec0b551c52d026f",
+    "Survivor.05_survivor_hair_v2.png.002.Front.OriginalPNG.002": "ebe820b5b10e6e1a6325476673a0e8bf85e430cc0ca5efd02efd1720ef9e0ffb",
+    "Survivor.Hair.Left.OriginalStrokes.002": "6f2d9bd7b860818ce7accddc02c632cb1036b7276ce4ad30b4d8051f4f58d34c",
+    "Survivor.05_survivor_hair_v2.png.002.Left.OriginalPNG.002": "ace049302d11aca05a779842c35c5d73551cf7bce5ac9d223d19e15ebf73dc2f",
+    "Survivor.Hair.Back.OriginalStrokes.002": "bec7c858f5d5e5ad3fb8b60e372f2c694213de77a3613a52b6018c42e93077b4",
+    "Survivor.05_survivor_hair_v2.png.002.Back.OriginalPNG.002": "114919f37333030db04b238732eaddd08cba4e1aaad9a9efae6bac86462ab55c",
+    "Survivor.Hair.Right.OriginalStrokes.002": "6b2463a1ff02d4a1099ef98814c1ec57f71e2f75ae15f528a5436a5ca1252a4a",
+    "Survivor.05_survivor_hair_v2.png.002.Right.OriginalPNG.002": "ad755119ed87668dc142add9d89b37455e1ef05fc0abd144b8c99ea4566dcdaa"
+  },
+  "common_rig_sha256": "70b3890c571c4d14bda19447479a7e4550fe38c97d2e8e1403905a6594d006cb",
+  "protected_runtime_hashes": {
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\CombatMedic\\character.mesh": "a28483852bc579af4894931e6026041f9f7e19756b9ec4dc4114c1b68e447918",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\CombatMedic\\character.png": "d11e821a9df37c4ae0f549184910e7485e21bf03527f29a95c9e722a87d5f243",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\CombatMedic\\equipment.png": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\CombatMedic\\surface.coverage": "a302d0a3a5815b30a3709f7096756cd4eec4d87d01e3f17dda76ec13998e52b4",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\FitnessTrainer\\character.mesh": "250a5b0144745ee0abc1a7d0a1344b3482f676d296f9ce8829c8290bd7e7aedb",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\FitnessTrainer\\character.png": "f9ff703346cd6ed9ab3536b5251bf874a9e03ead0c157df80b377a60239589dd",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\FitnessTrainer\\equipment.png": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\FitnessTrainer\\surface.coverage": "a302d0a3a5815b30a3709f7096756cd4eec4d87d01e3f17dda76ec13998e52b4"
+  },
+  "sha256": "9ed1c1179f53888aca23178f16109327515da674a3b7c25894e7c5487a852c1e",
+  "pose_check_pending": false,
+  "offline_pose_review": [
+    {
+      "clip": "idle",
+      "time_seconds": 0.15,
+      "frame": 1,
+      "native_runtime_max_error_mm": 0.0012424387684867283,
+      "all_parts_max_error_mm": {
+        "KoreanSurvivor.Body.001": 0.0012424387684867283,
+        "KoreanSurvivor.Garment.003": 0.000965964254538548,
+        "KoreanSurvivor.Garment.005": 0.00035863538225170197,
+        "KoreanSurvivor.Garment.009": 0.0008404638001828252,
+        "KoreanSurvivor.Garment.011": 0.00025842481378179444,
+        "KoreanSurvivor.Garment.012": 0.00035863538225170197,
+        "KoreanSurvivor.Garment.013": 0.000298401333813858,
+        "KoreanSurvivor.Garment.014": 0.0006056203876792196,
+        "KoreanSurvivor.Hair.001": 0.0007219378082011495,
+        "KoreanSurvivor.Head.001": 0.0006053911943665616
+      }
+    },
+    {
+      "clip": "walk forward",
+      "time_seconds": 0.3,
+      "frame": 16,
+      "native_runtime_max_error_mm": 0.0011075081930197505,
+      "all_parts_max_error_mm": {
+        "KoreanSurvivor.Body.001": 0.0011075081930197505,
+        "KoreanSurvivor.Garment.003": 0.0007319792563209019,
+        "KoreanSurvivor.Garment.005": 0.0002980232238769531,
+        "KoreanSurvivor.Garment.009": 0.0006267351163868037,
+        "KoreanSurvivor.Garment.011": 0.00030479727858440917,
+        "KoreanSurvivor.Garment.012": 0.0002980232238769531,
+        "KoreanSurvivor.Garment.013": 0.0002427806299249179,
+        "KoreanSurvivor.Garment.014": 0.000541847283708355,
+        "KoreanSurvivor.Hair.001": 0.000646313710991199,
+        "KoreanSurvivor.Head.001": 0.0005280984981855556
+      }
+    },
+    {
+      "clip": "run forward",
+      "time_seconds": 0.22,
+      "frame": 31,
+      "native_runtime_max_error_mm": 0.002454850418592821,
+      "all_parts_max_error_mm": {
+        "KoreanSurvivor.Body.001": 0.002454850418592821,
+        "KoreanSurvivor.Garment.003": 0.001175593253996127,
+        "KoreanSurvivor.Garment.005": 0.0004428553909574026,
+        "KoreanSurvivor.Garment.009": 0.0007541320930786518,
+        "KoreanSurvivor.Garment.011": 0.0006253947242736965,
+        "KoreanSurvivor.Garment.012": 0.00023853496601554934,
+        "KoreanSurvivor.Garment.013": 0.00018863363416749484,
+        "KoreanSurvivor.Garment.014": 0.0013210868990004958,
+        "KoreanSurvivor.Hair.001": 0.0013184791283740785,
+        "KoreanSurvivor.Head.001": 0.0012023919080128103
+      }
+    },
+    {
+      "clip": "idle crouching",
+      "time_seconds": 0.15,
+      "frame": 46,
+      "native_runtime_max_error_mm": 0.0009122626701005678,
+      "all_parts_max_error_mm": {
+        "KoreanSurvivor.Body.001": 0.0009122626701005678,
+        "KoreanSurvivor.Garment.003": 0.0006124570140174369,
+        "KoreanSurvivor.Garment.005": 0.00031610136383170527,
+        "KoreanSurvivor.Garment.009": 0.0005997254593688076,
+        "KoreanSurvivor.Garment.011": 0.00030719530773294423,
+        "KoreanSurvivor.Garment.012": 0.00031610136383170527,
+        "KoreanSurvivor.Garment.013": 0.00026955675535070354,
+        "KoreanSurvivor.Garment.014": 0.0004987995387111916,
+        "KoreanSurvivor.Hair.001": 0.0006167352821402214,
+        "KoreanSurvivor.Head.001": 0.0005684456098143004
+      }
+    }
+  ],
+  "pending": "Manual whole-raid gameplay and arbitrary terrain/obstacles are outside the completed fixed-support production contact fixtures.",
+  "wardrobe_review_captures": [
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Survivor\\WardrobeReview\\clothed-front.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Survivor\\WardrobeReview\\clothed-left.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Survivor\\WardrobeReview\\clothed-back.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Survivor\\WardrobeReview\\clothed-right.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Survivor\\WardrobeReview\\underwear-front.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Survivor\\WardrobeReview\\underwear-left.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Survivor\\WardrobeReview\\underwear-back.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Survivor\\WardrobeReview\\underwear-right.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Survivor\\WardrobeReview\\armored-front.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Survivor\\WardrobeReview\\armored-left.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Survivor\\WardrobeReview\\armored-back.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Survivor\\WardrobeReview\\armored-right.png"
+  ],
+  "native_pose_animation_frames": [
+    1,
+    16,
+    31,
+    46
+  ],
+  "installed_files_sha256": {
+    "Assets\\Models\\Player\\KoreanSurvivor\\character.mesh": "9ed1c1179f53888aca23178f16109327515da674a3b7c25894e7c5487a852c1e",
+    "Assets\\Models\\Player\\KoreanSurvivor\\character.png": "e0843203d2fafeae4f7277584536b1e1b243638ad5cffb867b46e562f40e995f",
+    "Assets\\Models\\Player\\KoreanSurvivor\\equipment.png": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513",
+    "Assets\\Models\\Player\\KoreanSurvivor\\surface.coverage": "c5fa7181c047262eb7d5d78361c011d08c22fb7ef8c22421215c32bb60259d24",
+    "Project_Tarkov\\x64\\Debug\\Assets\\Models\\Player\\KoreanSurvivor\\character.mesh": "9ed1c1179f53888aca23178f16109327515da674a3b7c25894e7c5487a852c1e",
+    "Project_Tarkov\\x64\\Debug\\Assets\\Models\\Player\\KoreanSurvivor\\character.png": "e0843203d2fafeae4f7277584536b1e1b243638ad5cffb867b46e562f40e995f",
+    "Project_Tarkov\\x64\\Debug\\Assets\\Models\\Player\\KoreanSurvivor\\equipment.png": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513",
+    "Project_Tarkov\\x64\\Debug\\Assets\\Models\\Player\\KoreanSurvivor\\surface.coverage": "c5fa7181c047262eb7d5d78361c011d08c22fb7ef8c22421215c32bb60259d24",
+    "Project_Tarkov\\x64\\Release\\Assets\\Models\\Player\\KoreanSurvivor\\character.mesh": "9ed1c1179f53888aca23178f16109327515da674a3b7c25894e7c5487a852c1e",
+    "Project_Tarkov\\x64\\Release\\Assets\\Models\\Player\\KoreanSurvivor\\character.png": "e0843203d2fafeae4f7277584536b1e1b243638ad5cffb867b46e562f40e995f",
+    "Project_Tarkov\\x64\\Release\\Assets\\Models\\Player\\KoreanSurvivor\\equipment.png": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513",
+    "Project_Tarkov\\x64\\Release\\Assets\\Models\\Player\\KoreanSurvivor\\surface.coverage": "c5fa7181c047262eb7d5d78361c011d08c22fb7ef8c22421215c32bb60259d24"
+  },
+  "game_build_run": true,
+  "player_saves_modified": false,
+  "final_character_source_vertices": 6162,
+  "special_farming_review": "SpecialFarmingReview\\report.json",
+  "special_farming_case_count": 9,
+  "runtime_contact_review": "../RuntimeContactReview/summary.json"
+}

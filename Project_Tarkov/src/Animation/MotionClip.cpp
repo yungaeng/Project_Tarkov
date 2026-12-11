@@ -43,6 +43,24 @@ void MotionClip::Load(const std::string& path)
     if (tracks.empty()) throw std::runtime_error("Empty motion asset: " + path);
 }
 
+glm::mat4 MotionClip::SampleMatrix(const std::string& channel, float time) const
+{
+    const auto found=tracks.find(channel);
+    if(found==tracks.end()) return glm::mat4(1);
+    const auto& keys=found->second;
+    if(time<=keys.front().time) return keys.front().pose.Matrix();
+    if(time>=keys.back().time) return keys.back().pose.Matrix();
+    const auto next=std::upper_bound(keys.begin(),keys.end(),time,
+        [](float t,const Key& key){return t<key.time;});
+    const auto& previous=*(next-1);
+    float alpha=(time-previous.time)/(next->time-previous.time);
+    alpha=alpha*alpha*(3-2*alpha);
+    const auto a=glm::quat(glm::radians(previous.pose.rotation));
+    const auto b=glm::quat(glm::radians(next->pose.rotation));
+    return glm::translate(glm::mat4(1),glm::mix(previous.pose.position,next->pose.position,alpha))*
+        glm::mat4_cast(glm::normalize(glm::slerp(a,b,alpha)));
+}
+
 MotionPose MotionClip::Sample(const std::string& channel, float time, bool continuous) const
 {
     const auto found = tracks.find(channel);

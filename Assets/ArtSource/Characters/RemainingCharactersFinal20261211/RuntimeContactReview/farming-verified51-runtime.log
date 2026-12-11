@@ -1,0 +1,254 @@
+CharacterVisual.cpp
+CharacterFarmingContact.cpp
+SkeletalAnimation.cpp
+MotionClip.cpp
+코드를 생성하고 있습니다...
+validate_farming_contacts.cpp
+Application.obj : warning LNK4075: '/EDITANDCONTINUE'이(가) '/OPT:ICF' 사양으로 인해 무시됩니다.
+[INFO] [Shader Loaded] F:\Git Repository\Project_Tarkov\Assets\Shaders/cube.vs / F:\Git Repository\Project_Tarkov\Assets\Shaders/cube.fs
+
+[INFO] [Loading] Shader load (compile or cache): 169 ms
+
+[INFO] [Loading] Character visual: 8694 ms
+
+GoldenMerchant half-kneel knee=0.0187557 foot=0.0187401 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+GoldenMerchant bed-rest bottom=0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+GoldenMerchant-GoldenMerchant-corpse fit=1 hand=0.000103068 drift=3.62561e-07 bottom=0.00499994,-5.29969e-09 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 3 ms
+
+GoldenMerchant-GoldenMerchant-bed-1 fit=1 hand=0.000111146 drift=2.67496e-07 bottom=0.675,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+GoldenMerchant-GoldenMerchant-bed-2 fit=1 hand=0.000125241 drift=1.87601e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 3 ms
+
+GoldenMerchant-GoldenMerchant-bed-3 fit=1 hand=3.28924e-07 drift=3.09715e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 3 ms
+
+GoldenMerchant-GoldenMerchant-bed-4 fit=1 hand=3.03217e-07 drift=3.47552e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 534 ms
+
+GoldenMerchant-FacilitiesEngineer-corpse fit=1 hand=6.92727e-05 drift=3.03925e-07 bottom=0.00499994,9.76825e-09 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+GoldenMerchant-FacilitiesEngineer-bed-1 fit=1 hand=5.91465e-05 drift=3.0429e-07 bottom=0.675,0.67 ok=1
+[INFO] [Loading] Character visual: 5 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+GoldenMerchant-FacilitiesEngineer-bed-2 fit=1 hand=0.000121007 drift=1.89807e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 3 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+GoldenMerchant-FacilitiesEngineer-bed-3 fit=1 hand=5.41399e-07 drift=3.09715e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 3 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+GoldenMerchant-FacilitiesEngineer-bed-4 fit=1 hand=2.91836e-07 drift=3.47552e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 483 ms
+
+GoldenMerchant-KoreanSurvivor-corpse fit=1 hand=0.000105244 drift=2.81155e-07 bottom=0.00499994,-4.727e-09 ok=1
+[INFO] [Loading] Character visual: 3 ms
+
+[INFO] [Loading] Character visual: 5 ms
+
+GoldenMerchant-KoreanSurvivor-bed-1 fit=1 hand=6.42784e-05 drift=3.04017e-07 bottom=0.675,0.67 ok=1
+[INFO] [Loading] Character visual: 3 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+GoldenMerchant-KoreanSurvivor-bed-2 fit=1 hand=0.000109527 drift=1.87601e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 3 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+GoldenMerchant-KoreanSurvivor-bed-3 fit=1 hand=0.021768 drift=3.09715e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 3 ms
+
+[INFO] [Loading] Character visual: 3 ms
+
+GoldenMerchant-KoreanSurvivor-bed-4 fit=1 hand=2.45481e-07 drift=2.98023e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+FacilitiesEngineer half-kneel knee=0.005 foot=0.00502223 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+FacilitiesEngineer bed-rest bottom=0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+FacilitiesEngineer-GoldenMerchant-corpse fit=1 hand=6.73855e-07 drift=3.62867e-07 bottom=0.00499976,-5.29969e-09 ok=1
+[INFO] [Loading] Character visual: 5 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+FacilitiesEngineer-GoldenMerchant-bed-1 fit=1 hand=9.00931e-05 drift=3.22361e-07 bottom=0.675,0.67 ok=1
+[INFO] [Loading] Character visual: 6 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+FacilitiesEngineer-GoldenMerchant-bed-2 fit=1 hand=5.15778e-05 drift=1.36571e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 3 ms
+
+FacilitiesEngineer-GoldenMerchant-bed-3 fit=1 hand=4.82752e-07 drift=2.73143e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+FacilitiesEngineer-GoldenMerchant-bed-4 fit=1 hand=2.63444e-07 drift=2.98023e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+FacilitiesEngineer-FacilitiesEngineer-corpse fit=1 hand=9.17854e-05 drift=3.22361e-07 bottom=0.00499976,9.76825e-09 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+FacilitiesEngineer-FacilitiesEngineer-bed-1 fit=1 hand=0.000102155 drift=3.22361e-07 bottom=0.675,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+FacilitiesEngineer-FacilitiesEngineer-bed-2 fit=1 hand=6.32891e-05 drift=1.33488e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+FacilitiesEngineer-FacilitiesEngineer-bed-3 fit=1 hand=3.01726e-07 drift=2.73143e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+FacilitiesEngineer-FacilitiesEngineer-bed-4 fit=1 hand=3.73422e-07 drift=2.89328e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 3 ms
+
+FacilitiesEngineer-KoreanSurvivor-corpse fit=1 hand=9.76192e-05 drift=3.62867e-07 bottom=0.00499976,-4.727e-09 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 3 ms
+
+FacilitiesEngineer-KoreanSurvivor-bed-1 fit=1 hand=9.34664e-05 drift=3.76973e-07 bottom=0.675,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 6 ms
+
+FacilitiesEngineer-KoreanSurvivor-bed-2 fit=1 hand=0.000110002 drift=1.3411e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+FacilitiesEngineer-KoreanSurvivor-bed-3 fit=1 hand=3.92625e-07 drift=2.73143e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 3 ms
+
+FacilitiesEngineer-KoreanSurvivor-bed-4 fit=1 hand=2.98396e-07 drift=2.89328e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 3 ms
+
+KoreanSurvivor half-kneel knee=0.0204967 foot=0.0204961 ok=1
+[INFO] [Loading] Character visual: 3 ms
+
+KoreanSurvivor bed-rest bottom=0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 3 ms
+
+KoreanSurvivor-GoldenMerchant-corpse fit=1 hand=6.97713e-05 drift=2.9951e-07 bottom=0.00499976,-5.29969e-09 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 3 ms
+
+KoreanSurvivor-GoldenMerchant-bed-1 fit=1 hand=7.77728e-05 drift=2.68221e-07 bottom=0.675,0.67 ok=1
+[INFO] [Loading] Character visual: 3 ms
+
+[INFO] [Loading] Character visual: 3 ms
+
+KoreanSurvivor-GoldenMerchant-bed-2 fit=1 hand=0.000107146 drift=1.23778e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 3 ms
+
+KoreanSurvivor-GoldenMerchant-bed-3 fit=1 hand=7.82275e-07 drift=3.58867e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 5 ms
+
+[INFO] [Loading] Character visual: 3 ms
+
+KoreanSurvivor-GoldenMerchant-bed-4 fit=1 hand=2.46208e-07 drift=2.98396e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 3 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+KoreanSurvivor-FacilitiesEngineer-corpse fit=1 hand=7.45597e-05 drift=2.75168e-07 bottom=0.00499976,9.76825e-09 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+KoreanSurvivor-FacilitiesEngineer-bed-1 fit=1 hand=6.5762e-05 drift=2.71614e-07 bottom=0.675,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+KoreanSurvivor-FacilitiesEngineer-bed-2 fit=1 hand=0.00010125 drift=1.23104e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+KoreanSurvivor-FacilitiesEngineer-bed-3 fit=1 hand=3.59177e-07 drift=2.98023e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 6 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+KoreanSurvivor-FacilitiesEngineer-bed-4 fit=1 hand=2.53867e-07 drift=2.98396e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 3 ms
+
+KoreanSurvivor-KoreanSurvivor-corpse fit=1 hand=0.000116759 drift=2.9951e-07 bottom=0.00499976,-4.727e-09 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+KoreanSurvivor-KoreanSurvivor-bed-1 fit=1 hand=8.22084e-05 drift=2.75168e-07 bottom=0.675,0.67 ok=1
+[INFO] [Loading] Character visual: 4 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+KoreanSurvivor-KoreanSurvivor-bed-2 fit=1 hand=0.000113075 drift=1.23104e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 3 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+KoreanSurvivor-KoreanSurvivor-bed-3 fit=1 hand=4.1463e-07 drift=2.9951e-07 bottom=0.67,0.67 ok=1
+[INFO] [Loading] Character visual: 3 ms
+
+[INFO] [Loading] Character visual: 4 ms
+
+KoreanSurvivor-KoreanSurvivor-bed-4 fit=1 hand=2.6656e-07 drift=2.98396e-07 bottom=0.67,0.67 ok=1

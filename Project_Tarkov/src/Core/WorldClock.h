@@ -10,5 +10,6 @@ namespace WorldClock {
         elapsed=(nextMorning-startHour)*cycleSeconds/24.0;
     }
     inline float Hour() {return static_cast<float>(std::fmod(startHour+elapsed*24/cycleSeconds,24.0));}
+    inline int Day() { return static_cast<int>(std::floor((startHour+elapsed*24/cycleSeconds)/24.0)); }
     inline int Minutes() {return static_cast<int>(Hour()*60)%1440;}
 }

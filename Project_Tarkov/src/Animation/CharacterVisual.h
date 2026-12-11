@@ -29,6 +29,7 @@ struct CharacterVisualState
 
 class CharacterVisual
 {
+    friend struct CoastalCityValidation;
 public:
     static constexpr float WeaponHandlingSeconds = 1.2f;
     static constexpr float MeleeSeconds = .65f;
@@ -54,9 +55,9 @@ public:
     void FitRoomTwoLootHands(const Character& character, const Character& target,
         const CharacterVisual& targetVisual);
     void SetFarmingPresentation(bool enabled);
-    // Best-effort fit before playback; proxy overlaps never veto or cancel the pose.
+    // Floor searches require body clearance; authored bed poses retain their fit.
     bool BeginFarmingPair(Character& character, const Character& target, CharacterVisual& targetVisual,
-        const std::function<bool(const glm::vec3&)>& placementClear = {});
+        const std::function<bool(const glm::vec3&)>& placementClear = {}, bool requireClearance = false);
     bool UpdateFarmingPair(const Character& character, const Character& target, CharacterVisual& targetVisual);
     std::array<glm::vec3,4> FarmingSupports(const Character& character) const;
     glm::vec3 FirstPersonCameraPosition(const Character& character) const;
@@ -78,6 +79,8 @@ private:
     void UploadPalette();
     void AnimateLootSearch(float dt);
     void FitLootGround(const Character& character, const MotionClip& clip);
+    void FitHideoutKneel(const Character& character);
+    void FitGroundSearchPose();
     glm::mat4 CorpseRootMatrix() const;
     glm::mat4 ActorMatrix(const Character& character) const;
     glm::mat4 ModelMatrix(const Character& character) const;

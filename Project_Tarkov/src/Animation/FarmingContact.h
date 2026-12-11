@@ -4,7 +4,7 @@
 #include <cmath>
 
 // Small pose-space collision primitives, in world metres. Skin deformation is
-// visual only; capsules guide best-effort spacing and never veto playback.
+// visual only; capsules also reserve body clearance for floor searches.
 namespace FarmingContact {
 struct Capsule {
     glm::vec3 a{0}, b{0}; float radius = .05f;

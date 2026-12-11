@@ -39,6 +39,9 @@ void main() {
     color=mix(linear(horizonColor),color,smoothstep(-.08,.035,ray.y));
     // Distant layered ridges are pinned to world azimuth and share the day/night atmosphere.
     float azimuth=atan(ray.z,ray.x);
+    // The coast faces southwest. Keep that half of the horizon open to sea;
+    // mountain silhouettes belong to the northern/eastern land directions.
+    float seaFacing=smoothstep(-.18,.16,dot(ray.xz/max(length(ray.xz),.0001),normalize(vec2(-.59,.81))));
     for(int layer=0;layer<3;++layer) {
         float phase=float(layer)*4.7;
         float ridge=.035+float(layer)*.012+.055*pow(.5+.5*sin(azimuth*5.0+phase),2.0)
@@ -46,6 +49,7 @@ void main() {
         ridge+=.02*abs(sin(azimuth*17.0+phase));
         float coverage=1.0-smoothstep(ridge-.002,ridge+.002,ray.y);
         coverage*=smoothstep(-.008,.012,ray.y);
+        coverage*=1.0-seaFacing;
         vec3 mountain=mix(vec3(.009,.015,.023),vec3(.065,.105,.115),daylight);
         mountain=mix(mountain,linear(horizonColor),.62-float(layer)*.14);
         mountain*=.87+.13*noise(vec2(sin(azimuth)*31.0+phase,cos(azimuth)*31.0+ray.y*90.0));

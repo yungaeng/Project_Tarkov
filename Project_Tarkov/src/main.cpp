@@ -10,7 +10,11 @@
 #include <vector>
 #include <string>
 
+#ifdef _DEBUG
 int main()
+#else
+int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
+#endif
 {
     Application app;
     try

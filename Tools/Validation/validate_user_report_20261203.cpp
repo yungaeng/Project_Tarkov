@@ -22,9 +22,12 @@
 #include "Animation/SkeletalAnimation.h"
 #include "Core/Input.h"
 #define private public
+#define protected public
+#include "Game/Hideout/HideoutScene.h"
 #include "Game/Raid/RaidScene.h"
 #include "Scene/SceneManager.h"
 #undef private
+#undef protected
 #include "Core/Window.h"
 #include "Core/AssetLifetime.h"
 #include "Graphics/Renderer.h"
@@ -141,8 +144,7 @@ int main() {
         Renderer::Init();Input::Init(window.GetNative());
         SceneManager manager;
         {
-            RaidScene scene(manager);scene.Init();std::cout<<"initial hideout ready\n"<<std::flush;
-            scene.deployRequested=true;scene.Update(.01f);
+            RaidScene scene(manager);scene.Init();scene.Render();scene.CommitLoad();
             Require(scene.raid.phase==RaidPhase::Active,"raid started");
             scene.player->vitals.Damage(100);scene.Update(.01f);
             Require(scene.raid.phase==RaidPhase::Dead,"death result phase");
@@ -160,15 +162,15 @@ int main() {
             scene.retrySettlementSave=true;scene.Update(.01f);
             Require(scene.summary.settlement==RaidSummary::Settlement::Saved,"death save-only retry");
             scene.raid.returnToHideout=true;scene.Update(.01f);
-            Require(scene.raid.phase==RaidPhase::Hideout,"death return to hideout");
-            // The normal health rule still requires treatment before redeploy.
-            auto healed=scene.hideout.vitals.BodyHealth();healed.fill(100.f);
-            scene.hideout.vitals.Restore(healed,100.f,100.f);
-            scene.player->vitals=scene.hideout.vitals;
-            scene.deployRequested=true;scene.Update(.01f);Require(scene.raid.phase==RaidPhase::Active,"repeat raid after death");
-            scene.raid.remaining=0;scene.Update(.01f);scene.Render();
-            Require(scene.summary.outcome==RaidSummary::Outcome::Missing&&!window.ShouldClose(),"MIA result");
-            scene.Shutdown();
+            auto* returned=dynamic_cast<HideoutScene*>(manager.pendingScene.get());
+            Require(returned!=nullptr,"death return requests separate hideout scene");
+            auto healed=returned->hideout.vitals.BodyHealth();healed.fill(100.f);
+            returned->hideout.vitals.Restore(healed,100.f,100.f);
+            RaidScene repeated(manager,returned->hideout);repeated.Init();repeated.Render();repeated.CommitLoad();
+            manager.pendingScene.reset();
+            repeated.raid.remaining=0;repeated.Update(.01f);repeated.Render();
+            Require(repeated.summary.outcome==RaidSummary::Outcome::Missing&&!window.ShouldClose(),"MIA result");
+            repeated.Shutdown();scene.Shutdown();
         }
         AssetLifetime::Clear();Input::Shutdown();window.Destroy();
         std::ofstream(output/"result.json")<<"{\"reload_cases\":16,\"bag_drag\":\"passed\",\"death_result_retry_return\":\"passed\",\"mia_result\":\"passed\",\"fullscreen_policy\":\"passed\",\"native_fullscreen_visual_review\":\"pending\",\"startup_menu_cursor_review\":\"pending\",\"visible_screen_automation\":false}";

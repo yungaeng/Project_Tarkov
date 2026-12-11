@@ -17,164 +17,87 @@
 #include "../World/RaidMapResources.h"
 #include "../../Graphics/WorldMaterials.h"
 #include "../../Graphics/Sky.h"
-#include "RaidStatus.h"
+#include "../Raid/RaidStatus.h"
 #include "../Hideout/Hideout.h"
-#include "RaidSummary.h"
+#include "../Raid/RaidSummary.h"
 #include "../Trading/TradingTypes.h"
 #include "../Dialogue/DialogueSession.h"
+#include "../World/HideoutLayout.h"
+#include <functional>
+#include "../UI/HudWidgets.h"
 #include "../Dialogue/DialogueView.h"
 #include "../../Graphics/Texture.h"
 #include <map>
 #include <string>
 #include <vector>
 
-class SceneManager;
-class RaidScene : public Scene
-{
+#include "../World/GameplayScene.h"
+#include "EndingPath.h"
+#include "../../Core/CityAmbience.h"
+class RaidScene final : public GameplayScene {
+    friend struct CoastalCityValidation;
 public:
-    explicit RaidScene(SceneManager& manager);
-    RaidScene(SceneManager& manager, Hideout carriedHideout);
+    explicit RaidScene(SceneManager& m):GameplayScene(m){}
+    RaidScene(SceneManager& m,Hideout state):GameplayScene(m,std::move(state)){}
     void Init() override;
     void Update(float dt) override;
     void Render() override;
     void Shutdown() override;
+    void CommitLoad() override;
+    void LoadFailed(const std::string& error) override;
     bool RequestClose() override;
-    bool BlocksQuitKey() const override {
-        return rescuePromptOpen || hideoutPrompt != 0 || hideoutExitMenu ||
-            hideoutPanel || hideoutStoragePanel || hideoutTradingPanel || lootingCorpse >= 0 ||
-            dialogue.Active() || scavQuestPanelOpen || !hideout.ready;
-    }
-
+    bool BlocksQuitKey() const override {return true;}
 private:
-    // Declared before the player so the collision world outlives it.
-    CollisionWorld collisionWorld;
-    std::unique_ptr<Player> player;
-    PlayerController playerController;
-    ThirdPersonCameraController cameraController;
-    CharacterVisual playerVisual;
-    Character hideoutSwitchNpc;
-    CharacterVisual hideoutSwitchNpcVisual;
-    Character hideoutMerchant;
-    CharacterVisual hideoutMerchantVisual;
-    std::vector<std::unique_ptr<Character>> hideoutResidentNpcs;
-    std::vector<std::unique_ptr<CharacterVisual>> hideoutResidentVisuals;
-    std::vector<int> hideoutResidentRooms;
-    std::vector<int> hideoutResidentProfiles;
-    struct ResidentWalk {
-        glm::vec3 target{};
-        float wait = 1.f;
-        bool walking = false;
-    };
-    std::vector<ResidentWalk> residentWalks;
-    std::vector<bool> invitedResidents;
-    PlayerAppearance hideoutSwitchNpcAppearance = PlayerAppearance::Male;
-    PlayerAppearance hideoutPromptAppearance = PlayerAppearance::Male;
-    Shader shader;
-    Mesh cubeMesh;
-    Camera camera;
-    // Free look changes only the rendered view; gameplay keeps using camera.
+    std::unique_ptr<Hideout> departureSave;
     Camera previewCamera;
-    bool raidPortrait = false;
-    bool freeLook = false;
-    bool firstPerson = false;
+    bool raidPortrait=false,freeLook=false,firstPerson=false;
     LootSystem loot;
-    RaidHud hud;
     InventoryActions actions;
     CombatSystem combat;
-    unsigned focusGeneration = 0;
-    std::vector<WorldGeometry::Batch> mapBatches; // Current hideout geometry.
-    std::shared_ptr<RaidMapResources> raidMap;
-    WorldMaterials worldMaterials;
-    Sky sky;
+    unsigned focusGeneration=0;
     RaidStatus raid;
-    Hideout hideout;
-    bool deployRequested = false;
-    SceneManager& sceneManager;
-    bool hasProvidedHideout = false;
     Inventory startingInventory;
-    std::uint32_t startingClothingMask = 0;
+    std::uint32_t startingClothingMask=0;
     RaidSummary summary;
-    bool retrySettlementSave = false;
-    Trading::TradeSession tradeSession;
-    std::map<int, Dialogue::Script> dialogueScripts;
-    Dialogue::Session dialogue;
-    Dialogue::View dialogueView;
-    Dialogue::ViewInput pendingDialogueInput;
-    Dialogue::GiftInput pendingGiftInput;
-    std::map<std::string, std::unique_ptr<Texture>> dialoguePortraits;
-    RaidHud::ScavQuestAction pendingScavQuestAction = RaidHud::ScavQuestAction::None;
-    bool scavQuestPanelOpen = false;
-    bool sleepRequested = false;
-    int dialoguePerson = -1;
-    int pendingRecoveryBackup = -1;
+    bool retrySettlementSave=false;
     std::size_t questKillCountSeen = 0;
     int lootingCorpse = -1, corpseTarget = -1;
     bool corpseLootPanelOpen = false;
     bool closeLootRequested = false;
     bool rescuePromptOpen = false;
     bool rescueRequested = false;
+    bool pauseMenuOpen = false;
+    void HandleEscape();
     StackId takeCorpseStack = 0;
     bool takeCorpseWeapon = false;
     glm::vec3 beforeLootPosition{0};
     float beforeLootRotation = 0;
     Camera beforeLootCamera;
-    void CloseCorpseLoot();
-    void StartRaid();
+    Character checkpointGuard;
+    CharacterVisual checkpointGuardVisual;
+    bool guardDialogue=false;
+    int talkingScav=-1;
+    Character scavDialogueBody;
+    enum class EndingPhase { None,Walking,Blocked,Fading,Loading };
+    EndingPhase endingPhase=EndingPhase::None;
+    EndingPath endingPath;
+    CityAmbience cityAmbience;
+    float endingStalledSeconds=0,endingFade=0;
+    bool endingRetryRequested=false,endingCancelRequested=false;
+    bool EndingActive() const{return endingPhase!=EndingPhase::None;}
+    bool BeginEndingWalk();
+    int checkpointGate=-1;
+    bool UpdateCheckpoint(float dt);
+    void RenderCheckpointDialogue(int width,int height);
+
+    std::map<int,Dialogue::Script> dialogueScripts;
+    Dialogue::Session dialogue;
+    Dialogue::View dialogueView;
+    Dialogue::ViewInput pendingDialogueInput;
+    HudWidgets::CharacterPreview dialogueModelPreview{};
+    void PrepareRaid();
     void LoadRaid();
-    void EnterHideout();
-    void LoadHideout();
-    void RebuildHideout(int activeBedRoom=-1);
-    void ConfigureHideoutSwitchNpc();
-    std::vector<int> HideoutBedScavProfiles() const;
-    Character* HideoutBedTarget();
-    CharacterVisual* HideoutBedTargetVisual();
-    void BeginHideoutBedPoseTest(int room, int scavProfile = -1);
-    void BeginHideoutBedLooting();
-    void EndHideoutBedPoseTest();
-    void UpdateHideout(float dt);
-    void RenderHideoutMap(int width, int height);
-    bool BeginScavDialogue(int profile);
-    void UpdateDialogue();
-    void FinishScavDialogue(Dialogue::FollowUp followUp);
-    Dialogue::Context BuildDialogueContext(int profile) const;
-    void ApplyDialogueEffect(int profile, const Dialogue::Effect& effect);
-    Dialogue::Portrait GetDialoguePortrait(int profile, const std::string& face);
-    void ToggleResidentInvite(int profile);
-    void ApplyScavQuestAction();
-    bool hideoutPanel = false;
-    bool hideoutStoragePanel = false;
-    bool hideoutTradingPanel = false;
-    int hideoutFurnitureRoom = 0;
-    int hideoutFurniture = -1;
-    bool hideoutExitMenu = false;
-    std::string hideoutBedPoseMessage;
-    bool hideoutBedPoseActive = false;
-    bool hideoutBedPoseLooting = false;
-    bool hideoutBedCorpseAligned = false;
-    bool hideoutBedScavSelectionOpen = false;
-    bool hideoutBedScavMoved = false;
-    float hideoutBedPoseElapsed = 0.f;
-    bool hideoutBedTestPrompt = false;
-    int hideoutBedTestRoom = -1;
-    int hideoutBedSelectionRoom = -1;
-    int hideoutBedScavProfile = -1;
-    bool hideoutBedNpcMoved = false;
-    glm::vec3 hideoutBedBeforePlayerPosition{0};
-    float hideoutBedBeforePlayerRotation = 0.f;
-    glm::vec3 hideoutBedBeforeNpcPosition{0};
-    float hideoutBedBeforeNpcRotation = 0.f;
-    glm::vec3 hideoutBedBeforeScavPosition{0};
-    float hideoutBedBeforeScavRotation = 0.f;
-    Camera hideoutBedBeforeCamera;
-    std::string raidDoorMessage;
-    int hideoutPrompt = 0;
-    int hideoutPromptRoom = -1;
-    int hideoutPromptProfile = -1;
-    int hideoutNearbyScav = -1;
-    int hideoutZone = 0;
-    bool hideoutCameraInRoom = false;
-    bool hideoutCameraModelHidden = false;
-    float hideoutCameraBlend = 0.f;
     void FinishRaid(RaidPhase result);
     void FollowCamera(Camera& camera) const;
+    void CloseCorpseLoot();
 };

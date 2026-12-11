@@ -1,0 +1,277 @@
+{
+  "license": "CC0-1.0",
+  "created": "2026-12-12",
+  "source": "Tools/Audio/generate-audio.cjs",
+  "files": [
+    {
+      "file": "rifle.wav",
+      "seconds": 0.65,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.790553455863589,
+      "rms": 0.09007218535700458,
+      "sha256": "3fa7fd36caf20946973bbc26384baf1be894276dc2cd3466c34b1de1f9fd6901"
+    },
+    {
+      "file": "pistol.wav",
+      "seconds": 0.65,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.7872944702365224,
+      "rms": 0.09148252241282381,
+      "sha256": "6b841afea13a2a237d036d65e3d1877435c1989ad752ffe00caad7457454f81e"
+    },
+    {
+      "file": "step_hard_0.wav",
+      "seconds": 0.3,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.4267779961779387,
+      "rms": 0.04701509127949321,
+      "sha256": "35ada5f7aa5cbf77cb3bd85f2d5d480b78f2e8d9efe6790b94fba2b5bc3662b8"
+    },
+    {
+      "file": "step_hard_1.wav",
+      "seconds": 0.3,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.42048326621013593,
+      "rms": 0.045868299927994155,
+      "sha256": "09cfc57a8403de7a403601a5a0c32f3a6570125a9fee8e4036d8ff7b49d035fd"
+    },
+    {
+      "file": "step_hard_2.wav",
+      "seconds": 0.3,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.4250984317451387,
+      "rms": 0.044233520543581345,
+      "sha256": "399d8695fddb9b9af840a8a82242ed429db6022c7880557716cdda6d5fa2ca3d"
+    },
+    {
+      "file": "step_gravel_0.wav",
+      "seconds": 0.3,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.4717907719117027,
+      "rms": 0.0781860361798453,
+      "sha256": "5464b6d285326d9258feb7580beed8f1a1cbae3720b6286597ba6f6ab74d58f7"
+    },
+    {
+      "file": "step_gravel_1.wav",
+      "seconds": 0.3,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.4415968807359413,
+      "rms": 0.07764620601042849,
+      "sha256": "07522f67906d5d99ff91d011912143a5007dddc68a48b5e495ddc8c4afa76481"
+    },
+    {
+      "file": "step_gravel_2.wav",
+      "seconds": 0.3,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.49980623845794253,
+      "rms": 0.0826133280204032,
+      "sha256": "190fb963c8f0e161fa490805a34754df2434b8b8983dfad38446267423dfbe9c"
+    },
+    {
+      "file": "step_wood_0.wav",
+      "seconds": 0.3,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.4353964368400939,
+      "rms": 0.05386709551064718,
+      "sha256": "c4829e0a3c545211383cbb1356a30fc5ba7673fd6979dc068b86c21d975555eb"
+    },
+    {
+      "file": "step_wood_1.wav",
+      "seconds": 0.3,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.48140192569877416,
+      "rms": 0.05602876964967,
+      "sha256": "9133297356ab76112f15b2bc8cc17f6c54aef8dd9a75d79ef971636facd80511"
+    },
+    {
+      "file": "step_wood_2.wav",
+      "seconds": 0.3,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.4257925859931597,
+      "rms": 0.054357973747759046,
+      "sha256": "6f15080c10cd7851ee7b8baed4a403c0dea0e5b6ce019f664e9b28eb05af127f"
+    },
+    {
+      "file": "step_metal_0.wav",
+      "seconds": 0.3,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.42968336315211286,
+      "rms": 0.059705972931436764,
+      "sha256": "207ab20d2848b2f396b49b5300709ef1aa6fb032c18b97436d4641fcff61257b"
+    },
+    {
+      "file": "step_metal_1.wav",
+      "seconds": 0.3,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.4457467310970695,
+      "rms": 0.06034338890303011,
+      "sha256": "de6739807719879d0693ad638d52e1e5a6560b90d26c3fbda6f974d2f099789b"
+    },
+    {
+      "file": "step_metal_2.wav",
+      "seconds": 0.3,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.43607047915020747,
+      "rms": 0.06031790413980601,
+      "sha256": "a512a019e7e5474458e35c32ef480ee69d8ea5e8159cddb31a79cdc89a259c8f"
+    },
+    {
+      "file": "jump.wav",
+      "seconds": 0.22,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.16178706708146573,
+      "rms": 0.027930716656378324,
+      "sha256": "b3c5d39f7b1f59763cca17a374cdf827a029e32d8a9cdecce14ad3d19d08e4e0"
+    },
+    {
+      "file": "land.wav",
+      "seconds": 0.4,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.5313442814891504,
+      "rms": 0.08546708949831622,
+      "sha256": "bbcc122f0028df4c59be6afeacff4a5c8e990b61ff9ec5782d231b4b83af07c2"
+    },
+    {
+      "file": "reload_out.wav",
+      "seconds": 0.35,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.3243973850022128,
+      "rms": 0.029902660519768528,
+      "sha256": "bac3cc6b99bebbc1a3ef022cc7a429355919d3b4ad37503d82d4f0b7fa44ee3a"
+    },
+    {
+      "file": "reload_in.wav",
+      "seconds": 0.4,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.30574295554067915,
+      "rms": 0.030287776974967266,
+      "sha256": "584b12343018ea2aefd786b8d686fe173aac5ec5b93a392ff2ef8ae19f948629"
+    },
+    {
+      "file": "click.wav",
+      "seconds": 0.12,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.3516884685029621,
+      "rms": 0.04121218198295658,
+      "sha256": "0949f45c9e654bcc66a50672e706844b408558a1b2269bc554174e74a402cdb1"
+    },
+    {
+      "file": "gear.wav",
+      "seconds": 0.42,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.297832897398921,
+      "rms": 0.04301218970681084,
+      "sha256": "822fa69c722ffb9899429c75046746147e4c00e72336b1f932e2d7646f99a88f"
+    },
+    {
+      "file": "hit.wav",
+      "seconds": 0.26,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.5027415162702743,
+      "rms": 0.06733987463157207,
+      "sha256": "5c4abd0e26eb834f052a0ec97b0f02f8e94896b46af24e59866cb72b37c2fb0f"
+    },
+    {
+      "file": "pickup.wav",
+      "seconds": 0.3,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.24726339019924365,
+      "rms": 0.025524587912770548,
+      "sha256": "54d5e1039ce5906856ff5f8c4954cd678f2982c9cbaf2dd440ed0f93273b93fa"
+    },
+    {
+      "file": "search.wav",
+      "seconds": 0.65,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.19120454720343272,
+      "rms": 0.034227954680417366,
+      "sha256": "e86f03b3f9b5421683fc5108be2e7cca03e008d3b2c2552ee05ef8ee875ecef8"
+    },
+    {
+      "file": "bandage.wav",
+      "seconds": 0.8,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.23217320482093615,
+      "rms": 0.04031783085964588,
+      "sha256": "8ec2c1e615145c40ed7146c6ce7b8bf7416757ae0c97039fdac9a53b241cd75b"
+    },
+    {
+      "file": "drink.wav",
+      "seconds": 0.7,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.2183507075285811,
+      "rms": 0.02778130306071646,
+      "sha256": "f9f132254ce8098899ccc8b7a5cde6f64a4898d9f0a46459a3e978974dd9161a"
+    },
+    {
+      "file": "eat.wav",
+      "seconds": 0.6,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.1710890199958697,
+      "rms": 0.019374009116177576,
+      "sha256": "8c415d9e0064027aafa537d61bcf771b13506c6cf44e67b64f29839755d0d831"
+    },
+    {
+      "file": "breath.wav",
+      "seconds": 0.85,
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "peak": 0.09381619654769158,
+      "rms": 0.022443837362487635,
+      "sha256": "0e06aa5186550f484d2dfd97d0e2ada850ab28433e4ca084f89b44befc67ad22"
+    }
+  ]
+}

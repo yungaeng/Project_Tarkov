@@ -71,6 +71,7 @@ void TradingSystem::InitializeDefaults() {
     questDefs_.push_back({401,TraderId::MedicalFood,0,"응급 처치 물자","붕대 2개를 가져다주십시오.","다친 사람을 치료할 붕대가 필요해요.","붕대를 찾았나요?","덕분에 동료를 살릴 수 있겠어요.",Objective::DeliverItem,ItemType::Bandage,2,8000,2,ItemType::Food});
     questDefs_.push_back({402,TraderId::WeaponAmmo,1,"위협 제거","PMC로 적대 인원 2명을 처치하십시오.","복도 밖의 적을 정리해 주세요.","아직 안심할 수 없어요.","이제 조금은 안전하겠네요.",Objective::KillEnemies,ItemType::Ammo,2,10000,1,ItemType::Magazine});
     questDefs_.push_back({403,TraderId::ClothingGear,2,"공장 외곽 정찰","PMC로 중앙 공장 주변을 확인하고 생환하십시오.","공장 외곽의 접근로를 확인해 주세요.","정찰 결과를 기다리고 있어요.","정보가 큰 도움이 되겠어요.",Objective::VisitLocation,ItemType::Ammo,1,12000,1,ItemType::Helmet,0.f,0.f,30.f});
+    questDefs_.push_back({501,TraderId::ClothingGear,-1,"통행증 발급","식량 5개를 납품해 동쪽 정문 통행증을 발급받으십시오.","도시를 나가려면 신원 보증이 필요하지.","식량을 준비했나?","약속한 물건이군. 통행증이다. 동쪽 정문 초병에게 보여 줘.",Objective::DeliverItem,ItemType::Food,5,5000,0,ItemType::Food});
     for(auto& def:questDefs_) {
         def.raidLimit=def.id==102?3:(def.id==101||def.id==201||def.id==402?2:1);
         def.failurePenalty=def.raidLimit;
@@ -202,8 +203,17 @@ bool TradingSystem::StageFromTrader(TradeSession& s,int index,int x,int y) {
     if(!items.Remove(source.id,source.quantity))return false;
     s.buy.push_back(staged);return true;
 }
-bool TradingSystem::StageFromPlayer(TradeSession& s,Hideout& hideout,int index,int x,int y) {
-    auto& stash=hideout.storage;
+Inventory* TradingSystem::PlayerInventory(Hideout& h,int source) {
+    if(source==1)return &h.storage;
+    if(source==2)return h.appearance==PlayerAppearance::Male ? &h.loadout : &h.pmcProfile.inventory;
+    const int person=source-3;
+    if(person<0||person>=static_cast<int>(h.scavProfiles.size())||!h.scavProfiles[person].unlocked)return nullptr;
+    return h.appearance==PlayerAppearance::Female && h.activeScav==person ? &h.loadout : &h.scavProfiles[person].inventory;
+}
+bool TradingSystem::StageFromPlayer(TradeSession& s,Hideout& hideout,int index,int x,int y,int owner) {
+    auto* inventory=PlayerInventory(hideout,owner);
+    if(!inventory)return false;
+    auto& stash=*inventory;
     if(index<0||index>=static_cast<int>(stash.Items().size()))return false;
     const ItemStack source=stash.Items()[index];const auto size=ItemFootprint(source.type);
     if(!source.contents.empty()) {
@@ -211,7 +221,7 @@ bool TradingSystem::StageFromPlayer(TradeSession& s,Hideout& hideout,int index,i
         return false;
     }
     if(!CanPlace(s.sell,x,y,size.width,size.height)||!CanPlace(s.buy,x,y,size.width,size.height))return false;
-    StagedItem staged{source,x,y,source.slot};
+    StagedItem staged{source,x,y,source.slot,owner};
     if(!stash.Remove(source.id,source.quantity))return false;
     s.sell.push_back(staged);return true;
 }
@@ -221,15 +231,18 @@ bool TradingSystem::UnstageBuy(TradeSession& s,int i) {
     if(!stash.TryAdd(item.stack)){item.stack.slot=-100;if(!stash.TryAdd(item.stack))return false;}
     s.buy.erase(s.buy.begin()+i);return true;
 }
-bool TradingSystem::UnstageSell(TradeSession& s,Inventory& stash,int i) {
+bool TradingSystem::UnstageSell(TradeSession& s,Hideout& hideout,int i) {
     if(i<0||i>=static_cast<int>(s.sell.size()))return false;
+    auto* inventory=PlayerInventory(hideout,s.sell[i].originSource);
+    if(!inventory)return false;
+    auto& stash=*inventory;
     auto item=s.sell[i];item.stack.slot=item.originSlot;
     if(!stash.TryAdd(item.stack)){item.stack.slot=-100;if(!stash.TryAdd(item.stack))return false;}
     s.sell.erase(s.sell.begin()+i);return true;
 }
-void TradingSystem::Rollback(TradeSession& s,Inventory& stash) {
+void TradingSystem::Rollback(TradeSession& s,Hideout& hideout) {
     while(!s.buy.empty()) if(!UnstageBuy(s,static_cast<int>(s.buy.size())-1))break;
-    while(!s.sell.empty()) if(!UnstageSell(s,stash,static_cast<int>(s.sell.size())-1))break;
+    while(!s.sell.empty()) if(!UnstageSell(s,hideout,static_cast<int>(s.sell.size())-1))break;
 }
 
 bool TradingSystem::Commit(TradeSession& s,Hideout& hideout) {
@@ -279,6 +292,7 @@ bool TradingSystem::CompleteQuest(int id,Hideout& h) {
     if(it->rewardItemCount>0&&!updated.storage.TryAdd({it->rewardItem,it->rewardItemCount})){h.message="보상 아이템을 넣을 창고 공간이 없습니다.";return false;}
     auto* progress=updated.trading.FindProgress(id);progress->status=QuestStatus::Completed;
     auto& trader=updated.trading.GetTrader(it->trader);trader.loyalty=(std::clamp)(trader.loyalty+1,-10,10);
+    if(id==501)updated.story.hasPass=true;
     if(!updated.Save())return false;h=std::move(updated);return true;
 }
 
@@ -363,6 +377,7 @@ void TradingSystem::CompleteRaidQuests(Hideout& hideout) {
         hideout.rubles+=def->rewardRubles;
         auto& trader=GetTrader(def->trader);trader.loyalty=(std::clamp)(trader.loyalty+1,-10,10);
         p.status=QuestStatus::Completed;
+        if(def->id==501)hideout.story.hasPass=true;
     }
 }
 
@@ -390,9 +405,10 @@ bool TradingSystem::Read(std::istream& in) {
         for(int n=0;n<count;++n){
             int type,slot,inserted,mode;
             ItemStack item{ItemType::Bandage,0};
-            if(!(in>>type>>item.quantity>>slot>>item.rounds>>inserted>>mode)||type<0||type>=ItemTypeCount||
-                item.quantity<1||item.quantity>GetItemDefinition(static_cast<ItemType>(type)).maxStack||
+            if(!(in>>type>>item.quantity>>slot>>item.rounds>>inserted>>mode)||type<0||
+                item.quantity<1||(type<ItemTypeCount && item.quantity>GetItemDefinition(static_cast<ItemType>(type)).maxStack)||
                 inserted<0||inserted>1||mode<0||mode>2)return false;
+            if(type>=ItemTypeCount){if(version>=2 && !SkipItemContents(in))return false;continue;}
             item.type=static_cast<ItemType>(type);item.slot=slot;item.magazineInserted=inserted!=0;
             item.fireMode=static_cast<FireMode>(mode);
             if((version>=2&&!ReadItemContents(in,item))||inv.Covering(slot)||!inv.TryAdd(item))return false;

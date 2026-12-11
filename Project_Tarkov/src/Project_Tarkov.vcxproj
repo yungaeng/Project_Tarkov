@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
   <PropertyGroup>
     <VCPkgLocalAppDataDisabled>true</VCPkgLocalAppDataDisabled>
     <VcpkgRoot Condition="'$(VcpkgRoot)' == '' and '$(VCPKG_ROOT)' != ''">$(VCPKG_ROOT)\</VcpkgRoot>
@@ -115,7 +115,7 @@
       <ConformanceMode>true</ConformanceMode>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
@@ -143,20 +143,20 @@
 
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
-      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Import Project="$(VcpkgRoot)\scripts\buildsystems\msbuild\vcpkg.targets" />
   <ItemGroup>
-    <RuntimeAsset Include="$(MSBuildThisFileDirectory)..\..\Assets\Shaders\*.vs;$(MSBuildThisFileDirectory)..\..\Assets\Shaders\*.fs;$(MSBuildThisFileDirectory)..\..\Assets\Animations\**\*.anim;$(MSBuildThisFileDirectory)..\..\Assets\Animations\**\*.fbx;$(MSBuildThisFileDirectory)..\..\Assets\Animations\**\*.glb;$(MSBuildThisFileDirectory)..\..\Assets\Maps\**\*.layout;$(MSBuildThisFileDirectory)..\..\Assets\Maps\**\*.parts;$(MSBuildThisFileDirectory)..\..\Assets\Dialogue\*.dlg;$(MSBuildThisFileDirectory)..\..\Assets\Licenses\**\*;$(MSBuildThisFileDirectory)..\..\Assets\UI\*.png;$(MSBuildThisFileDirectory)..\..\Assets\Models\Hideout\**\*.bin;$(MSBuildThisFileDirectory)..\..\Assets\Models\Hideout\**\*.txt;$(MSBuildThisFileDirectory)..\..\Assets\Models\Hideout\**\*.png;$(MSBuildThisFileDirectory)..\..\Assets\Models\CampProps\*.bin;$(MSBuildThisFileDirectory)..\..\Assets\Models\Vegetation\**\*.bin;$(MSBuildThisFileDirectory)..\..\Assets\Models\Vegetation\**\*.txt;$(MSBuildThisFileDirectory)..\..\Assets\Models\Vegetation\**\*.png;$(MSBuildThisFileDirectory)..\..\Assets\Textures\Environment\**\*.jpg;$(MSBuildThisFileDirectory)..\..\Assets\Models\Weapons\*.obj;$(MSBuildThisFileDirectory)..\..\Assets\Models\Weapons\*.png;$(MSBuildThisFileDirectory)..\..\Assets\Models\Items\*.obj;$(MSBuildThisFileDirectory)..\..\Assets\Models\Items\*.png;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\humanoid.rig;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\*\character.mesh;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\*\character.png;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\*\equipment.png;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\*\surface.coverage">
+    <RuntimeAsset Include="$(MSBuildThisFileDirectory)..\..\Assets\Audio\**\*.wav;$(MSBuildThisFileDirectory)..\..\Assets\Audio\manifest.json;$(MSBuildThisFileDirectory)..\..\Assets\Shaders\*.vs;$(MSBuildThisFileDirectory)..\..\Assets\Shaders\*.fs;$(MSBuildThisFileDirectory)..\..\Assets\Animations\**\*.anim;$(MSBuildThisFileDirectory)..\..\Assets\Animations\**\*.fbx;$(MSBuildThisFileDirectory)..\..\Assets\Animations\**\*.glb;$(MSBuildThisFileDirectory)..\..\Assets\Maps\**\*.layout;$(MSBuildThisFileDirectory)..\..\Assets\Maps\**\*.parts;$(MSBuildThisFileDirectory)..\..\Assets\Maps\**\*.route;$(MSBuildThisFileDirectory)..\..\Assets\Dialogue\*.dlg;$(MSBuildThisFileDirectory)..\..\Assets\Dialogue\*.layout;$(MSBuildThisFileDirectory)..\..\Assets\Dialogue\**\*.png;$(MSBuildThisFileDirectory)..\..\Assets\Licenses\**\*;$(MSBuildThisFileDirectory)..\..\Assets\UI\*.png;$(MSBuildThisFileDirectory)..\..\Assets\Models\Hideout\**\*.bin;$(MSBuildThisFileDirectory)..\..\Assets\Models\Hideout\**\*.txt;$(MSBuildThisFileDirectory)..\..\Assets\Models\Hideout\**\*.png;$(MSBuildThisFileDirectory)..\..\Assets\Models\CampProps\*.bin;$(MSBuildThisFileDirectory)..\..\Assets\Models\CoastalCity\*.bin;$(MSBuildThisFileDirectory)..\..\Assets\Models\Vegetation\**\*.bin;$(MSBuildThisFileDirectory)..\..\Assets\Models\Vegetation\**\*.txt;$(MSBuildThisFileDirectory)..\..\Assets\Models\Vegetation\**\*.png;$(MSBuildThisFileDirectory)..\..\Assets\Textures\Environment\**\*.jpg;$(MSBuildThisFileDirectory)..\..\Assets\Models\Weapons\*.obj;$(MSBuildThisFileDirectory)..\..\Assets\Models\Weapons\*.png;$(MSBuildThisFileDirectory)..\..\Assets\Models\Items\*.obj;$(MSBuildThisFileDirectory)..\..\Assets\Models\Items\*.png;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\humanoid.rig;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\*\character.mesh;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\*\character.png;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\*\equipment.png;$(MSBuildThisFileDirectory)..\..\Assets\Models\Player\*\surface.coverage">
       <AssetRelativePath>$([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)..\..\Assets', '%(FullPath)'))</AssetRelativePath>
     </RuntimeAsset>
     <None Include="@(RuntimeAsset)"><Link>Assets\%(AssetRelativePath)</Link></None>
   </ItemGroup>
   <Target Name="CopyRuntimeAssets" AfterTargets="Build">
-    <Copy SourceFiles="@(RuntimeAsset)" DestinationFiles="@(RuntimeAsset->'$(OutDir)Assets\%(AssetRelativePath)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(RuntimeAsset)" DestinationFiles="@(RuntimeAsset-&gt;'$(OutDir)Assets\%(AssetRelativePath)')" SkipUnchangedFiles="true" />
   </Target>
   <ItemGroup>
     <RuntimeDll Include="$(VcpkgInstalledDir)$(VcpkgTriplet)\debug\bin\*.dll" Condition="'$(Configuration)'=='Debug'" />
@@ -172,6 +172,14 @@
     <ClInclude Include="Game\Hideout\LegacySave25.h" />
     <ClCompile Include="Game\Dialogue\DialogueScript.cpp" />
     <ClInclude Include="Game\Dialogue\DialogueScript.h" />
+    <ClCompile Include="Game\Hideout\HideoutSceneRoutes.cpp" />
+    <ClInclude Include="Game\Hideout\HideoutScene.h" />
+    <ClInclude Include="Game\Hideout\GalleryScene.h" />
+    <ClCompile Include="Game\Hideout\HideoutUi.cpp" />
+    <ClInclude Include="Game\Hideout\StoryState.h" />
+    <ClCompile Include="Game\Raid\Checkpoint.cpp" />
+    <ClCompile Include="Game\Raid\EndingScene.cpp" />
+    <ClInclude Include="Game\Raid\EndingScene.h" />
     <ClCompile Include="Game\Dialogue\DialogueSession.cpp" />
     <ClInclude Include="Game\Dialogue\DialogueSession.h" />
     <ClCompile Include="Game\Dialogue\DialogueView.cpp" />
@@ -208,9 +216,13 @@
     <ClInclude Include="Core\Application.h" />
     <ClInclude Include="Core\AssetCatalog.h" />
     <ClCompile Include="Core\GunshotAudio.cpp" />
+    <ClCompile Include="Core\GameAudio.cpp" />
+    <ClInclude Include="Core\GameAudio.h" />
+    <ClInclude Include="Game\Character\MovementAudio.h" />
     <ClInclude Include="Core\GunshotAudio.h" />
     <ClCompile Include="Core\Input.cpp" />
     <ClInclude Include="Core\Input.h" />
+    <ClInclude Include="Core\GameSettings.h" />
     <ClCompile Include="Core\Logger.cpp" />
     <ClInclude Include="Core\Logger.h" />
     <ClCompile Include="Core\RuntimePaths.cpp" />
@@ -258,6 +270,12 @@
     <ClInclude Include="Game\Raid\RaidResultScene.h" />
     <ClCompile Include="Game\Raid\RaidScene.cpp" />
     <ClInclude Include="Game\Raid\RaidScene.h" />
+    <ClInclude Include="Physics\OrientedBox.h" />
+    <ClInclude Include="Game\Raid\EndingPath.h" />
+    <ClInclude Include="Game\World\UrbanScenery.h" />
+    <ClCompile Include="Game\World\UrbanScenery.cpp" />
+    <ClInclude Include="Game\World\GameplayScene.h" />
+    <ClCompile Include="Game\World\GameplayScene.cpp" />
     <ClInclude Include="Game\Raid\RaidStatus.h" />
     <ClInclude Include="Game\Raid\RaidSummary.h" />
     <ClCompile Include="Game\UI\HideoutHud.cpp" />
@@ -276,6 +294,8 @@
     <ClInclude Include="Game\World\IndustrialDetails.h" />
     <ClCompile Include="Game\World\IndustrialLayout.cpp" />
     <ClCompile Include="Game\World\IndustrialZone.cpp" />
+    <ClCompile Include="Game\World\CoastalCity.cpp" />
+    <ClInclude Include="Game\World\CoastalCity.h" />
     <ClInclude Include="Game\World\IndustrialZone.h" />
     <ClCompile Include="Graphics\Camera.cpp" />
     <ClInclude Include="Graphics\Camera.h" />
@@ -300,7 +320,7 @@
     <ClCompile Include="Scene\SceneManager.cpp" />
     <ClInclude Include="Scene\SceneManager.h" />
     <ClCompile Include="main.cpp" />
-  </ItemGroup>
+  <ClInclude Include="Game\World\SceneryLod.h" /></ItemGroup>
   <ItemGroup>
     <ClInclude Include="Game\World\HideoutEmergencyExit.h" />
     <ClInclude Include="Game\World\HideoutStairGuards.h" />

@@ -5,6 +5,7 @@
 #include "../Combat/LootSystem.h"
 #include "../Relationship/Relationship.h"
 #include "../Trading/TradingSystem.h"
+#include "StoryState.h"
 #include <array>
 #include <cstdint>
 #include <string>
@@ -89,6 +90,14 @@ public:
     bool scavDeployLocked = false;
     Trading::TradingSystem trading;
     Relationship::System relations;
+    StoryState story;
+    bool deferredWrites = false;
+    bool dirty = false;
+    std::uint64_t revision = 0;
+    void MarkChanged() { dirty=true; ++revision; }
+    bool Flush();
+    bool StartNewGame();
+    void AdvanceStoryDay();
     std::array<Trading::ScavProfile, 3> scavProfiles{{
         {"서윤", false, false, -1}, {"지아", false, false, -1}, {"나린", false, false, -1}
     }};
@@ -109,7 +118,7 @@ public:
     void ApplyInventoryCommand(const InventoryCommands::Command& command, int storageRoom = -1, int storageFurniture = -1);
     bool HealBodyPart(BodyPart part, bool fromStash = true);
     bool AutoArrangeStash(int room = -1, int furniture = -1);
-    bool Depart();
+    bool Depart(Hideout* protectedSnapshot=nullptr);
     bool SelectScav(int index);
     bool Recover(const Inventory& items, bool weapon, int rounds, std::uint32_t clothing,
         bool rescuedSurvivor = false, const Character* rescuedBody = nullptr,

@@ -1,0 +1,256 @@
+{
+  "schema": "game-room.prop-manifest.v1",
+  "roomId": "coastal-city-20261211",
+  "generation": {
+    "provider": "procedural-blender",
+    "apiModel": null,
+    "pricingSource": null,
+    "pricingVerifiedAt": null,
+    "creditsPerTexturedTask": 0,
+    "hardCreditCeiling": 0,
+    "maxChargedAttemptsPerAsset": 2,
+    "exception": "Local procedural Blender geometry; zero third-party generation spend. Stock validator Meshy-only pricing fields are not applicable."
+  },
+  "assets": [
+    {
+      "id": "facade_closed",
+      "function": "Exterior-only urban infill, no entry",
+      "description": "Exterior-only urban infill, no entry",
+      "class": "reusable",
+      "dimensionsMeters": [
+        22.55,
+        10.68,
+        18.55
+      ],
+      "attachmentFace": "floor",
+      "semanticFront": "negative-z",
+      "targetPolycount": 1200,
+      "intendedInstances": 75,
+      "buildingType": 1,
+      "production": "procedural Blender source; no paid generation",
+      "rejectionCriteria": [
+        "Exceeds triangle budget",
+        "Missing support or visible floating geometry",
+        "Entry or central circulation obstructed",
+        "Geometry and declared functional type disagree"
+      ],
+      "image": {
+        "prompt": "Full uncropped three-quarter isolated low-poly facade_closed; dimensions [22.55, 10.68, 18.55]; Exterior-only urban infill, no entry; neutral light, plain background, no people or text.",
+        "generator": "Blender 5.3 source-mesh orthographic render",
+        "source": "images/facade_closed.png",
+        "approved": true,
+        "approvedBy": "user via explicit integration request"
+      }
+    },
+    {
+      "id": "shop_lobby",
+      "function": "One accessible ground-floor lobby, no partitioned rooms",
+      "description": "One accessible ground-floor lobby, no partitioned rooms",
+      "class": "reusable",
+      "dimensionsMeters": [
+        24.55,
+        4.84,
+        16.55
+      ],
+      "attachmentFace": "floor",
+      "semanticFront": "negative-z",
+      "targetPolycount": 2400,
+      "intendedInstances": 15,
+      "buildingType": 2,
+      "production": "procedural Blender source; no paid generation",
+      "rejectionCriteria": [
+        "Exceeds triangle budget",
+        "Missing support or visible floating geometry",
+        "Entry or central circulation obstructed",
+        "Geometry and declared functional type disagree"
+      ],
+      "image": {
+        "prompt": "Full uncropped three-quarter isolated low-poly shop_lobby; dimensions [24.55, 4.84, 16.55]; One accessible ground-floor lobby, no partitioned rooms; neutral light, plain background, no people or text.",
+        "generator": "Blender 5.3 source-mesh orthographic render",
+        "source": "images/shop_lobby.png",
+        "approved": true,
+        "approvedBy": "user via explicit integration request"
+      }
+    },
+    {
+      "id": "house_explore",
+      "function": "Two accessible floors, four rooms per floor and connected stairs",
+      "description": "Two accessible floors, four rooms per floor and connected stairs",
+      "class": "reusable",
+      "dimensionsMeters": [
+        22.55,
+        7.64,
+        18.55
+      ],
+      "attachmentFace": "floor",
+      "semanticFront": "negative-z",
+      "targetPolycount": 5500,
+      "intendedInstances": 19,
+      "buildingType": 3,
+      "production": "procedural Blender source; no paid generation",
+      "rejectionCriteria": [
+        "Exceeds triangle budget",
+        "Missing support or visible floating geometry",
+        "Entry or central circulation obstructed",
+        "Geometry and declared functional type disagree"
+      ],
+      "image": {
+        "prompt": "Full uncropped three-quarter isolated low-poly house_explore; dimensions [22.55, 7.64, 18.55]; Two accessible floors, four rooms per floor and connected stairs; neutral light, plain background, no people or text.",
+        "generator": "Blender 5.3 source-mesh orthographic render",
+        "source": "images/house_explore.png",
+        "approved": true,
+        "approvedBy": "user via explicit integration request"
+      }
+    },
+    {
+      "id": "military_tent_24",
+      "function": "24 individual cots, 2.4m open end entrances and central aisle",
+      "description": "24 individual cots, 2.4m open end entrances and central aisle",
+      "class": "reusable",
+      "dimensionsMeters": [
+        6.8,
+        3.7,
+        13.2
+      ],
+      "attachmentFace": "floor",
+      "semanticFront": "negative-z",
+      "targetPolycount": 2500,
+      "intendedInstances": 2,
+      "buildingType": null,
+      "production": "procedural Blender source; no paid generation",
+      "rejectionCriteria": [
+        "Exceeds triangle budget",
+        "Missing support or visible floating geometry",
+        "Entry or central circulation obstructed",
+        "Geometry and declared functional type disagree"
+      ],
+      "image": {
+        "prompt": "Full uncropped three-quarter isolated low-poly military_tent_24; dimensions [6.8, 3.7, 13.2]; 24 individual cots, 2.4m open end entrances and central aisle; neutral light, plain background, no people or text.",
+        "generator": "Blender 5.3 source-mesh orthographic render",
+        "source": "images/military_tent_24.png",
+        "approved": true,
+        "approvedBy": "user via explicit integration request"
+      }
+    },
+    {
+      "id": "military_tent_command",
+      "function": "24-person tent shell used as command post: operations table, radios, briefing board and field desks",
+      "description": "24-person tent shell used as command post: operations table, radios, briefing board and field desks",
+      "class": "reusable",
+      "dimensionsMeters": [
+        6.8,
+        3.7,
+        13.2
+      ],
+      "attachmentFace": "floor",
+      "semanticFront": "negative-z",
+      "targetPolycount": 2500,
+      "intendedInstances": 2,
+      "buildingType": null,
+      "production": "procedural Blender source; no paid generation",
+      "rejectionCriteria": [
+        "Exceeds triangle budget",
+        "Missing support or visible floating geometry",
+        "Entry or central circulation obstructed",
+        "Geometry and declared functional type disagree"
+      ],
+      "image": {
+        "prompt": "Full uncropped three-quarter isolated low-poly military_tent_command; dimensions [6.8, 3.7, 13.2]; 24-person tent shell used as command post: operations table, radios, briefing board and field desks; neutral light, plain background, no people or text.",
+        "generator": "Blender 5.3 source-mesh orthographic render",
+        "source": "images/military_tent_command.png",
+        "approved": true,
+        "approvedBy": "user via explicit integration request"
+      }
+    },
+    {
+      "id": "military_tent_storage",
+      "function": "24-person tent shell used as store: shelving, supply crates and central cargo aisle",
+      "description": "24-person tent shell used as store: shelving, supply crates and central cargo aisle",
+      "class": "reusable",
+      "dimensionsMeters": [
+        6.8,
+        3.7,
+        13.2
+      ],
+      "attachmentFace": "floor",
+      "semanticFront": "negative-z",
+      "targetPolycount": 2500,
+      "intendedInstances": 2,
+      "buildingType": null,
+      "production": "procedural Blender source; no paid generation",
+      "rejectionCriteria": [
+        "Exceeds triangle budget",
+        "Missing support or visible floating geometry",
+        "Entry or central circulation obstructed",
+        "Geometry and declared functional type disagree"
+      ],
+      "image": {
+        "prompt": "Full uncropped three-quarter isolated low-poly military_tent_storage; dimensions [6.8, 3.7, 13.2]; 24-person tent shell used as store: shelving, supply crates and central cargo aisle; neutral light, plain background, no people or text.",
+        "generator": "Blender 5.3 source-mesh orthographic render",
+        "source": "images/military_tent_storage.png",
+        "approved": true,
+        "approvedBy": "user via explicit integration request"
+      }
+    },
+    {
+      "id": "barbed_wire",
+      "function": "Repeatable low-poly concertina obstacle with broad collision proxy",
+      "description": "Repeatable low-poly concertina obstacle with broad collision proxy",
+      "class": "reusable",
+      "dimensionsMeters": [
+        4,
+        1.2,
+        1.3
+      ],
+      "attachmentFace": "floor",
+      "semanticFront": "negative-z",
+      "targetPolycount": 1800,
+      "intendedInstances": 18,
+      "buildingType": null,
+      "production": "procedural Blender source; no paid generation",
+      "rejectionCriteria": [
+        "Exceeds triangle budget",
+        "Missing support or visible floating geometry",
+        "Entry or central circulation obstructed",
+        "Geometry and declared functional type disagree"
+      ],
+      "image": {
+        "prompt": "Full uncropped three-quarter isolated low-poly barbed_wire; dimensions [4, 1.2, 1.3]; Repeatable low-poly concertina obstacle with broad collision proxy; neutral light, plain background, no people or text.",
+        "generator": "Blender 5.3 source-mesh orthographic render",
+        "source": "images/barbed_wire.png",
+        "approved": true,
+        "approvedBy": "user via explicit integration request"
+      }
+    },
+    {
+      "id": "jersey_barrier",
+      "function": "Repeatable concrete vehicle barrier and readable cover",
+      "description": "Repeatable concrete vehicle barrier and readable cover",
+      "class": "reusable",
+      "dimensionsMeters": [
+        3,
+        1.05,
+        0.65
+      ],
+      "attachmentFace": "floor",
+      "semanticFront": "negative-z",
+      "targetPolycount": 200,
+      "intendedInstances": 18,
+      "buildingType": null,
+      "production": "procedural Blender source; no paid generation",
+      "rejectionCriteria": [
+        "Exceeds triangle budget",
+        "Missing support or visible floating geometry",
+        "Entry or central circulation obstructed",
+        "Geometry and declared functional type disagree"
+      ],
+      "image": {
+        "prompt": "Full uncropped three-quarter isolated low-poly jersey_barrier; dimensions [3, 1.05, 0.65]; Repeatable concrete vehicle barrier and readable cover; neutral light, plain background, no people or text.",
+        "generator": "Blender 5.3 source-mesh orthographic render",
+        "source": "images/jersey_barrier.png",
+        "approved": true,
+        "approvedBy": "user via explicit integration request"
+      }
+    }
+  ]
+}

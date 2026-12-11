@@ -5,11 +5,13 @@
 #include "../../Graphics/Texture.h"
 #include "../../Core/AssetCatalog.h"
 #include "../World/IndustrialZone.h"
+#include "../World/CoastalCity.h"
 #include <random>
 #include "../Character/Player.h"
 #include "../../Graphics/Renderer.h"
 #include "../../Physics/CollisionWorld.h"
 #include "../../Physics/Raycast.h"
+#include "../../Core/GameAudio.h"
 #include <glm/geometric.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <algorithm>
@@ -54,9 +56,7 @@ namespace
     {
         float distance = 0;
         if (world.RayGround(origin, direction, limit, distance)) return true;
-        for (const auto& box : world.GetBoxes())
-            if (RayBox(origin, direction, box.min, box.max, limit, distance)) return true;
-        return false;
+        return world.RayObstacles(origin,direction,limit,distance);
     }
 }
 
@@ -68,13 +68,23 @@ void LootSystem::Init()
     for (int i=0;i<ItemTypeCount;++i)
         if (IsActiveItemType(static_cast<ItemType>(i))) active.push_back(static_cast<ItemType>(i));
     std::uniform_int_distribution<int> kind(0,static_cast<int>(active.size())-1);
-    // Four reachable floor pickups per building; existing MVP item definitions.
-    for (const auto& building : IndustrialZone::Buildings())
-        for (int point = 0; point < RaidConfig::MvpLootCount / 5; ++point) {
-            const auto type = active[static_cast<std::size_t>(kind(random))];
-            Spawn(building + glm::vec3(point % 2 ? 5.0f : -5.0f, WorldItem::HalfSize,
-                point / 2 ? 8.0f : -8.0f), {type, type == ItemType::Ammo ? 30 : 1});
+    for (const auto& walkin : CoastalCity::WalkIns()) {
+        const auto building=walkin.position;
+        const auto* region=IndustrialZone::RegionAt(building);
+        const std::vector<ItemType> commercial{ItemType::Food,ItemType::Water,ItemType::Bandage};
+        const std::vector<ItemType> residential{ItemType::Shirt,ItemType::Trousers,ItemType::Food,ItemType::Water};
+        const std::vector<ItemType> military{ItemType::Ammo,ItemType::Magazine,ItemType::Bandage,ItemType::Helmet};
+        const auto& pool=region && region->kind=="commercial"?commercial:
+            region && region->kind=="residential"?residential:region && region->kind=="military"?military:active;
+        for(int point=0;point<4;++point) {
+            const auto type=pool[std::uniform_int_distribution<std::size_t>(0,pool.size()-1)(random)];
+            const auto local=glm::vec3((point%2?5.f:-5.f)*walkin.scale,
+                walkin.floorHeight+WorldItem::HalfSize+(walkin.type==3&&point>=2?3.4f:0.f),(point/2?3.f:-4.f)*walkin.scale);
+            const auto* poi=IndustrialZone::BuildingAt(building);
+            Spawn(poi?IndustrialZone::ToWorld(*poi,local):building+local,
+                {type,type==ItemType::Ammo?30:1});
         }
+    }
 }
 
 const WorldItem* LootSystem::Target() const
@@ -259,8 +269,7 @@ bool LootSystem::Drop(Player& player, StackId id, bool all, const Camera& camera
         const float terrain = world.GroundHeight(center.x, center.z);
         if (terrain <= player.position.y+.5f && terrain >= player.position.y-1.5f) top = terrain;
         for (const auto& box : world.GetBoxes())
-            if (center.x - half >= box.min.x && center.x + half <= box.max.x &&
-                center.z - half >= box.min.z && center.z + half <= box.max.z &&
+            if (BoxCollision::ContainsFootprint(box,center,half) &&
                 box.max.y <= player.position.y + 0.5f && box.max.y >= player.position.y - 1.5f)
                 top = (std::max)(top, box.max.y);
         if (top < -1.0e20f) continue;
@@ -284,10 +293,7 @@ bool LootSystem::Drop(Player& player, StackId id, bool all, const Camera& camera
         const float distance = glm::length(delta);
         float hit = 0;
         if(distance>.001f)blocked|=world.RayGround(origin,delta/distance,distance,hit);
-        for (const auto& box : world.GetBoxes())
-            blocked |= RayBox(origin, delta / distance,
-                box.min - glm::vec3(half,Height(dropped.type)*.5f,half),
-                box.max + glm::vec3(half,Height(dropped.type)*.5f,half),distance,hit);
+        if(distance>.001f)blocked|=world.RayObstacles(origin,delta/distance,distance,hit,glm::vec3(half,Height(dropped.type)*.5f,half));
         if (blocked) continue;
         // Allocation precedes removal; after reserve both changes are non-allocating.
         items.reserve(items.size() + 1);
@@ -326,7 +332,7 @@ bool LootSystem::TakeNearby(StackId id, Player& player, const CollisionWorld& wo
         auto copy = it->stack; copy.slot = slot;
         const bool taken = slot == -100 ? player.GetInventory().Pickup(copy) : player.GetInventory().TryAdd(copy);
         if (!taken) return false;
-        items.erase(it); target = -1; return true;
+        items.erase(it); target = -1; GameAudio::Get().Play(GameSound::Pickup,.3f); return true;
     }
     return false;
 }
@@ -349,6 +355,7 @@ bool LootSystem::EquipNearby(StackId id, Player& player, const CollisionWorld& w
         if (!next.Wear(it->stack, equipped)) return false;
         player.GetInventory() = std::move(next);
         player.clothingMask = equipped;
+        GameAudio::Get().Play(GameSound::Gear,.3f);
         if (--it->stack.quantity == 0) items.erase(it);
         target = -1;
         return true;

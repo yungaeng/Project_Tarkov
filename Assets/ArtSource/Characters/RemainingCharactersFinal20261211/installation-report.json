@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-12",
+  "characters": [
+    {
+      "name": "Engineer",
+      "role": "FacilitiesEngineer",
+      "joints": 91,
+      "triangles": 27003,
+      "targets": [
+        "Repository",
+        "Debug",
+        "Release"
+      ],
+      "sha256": "bc32558e01724c9de520fe802af8c76efade3ecf430474984c597719a59add9c",
+      "source_vertices": 8062,
+      "maximum_skinning_error_mm": 0.0027823704193926475
+    },
+    {
+      "name": "Merchant",
+      "role": "GoldenMerchant",
+      "joints": 76,
+      "triangles": 18082,
+      "targets": [
+        "Repository",
+        "Debug",
+        "Release"
+      ],
+      "sha256": "48af919657c67ebbddf8cbd79a2a28306eb90aedb8aa5adbb99dc698d0f66752",
+      "source_vertices": 5554,
+      "maximum_skinning_error_mm": 0.006560725921733996
+    },
+    {
+      "name": "Survivor",
+      "role": "KoreanSurvivor",
+      "joints": 76,
+      "triangles": 21614,
+      "targets": [
+        "Repository",
+        "Debug",
+        "Release"
+      ],
+      "sha256": "9ed1c1179f53888aca23178f16109327515da674a3b7c25894e7c5487a852c1e",
+      "source_vertices": 6162,
+      "maximum_skinning_error_mm": 0.002454850418592821
+    }
+  ],
+  "medic_trainer_and_common_rig_preserved": true,
+  "game_build_run": true,
+  "player_saves_modified": false,
+  "runtime_contact_review": "RuntimeContactReview/summary.json"
+}

@@ -1,0 +1,96 @@
+{
+  "columns": 4,
+  "rows": 5,
+  "tiles": [
+    {
+      "cell": 0,
+      "name": "bandage",
+      "source": "Models/Items/Bandage.obj"
+    },
+    {
+      "cell": 1,
+      "name": "water",
+      "source": "Models/Items/WaterBottle.obj"
+    },
+    {
+      "cell": 2,
+      "name": "ammo",
+      "source": "Models/Items/AmmoTin.obj"
+    },
+    {
+      "cell": 3,
+      "name": "shirt",
+      "source": "Models/Player/KoreanSurvivor/character.mesh tag 1"
+    },
+    {
+      "cell": 4,
+      "name": "trousers",
+      "source": "Models/Player/KoreanSurvivor/character.mesh tag 2"
+    },
+    {
+      "cell": 5,
+      "name": "undershirt",
+      "source": "Models/Player/CombatMedic/character.mesh tag 3"
+    },
+    {
+      "cell": 6,
+      "name": "underpants",
+      "source": "Models/Player/CombatMedic/character.mesh tag 4"
+    },
+    {
+      "cell": 7,
+      "name": "vest",
+      "source": "Models/Player/KoreanSurvivor/character.mesh tag 6"
+    },
+    {
+      "cell": 8,
+      "name": "helmet",
+      "source": "Models/Player/KoreanSurvivor/character.mesh tag 7"
+    },
+    {
+      "cell": 9,
+      "name": "backpack",
+      "source": "CharacterVisual.cpp/CreateBackpackShell and Render backpack parts"
+    },
+    {
+      "cell": 10,
+      "name": "boots",
+      "source": "Models/Player/KoreanSurvivor/character.mesh tag 8"
+    },
+    {
+      "cell": 11,
+      "name": "rifle",
+      "source": "Models/Items/WorldRifle.obj"
+    },
+    {
+      "cell": 12,
+      "name": "magazine",
+      "source": "Models/Items/WorldMagazine.obj"
+    },
+    {
+      "cell": 13,
+      "name": "pistol",
+      "source": "Models/Items/WorldPistol.obj"
+    },
+    {
+      "cell": 14,
+      "name": "pistol_magazine",
+      "source": "Models/Items/WorldPistolMagazine.obj"
+    },
+    {
+      "cell": 15,
+      "name": "trunks",
+      "source": "Models/Player/KoreanSurvivor/character.mesh tag 4"
+    },
+    {
+      "cell": 16,
+      "name": "food",
+      "source": "Food UI ration silhouette in runtime muted palette (no separate world mesh)"
+    },
+    {
+      "cell": 17,
+      "name": "hotpants",
+      "source": "Models/Player/CombatMedic/character.mesh tag 10"
+    }
+  ]
+}

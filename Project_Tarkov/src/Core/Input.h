@@ -4,6 +4,7 @@
 #endif
 #include <GLFW/glfw3.h>
 #include <glm/vec2.hpp>
+#include "GameSettings.h"
 
 class Input
 {
@@ -150,18 +151,28 @@ public:
         mouseReady = true;
     }
     static unsigned FocusGeneration() { return focusGeneration; }
-    static bool Mouse(int button) { return button >= 0 && button <= GLFW_MOUSE_BUTTON_LAST && buttons[button]; }
-    static bool MouseDown(int button) { return button >= 0 && button <= GLFW_MOUSE_BUTTON_LAST &&
-        (mousePressed[button] || (Mouse(button) && !oldButtons[button])); }
+    static bool Mouse(int button) { return RawHeld(GameSettings::Resolve(GameSettings::MouseCode(button))); }
+    static bool MouseDown(int button) { return RawDown(GameSettings::Resolve(GameSettings::MouseCode(button))); }
     static bool IsFocused() { return focused; }
     static glm::vec2 GetMouseDelta() { return mouseDelta; }
-    static bool GetKey(int key) { return ValidKey(key) && current[key]; }
+    static bool RawHeld(int key) {
+        if(key<0) {const int b=-1-key;return b<=GLFW_MOUSE_BUTTON_LAST && buttons[b];}
+        return ValidKey(key) && current[key];
+    }
+    static bool RawDown(int key) {
+        if(key<0) {const int b=-1-key;return b<=GLFW_MOUSE_BUTTON_LAST &&
+            (mousePressed[b] || (buttons[b] && !oldButtons[b]));}
+        return ValidKey(key) && (pressed[key] || (current[key] && !previous[key]));
+    }
+    static bool GetKey(int key) { return RawHeld(GameSettings::Resolve(key)); }
     static bool GetKeyDown(int key)
     {
-        return ValidKey(key) && (pressed[key] || (current[key] && !previous[key]));
+        return RawDown(GameSettings::Resolve(key));
     }
     static bool GetKeyUp(int key)
     {
+        key=GameSettings::Resolve(key);
+        if(key<0) {const int b=-1-key;return b<=GLFW_MOUSE_BUTTON_LAST && !buttons[b] && oldButtons[b];}
         return ValidKey(key) && (released[key] || (!current[key] && previous[key]));
     }
 };

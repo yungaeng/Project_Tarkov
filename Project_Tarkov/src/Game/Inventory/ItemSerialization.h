@@ -15,6 +15,17 @@ inline void WriteItemContents(std::ostream& out, const ItemStack& parent) {
     }
 }
 
+inline bool SkipItemContents(std::istream& in,int depth=0) {
+    int count=0;
+    if(!(in>>count)||count<0||count>10000||depth>8)return false;
+    for(int i=0;i<count;++i) {
+        int type=0,quantity=0,slot=0,rounds=0,inserted=0,mode=0;
+        if(!(in>>type>>quantity>>slot>>rounds>>inserted>>mode)||type<0||quantity<1||rounds<0||
+            inserted<0||inserted>1||mode<0||mode>2||!SkipItemContents(in,depth+1))return false;
+    }
+    return true;
+}
+
 inline bool ReadItemContents(std::istream& in, ItemStack& parent, int depth = 0) {
     int count = 0;
     if (!(in >> count) || count < 0 || count > 12 ||
@@ -24,7 +35,8 @@ inline bool ReadItemContents(std::istream& in, ItemStack& parent, int depth = 0)
         int type = -1, inserted = 0, mode = 0;
         ItemStack item{ItemType::Bandage, 0};
         if (!(in >> type >> item.quantity >> item.slot >> item.rounds >> inserted >> mode) ||
-            type < 0 || type >= ItemTypeCount || inserted < 0 || inserted > 1 || mode < 0 || mode > 2) return false;
+            type < 0 || inserted < 0 || inserted > 1 || mode < 0 || mode > 2) return false;
+        if(type>=ItemTypeCount) {if(!SkipItemContents(in,depth+1))return false;continue;}
         item.type = static_cast<ItemType>(type);
         item.magazineInserted = inserted != 0;
         item.fireMode = static_cast<FireMode>(mode);

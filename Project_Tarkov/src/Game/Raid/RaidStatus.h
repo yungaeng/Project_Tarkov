@@ -4,7 +4,7 @@
 #include <string>
 
 enum class RaidPhase { Hideout, Active, Extracted, Dead, Missing };
-enum class ExtractionState { Outside, WaitingForRescue, Searching, CountingDown };
+enum class ExtractionState { Outside, Closed, WaitingForRescue, Searching, CountingDown };
 struct RaidStatus
 {
     RaidPhase phase = RaidPhase::Hideout;

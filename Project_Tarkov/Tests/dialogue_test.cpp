@@ -36,13 +36,14 @@ struct World {
         ctx.dailyAvailable = [this](const std::string& k) { return relations.DailyAvailable(person, k); };
         return ctx;
     }
-    Session::EffectHandler Handler()
+    void Apply(const Result& result)
     {
-        return [this](const Effect& e) {
+        if(!result.completed || result.replay)return;
+        for(const auto& e:result.effects) {
             if (!e.daily.empty()) relations.MarkDaily(person, e.daily);
             if (e.kind == Effect::Kind::Affinity) relations.Add(person, e.amount);
             if (e.kind == Effect::Kind::SetFlag) relations.SetFlag(e.key);
-        };
+        }
     }
 };
 
@@ -50,7 +51,7 @@ struct World {
 static void RandomWalk(const std::string& name, const Script& script, World& world, std::mt19937& rng, const std::string& entry)
 {
     Session session;
-    CHECK(session.Start(script, world.MakeContext(), entry, world.Handler()), name << ": start " << entry << " affinity=" << world.relations.Affinity(world.person));
+    CHECK(session.Start(script, world.MakeContext(), entry), name << ": start " << entry << " affinity=" << world.relations.Affinity(world.person));
     if (!session.Active()) return;
     const char* items[] = {"Food", "Water", "Ammo", "Bandage", ""};
     for (int step = 0; step < 400 && (session.Active()); ++step) {
@@ -65,7 +66,8 @@ static void RandomWalk(const std::string& name, const Script& script, World& wor
     }
     CHECK(!session.Active(), name << ": 400 스텝 안에 끝나지 않음 (affinity=" << world.relations.Affinity(world.person) << ")");
     CHECK(session.LastError().empty(), name << ": " << session.LastError());
-    switch (session.TakeFollowUp()) {
+    const auto result=session.TakeResult();world.Apply(result);
+    switch (result.followUp) {
     case FollowUp::Quest: ++world.quests; break;
     case FollowUp::Invite: ++world.invites; world.transient.insert("invited"); break;
     case FollowUp::Switch: ++world.switches; break;
@@ -129,11 +131,11 @@ int main()
         if (LoadScript("seoyun", script)) {
             World world;
             Session session;
-            CHECK(session.Start(script, world.MakeContext(), "entry", world.Handler()), "first start");
+            CHECK(session.Start(script, world.MakeContext(), "entry"), "first start");
             CHECK(session.Current() && session.Current()->id == "entry_first", "첫 만남 노드가 먼저여야 함");
             session.Advance(); session.Advance();                // 두 페이지
             CHECK(session.Current() && session.Current()->id == "hub", "첫 만남 뒤 hub 로 이동");
-            CHECK(world.relations.Affinity(0) == 1 && world.relations.HasFlag("seoyun_met"), "첫 만남 효과");
+            CHECK(world.relations.Affinity(0)==0 && !world.relations.HasFlag("seoyun_met") && session.Ctx().affinity==1,"첫 만남 효과는 세션 안에서만 미리보기");
             // 이야기 두 번 → 하루 +1만
             for (int round = 0; round < 2; ++round) {
                 auto choices = session.VisibleChoices();
@@ -143,7 +145,11 @@ int main()
                 while (session.Active() && session.Current()->id != "talk_menu") session.Advance();
                 for (int idx : session.VisibleChoices()) if (session.Current()->choices[idx].label == "이야기를 그만한다") { session.Choose(idx); break; }
             }
-            CHECK(world.relations.Affinity(0) == 2, "하루 대화 보상은 한 번만: affinity=" << world.relations.Affinity(0));
+            CHECK(session.Ctx().affinity==2 && world.relations.Affinity(0)==0,"하루 보상 예약은 한 번만");
+            for(int idx:session.VisibleChoices())if(session.Current()->choices[idx].target=="bye?"){session.Choose(idx);break;}
+            while(session.Active())session.Advance();
+            world.Apply(session.TakeResult());
+            CHECK(world.relations.Affinity(0)==2,"종료 후 첫 만남+대화 결과 반영");
             world.relations.NextDay();
             CHECK(world.relations.DailyAvailable(0, "talk"), "다음 날에는 다시 가능");
         }
@@ -155,12 +161,13 @@ int main()
         if (LoadScript("guard", script)) {
             World world;
             Session session;
-            CHECK(session.Start(script, world.MakeContext(), "entry", world.Handler()) && session.Current()->id == "entry_first", "통행증 없음 → 첫 거절");
+            CHECK(session.Start(script, world.MakeContext(), "entry") && session.Current()->id == "entry_first", "통행증 없음 → 첫 거절");
             session.Stop();
             world.relations.SetFlag("has_pass");
-            CHECK(session.Start(script, world.MakeContext(), "entry", world.Handler()) && session.Current()->id == "entry_pass", "통행증 있음 → 통과");
+            CHECK(session.Start(script, world.MakeContext(), "entry") && session.Current()->id == "entry_pass", "통행증 있음 → 통과");
             while (session.Active()) session.Advance();
-            CHECK(session.TakeFollowUp() == FollowUp::Ending, "통과 후 @ending");
+            const auto result=session.TakeResult();
+            CHECK(result.followUp==FollowUp::Ending,"통과 후 @ending");world.Apply(result);
             CHECK(world.relations.HasFlag("checkpoint_cleared"), "checkpoint_cleared 플래그");
         }
     }
@@ -207,7 +214,7 @@ int main()
         CHECK(s.LoadFromString("\xEF\xBB\xBFnode a\n  say ok\n", error), "BOM 허용: " << error);
     }
 
-    // 7) CG 지정과 재생 모드(효과 핸들러 없음 → 상태 변경 없음)
+    // 7) CG 지정과 명시적 재생 모드 → 결과 효과 없음
     {
         Script s;
         std::string error;
@@ -219,7 +226,7 @@ int main()
         Context ctx;
         ctx.affinity = 0;
         Session session;
-        CHECK(session.Start(s, ctx, "scene", nullptr), "재생 시작");
+        CHECK(session.Start(s,ctx,"scene",true), "재생 시작");
         CHECK(session.Face() == "black", "표정 black");
         session.Advance();
         CHECK(session.Face() == "cg/test_01", "CG 키: " << session.Face());

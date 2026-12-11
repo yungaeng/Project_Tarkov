@@ -12,6 +12,7 @@
 #include "../Combat/CombatSystem.h"
 #include "../Inventory/InventoryActions.h"
 #include "../../Core/Input.h"
+#include "../../Core/GameAudio.h"
 #include "../Combat/LootSystem.h"
 #include "../../Animation/CharacterVisual.h"
 #include "../../Graphics/Camera.h"
@@ -174,9 +175,44 @@ namespace HudWidgets
 
 namespace HudWidgets
 {
-    void DrawHideoutExitMenu(bool& open, ImVec2 displaySize)
+    namespace {
+        int pausePage=0;
+        int capturingBinding=-1;
+        int lastPauseFrame=-2;
+        unsigned captureFocus=0;
+    }
+    bool HandlePauseMenuEscape()
     {
-        if (!open) return;
+        if(capturingBinding>=0) {capturingBinding=-1;return true;}
+        if(pausePage!=0) {
+            if(pausePage==2) GameSettings::Save();
+            pausePage=0;return true;
+        }
+        return false;
+    }
+    bool DrawHideoutExitMenu(bool& open, ImVec2 displaySize)
+    {
+        if (!open) return false;
+        const int frame=ImGui::GetFrameCount();
+        if(lastPauseFrame!=frame-1) {pausePage=0;capturingBinding=-1;}
+        lastPauseFrame=frame;
+        bool capturedThisFrame=false;
+        if(capturingBinding>=0) {
+            if(!Input::IsFocused() || captureFocus!=Input::FocusGeneration()) capturingBinding=-1;
+            else {
+                int pressedKey=0;
+                for(int key=GLFW_KEY_SPACE;key<=GLFW_KEY_LAST;++key)
+                    if(GameSettings::Allowed(key) && Input::RawDown(key)) {pressedKey=key;break;}
+                for(int button=0;button<=GLFW_MOUSE_BUTTON_LAST && !pressedKey;++button)
+                    if(Input::RawDown(GameSettings::MouseCode(button))) pressedKey=GameSettings::MouseCode(button);
+                if(pressedKey) {
+                    GameSettings::Rebind(capturingBinding,pressedKey);
+                    capturingBinding=-1;capturedThisFrame=true;
+                    GameSettings::Save();
+                }
+            }
+        }
+        bool closeRequested=false;
         ImGui::SetNextWindowPos({0,0},ImGuiCond_Always);
         ImGui::SetNextWindowSize(displaySize,ImGuiCond_Always);
         ImGui::SetNextWindowFocus();
@@ -186,19 +222,82 @@ namespace HudWidgets
             ImGuiWindowFlags_NoSavedSettings|ImGuiWindowFlags_NoMove);
         auto* draw=ImGui::GetWindowDrawList();
         draw->AddRectFilled({0,0},displaySize,IM_COL32(0,0,0,170));
-        const ImVec2 panelSize(360,172);
+        const ImVec2 panelSize((std::min)(pausePage==0?360.f:620.f,displaySize.x-24.f),
+            (std::min)(pausePage==1?650.f:380.f,displaySize.y-24.f));
         const ImVec2 panelOrigin((displaySize.x-panelSize.x)*.5f,(displaySize.y-panelSize.y)*.5f);
         draw->AddRectFilled(panelOrigin,{panelOrigin.x+panelSize.x,panelOrigin.y+panelSize.y},
             IM_COL32(28,32,31,248),4.f);
-        ImGui::SetCursorScreenPos({panelOrigin.x+24,panelOrigin.y+24});
-        ImGui::TextUnformatted("게임 일시 정지");
-        ImGui::SetCursorScreenPos({panelOrigin.x+24,panelOrigin.y+88});
-        if (ImGui::Button("게임으로 돌아가기",{150,42})) open=false;
-        ImGui::SameLine();
-        if (ImGui::Button("게임 종료",{150,42}))
-            glfwSetWindowShouldClose(glfwGetCurrentContext(),GLFW_TRUE);
+        ImGui::SetCursorScreenPos({panelOrigin.x+20,panelOrigin.y+20});
+        ImGui::BeginChild("PauseContent",{panelSize.x-40,panelSize.y-40},false);
+        ImGui::TextUnformatted(pausePage==1?"키 설정":pausePage==2?"사운드 설정":"게임 일시 정지");
+        ImGui::Separator();ImGui::Spacing();
+        ImGui::BeginDisabled(capturedThisFrame);
+        if(pausePage==0) {
+            if(ImGui::Button("게임으로 돌아가기",{-1,42})) open=false;
+            if(ImGui::Button("키 설정",{-1,42})) pausePage=1;
+            if(ImGui::Button("사운드 설정",{-1,42})) pausePage=2;
+            if(ImGui::Button("게임 종료",{-1,42})) closeRequested=true;
+        } else if(pausePage==1) {
+            ImGui::TextWrapped("변경할 버튼을 클릭한 뒤 키 또는 마우스 버튼을 누르세요.");
+            ImGui::TextWrapped("Esc: 입력 취소 / 뒤로. 중복 키는 기존 키와 교환됩니다.");
+            ImGui::TextWrapped("Esc, Enter, F11은 메뉴와 전체 화면용 고정 키입니다.");
+            const float footer=ImGui::GetFrameHeightWithSpacing()*3;
+            ImGui::BeginChild("KeyRows",{0,-footer},true);
+            if(ImGui::BeginTable("KeyBindings",2,ImGuiTableFlags_SizingStretchProp|ImGuiTableFlags_RowBg)) {
+                ImGui::TableSetupColumn("동작",ImGuiTableColumnFlags_WidthStretch,1.2f);
+                ImGui::TableSetupColumn("현재 키",ImGuiTableColumnFlags_WidthStretch,1.f);
+                ImGui::TableHeadersRow();
+                for(int i=0;i<static_cast<int>(std::size(GameSettings::bindings));++i) {
+                    const auto& binding=GameSettings::bindings[i];
+                    ImGui::PushID(i);
+                    ImGui::TableNextRow();ImGui::TableNextColumn();
+                    ImGui::AlignTextToFramePadding();ImGui::TextUnformatted(binding.label);
+                    ImGui::TableNextColumn();
+                    const auto label=capturingBinding==i?std::string("키를 누르세요..."):GameSettings::KeyName(binding.key);
+                    if(ImGui::Button(label.c_str(),{-1,30})) {
+                        capturingBinding=i;captureFocus=Input::FocusGeneration();
+                    }
+                    ImGui::PopID();
+                }
+                ImGui::EndTable();
+            }
+            ImGui::EndChild();
+            if(ImGui::Button("기본 키로 초기화",{-1,0})) {
+                capturingBinding=-1;
+                for(auto& binding:GameSettings::bindings) binding.key=binding.original;
+                GameSettings::Save();
+            }
+            if(ImGui::Button("뒤로",{-1,0})) {capturingBinding=-1;pausePage=0;}
+        } else {
+            ImGui::TextWrapped("전체 음량은 배경음과 효과음 모두에 적용됩니다.");
+            ImGui::Spacing();
+            auto volumeSlider=[](const char* label,float& value) {
+                ImGui::TextUnformatted(label);
+                ImGui::SetNextItemWidth(-1);
+                float percent=value*100.f;
+                ImGui::PushID(label);
+                if(ImGui::SliderFloat("##volume",&percent,0.f,100.f,"%.0f%%",ImGuiSliderFlags_AlwaysClamp)) {
+                    value=percent*.01f;
+                    GameAudio::Get().RefreshVolume();
+                }
+                if(ImGui::IsItemDeactivatedAfterEdit()) GameSettings::Save();
+                ImGui::PopID();
+            };
+            volumeSlider("전체 음량",GameSettings::masterVolume);
+            volumeSlider("배경음",GameSettings::musicVolume);
+            volumeSlider("효과음",GameSettings::effectsVolume);
+            ImGui::Spacing();
+            if(ImGui::Button("뒤로",{-1,32})) {GameSettings::Save();pausePage=0;}
+        }
+        ImGui::EndDisabled();
+        if(GameSettings::saveFailed) {
+            ImGui::TextWrapped("설정을 저장하지 못했습니다. 현재 실행에는 적용됩니다.");
+            if(ImGui::Button("저장 다시 시도")) GameSettings::Save();
+        }
+        ImGui::EndChild();
         ImGui::End();
         ImGui::PopStyleVar();
+        return closeRequested;
     }
 }
 

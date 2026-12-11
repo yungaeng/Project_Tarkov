@@ -1,0 +1,161 @@
+{
+  "name": "Engineer",
+  "sources": {
+    "01_engineer_bald_v2.png": "6ad6431a7949db7873d77a0d60e91e0f730030906525afbda48d13f5d1eea1bf",
+    "01_engineer_hair_v2.png": "4ff62694d24afcb089cd6219a36dd12b1d54ef506e7e31f1963ef0ff3c751ed1",
+    "01_engineer_v2.png": "d2749e4f9da4464c5e5cda204eff0a47f6060205fec7e5680e735a98e8fda2a2"
+  },
+  "body_views": {
+    "Front": {
+      "crop": [
+        15,
+        0,
+        455,
+        1024
+      ],
+      "origin": [
+        225,
+        996
+      ],
+      "source_cells": 355,
+      "vertices": 745,
+      "faces": 426
+    },
+    "Left": {
+      "crop": [
+        490,
+        0,
+        660,
+        1024
+      ],
+      "origin": [
+        596,
+        996
+      ],
+      "source_cells": 235,
+      "vertices": 486,
+      "faces": 275
+    },
+    "Back": {
+      "crop": [
+        730,
+        0,
+        1175,
+        1024
+      ],
+      "origin": [
+        945,
+        996
+      ],
+      "source_cells": 335,
+      "vertices": 743,
+      "faces": 375
+    },
+    "Right": {
+      "crop": [
+        1260,
+        0,
+        1445,
+        1024
+      ],
+      "origin": [
+        1330,
+        996
+      ],
+      "source_cells": 232,
+      "vertices": 484,
+      "faces": 267
+    }
+  },
+  "hair_source_locks": {
+    "Front": {
+      "source_lock_regions": 36,
+      "visible_region_locks_built": 35,
+      "source_surface_triangles": 1302
+    },
+    "Left": {
+      "source_lock_regions": 33,
+      "visible_region_locks_built": 26,
+      "source_surface_triangles": 886
+    },
+    "Back": {
+      "source_lock_regions": 43,
+      "visible_region_locks_built": 30,
+      "source_surface_triangles": 1016
+    },
+    "Right": {
+      "source_lock_regions": 29,
+      "visible_region_locks_built": 27,
+      "source_surface_triangles": 1051
+    }
+  },
+  "hair_registration": {
+    "uniform_pixels_per_metre": 950.0,
+    "anchor_pixel_y": 1705.0,
+    "views": [
+      [
+        "Front",
+        0,
+        545,
+        290
+      ],
+      [
+        "Left",
+        545,
+        1100,
+        805
+      ],
+      [
+        "Back",
+        1100,
+        1625,
+        1358
+      ],
+      [
+        "Right",
+        1625,
+        2172,
+        1908
+      ]
+    ]
+  },
+  "parts": {
+    "Engineer.Body.Fitted": {
+      "vertices": 1835,
+      "faces": 2016,
+      "triangles": 3666,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    "Engineer.Head.Fitted": {
+      "vertices": 231,
+      "faces": 241,
+      "triangles": 458,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    "Engineer.Hair.007": {
+      "vertices": 10295,
+      "faces": 14309,
+      "triangles": 26473,
+      "boundary_edges": 311,
+      "nonmanifold_edges": 3876
+    }
+  },
+  "exact_four_view_polygon_match": false,
+  "runtime_installed": false,
+  "status": "Construction pass; inspect saved meshes against all source views before acceptance.",
+  "source_conflicts": [
+    "Front and back widths and grid placements differ. Side arms are down while front and back arms use A pose."
+  ],
+  "total_vertices": 12361,
+  "rendered_from_reloaded_saved_file": true,
+  "review_images": [
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingFourView20261211\\Engineer\\Review\\front-reference-vs-mesh.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingFourView20261211\\Engineer\\Review\\left-reference-vs-mesh.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingFourView20261211\\Engineer\\Review\\back-reference-vs-mesh.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingFourView20261211\\Engineer\\Review\\right-reference-vs-mesh.png"
+  ],
+  "body_connectivity": "Medic accepted anatomical topology, independently fitted to target source masks; prior direct cell reconstruction preserved separately.",
+  "frontal_hair_opening_cut_from_original_alpha": true
+}

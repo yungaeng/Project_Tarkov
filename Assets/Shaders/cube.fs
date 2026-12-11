@@ -82,6 +82,9 @@ vec3 localLights(vec3 p,vec3 n) {
 
 void main()
 {
+    // Hide the local head in every look direction, including looking backward
+    // from the eye offset. Near-plane clipping alone leaves the face visible.
+    if (firstPersonCharacter && skinned && (CoverageHeadWeight > 0.15 || Garment == 7)) discard;
     if (firstPersonCharacter && FragPos.y > viewPos.y - 0.25 &&
         length(viewPos - FragPos) < 0.65 &&
         (view * vec4(FragPos, 1.0)).z > -0.10) discard;
@@ -242,7 +245,7 @@ void main()
     vec3 color = albedo * (lighting+localLights(FragPos,norm));
 
     float distanceToCamera = length(viewPos - FragPos);
-    float fogAmount = smoothstep(85.0, 235.0, distanceToCamera);
+    float fogAmount = smoothstep(120.0, 700.0, distanceToCamera);
     color = mix(color, SrgbToLinear(fogColor), fogAmount);
 
     FragColor = vec4(LinearToSrgb(AcesToneMap(color)), opacity);

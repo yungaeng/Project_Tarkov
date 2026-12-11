@@ -1,0 +1,161 @@
+{
+  "name": "Merchant",
+  "sources": {
+    "03_merchant_bald_v2.png": "9205871062bb8d4c8ee970e25938b220fed84aae225f8a53522d9bde60dd5c0d",
+    "03_merchant_hair_v2.png": "ea8ab0bb1bca7b946dc6a112e70c3f168f363816377e27e78a63a0a41fb40715",
+    "03_merchant.png": "fb5cd5311b014c0c568c12bce225d56e0826528b54afff6ddfddf26d3401602c"
+  },
+  "body_views": {
+    "Front": {
+      "crop": [
+        8,
+        0,
+        490,
+        1024
+      ],
+      "origin": [
+        250,
+        984
+      ],
+      "source_cells": 278,
+      "vertices": 699,
+      "faces": 367
+    },
+    "Left": {
+      "crop": [
+        500,
+        0,
+        685,
+        1024
+      ],
+      "origin": [
+        596,
+        984
+      ],
+      "source_cells": 184,
+      "vertices": 416,
+      "faces": 251
+    },
+    "Back": {
+      "crop": [
+        745,
+        0,
+        1220,
+        1024
+      ],
+      "origin": [
+        970,
+        984
+      ],
+      "source_cells": 258,
+      "vertices": 638,
+      "faces": 352
+    },
+    "Right": {
+      "crop": [
+        1275,
+        0,
+        1470,
+        1024
+      ],
+      "origin": [
+        1360,
+        984
+      ],
+      "source_cells": 186,
+      "vertices": 409,
+      "faces": 244
+    }
+  },
+  "hair_source_locks": {
+    "Front": {
+      "source_lock_regions": 23,
+      "visible_region_locks_built": 23,
+      "source_surface_triangles": 435
+    },
+    "Left": {
+      "source_lock_regions": 32,
+      "visible_region_locks_built": 28,
+      "source_surface_triangles": 431
+    },
+    "Back": {
+      "source_lock_regions": 45,
+      "visible_region_locks_built": 36,
+      "source_surface_triangles": 532
+    },
+    "Right": {
+      "source_lock_regions": 33,
+      "visible_region_locks_built": 28,
+      "source_surface_triangles": 507
+    }
+  },
+  "hair_registration": {
+    "uniform_pixels_per_metre": 1700.0,
+    "anchor_pixel_y": 3050.0,
+    "views": [
+      [
+        "Front",
+        0,
+        540,
+        286
+      ],
+      [
+        "Left",
+        540,
+        1090,
+        810
+      ],
+      [
+        "Back",
+        1090,
+        1620,
+        1358
+      ],
+      [
+        "Right",
+        1620,
+        2172,
+        1908
+      ]
+    ]
+  },
+  "parts": {
+    "Merchant.Body.Fitted": {
+      "vertices": 1835,
+      "faces": 2016,
+      "triangles": 3666,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    "Merchant.Head.Fitted": {
+      "vertices": 231,
+      "faces": 241,
+      "triangles": 458,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    "Merchant.Hair.005": {
+      "vertices": 8042,
+      "faces": 10106,
+      "triangles": 24832,
+      "boundary_edges": 112,
+      "nonmanifold_edges": 5014
+    }
+  },
+  "exact_four_view_polygon_match": false,
+  "runtime_installed": false,
+  "status": "Construction pass; inspect saved meshes against all source views before acceptance.",
+  "source_conflicts": [
+    "Front and back widths and grid placements differ. Side arms are down while front and back arms use A pose."
+  ],
+  "total_vertices": 10108,
+  "rendered_from_reloaded_saved_file": true,
+  "review_images": [
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingFourView20261211\\Merchant\\Review\\front-reference-vs-mesh.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingFourView20261211\\Merchant\\Review\\left-reference-vs-mesh.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingFourView20261211\\Merchant\\Review\\back-reference-vs-mesh.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingFourView20261211\\Merchant\\Review\\right-reference-vs-mesh.png"
+  ],
+  "body_connectivity": "Medic accepted anatomical topology, independently fitted to target source masks; prior direct cell reconstruction preserved separately.",
+  "frontal_hair_opening_cut_from_original_alpha": true
+}

@@ -2,6 +2,7 @@
 #include "../Game/Character/Character.h"
 #include <glm/gtc/matrix_transform.hpp>
 #include <algorithm>
+#include <limits>
 
 using FarmingContact::Capsule;
 using FarmingContact::Between;
@@ -76,6 +77,24 @@ void CharacterVisual::ConstrainFarmingHands(const Character& character, const Ch
     const auto targetModel = other.ModelMatrix(target);
     const auto targetNormal = glm::transpose(glm::inverse(glm::mat3(targetModel)));
     auto world = [&](const std::string& node) { return glm::vec3(model*glm::vec4(animation.NodePosition(node),1)); };
+    // Different bodies can put the same authored grip just beyond arm reach.
+    // Bend the upper torso toward the searched surface; never stretch the arms
+    // or translate planted pelvis/leg branches to hide an unreachable contact.
+    for(int iteration=0;iteration<8;++iteration) {
+        glm::vec3 center(0);float excess=0.f;
+        for(size_t i=0;i<2;++i) {
+            const std::string side=i==0?"Right":"Left";
+            const auto wrist=glm::vec3(targetModel*glm::vec4(farmingGrips[i],1))+
+                Unit(targetNormal*farmingGripNormals[i])*.02f;
+            const auto shoulder=world(side+"Arm");
+            const float reach=glm::length(world(side+"ForeArm")-shoulder)+glm::length(world(side+"Hand")-world(side+"ForeArm"));
+            excess=(std::max)(excess,glm::length(wrist-shoulder)-reach+.012f);center+=wrist*.5f;
+        }
+        if(excess<=.001f) break;
+        const auto pivot=world("Spine"),axis=world("Spine1")-pivot;
+        const auto desired=Unit(glm::mix(Unit(axis),Unit(center-pivot),std::clamp(excess/.3f,.06f,.3f)));
+        animation.AimBoneDirection("Spine","Spine1",Unit(glm::mat3(inverse)*desired));
+    }
     const auto right = Unit(world("RightArm")-world("LeftArm"),{1,0,0});
     const auto along = Unit(glm::mat3(targetModel)*(other.animation.NodePosition("Spine2")-other.animation.NodePosition("Hips")),{0,0,1});
     for (size_t i = 0; i < farmingGrips.size(); ++i) {
@@ -93,7 +112,7 @@ void CharacterVisual::ConstrainFarmingHands(const Character& character, const Ch
 }
 
 bool CharacterVisual::BeginFarmingPair(Character& character, const Character& target, CharacterVisual& other,
-    const std::function<bool(const glm::vec3&)>& placementClear)
+    const std::function<bool(const glm::vec3&)>& placementClear, bool requireClearance)
 {
     if (!assets || !other.assets) return false;
     SetFarmingPresentation(true);
@@ -126,6 +145,11 @@ bool CharacterVisual::BeginFarmingPair(Character& character, const Character& ta
         reach[i] = glm::length(world(side+"ForeArm")-shoulderPoints[i])+glm::length(world(side+"Hand")-world(side+"ForeArm"));
     }
     farmingGripValid = true;
+    ConstrainFarmingHands(character,target,other);
+    for(size_t i=0;i<2;++i) {
+        const std::string side=i==0?"Right":"Left";
+        shoulderPoints[i]=world(side+"Arm");
+    }
     const auto targetCapsules = other.FarmingCapsules(target);
     auto sample = [&](float fraction) {
         SampleFarmingMotion(fraction);
@@ -149,8 +173,8 @@ bool CharacterVisual::BeginFarmingPair(Character& character, const Character& ta
         }
         return cost;
     };
-    std::array<std::vector<Capsule>,3> swept;
-    const float phases[] = {0.f,.25f,.75f};
+    const std::vector<float> phases=requireClearance?std::vector<float>{0.f,.125f,.25f,.375f,.5f,.625f,.75f,.875f}:std::vector<float>{0.f,.25f,.75f};
+    std::vector<std::vector<Capsule>> swept(phases.size());
     for (size_t i = 0; i < swept.size(); ++i) { sample(phases[i]); swept[i] = FarmingCapsules(character); }
     animation.RestoreLocalPose(base);
     auto placementCost = [&](const glm::vec3& candidateShift) {
@@ -161,32 +185,59 @@ bool CharacterVisual::BeginFarmingPair(Character& character, const Character& ta
         }
         return cost;
     };
+    auto bodiesClear = [&](const std::vector<Capsule>& capsules,const glm::vec3& shift) {
+        for(size_t i=0;i<capsules.size();++i) {
+            // Hands may touch the searched pockets. Head, torso, knees and
+            // shins must remain outside the corpse throughout the loop.
+            if(i==7 || i==8 || i==12 || i==13) continue;
+            auto capsule=capsules[i];capsule.a+=shift;capsule.b+=shift;
+            for(const auto& opposing:targetCapsules)
+                if(Between(capsule,opposing).gap<0.f)return false;
+        }
+        return true;
+    };
+    auto reachable=[&](const glm::vec3& shift) {
+        for(size_t i=0;i<reach.size();++i)
+            if(glm::length(wristTargets[i]-shoulderPoints[i]-shift)>reach[i]+.02f) return false;
+        return true;
+    };
+    bool fitted=(!placementClear || placementClear(origin)) && (!requireClearance || reachable({0,0,0}));
+    if(requireClearance)for(const auto& capsules:swept)fitted=fitted&&bodiesClear(capsules,{0,0,0});
     // The authored placement is always a usable baseline. A conservative capsule
     // or mattress support estimate must not veto all four preview animations.
     float best = placementCost({0,0,0});
     for (const auto& capsules : swept) best += overlapCost(capsules,{0,0,0})/float(swept.size());
+    if(requireClearance && !fitted) best=std::numeric_limits<float>::infinity();
     glm::vec3 shift(0);
     // Only fit on entry: the selected anchor never slides the planted knees during playback.
-    for (int x = -20; x <= 20; ++x) for (int z = -20; z <= 20; ++z) {
+    const int range=requireClearance?40:20;
+    for (int x = -range; x <= range; ++x) for (int z = -range; z <= range; ++z) {
         const int distance = x*x+z*z;
-        if (distance == 0 || distance > 400) continue;
+        if (distance == 0 || distance > range*range) continue;
         const glm::vec3 candidateShift(x*.03f,0,z*.03f), candidate = origin+candidateShift;
         if (placementClear && !placementClear(candidate)) continue;
+        if (requireClearance && !reachable(candidateShift)) continue;
         const float travel = placementCost(candidateShift);
         if (travel >= best) continue;
+        if(requireClearance) {
+            bool clear=true;for(const auto& capsules:swept)if(!bodiesClear(capsules,candidateShift)){clear=false;break;}
+            if(!clear)continue;
+        }
         float estimate = travel;
         for (const auto& capsules : swept) estimate += overlapCost(capsules,candidateShift)/float(swept.size());
         if (estimate >= best) continue;
         // Recheck the constrained arms at the candidate, rather than translating their grip targets.
         character.position = candidate;
         float cost = travel;
-        for (float phase : phases) { sample(phase); cost += overlapCost(FarmingCapsules(character),{0,0,0})/float(swept.size()); }
+        bool clear=true;
+        for (float phase : phases) { sample(phase);const auto capsules=FarmingCapsules(character);cost += overlapCost(capsules,{0,0,0})/float(swept.size());if(requireClearance&&!bodiesClear(capsules,{0,0,0}))clear=false; }
         character.position = origin;
         animation.RestoreLocalPose(base);
-        if (cost < best) { best = cost; shift = candidateShift; }
+        if (clear && cost < best) { best = cost; shift = candidateShift; fitted=true; }
     }
     character.position = origin;
     animation.RestoreLocalPose(base);
+    if(requireClearance && !fitted) {SetFarmingPresentation(false);other.SetFarmingPresentation(false);return false;}
     character.position += shift;
     ConstrainFarmingHands(character,target,other);
     // Waist-only clips restore this fitted pose before each loop sample.

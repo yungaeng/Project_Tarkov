@@ -1,0 +1,13 @@
+00:00.031  color_management | Using config from OCIO: "C:\Program Files\WindowsApps\BlenderFoundation.Blender_5.3.0.0_x64__ppwjx1n5r4v9t\Blender\5.3\datafiles\colormanagement\config.ocio"
+00:02.547  blend            | Read blend: "F:\Git Repository\Project_Tarkov\Assets\ArtSource\Characters\ReferenceHuman20261211\reference-human-fourview.blend"
+AUDIT {'vertices': 2597, 'faces': 2131, 'triangles': 5190, 'nonmanifold_edges': 0, 'boundary_edges': 0, 'components': [2597]}
+00:05.406  render           | Saved: 'F:\Git Repository\Project_Tarkov\Assets\ArtSource\Characters\ReferenceHuman20261211\front.png'
+00:05.469  render           | Saved: 'F:\Git Repository\Project_Tarkov\Assets\ArtSource\Characters\ReferenceHuman20261211\left.png'
+00:05.563  render           | Saved: 'F:\Git Repository\Project_Tarkov\Assets\ArtSource\Characters\ReferenceHuman20261211\back.png'
+00:05.610  render           | Saved: 'F:\Git Repository\Project_Tarkov\Assets\ArtSource\Characters\ReferenceHuman20261211\right.png'
+00:05.703  render           | Saved: 'F:\Git Repository\Project_Tarkov\Assets\ArtSource\Characters\ReferenceHuman20261211\perspective.png'
+Info: Saved as "reference-human-fourview.blend"
+REFINED_SAVED
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

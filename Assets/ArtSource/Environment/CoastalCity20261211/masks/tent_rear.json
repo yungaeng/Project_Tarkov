@@ -1,0 +1,41 @@
+{
+  "apertureWidthMeters": 2.4,
+  "apertureHeightMeters": 2.6,
+  "generator": "deterministic rectangular mask; no third-party tracing dependencies",
+  "contours": [
+    {
+      "role": "outer",
+      "points": [
+        [
+          0.1484375,
+          0
+        ],
+        [
+          0.8515625,
+          0
+        ],
+        [
+          0.8515625,
+          0.83984375
+        ],
+        [
+          0.1484375,
+          0.83984375
+        ]
+      ]
+    }
+  ],
+  "imageSize": [
+    256,
+    256
+  ],
+  "heightMeters": 3.1,
+  "id": "tent_rear",
+  "sourceSha256": "e0e0b6705742b4d683827037a60bab3452b731b9bd68821c1de4c9db45eb81c2",
+  "schema": "game-room.opening-cutter.v1",
+  "widthMeters": 3.4,
+  "kind": "door",
+  "depthMeters": 0.04,
+  "sillMeters": 0,
+  "source": "tent_rear.png"
+}

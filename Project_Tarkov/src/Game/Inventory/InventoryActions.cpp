@@ -1,6 +1,7 @@
 #include "InventoryActions.h"
 #include "../Character/Player.h"
 #include "../Combat/LootSystem.h"
+#include "../../Core/GameAudio.h"
 #include <string>
 
 void InventoryActions::Update(Player& player, LootSystem& loot, const Camera& camera, const CollisionWorld& world, bool enabled)
@@ -21,6 +22,7 @@ void InventoryActions::Update(Player& player, LootSystem& loot, const Camera& ca
         if (stack && stack->type == ItemType::Bandage && next.Heal(bodyTarget) &&
             inventory.Remove(healingStack, 1)) {
             player.vitals = next;
+            GameAudio::Get().Play(GameSound::Bandage,.3f);
             loot.Notify(std::string(BodyPartNames[static_cast<int>(bodyTarget)]) + " 부위를 치료했습니다");
             healingMode = false;
             healingStack = 0;
@@ -54,8 +56,9 @@ void InventoryActions::Update(Player& player, LootSystem& loot, const Camera& ca
                 return;
             }
             auto next = player.vitals;
+            const bool drinking=stack->type==ItemType::Water;
             const bool applied = stack->type == ItemType::Water ? next.Drink() : stack->type == ItemType::Food ? next.Eat() : false;
-            if (applied && inventory.Remove(target, 1)) { player.vitals = next; loot.Notify("아이템을 사용했습니다"); }
+            if (applied && inventory.Remove(target, 1)) { player.vitals = next; GameAudio::Get().Play(drinking?GameSound::Drink:GameSound::Eat,.3f); loot.Notify("아이템을 사용했습니다"); }
             else loot.Notify("사용 불가: 회복할 필요가 없거나 소모품이 아닙니다");
         }
         else if (action == InventoryAction::DropOne || action == InventoryAction::DropAll)

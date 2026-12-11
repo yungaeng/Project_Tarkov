@@ -1,6 +1,8 @@
 #include "../../Core/LoadingTimer.h"
 #include "../../Core/Time.h"
-#include "../Raid/RaidScene.h"
+#include "HideoutScene.h"
+#include "GalleryScene.h"
+#include "BedCamera.h"
 #include "../World/SceneLights.h"
 #include "../../Core/WorldClock.h"
 #include "../../Core/Logger.h"
@@ -15,6 +17,7 @@
 #include "../../Core/Input.h"
 #include "../../Scene/SceneManager.h"
 #include "../../Graphics/Renderer.h"
+#include "../../Graphics/HideoutModels.h"
 #include <glm/trigonometric.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <stdexcept>
@@ -31,23 +34,13 @@
 #include <array>
 
 namespace {
-constexpr float BedPoseCameraYaw = 90.f;
-constexpr float BedPoseCameraPitch = 22.f;
-constexpr float BedPoseCameraRadius = 3.f;
-constexpr float BedPoseCameraFieldOfView = 40.f;
-
 const std::array<const char*,Relationship::PersonCount> DialogueScripts{
     "seoyun","jia","narin"
 };
 
 const std::vector<Relationship::EventDef>& HideoutDialogueEvents()
 {
-    static const std::vector<Relationship::EventDef> events{
-        {0,0,7,"","seoyun_01"},
-        {1,0,7,"","jia_01"},
-        {2,0,7,"","narin_01"}
-    };
-    return events;
+    return Relationship::System::Events();
 }
 
 struct GiftDefinition {
@@ -62,7 +55,7 @@ constexpr std::array<GiftDefinition,3> GiftDefinitions{{
 }};
 }
 
-Dialogue::Context RaidScene::BuildDialogueContext(int profile) const
+Dialogue::Context HideoutScene::BuildDialogueContext(int profile) const
 {
     Dialogue::Context context;
     context.affinity=hideout.relations.Affinity(profile);
@@ -71,6 +64,8 @@ Dialogue::Context RaidScene::BuildDialogueContext(int profile) const
         if(flag=="invited")
             return profile>=0 && profile<static_cast<int>(invitedResidents.size()) &&
                 invitedResidents[static_cast<std::size_t>(profile)];
+        for(const auto& event:HideoutDialogueEvents())if(flag=="seen_"+event.id)
+            return (hideout.relations.people[event.person].seenEvents & (1u<<event.bit))!=0;
         return hideout.relations.HasFlag(flag);
     };
     context.dailyAvailable=[this,profile](const std::string& key) {
@@ -79,25 +74,27 @@ Dialogue::Context RaidScene::BuildDialogueContext(int profile) const
     return context;
 }
 
-void RaidScene::ApplyDialogueEffect(int profile,const Dialogue::Effect& effect)
+bool HideoutScene::ApplyDialogueResult(int profile,const Dialogue::Result& result)
 {
-    switch(effect.kind) {
-    case Dialogue::Effect::Kind::Affinity:
-        if(effect.daily.empty() || hideout.relations.DailyAvailable(profile,effect.daily)) {
-            hideout.relations.Add(profile,effect.amount);
-            if(!effect.daily.empty()) hideout.relations.MarkDaily(profile,effect.daily);
-        }
-        break;
-    case Dialogue::Effect::Kind::SetFlag:
-        hideout.relations.SetFlag(effect.key);
-        break;
-    case Dialogue::Effect::Kind::UnlockEvent:
-        hideout.relations.EvaluateEvents(HideoutDialogueEvents());
-        break;
+    if(!result.completed || result.replay)return false;
+    auto storage=hideout.storage;auto relations=hideout.relations;
+    for(const auto& gift:reservedGifts)if(storage.Count(gift.first)<gift.second || storage.Take(gift.first,gift.second)!=gift.second) {
+        hideout.message="선물 물품이 변경되어 대화 결과를 반영하지 않았습니다.";return false;
     }
+    for(const auto& effect:result.effects) {
+        if(!effect.daily.empty() && !relations.DailyAvailable(profile,effect.daily))continue;
+        switch(effect.kind) {
+        case Dialogue::Effect::Kind::Affinity:relations.Add(profile,effect.amount,effect.daily.empty()?"dialogue":effect.daily);break;
+        case Dialogue::Effect::Kind::SetFlag:relations.SetFlag(effect.key);break;
+        case Dialogue::Effect::Kind::UnlockEvent:relations.EvaluateEvents(HideoutDialogueEvents());break;
+        }
+        if(!effect.daily.empty())relations.MarkDaily(profile,effect.daily);
+    }
+    if(replayPerson>=0 && replayBit>=0)relations.MarkSeen(replayPerson,replayBit);
+    hideout.storage=std::move(storage);hideout.relations=std::move(relations);hideout.MarkChanged();return true;
 }
 
-Dialogue::Portrait RaidScene::GetDialoguePortrait(int profile,const std::string& face)
+Dialogue::Portrait HideoutScene::LoadDialoguePortrait(int profile,const std::string& face)
 {
     if(profile<0 || profile>=static_cast<int>(DialogueScripts.size())) return {};
     const std::string character=DialogueScripts[static_cast<std::size_t>(profile)];
@@ -123,13 +120,24 @@ Dialogue::Portrait RaidScene::GetDialoguePortrait(int profile,const std::string&
     return {found->second->id,found->second->width,found->second->height};
 }
 
-bool RaidScene::BeginScavDialogue(int profile)
+Dialogue::Portrait HideoutScene::GetDialoguePortrait(int profile,const std::string& face) const
+{
+    if(profile<0 || profile>=static_cast<int>(DialogueScripts.size()))return {};
+    const bool cg=face.rfind("cg/",0)==0;
+    const std::string asset=cg?"Dialogue/CG/"+face.substr(3)+".png":
+        "Dialogue/Portraits/"+std::string(DialogueScripts[profile])+"_"+face+".png";
+    const auto found=dialoguePortraits.find(asset);
+    if(found==dialoguePortraits.end() || !found->second)return {};
+    return {found->second->id,found->second->width,found->second->height};
+}
+
+bool HideoutScene::BeginScavDialogue(int profile, bool replay, const std::string& entry)
 {
     if(profile<0 || profile>=static_cast<int>(DialogueScripts.size()) ||
         profile>=static_cast<int>(hideout.scavProfiles.size()) ||
         !hideout.scavProfiles[static_cast<std::size_t>(profile)].unlocked) {
         hideout.message="대화를 시작할 수 없는 인물입니다.";
-        hideoutPrompt=0;
+        SetHideoutUi(HideoutUi::None);
         Input::SetCursorCaptured(true);
         return false;
     }
@@ -142,31 +150,41 @@ bool RaidScene::BeginScavDialogue(int profile)
         if(!script.LoadFromFile(path,error)) {
             Logger::Error(error);
             hideout.message=error;
-            hideoutPrompt=0;
+            SetHideoutUi(HideoutUi::None);
             Input::SetCursorCaptured(true);
             return false;
         }
         found=dialogueScripts.emplace(profile,std::move(script)).first;
     }
     dialoguePerson=profile;
-    if(!dialogue.Start(found->second,BuildDialogueContext(profile),"entry",
-        [this,profile](const Dialogue::Effect& effect){ ApplyDialogueEffect(profile,effect); })) {
+    dialogueReplay=replay;dialogueCancelled=false;replayPerson=-1;replayBit=-1;
+    reservedGifts.clear();
+    if(!dialogue.Start(found->second,BuildDialogueContext(profile),entry,replay)) {
         hideout.message=dialogue.LastError();
         dialoguePerson=-1;
-        hideoutPrompt=0;
+        SetHideoutUi(HideoutUi::None);
         Input::SetCursorCaptured(true);
         return false;
     }
     pendingDialogueInput={};
     pendingGiftInput={};
     dialoguePortraits.clear();
+    for(const auto& node:found->second.Nodes())
+        LoadDialoguePortrait(profile,node.cg.empty()?node.face:"cg/"+node.cg);
+    dialoguePortraitBody=Character{};
+    dialoguePortraitBody.position={0,0,0};dialoguePortraitBody.rotation.y=0;
+    dialoguePortraitBody.clothingMask=hideout.scavProfiles[profile].clothingMask;
+    dialoguePortraitBody.scale=hideout.scavProfiles[profile].scale;
+    dialoguePortraitVisual.Reset();
+    dialoguePortraitVisual.Init(ScavCharacterId(profile),hideout.scavProfiles[profile].appearance);
+    dialoguePortraitVisual.Update(0,dialoguePortraitBody,{false,false,false,false,0,0,false});
     player->StopMovement();
     playerController.SetInputBlocked(true);
     Input::SetCursorCaptured(false);
     return true;
 }
 
-void RaidScene::ToggleResidentInvite(int profile)
+void HideoutScene::ToggleResidentInvite(int profile)
 {
     if(profile<0 || profile>=static_cast<int>(invitedResidents.size()) ||
         profile>=static_cast<int>(hideout.scavProfiles.size())) return;
@@ -184,9 +202,17 @@ void RaidScene::ToggleResidentInvite(int profile)
     residentWalks[index]={{},1.5f,false};
 }
 
-void RaidScene::FinishScavDialogue(Dialogue::FollowUp followUp)
+void HideoutScene::FinishScavDialogue(Dialogue::Result result)
 {
     const int profile=dialoguePerson;
+    if(dialogueReplay) {
+        dialogueReplay=false;dialoguePerson=-1;dialoguePortraits.clear();reservedGifts.clear();
+        pendingDialogueInput={};pendingGiftInput={};
+        SetHideoutUi(HideoutUi::Gallery);return;
+    }
+    const bool applied=!dialogueCancelled && ApplyDialogueResult(profile,result);
+    const auto followUp=applied?result.followUp:Dialogue::FollowUp::None;
+    reservedGifts.clear();replayPerson=-1;replayBit=-1;
     bool keepQuestOpen=followUp==Dialogue::FollowUp::Quest;
     switch(followUp) {
     case Dialogue::FollowUp::Quest:
@@ -213,8 +239,10 @@ void RaidScene::FinishScavDialogue(Dialogue::FollowUp followUp)
     case Dialogue::FollowUp::None:
         break;
     }
-    hideout.relations.EvaluateEvents(HideoutDialogueEvents());
-    if(!hideout.Save()) hideout.message="대화 상태를 저장하지 못했습니다: "+hideout.message;
+    if(applied) {
+        hideout.relations.EvaluateEvents(HideoutDialogueEvents());
+        if(!hideout.Save()) hideout.message="대화 상태를 저장하지 못했습니다: "+hideout.message;
+    }
     dialoguePortraits.clear();
     pendingDialogueInput={};
     pendingGiftInput={};
@@ -222,11 +250,11 @@ void RaidScene::FinishScavDialogue(Dialogue::FollowUp followUp)
     Input::SetCursorCaptured(!keepQuestOpen);
     if(!keepQuestOpen) {
         dialoguePerson=-1;
-        hideoutPrompt=0;
+        SetHideoutUi(HideoutUi::None);
     }
 }
 
-void RaidScene::UpdateDialogue()
+void HideoutScene::UpdateDialogue()
 {
     if(!dialogue.Active()) return;
     if(Input::GetKeyDown(GLFW_KEY_ESCAPE)) {
@@ -234,8 +262,8 @@ void RaidScene::UpdateDialogue()
             dialogue.GiftChosen("","");
             return;
         }
-        dialogue.Stop();
-        FinishScavDialogue(dialogue.TakeFollowUp());
+        dialogueCancelled=true;dialogue.Stop();
+        FinishScavDialogue(dialogue.TakeResult());
         return;
     }
     if(dialogue.WaitingForGift()) {
@@ -243,8 +271,9 @@ void RaidScene::UpdateDialogue()
         else if(pendingGiftInput.chosen && pendingGiftInput.index>=0 &&
             pendingGiftInput.index<static_cast<int>(GiftDefinitions.size())) {
             const auto& gift=GiftDefinitions[static_cast<std::size_t>(pendingGiftInput.index)];
-            if(hideout.storage.Take(gift.type,1)==1)
-                dialogue.GiftChosen(gift.key,GetItemDefinition(gift.type).name);
+            if(hideout.storage.Count(gift.type)>reservedGifts[gift.type]) {
+                ++reservedGifts[gift.type];dialogue.GiftChosen(gift.key,GetItemDefinition(gift.type).name);
+            }
             else
                 dialogue.GiftChosen("","");
         }
@@ -256,10 +285,16 @@ void RaidScene::UpdateDialogue()
         dialogue.Advance();
         pendingDialogueInput={};
     }
-    if(!dialogue.Active()) FinishScavDialogue(dialogue.TakeFollowUp());
+    if(!dialogueReplay && dialogue.Current()) {
+        for(const auto& event:HideoutDialogueEvents())
+            if(event.person==dialoguePerson && event.node==dialogue.Current()->id && hideout.relations.IsUnlocked(event.person,event.bit)) {
+                replayPerson=event.person;replayBit=event.bit;
+            }
+    }
+    if(!dialogue.Active()) FinishScavDialogue(dialogue.TakeResult());
 }
 
-void RaidScene::ApplyScavQuestAction()
+void HideoutScene::ApplyScavQuestAction()
 {
     if(!scavQuestPanelOpen) return;
     const auto action=pendingScavQuestAction;
@@ -267,7 +302,7 @@ void RaidScene::ApplyScavQuestAction()
     if(action==RaidHud::ScavQuestAction::Close) {
         scavQuestPanelOpen=false;
         dialoguePerson=-1;
-        hideoutPrompt=0;
+        SetHideoutUi(HideoutUi::None);
         Input::SetCursorCaptured(true);
         return;
     }
@@ -287,24 +322,34 @@ void RaidScene::ApplyScavQuestAction()
     }
 }
 
-void RaidScene::RebuildHideout(int activeBedRoom)
+void HideoutScene::RebuildHideout(int)
 {
-    HideoutMap::Build(collisionWorld,mapBatches,
-        hideout.AvailableRoomCount(),hideout.rescuedRoomMask,activeBedRoom,false);
-    // Warm every imported material whenever room/bed geometry is rebuilt.
+    HideoutMap::Build(collisionWorld,mapBatches,hideout.AvailableRoomCount(),hideout.rescuedRoomMask,-2,false);
     worldMaterials.Prepare(mapBatches);
+    for(int room=0;room<4;++room) {
+        roomGates[room]=collisionWorld.AddGate({{room*6.f+2.05f,0,-.12f},{room*6.f+3.95f,2.6f,.12f}},hideout.story.rooms[room].locked);
+        appliedRoomLocks[room]=hideout.story.rooms[room].locked;
+        bedBlankets[room].clear();
+        if(room>=Hideout::InitialRoomCount && !hideout.HasRescuedSurvivor(room))continue;
+        if(HideoutModels::Available())HideoutModels::AppendBlanket(bedBlankets[room],room);
+        else {
+            std::vector<WorldGeometry::Block> blankets;HideoutLayout::AppendBlanket(room,blankets);
+            WorldGeometry::Bake(blankets,bedBlankets[room]);
+        }
+        worldMaterials.Prepare(bedBlankets[room]);
+    }
+    cachedBedRoom=-1;
+    collisionWorld.BuildIndex();
 }
 
-void RaidScene::EnterHideout()
+void HideoutScene::EnterHideout()
 {
     sceneManager.RunLoading([this] { LoadHideout(); }, [this] { Render(); });
 }
 
-void RaidScene::LoadHideout()
+void HideoutScene::LoadHideout()
 {
     LoadingTimer loadingTimer("Enter hideout");
-    raid.extractionState=ExtractionState::Outside;
-    raid.extraction=0;
     if (!hideout.floorLoot.WorldItems().empty()) hideout.floorLoot.PrepareAssets();
     // Recover legacy zero-water incapacitated profiles without clearing ordinary injuries.
     if (hideout.vitals.Hydration() <= 0.f && !hideout.vitals.Alive()) {
@@ -313,6 +358,10 @@ void RaidScene::LoadHideout()
         hideout.vitals.Restore(body,100.f,hideout.vitals.Stamina());
     }
     hideout.vitals.RefillHydration();
+    hideout.deferredWrites=true;
+    observedClockDay=WorldClock::Day();
+    syncedInventoryRevision=~std::uint64_t(0);
+    lastHideoutSave=WorldClock::elapsed;lastRelationshipTime=WorldClock::elapsed;
     RebuildHideout();
     player = std::make_unique<Player>();
     player->SetCollisionWorld(&collisionWorld);
@@ -333,39 +382,36 @@ void RaidScene::LoadHideout()
     merchantState.hasWeapon=false;
     hideoutMerchantVisual.Update(0,hideoutMerchant,merchantState);
     playerController.Reset();
-    firstPerson = false;
-    freeLook = false;
     camera = Camera{};
-    hideoutPanel = false;
-    hideoutStoragePanel = false;
-    hideoutTradingPanel = false;
-    hideoutExitMenu = false;
-    hideoutPrompt = hideoutZone = 0;
+    if(hideoutUi==HideoutUi::Inventory) SetHideoutUi(HideoutUi::None);
+    if(hideoutUi==HideoutUi::Storage) SetHideoutUi(HideoutUi::None);
+    if(hideoutUi==HideoutUi::Trade) SetHideoutUi(HideoutUi::None);
+    if(hideoutUi==HideoutUi::ExitMenu) SetHideoutUi(HideoutUi::None);
+    SetHideoutUi(HideoutUi::None);hideoutZone=0;
     hideoutPromptRoom = -1;
     hideoutPromptProfile = -1;
     hideoutNearbyScav = -1;
     hideoutBedPoseActive=false;
     hideoutBedPoseMessage.clear();
-    hideoutBedScavSelectionOpen=false;
+    if(hideoutUi==HideoutUi::Bed)SetHideoutUi(HideoutUi::None);
     hideoutBedScavMoved=false;
     hideoutBedScavProfile=-1;
     hideoutBedSelectionRoom=-1;
     hideoutBedTestPrompt=false;
-    corpseLootPanelOpen=false;
-    hideoutFurniture = -1;
+    hideoutInteraction={};
     hideoutCameraInRoom = false;
     hideoutCameraModelHidden = false;
     hideoutCameraBlend = 0.f;
     deployRequested = false;
     raidDoorMessage.clear();
     playerVisual.Update(0, *player, {false,false,false,false,0,0,false});
-    FollowCamera(camera);
+    cameraController.Follow(camera,*player);
     camera.position=collisionWorld.ConstrainCamera(
         player->position+glm::vec3(0,player->GetEyeHeight(),0),camera.position);
     Time::Init();
 }
 
-void RaidScene::ConfigureHideoutSwitchNpc()
+void HideoutScene::ConfigureHideoutSwitchNpc()
 {
     hideoutSwitchNpcAppearance = hideout.appearance == PlayerAppearance::Female
         ? PlayerAppearance::Male : PlayerAppearance::Female;
@@ -388,7 +434,8 @@ void RaidScene::ConfigureHideoutSwitchNpc()
     invitedResidents.resize(hideout.scavProfiles.size());
     for (int profile=0;profile<static_cast<int>(hideout.scavProfiles.size());++profile) {
         const auto& state=hideout.scavProfiles[profile];
-        if (!state.unlocked || (hideout.appearance==PlayerAppearance::Female && profile==hideout.activeScav)) continue;
+        if(!state.unlocked){invitedResidents[profile]=false;continue;}
+        if (hideout.appearance==PlayerAppearance::Female && profile==hideout.activeScav) continue;
         const int room=invitedResidents[profile] ? 0 : state.assignedRoom;
         auto resident=std::make_unique<Character>();
         resident->SetCollisionWorld(&collisionWorld);
@@ -407,7 +454,7 @@ void RaidScene::ConfigureHideoutSwitchNpc()
     }
 }
 
-std::vector<int> RaidScene::HideoutBedScavProfiles() const
+std::vector<int> HideoutScene::HideoutBedScavProfiles() const
 {
     std::vector<int> profiles;
     for (std::size_t i=0;i<hideoutResidentProfiles.size();++i) {
@@ -420,7 +467,7 @@ std::vector<int> RaidScene::HideoutBedScavProfiles() const
     return profiles;
 }
 
-Character* RaidScene::HideoutBedTarget()
+Character* HideoutScene::HideoutBedTarget()
 {
     if (hideoutBedScavProfile>=0) {
         for (std::size_t i=0;i<hideoutResidentProfiles.size();++i)
@@ -430,7 +477,7 @@ Character* RaidScene::HideoutBedTarget()
     return &hideoutSwitchNpc;
 }
 
-CharacterVisual* RaidScene::HideoutBedTargetVisual()
+CharacterVisual* HideoutScene::HideoutBedTargetVisual()
 {
     if (hideoutBedScavProfile>=0) {
         for (std::size_t i=0;i<hideoutResidentProfiles.size();++i)
@@ -440,7 +487,7 @@ CharacterVisual* RaidScene::HideoutBedTargetVisual()
     return &hideoutSwitchNpcVisual;
 }
 
-void RaidScene::BeginHideoutBedPoseTest(int room, int scavProfile)
+void HideoutScene::BeginHideoutBedPoseTest(int room, int scavProfile)
 {
     if (!player || room<0 || room>=Hideout::HideoutRoomCount ||
         (room>=Hideout::InitialRoomCount && !hideout.HasRescuedSurvivor(room))) return;
@@ -456,7 +503,7 @@ void RaidScene::BeginHideoutBedPoseTest(int room, int scavProfile)
     hideoutBedBeforeCamera=camera;
     hideoutBedTestRoom=room;
     hideoutBedScavProfile=scavProfile;
-    hideoutBedScavSelectionOpen=false;
+    if(hideoutUi==HideoutUi::Bed)SetHideoutUi(HideoutUi::None);
     hideoutBedSelectionRoom=-1;
     // Mattress top: .58 + (.20 * .9) / 2.
     const glm::vec3 bedPosition=HideoutLayout::Anchor(room,"bed")+glm::vec3(0,.67f,0);
@@ -508,13 +555,13 @@ void RaidScene::BeginHideoutBedPoseTest(int room, int scavProfile)
     hideoutCameraModelHidden=false;
     hideoutCameraBlend=0.f;
     hideoutBedPoseActive=true;
-    RebuildHideout(room);
+    PrepareBedVisual(room);
     BeginHideoutBedLooting();
     if (hideoutBedPoseActive) hideoutBedTestPrompt=false;
     Input::SetCursorCaptured(true);
 }
 
-void RaidScene::BeginHideoutBedLooting()
+void HideoutScene::BeginHideoutBedLooting()
 {
     const glm::vec3 bedPosition=HideoutLayout::Anchor(hideoutBedTestRoom,"bed")+glm::vec3(0,.67f,0);
     auto* target=HideoutBedTarget();
@@ -588,7 +635,7 @@ void RaidScene::BeginHideoutBedLooting()
     finish();
 }
 
-void RaidScene::EndHideoutBedPoseTest()
+void HideoutScene::EndHideoutBedPoseTest()
 {
     if (!hideoutBedPoseActive || !player) return;
     playerVisual.SetFarmingPresentation(false);
@@ -621,7 +668,7 @@ void RaidScene::EndHideoutBedPoseTest()
     hideoutBedNpcMoved=false;
     hideoutBedScavMoved=false;
     hideoutBedScavProfile=-1;
-    hideoutBedScavSelectionOpen=false;
+    if(hideoutUi==HideoutUi::Bed)SetHideoutUi(HideoutUi::None);
     hideoutBedSelectionRoom=-1;
     hideoutBedTestRoom=-1;
     hideoutBedPoseElapsed=0.f;
@@ -634,15 +681,21 @@ void RaidScene::EndHideoutBedPoseTest()
     hideoutCameraInRoom=false;
     hideoutCameraModelHidden=false;
     hideoutCameraBlend=0.f;
-    RebuildHideout();
+    PrepareBedVisual(-1);
     camera=hideoutBedBeforeCamera;
     Input::SetCursorCaptured(true);
 }
 
-void RaidScene::UpdateHideout(float dt)
+void HideoutScene::UpdateHideout(float dt)
 {
     dt = std::clamp(std::isfinite(dt) ? dt : 0.f, 0.f, .1f);
+    UpdateHideoutServices(dt);
     if(!hideout.ready) {
+        if(newGameRequested) {
+            newGameRequested=false;
+            if(hideout.StartNewGame())EnterHideout();
+            return;
+        }
         if(pendingRecoveryBackup>=0) {
             const auto backup=static_cast<std::size_t>(pendingRecoveryBackup);
             pendingRecoveryBackup=-1;
@@ -652,10 +705,12 @@ void RaidScene::UpdateHideout(float dt)
     }
     if(sleepRequested) {
         sleepRequested=false;
-        hideoutBedScavSelectionOpen=false;
+        if(hideoutUi==HideoutUi::Bed)SetHideoutUi(HideoutUi::None);
         hideoutBedSelectionRoom=-1;
         WorldClock::SleepUntilMorning();
-        hideout.relations.NextDay();
+        lastRelationshipTime=WorldClock::elapsed;togetherElapsed.fill(0);
+        hideout.AdvanceStoryDay();
+        observedClockDay=WorldClock::Day();
         hideout.relations.EvaluateEvents(HideoutDialogueEvents());
         hideout.Save();
         Input::SetCursorCaptured(true);
@@ -674,13 +729,14 @@ void RaidScene::UpdateHideout(float dt)
         ApplyScavQuestAction();
         return;
     }
-    if(hideoutPrompt==3 && dialoguePerson<0) {
+    if((hideoutUi==HideoutUi::Dialogue) && dialoguePerson<0) {
         BeginScavDialogue(hideoutPromptProfile);
         return;
     }
-    if (hideoutBedScavSelectionOpen) {
+    if(hideoutUi==HideoutUi::Board || hideoutUi==HideoutUi::Gallery)return;
+    if ((hideoutUi==HideoutUi::Bed)) {
         if (Input::GetKeyDown(GLFW_KEY_ESCAPE)) {
-            hideoutBedScavSelectionOpen=false;
+            if(hideoutUi==HideoutUi::Bed)SetHideoutUi(HideoutUi::None);
             hideoutBedSelectionRoom=-1;
             Input::SetCursorCaptured(true);
         }
@@ -708,47 +764,38 @@ void RaidScene::UpdateHideout(float dt)
             hideoutBedTestPrompt=true;
             return;
         }
-        const glm::vec3 center=HideoutLayout::Anchor(hideoutBedTestRoom,"bed")+glm::vec3(0,.9f,0);
-        const float yaw=glm::radians(BedPoseCameraYaw);
-        const float pitch=glm::radians(BedPoseCameraPitch);
-        camera.position=center+BedPoseCameraRadius*glm::vec3(std::cos(pitch)*std::sin(yaw),
-            std::sin(pitch),std::cos(pitch)*std::cos(yaw));
-        // The inspection view must obey the same ceiling/wall sweep as orbiting.
-        camera.position=collisionWorld.ConstrainCamera(center,camera.position);
-        camera.front=glm::normalize(center-camera.position);
-        camera.up={0,1,0};
-        camera.fieldOfView=BedPoseCameraFieldOfView;
+        camera=BedInspectionCamera(collisionWorld,HideoutLayout::Anchor(hideoutBedTestRoom,"bed"));
         return;
     }
     if (deployRequested) {
         deployRequested=false;
         StartRaid();
-        if (raid.phase==RaidPhase::Hideout) raidDoorMessage=hideout.message;
+        raidDoorMessage=hideout.message;
         return;
     }
-    if (hideoutExitMenu) {
+    if ((hideoutUi==HideoutUi::ExitMenu)) {
         if (Input::GetKeyDown(GLFW_KEY_ESCAPE)) {
-            hideoutExitMenu = false;
-            Input::SetCursorCaptured(!hideoutPanel&&!hideoutStoragePanel);
+            if(hud.HandlePauseEscape()) return;
+            SetHideoutUi(previousHideoutUi);
         }
         return;
     }
-    if (hideoutTradingPanel) {
+    if ((hideoutUi==HideoutUi::Trade)) {
         if (Input::GetKeyDown(GLFW_KEY_ESCAPE) || Input::GetKeyDown(GLFW_KEY_F)) {
-            hideout.trading.Rollback(tradeSession,hideout.storage);
+            hideout.trading.Rollback(tradeSession,hideout);
             tradeSession.open=false;
-            hideoutTradingPanel=false;
-            Input::SetCursorCaptured(!hideoutTradingPanel);
+            if(hideoutUi==HideoutUi::Trade) SetHideoutUi(HideoutUi::None);
+            Input::SetCursorCaptured(!(hideoutUi==HideoutUi::Trade));
         }
         return;
     }
-    if (hideoutPanel||hideoutStoragePanel) {
+    if ((hideoutUi==HideoutUi::Inventory)||(hideoutUi==HideoutUi::Storage)) {
         if (Input::GetKeyDown(GLFW_KEY_ESCAPE)) {
-            hideoutExitMenu = true;
+            SetHideoutUi(HideoutUi::ExitMenu);
             Input::SetCursorCaptured(false);
         } else if (Input::GetKeyDown(GLFW_KEY_F) || Input::GetKeyDown(GLFW_KEY_TAB)) {
-            hideoutPanel = false;
-            hideoutStoragePanel = false;
+            if(hideoutUi==HideoutUi::Inventory) SetHideoutUi(HideoutUi::None);
+            if(hideoutUi==HideoutUi::Storage) SetHideoutUi(HideoutUi::None);
             hud.CloseStoredContainer();
             player->appearance = hideout.appearance;
             player->clothingMask = hideout.clothingMask;
@@ -756,16 +803,16 @@ void RaidScene::UpdateHideout(float dt)
         }
         return;
     }
-    if (hideoutPrompt) {
+    if ((hideoutUi!=HideoutUi::None)) {
         if (Input::GetKeyDown(GLFW_KEY_ESCAPE)) {
-            hideoutPrompt = 0;
+            SetHideoutUi(HideoutUi::None);
             Input::SetCursorCaptured(true);
         }
         return;
     }
     if (Input::IsFocused() && Input::GetKeyDown(GLFW_KEY_TAB)) {
-        hideoutPanel = true;
-        hideoutStoragePanel = false;
+        SetHideoutUi(HideoutUi::Inventory);
+        if(hideoutUi==HideoutUi::Storage) SetHideoutUi(HideoutUi::None);
         hud.SetHideoutHealthTab(false);
         player->StopMovement();
         player->SetSprinting(false);
@@ -773,7 +820,7 @@ void RaidScene::UpdateHideout(float dt)
         return;
     }
     if (Input::GetKeyDown(GLFW_KEY_ESCAPE)) {
-        hideoutExitMenu = true;
+        SetHideoutUi(HideoutUi::ExitMenu);
         player->StopMovement();
         Input::SetCursorCaptured(false);
         return;
@@ -790,6 +837,7 @@ void RaidScene::UpdateHideout(float dt)
     if (Input::IsFocused()) cameraController.Rotate(camera, Input::GetMouseDelta());
     playerController.UpdateMovement(*player, camera);
     player->Update(dt);
+    UpdatePlayerAudio(dt,GameSound::StepHard);
     playerVisual.Update(dt, *player, {false,false,false,false,0,0,false});
     CharacterVisualState npcState;
     npcState.hasWeapon = false;
@@ -800,7 +848,8 @@ void RaidScene::UpdateHideout(float dt)
         auto& npc=*hideoutResidentNpcs[i];
         auto& walk=residentWalks[i];
         const int room=hideoutResidentRooms[i];
-        if (room>=0 && dt>0.f) {
+        if(room>=0 && hideout.story.rooms[room].locked) {npc.StopMovement();walk.walking=false;}
+        if (room>=0 && !hideout.story.rooms[room].locked && dt>0.f) {
             walk.wait-=dt;
             if (!walk.walking && walk.wait<=0.f) {
                 walk.target={room*6.f+std::uniform_real_distribution<float>(.9f,5.1f)(wanderRandom),
@@ -850,10 +899,13 @@ void RaidScene::UpdateHideout(float dt)
     else if (hideoutCameraModelHidden && hideoutCameraBlend <= .02f &&
         glm::length(camera.position-cameraFocus)>=.6f)
         hideoutCameraModelHidden = false;
-    player->GetInventory()=hideout.loadout;
-    player->clothingMask=hideout.clothingMask;
+    if(syncedInventoryRevision!=hideout.revision) {
+        player->GetInventory()=hideout.loadout;
+        player->clothingMask=hideout.clothingMask;
+        syncedInventoryRevision=hideout.revision;
+    }
     hideout.floorLoot.Update(dt,*player,camera,collisionWorld,Input::IsFocused(),false);
-    if (!hideoutPrompt && hideout.floorLoot.Target() && Input::GetKeyDown(GLFW_KEY_F)) {
+    if ((hideoutUi==HideoutUi::None) && hideout.floorLoot.Target() && Input::GetKeyDown(GLFW_KEY_F)) {
         const auto id=hideout.floorLoot.Target()->stack.id;
         hideout.TakeFromFloor({InventoryCommands::Action::Move,{3,id},0},*player,collisionWorld);
         return;
@@ -864,7 +916,7 @@ void RaidScene::UpdateHideout(float dt)
         hideoutZone=zone;
         player->StopMovement();
         player->SetSprinting(false);
-        hideoutPrompt=1;
+        SetHideoutUi(HideoutUi::Deploy);
         raidDoorMessage.clear();
         Input::SetCursorCaptured(false);
         return;
@@ -886,6 +938,8 @@ void RaidScene::UpdateHideout(float dt)
     }
     for (std::size_t i=0;i<hideoutResidentNpcs.size();++i) {
         const auto& resident=hideoutResidentNpcs[i];
+        const int residentRoom=hideoutResidentRooms[i];
+        if(residentRoom>=0 && hideout.story.rooms[residentRoom].locked)continue;
         const float dx=p.x-resident->position.x,dz=p.z-resident->position.z;
         const float distance=dx*dx+dz*dz;
         if (distance<nearestNpcDistance) {
@@ -898,15 +952,25 @@ void RaidScene::UpdateHideout(float dt)
             hideoutNearbyScav=hideoutPromptProfile;
         }
     }
-    hideoutFurniture = -1;
+    hideoutInteraction={};
     if (p.x>.2f && p.x<roomRight && p.z < .25f && p.z > -8.f) {
         hideoutFurnitureRoom = (std::min)(Hideout::HideoutRoomCount-1,
             static_cast<int>(p.x/6.f));
-        hideoutFurniture=HideoutLayout::NearestStorage(hideoutFurnitureRoom,p);
+        if(!hideout.story.rooms[hideoutFurnitureRoom].locked) {
+            hideoutInteraction=HideoutLayout::NearestInteraction(hideoutFurnitureRoom,p);
+
+        }
+    }
+    if(hideoutInteraction.kind==HideoutLayout::Kind::Board || hideoutInteraction.kind==HideoutLayout::Kind::Gallery) {
+        if(Input::GetKeyDown(GLFW_KEY_F)) {
+            if(hideoutInteraction.kind==HideoutLayout::Kind::Board)SetHideoutUi(HideoutUi::Board);
+            else if(hideout.Flush())sceneManager.RequestLoad(std::make_unique<GalleryScene>(sceneManager,hideout));
+            return;
+        }
     }
     hideoutBedTestRoom=-1;
     for (int room=0;room<Hideout::HideoutRoomCount;++room) {
-        if (room>=Hideout::InitialRoomCount && !hideout.HasRescuedSurvivor(room)) continue;
+        if ((room>=Hideout::InitialRoomCount && !hideout.HasRescuedSurvivor(room)) || hideout.story.rooms[room].locked) continue;
         const auto bed=HideoutLayout::Anchor(room,"bed");
         const float bedDx=p.x-bed.x,bedDz=p.z-bed.z;
         const float radius=HideoutLayout::InteractionRadius("bed");
@@ -917,18 +981,18 @@ void RaidScene::UpdateHideout(float dt)
         }
     }
     hideoutBedTestPrompt=hideoutBedTestRoom>=0;
-    if (!hideoutPrompt && hideoutBedTestPrompt && Input::GetKeyDown(GLFW_KEY_F)) {
+    if ((hideoutUi==HideoutUi::None) && hideoutBedTestPrompt && Input::GetKeyDown(GLFW_KEY_F)) {
         hideoutBedSelectionRoom=hideoutBedTestRoom;
-        hideoutBedScavSelectionOpen=true;
+        SetHideoutUi(HideoutUi::Bed);
         player->StopMovement();
         Input::SetCursorCaptured(false);
         return;
     }
-    if (!hideoutPrompt && nearSwitchNpc && hideoutFurniture<0 && Input::GetKeyDown(GLFW_KEY_F)) {
-        hideoutPrompt = hideoutPromptProfile>=0 ? 3 : 2;
+    if ((hideoutUi==HideoutUi::None) && nearSwitchNpc && HideoutStorageIndex()<0 && Input::GetKeyDown(GLFW_KEY_F)) {
+        SetHideoutUi(hideoutPromptProfile>=0 ? HideoutUi::Dialogue : HideoutUi::SwitchChar);
         hideoutPromptAppearance=interactionAppearance;
         hideoutPromptRoom=interactionRoom;
-        if (hideoutPrompt==3) {
+        if ((hideoutUi==HideoutUi::Dialogue)) {
             auto& npc=*hideoutResidentNpcs[interactionResident];
             npc.StopMovement();
             npc.Update(0.f);
@@ -948,20 +1012,20 @@ void RaidScene::UpdateHideout(float dt)
         }
         player->StopMovement();
         Input::SetCursorCaptured(false);
-    } else if (!hideoutPrompt && !hideoutBedTestPrompt &&
+    } else if ((hideoutUi==HideoutUi::None) && !hideoutBedTestPrompt &&
         HideoutMap::NearTradingStairwell(p.x,p.z,hideout.AvailableRoomCount()) && Input::GetKeyDown(GLFW_KEY_F)) {
-        hideoutPrompt=4;
+        SetHideoutUi(HideoutUi::Trade);
         player->StopMovement();
         Input::SetCursorCaptured(false);
-    } else if (!hideoutPrompt && hideoutFurniture>=0 && Input::GetKeyDown(GLFW_KEY_F)) {
-        hideoutStoragePanel = true;
-        hideoutPanel = false;
+    } else if ((hideoutUi==HideoutUi::None) && HideoutStorageIndex()>=0 && Input::GetKeyDown(GLFW_KEY_F)) {
+        SetHideoutUi(HideoutUi::Storage);
+        if(hideoutUi==HideoutUi::Inventory) SetHideoutUi(HideoutUi::None);
         player->StopMovement();
         Input::SetCursorCaptured(false);
     }
 }
 
-void RaidScene::RenderHideoutMap(int width, int height)
+void HideoutScene::RenderHideoutMap(int width, int height)
 {
     glViewport(0,0,width,height);
     const float time = static_cast<float>(WorldClock::elapsed);
@@ -971,6 +1035,7 @@ void RaidScene::RenderHideoutMap(int width, int height)
     sky.Render(camera,float(width),float(height));
     Renderer::PrepareFrame(shader,camera,float(width),float(height));
     worldMaterials.Render(raidMap->batches,shader,camera,float(width),float(height),CampLocations::raidToHideout);
+    raidMap->city.Render(worldMaterials,shader,camera,float(width),float(height),CampLocations::raidToHideout);
     std::vector<Vegetation::Contact> plantContacts;
     auto addPlantContact=[&](const Character& actor) {
         plantContacts.push_back({actor.position,actor.GetBodyHeight(),actor.GetSettings().bodyRadius});
@@ -982,8 +1047,15 @@ void RaidScene::RenderHideoutMap(int width, int height)
         addPlantContact(hideoutSwitchNpc);
     raidMap->vegetation.Render(camera,float(width),float(height),plantContacts,CampLocations::raidToHideout);
     worldMaterials.Render(mapBatches,shader,camera,float(width),float(height));
+    for(int room=0;room<4;++room)if(room!=cachedBedRoom)
+        worldMaterials.Render(bedBlankets[room],shader,camera,float(width),float(height));
     shader.Bind();
     hideout.floorLoot.Render(shader,cubeMesh,camera,float(width),float(height));
+    for(int room=1;room<4;++room)if(hideout.story.rooms[room].locked) {
+        auto model=glm::translate(glm::mat4(1),glm::vec3(room*6.f+3,1.25f,0));
+        model=glm::scale(model,glm::vec3(1.86f,2.5f,.2f));
+        Renderer::Draw(shader,cubeMesh,camera,model,float(width),float(height),{.24f,.18f,.12f});
+    }
     if (!hideoutCameraModelHidden)
         playerVisual.Render(*player,shader,camera,float(width),float(height),glm::vec3(1),false);
     const bool defaultScavIsResident=hideout.appearance==PlayerAppearance::Male &&
@@ -1004,28 +1076,24 @@ void RaidScene::RenderHideoutMap(int width, int height)
     shader.Bind();
     EnvironmentLighting::current=EnvironmentLighting::State{};
     EnvironmentLighting::ClearPoints();
-    if (hideoutTradingPanel) {
-        hud.RenderTrading(hideout,tradeSession,hideoutTradingPanel);
-        if (!hideoutTradingPanel) {
-            hideout.trading.Rollback(tradeSession,hideout.storage);
-            tradeSession.open=false;
-            Input::SetCursorCaptured(true);
-        }
+    if ((hideoutUi==HideoutUi::Trade)) {
+        bool panelOpen=true;
+        hud.RenderTrading(hideout,tradeSession,panelOpen);
+        if(!panelOpen) QueueHideout([this]{SetHideoutUi(HideoutUi::None);});
         return;
     }
-    if (hideoutStoragePanel) {
-        const bool wasStoragePanelOpen=hideoutStoragePanel;
-        hud.RenderHideoutStorage(hideout,hideoutFurnitureRoom,hideoutFurniture,
-            *player,playerVisual,shader,hideoutStoragePanel,hideoutExitMenu,collisionWorld);
-        if (wasStoragePanelOpen&&!hideoutStoragePanel)
-            Input::SetCursorCaptured(true);
+    if ((hideoutUi==HideoutUi::Storage)) {
+        bool panelOpen=true,exitOpen=false;
+        hud.RenderHideoutStorage(hideout,hideoutFurnitureRoom,HideoutStorageIndex(),
+            *player,playerVisual,shader,panelOpen,exitOpen,collisionWorld);
+        if(!panelOpen)QueueHideout([this]{SetHideoutUi(HideoutUi::None);});
+        if(exitOpen)QueueHideout([this]{SetHideoutUi(HideoutUi::ExitMenu);});
         return;
     }
-    if (hideoutPanel) {
-        const bool wasExitMenuOpen=hideoutExitMenu;
-        hud.RenderHideout(hideout,*player,playerVisual,shader,true,&hideoutExitMenu,-1,-1,&collisionWorld);
-        if (wasExitMenuOpen && !hideoutExitMenu)
-            Input::SetCursorCaptured(false);
+    if ((hideoutUi==HideoutUi::Inventory)) {
+        bool exitOpen=false;
+        hud.RenderHideout(hideout,*player,playerVisual,shader,true,&exitOpen,-1,-1,&collisionWorld);
+        if(exitOpen)QueueHideout([this]{SetHideoutUi(HideoutUi::ExitMenu);});
         return;
     }
     ImGui_ImplOpenGL3_NewFrame();
@@ -1055,13 +1123,19 @@ void RaidScene::RenderHideoutMap(int width, int height)
                     pendingRecoveryBackup=static_cast<int>(i);
             }
         }
+        ImGui::Separator();
+        ImGui::Checkbox("기존 저장을 별도 보존한 뒤 새 게임을 시작합니다",&newGameConfirmed);
+        ImGui::BeginDisabled(!newGameConfirmed);
+        if(ImGui::Button("새 게임 시작"))newGameRequested=true;
+        ImGui::EndDisabled();
         ImGui::End();
         ImGui::Render();
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
         return;
     }
+    if(RenderHideoutJournal()) { ImGui::Render();ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());return; }
     const auto bedScavChoices=HideoutBedScavProfiles();
-    if (hideoutBedScavSelectionOpen) {
+    if ((hideoutUi==HideoutUi::Bed)) {
         ImGui::SetNextWindowPos({width*.5f,height*.5f},ImGuiCond_Always,{.5f,.5f});
         ImGui::Begin("침대",nullptr,ImGuiWindowFlags_AlwaysAutoResize|
             ImGuiWindowFlags_NoCollapse|ImGuiWindowFlags_NoSavedSettings);
@@ -1070,8 +1144,7 @@ void RaidScene::RenderHideoutMap(int width, int height)
         }
         ImGui::Separator();
         if (bedScavChoices.empty() && ImGui::Button("파밍 자세 테스트",{280,36})) {
-            Input::SetCursorCaptured(true);
-            BeginHideoutBedPoseTest(hideoutBedSelectionRoom);
+            QueueHideout([this]{BeginHideoutBedPoseTest(hideoutBedSelectionRoom);});
         }
         if (!bedScavChoices.empty()) ImGui::TextUnformatted("파밍 대상 스캐브 선택");
         for (const int profile : bedScavChoices) {
@@ -1084,26 +1157,22 @@ void RaidScene::RenderHideoutMap(int width, int height)
             const std::string label="방 "+std::to_string(room+1)+" · "+scav.name;
             if (ImGui::Button(label.c_str(),{280,36})) {
                 const int bedRoom=hideoutBedSelectionRoom;
-                hideoutBedScavSelectionOpen=false;
-                Input::SetCursorCaptured(true);
-                BeginHideoutBedPoseTest(bedRoom,profile);
+                QueueHideout([this,bedRoom,profile]{if(hideoutUi==HideoutUi::Bed)SetHideoutUi(HideoutUi::None);BeginHideoutBedPoseTest(bedRoom,profile);});
             }
         }
         if (ImGui::Button("취소",{120,36})) {
-            hideoutBedScavSelectionOpen=false;
-            hideoutBedSelectionRoom=-1;
-            Input::SetCursorCaptured(true);
+            QueueHideout([this]{if(hideoutUi==HideoutUi::Bed)SetHideoutUi(HideoutUi::None);hideoutBedSelectionRoom=-1;SetHideoutUi(HideoutUi::None);});
         }
         ImGui::End();
     }
-    if (!hideoutPrompt && !hideoutBedPoseActive && !hideoutBedScavSelectionOpen &&
-        !hideoutBedTestPrompt && !hideoutExitMenu) {
+    if ((hideoutUi==HideoutUi::None) && !hideoutBedPoseActive && !(hideoutUi==HideoutUi::Bed) &&
+        !hideoutBedTestPrompt && !(hideoutUi==HideoutUi::ExitMenu)) {
         const auto* floorItem=hideout.floorLoot.Target();
         const bool nearTradingStairwell=player && HideoutMap::NearTradingStairwell(
             player->position.x,player->position.z,hideout.AvailableRoomCount());
         const bool nearRaidDoor=player && HideoutMap::NearRaidDoor(player->position);
-        const bool showInteractionHint=floorItem || hideoutFurniture==Hideout::PelicanStorage ||
-            hideoutFurniture>=0 || hideoutNearbyScav>=0 || nearTradingStairwell || nearRaidDoor;
+        const bool showInteractionHint=hideoutInteraction.kind==HideoutLayout::Kind::Board || hideoutInteraction.kind==HideoutLayout::Kind::Gallery || floorItem || HideoutStorageIndex()==Hideout::PelicanStorage ||
+            HideoutStorageIndex()>=0 || hideoutNearbyScav>=0 || nearTradingStairwell || nearRaidDoor;
         if (showInteractionHint) {
             ImGui::SetNextWindowPos({width*.5f,height*.86f},ImGuiCond_Always,{.5f,0.f});
             ImGui::Begin("은신처 보관함 안내",nullptr,ImGuiWindowFlags_NoDecoration|
@@ -1112,11 +1181,13 @@ void RaidScene::RenderHideoutMap(int width, int height)
                 ImGui::TextUnformatted("[F] 비상구 · 출격 확인");
                 if (!raidDoorMessage.empty()) ImGui::TextColored({1,.65f,.35f,1},"%s",raidDoorMessage.c_str());
             }
+            else if(hideoutInteraction.kind==HideoutLayout::Kind::Board)ImGui::TextUnformatted("[F] 현황판");
+            else if(hideoutInteraction.kind==HideoutLayout::Kind::Gallery)ImGui::TextUnformatted("[F] 회상 앨범");
             else if (floorItem)
                 ImGui::Text("[F] %s 회수",GetItemDefinition(floorItem->stack.type).name);
-            else if (hideoutFurniture==Hideout::PelicanStorage)
+            else if (HideoutStorageIndex()==Hideout::PelicanStorage)
                 ImGui::TextUnformatted("[F] 펠리컨 케이스 열기 · 창고");
-            else if (hideoutFurniture>=0)
+            else if (HideoutStorageIndex()>=0)
                 ImGui::TextUnformatted("[F] 보관함 열기");
             else if(hideoutNearbyScav>=0)
                 ImGui::Text("[F] %s와 대화",hideout.scavProfiles[hideoutNearbyScav].name);
@@ -1125,7 +1196,7 @@ void RaidScene::RenderHideoutMap(int width, int height)
             ImGui::End();
         }
     }
-    if (hideoutBedPoseActive||(hideoutBedTestPrompt&&!hideoutBedScavSelectionOpen)) {
+    if (hideoutBedPoseActive||(hideoutBedTestPrompt&&!(hideoutUi==HideoutUi::Bed))) {
         ImGui::SetNextWindowPos({width*.5f,height*.76f},ImGuiCond_Always,{.5f,0.f});
         ImGui::Begin("침대 자세 테스트",nullptr,ImGuiWindowFlags_NoDecoration|
             ImGuiWindowFlags_NoSavedSettings|ImGuiWindowFlags_NoInputs|
@@ -1144,8 +1215,8 @@ void RaidScene::RenderHideoutMap(int width, int height)
             ImGui::TextColored({.95f,.68f,.30f,1.f},"%s",hideoutBedPoseMessage.c_str());
         ImGui::End();
     }
-    if (hideoutPrompt) {
-        if (hideoutPrompt==3) {
+    if(hideoutUi==HideoutUi::Deploy || hideoutUi==HideoutUi::SwitchChar || hideoutUi==HideoutUi::Dialogue) {
+        if ((hideoutUi==HideoutUi::Dialogue)) {
             const int profile=dialoguePerson>=0?dialoguePerson:hideoutPromptProfile;
             if(scavQuestPanelOpen) {
                 pendingScavQuestAction=hud.RenderScavDialogue(hideout,profile);
@@ -1155,7 +1226,7 @@ void RaidScene::RenderHideoutMap(int width, int height)
                     choices.reserve(GiftDefinitions.size());
                     for(const auto& gift:GiftDefinitions) {
                         choices.push_back({gift.key,GetItemDefinition(gift.type).name,
-                            hideout.storage.Count(gift.type)});
+                            std::max(0,hideout.storage.Count(gift.type)-(reservedGifts.count(gift.type)?reservedGifts.at(gift.type):0))});
                     }
                     pendingGiftInput=dialogueView.DrawGiftPicker(
                         dialogue.DisplayName(),choices);
@@ -1163,20 +1234,29 @@ void RaidScene::RenderHideoutMap(int width, int height)
                     pendingDialogueInput=dialogueView.Draw(dialogue,
                         [this,profile](const std::string& face) {
                             return GetDialoguePortrait(profile,face);
-                        },Time::deltaTime);
+                        },Time::deltaTime,[this](float w,float h) {
+                            dialogueModelPreview={&dialoguePortraitVisual,&dialoguePortraitBody,&shader,{},
+                                {w*.3f,0},{w*.4f,h},ImGui::GetIO().DisplayFramebufferScale,false,false};
+                            dialogueModelPreview.camera.position={0,1.25f,2.1f};
+                            dialogueModelPreview.camera.front={0,0,-1};
+                            dialogueModelPreview.camera.up={0,1,0};
+                            dialogueModelPreview.camera.fieldOfView=38;
+                            ImGui::GetWindowDrawList()->AddCallback(HudWidgets::DrawCharacterPreview,&dialogueModelPreview);
+                            ImGui::GetWindowDrawList()->AddCallback(ImDrawCallback_ResetRenderState,nullptr);
+                        });
                 }
             }
         } else {
         ImGui::SetNextWindowPos({width*.5f,height*.5f},ImGuiCond_Always,{.5f,.5f});
-        if(hideoutPrompt==1) ImGui::SetNextWindowSizeConstraints({400,0},{(std::min)(680.f,width-32.f),height-40.f});
+        if((hideoutUi==HideoutUi::Deploy)) ImGui::SetNextWindowSizeConstraints({400,0},{(std::min)(680.f,width-32.f),height-40.f});
         ImGui::Begin("은신처 상호작용",nullptr,ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoCollapse);
         const auto nextAppearance = hideoutPromptAppearance;
-        const auto expiring=hideoutPrompt==1&&hideout.appearance==PlayerAppearance::Male
+        const auto expiring=(hideoutUi==HideoutUi::Deploy)&&hideout.appearance==PlayerAppearance::Male
             ?hideout.trading.ExpiringQuests(hideout):std::vector<const Trading::QuestDef*>{};
-        ImGui::TextUnformatted(hideoutPrompt==1 ? "출격 확인" :
-            hideoutPrompt==4 ? "거래소에서 상인과 거래하시겠습니까?" :
+        ImGui::TextUnformatted((hideoutUi==HideoutUi::Deploy) ? "출격 확인" :
+            (hideoutUi==HideoutUi::Trade) ? "거래소에서 상인과 거래하시겠습니까?" :
             nextAppearance == PlayerAppearance::Male ? "PMC로 전환하시겠습니까?" : "SCAV로 전환하시겠습니까?");
-        if (hideoutPrompt == 1) {
+        if ((hideoutUi==HideoutUi::Deploy)) {
             ImGui::TextUnformatted(hideout.appearance == PlayerAppearance::Female
                 ? "SCAV: 착용 장비와 휴대품을 창고에 자동 보관하고 무작위 장비로 출격합니다."
                 : "PMC: 현재 착용 장비와 휴대품을 가지고 출격합니다.");
@@ -1197,12 +1277,13 @@ void RaidScene::RenderHideoutMap(int width, int height)
             } else ImGui::TextUnformatted("레이드에 진입하시겠습니까?");
         }
         ImGui::BeginDisabled(!Input::IsFocused());
-        if(ImGui::Button(hideoutPrompt==1?"출격":"예",{120,36})) {
-            if(hideoutPrompt==1) deployRequested=true;
-            else if(hideoutPrompt==4) {
+        if(ImGui::Button((hideoutUi==HideoutUi::Deploy)?"출격":"예",{120,36})) {
+            QueueHideout([this,nextAppearance] {
+            if((hideoutUi==HideoutUi::Deploy)) deployRequested=true;
+            else if((hideoutUi==HideoutUi::Trade)) {
                 tradeSession=Trading::TradeSession{};
                 tradeSession.open=true;
-                hideoutTradingPanel=true;
+                SetHideoutUi(HideoutUi::Trade);
             }
             else if(hideout.ChangeAppearance(nextAppearance,hideoutPromptRoom)) {
                 player->appearance=hideout.appearance;
@@ -1217,25 +1298,26 @@ void RaidScene::RenderHideoutMap(int width, int height)
                 }
                 ConfigureHideoutSwitchNpc();
             }
-            hideoutPrompt=0;
+            if(hideoutUi!=HideoutUi::Trade)SetHideoutUi(HideoutUi::None);
             hideoutPromptRoom=-1;
-            Input::SetCursorCaptured(!hideoutTradingPanel);
+            });
         }
         ImGui::SameLine();
-        if(ImGui::Button(hideoutPrompt==1?"취소":"아니요",{120,36})) {
-            hideoutPrompt=0;
+        if(ImGui::Button((hideoutUi==HideoutUi::Deploy)?"취소":"아니요",{120,36})) {
+            QueueHideout([this] {
+            SetHideoutUi(HideoutUi::None);
             hideoutPromptRoom=-1;
             Input::SetCursorCaptured(true);
+            });
         }
         ImGui::EndDisabled();
         ImGui::End();
         }
     }
-    const bool wasExitMenuOpen=hideoutExitMenu;
-    if (hideoutExitMenu)
-        hud.RenderHideoutPauseMenu(hideoutExitMenu);
+    if(hideoutUi==HideoutUi::ExitMenu) {
+        bool open=true;hud.RenderHideoutPauseMenu(open);
+        if(!open)QueueHideout([this]{SetHideoutUi(previousHideoutUi);});
+    }
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
-    if (wasExitMenuOpen && !hideoutExitMenu)
-        Input::SetCursorCaptured(true);
 }

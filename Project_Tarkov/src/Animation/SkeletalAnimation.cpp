@@ -300,7 +300,7 @@ void SkeletalAnimation::ApplyModelSpaceMotion(const MotionClip& clip, float time
         const aiMatrix4x4 parent = node.parent < 0 ? aiMatrix4x4() : posed[node.parent];
         auto local = localBind;
         if (clip.Tracks().find(node.name) != clip.Tracks().end()) {
-            const auto modelDelta = clip.Sample(node.name, time).Matrix();
+            const auto modelDelta = clip.SampleMatrix(node.name, time);
             aiMatrix4x4 delta;
             for (int row = 0; row < 4; ++row)
                 for (int col = 0; col < 4; ++col) delta[row][col] = modelDelta[col][row];

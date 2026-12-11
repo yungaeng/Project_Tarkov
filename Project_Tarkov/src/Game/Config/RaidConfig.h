@@ -3,7 +3,7 @@
 namespace RaidConfig
 {
     constexpr float MapWidth = 500.0f;
-    constexpr float MapLength = 500.0f;
+    constexpr float MapLength = 720.0f;
     constexpr float RaidDuration = 1500.0f;
     constexpr float DayNightCycleSeconds = 1440.0f;
     constexpr float RaidStartHour = 15.0f;
@@ -17,8 +17,8 @@ namespace RaidConfig
     constexpr float WalkSpeed = 3.0f, RunSpeed = 6.0f;
     // Map 01 MVP uses the reduced counts specified in section 11.
     constexpr int MvpLootCount = 20;
-    constexpr int EnemyMinCount = 5, EnemyMaxCount = 10;
-    constexpr float EnemySpawnRadius = 18.0f, EnemySpawnPlayerSeparation = 45.0f;
+    constexpr int EnemyMinCount = 10, EnemyMaxCount = 10;
+    constexpr float EnemySpawnRadius = 12.0f, EnemySpawnPlayerSeparation = 45.0f;
     constexpr float EnemyDetectionRange = 40.0f, EnemyAttackRange = 22.0f;
     constexpr float EnemyPressureRange = 6.0f, EnemyGunshotHearingRange = 65.0f;
     constexpr float EnemySuppressionSeconds = 2.5f, EnemyCoverSearchRadius = 10.0f;

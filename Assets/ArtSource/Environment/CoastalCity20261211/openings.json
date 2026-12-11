@@ -1,0 +1,101 @@
+{
+  "schema": "game-room.opening-schedule.v1",
+  "roomId": "coastal-city-20261211",
+  "primaryArrival": {
+    "openingId": "shop_front",
+    "exception": "Residential room passages are 1.6m; house rear entrances behind the stair are sealed at user request. Public arrivals remain 2.4m or wider."
+  },
+  "openings": [
+    {
+      "id": "shop_front",
+      "kind": "door",
+      "widthMeters": 4,
+      "heightMeters": 3,
+      "depthMeters": 0.25,
+      "sillMeters": 0,
+      "wall": "shop_front",
+      "destination": "Public through-lobby",
+      "mask": "masks/shop_front.png",
+      "cutter": "masks/shop_front.json",
+      "approved": true
+    },
+    {
+      "id": "shop_rear",
+      "kind": "door",
+      "widthMeters": 2.4,
+      "heightMeters": 3,
+      "depthMeters": 0.25,
+      "sillMeters": 0,
+      "wall": "shop_rear",
+      "destination": "Public through-lobby",
+      "mask": "masks/shop_rear.png",
+      "cutter": "masks/shop_rear.json",
+      "approved": true
+    },
+    {
+      "id": "house_front",
+      "kind": "door",
+      "widthMeters": 2.4,
+      "heightMeters": 2.6,
+      "depthMeters": 0.25,
+      "sillMeters": 0,
+      "wall": "house_front",
+      "destination": "Explorable room/hall or tent central aisle",
+      "mask": "masks/house_front.png",
+      "cutter": "masks/house_front.json",
+      "approved": true
+    },
+    {
+      "id": "house_room",
+      "kind": "door",
+      "widthMeters": 1.6,
+      "heightMeters": 2.35,
+      "depthMeters": 0.18,
+      "sillMeters": 0,
+      "wall": "house_room",
+      "destination": "Explorable room/hall or tent central aisle",
+      "mask": "masks/house_room.png",
+      "cutter": "masks/house_room.json",
+      "approved": true
+    },
+    {
+      "id": "house_window",
+      "kind": "window",
+      "widthMeters": 2,
+      "heightMeters": 1.4,
+      "depthMeters": 0.25,
+      "sillMeters": 1.05,
+      "wall": "house_window",
+      "destination": "Explorable room/hall or tent central aisle",
+      "mask": "masks/house_window.png",
+      "cutter": "masks/house_window.json",
+      "approved": true
+    },
+    {
+      "id": "tent_front",
+      "kind": "door",
+      "widthMeters": 2.4,
+      "heightMeters": 2.6,
+      "depthMeters": 0.04,
+      "sillMeters": 0,
+      "wall": "tent_front",
+      "destination": "Explorable room/hall or tent central aisle",
+      "mask": "masks/tent_front.png",
+      "cutter": "masks/tent_front.json",
+      "approved": true
+    },
+    {
+      "id": "tent_rear",
+      "kind": "door",
+      "widthMeters": 2.4,
+      "heightMeters": 2.6,
+      "depthMeters": 0.04,
+      "sillMeters": 0,
+      "wall": "tent_rear",
+      "destination": "Explorable room/hall or tent central aisle",
+      "mask": "masks/tent_rear.png",
+      "cutter": "masks/tent_rear.json",
+      "approved": true
+    }
+  ]
+}

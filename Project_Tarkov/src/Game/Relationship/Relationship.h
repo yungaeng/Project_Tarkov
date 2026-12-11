@@ -8,6 +8,8 @@
 #include <set>
 #include <string>
 #include <vector>
+#include <filesystem>
+#include <functional>
 
 namespace Relationship {
 
@@ -35,6 +37,8 @@ struct EventDef {
     int minAffinity = 0;
     std::string requiresFlag;    // 비어 있으면 호감도만 확인
     std::string id;              // 예: "seoyun_01"
+    int maxAffinity = MaxAffinity;
+    std::string node;
 };
 
 class System {
@@ -47,7 +51,10 @@ public:
 
     int Affinity(int person) const;
     // 클램프 후 실제 변화량을 반환합니다.
-    int Add(int person, int delta);
+    int Add(int person, int delta, const std::string& reason = "dialogue");
+    static const std::vector<EventDef>& Events();
+    static void LoadEvents(const std::filesystem::path& path,
+        std::function<void(const std::string&)> logger = {});
 
     bool DailyAvailable(int person, const std::string& key) const;
     void MarkDaily(int person, const std::string& key);

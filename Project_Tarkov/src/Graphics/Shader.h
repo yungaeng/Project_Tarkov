@@ -1,3 +1,4 @@
+#include "../Core/Logger.h"
 #pragma once
 #include "../Core/RuntimePaths.h"
 #include "../Core/AssetLifetime.h"
@@ -14,6 +15,7 @@
 #include <unordered_map>
 #include <chrono>
 #include <utility>
+#include <map>
 
 class Shader
 {
@@ -25,7 +27,7 @@ private:
     };
     std::shared_ptr<Program> owner;
     unsigned int program = 0;
-    std::unordered_map<std::string, GLint> uniformLocations;
+    std::map<std::string, GLint, std::less<>> uniformLocations;
     std::chrono::steady_clock::time_point nextReloadCheck{};
     GLint UniformLocation(const char* name)
     {
@@ -49,7 +51,7 @@ private:
 
         if (!file.is_open())
         {
-            std::cout << "File Open Failed : "
+            Logger::Stream() << "File Open Failed : "
                 << path << std::endl;
             return "";
         }
@@ -78,7 +80,7 @@ private:
                 nullptr,
                 info);
 
-            std::cout << "\n[Shader Compile Error]\n"
+            Logger::Stream() << "\n[Shader Compile Error]\n"
                 << info << std::endl;
 
             return false;
@@ -105,7 +107,7 @@ private:
                 nullptr,
                 info);
 
-            std::cout << "\n[Program Link Error]\n"
+            Logger::Stream() << "\n[Program Link Error]\n"
                 << info << std::endl;
 
             return false;
@@ -226,7 +228,7 @@ public:
             fsCode.c_str()))
             return false;
 
-        std::cout
+        Logger::Stream()
             << "[Shader Loaded] "
             << vertexPath
             << " / "
@@ -252,7 +254,7 @@ public:
         if (newVs != vsTime ||
             newFs != fsTime)
         {
-            std::cout
+            Logger::Stream()
                 << "[Shader Changed] Reloading...\n";
 
             LoadFromFile(

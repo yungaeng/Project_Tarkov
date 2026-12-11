@@ -1,0 +1,41 @@
+{
+  "apertureWidthMeters": 4.0,
+  "apertureHeightMeters": 3.0,
+  "generator": "deterministic rectangular mask; no third-party tracing dependencies",
+  "contours": [
+    {
+      "role": "outer",
+      "points": [
+        [
+          0.1015625,
+          0
+        ],
+        [
+          0.8984375,
+          0
+        ],
+        [
+          0.8984375,
+          0.85546875
+        ],
+        [
+          0.1015625,
+          0.85546875
+        ]
+      ]
+    }
+  ],
+  "imageSize": [
+    256,
+    256
+  ],
+  "heightMeters": 3.5,
+  "id": "shop_front",
+  "sourceSha256": "42ef1e027314d246f407097fe0b20cf7c9381b6bfdafa3198c576abbf3a8d372",
+  "schema": "game-room.opening-cutter.v1",
+  "widthMeters": 5.0,
+  "kind": "door",
+  "depthMeters": 0.25,
+  "sillMeters": 0,
+  "source": "shop_front.png"
+}

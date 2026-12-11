@@ -1,0 +1,75 @@
+{
+  "schema": "game-room.room-brief.v1",
+  "roomId": "coastal-city-20261211",
+  "family": "gameplay-room",
+  "purpose": "지도 기반 도시 레이드: 스폰, 탐색, 검문소 교전, 시간제 탈출",
+  "runtimeSurface": "Local Project_Tarkov Release x64 / OpenGL 3.3",
+  "boundsMeters": [
+    500,
+    75,
+    720
+  ],
+  "hero": {
+    "id": "CP_MAIN",
+    "role": "Readable eastern city gate and ending destination",
+    "reservedBoundsMeters": [
+      18,
+      8,
+      24
+    ]
+  },
+  "symmetry": {
+    "mode": "none",
+    "order": 1,
+    "appliesTo": [],
+    "exceptions": [
+      "Coastline, hills and landmarks remain asymmetric; the urban grid is orthogonal to the single avenue. Checkpoints relocate to nearby true junctions with source marks retained."
+    ]
+  },
+  "circulation": {
+    "description": "One 20m avenue CP_MAIN→harbour; 7m orthogonal local roads enclose dense blocks; sidewalks 3m/1.5m; 5m checkpoint lane and 2.4m public arrivals.",
+    "minimumClearanceMeters": 1.2
+  },
+  "productionCamera": {
+    "viewport": [
+      1920,
+      1080
+    ],
+    "location": [
+      0,
+      1.65,
+      0
+    ],
+    "target": [
+      0,
+      1.65,
+      -1
+    ],
+    "verticalFovDegrees": 65
+  },
+  "performanceBudget": {
+    "maxSceneTriangles": 450000,
+    "maxVLowBytes": 32000000,
+    "maxHighTextureBytes": 64000000
+  },
+  "creditBudget": {
+    "maximumCredits": 0,
+    "approvalRequired": true
+  },
+  "environment": {
+    "type": "none",
+    "identity": "",
+    "source": "",
+    "assignmentKey": ""
+  },
+  "artifacts": {
+    "floorPlan": "plans/lower-room.png",
+    "reflectedCeilingPlan": "plans/reflected-ceiling.png",
+    "planMetadata": "plan-metadata.json",
+    "wallElevations": [
+      "plans/house-elevation.png"
+    ],
+    "visualTarget": "runtime/runtime-contact-sheet.png",
+    "openingContactSheet": "masks/opening-contact-sheet.png"
+  }
+}

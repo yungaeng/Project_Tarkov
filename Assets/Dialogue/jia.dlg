@@ -7,10 +7,11 @@ likes Water Food
 dislikes Ammo
 
 menu main
+  choice 함께했던 날을 돌아본다 -> memory_01 if affinity 7..10 if noflag seen_jia_01
   choice 이야기한다 -> talk_menu if affinity -6..10
   choice 선물한다 -> @gift if daily gift
   choice 선물한다 -> gift_limit if nodaily gift
-  choice 함께 시간을 보낸다 -> together? if affinity -2..10 if daily together
+  choice 함께 시간을 보낸다 -> together? if affinity -2..10 if daily together if noflag invited
   choice 함께 시간을 보낸다 -> together_done if affinity -2..10 if nodaily together
   choice 개인 임무에 대해 묻는다 -> @quest
   choice 내 방으로 초대한다 -> invite_ok? if affinity -2..10 if noflag invited
@@ -201,21 +202,21 @@ node together_n
   face worry
   say 같이 있자고요? …좋아요. 대신 문은 열어 둬요. 그래야 마음이 놓여요.
   say (둘 다 말없이 앉아 있었다. 이상하게도 시간이 천천히 흘렀다.)
-  effect affinity +1 daily together
-  goto hub
+
+  goto @invite
 
 node together_p
   when affinity 3..10
   face smile
   say 좋아, 오늘은 내가 이야기할게. 어제 창고에서 발견한 이상한 통조림 얘기 해 줄까?
   say (지아는 한참을 쉬지 않고 떠들다가 어느새 어깨에 기대어 잠들었다.)
-  effect affinity +1 daily together
-  goto hub
+
+  goto @invite
 
 node together_done
   face neutral
   say 오늘은 많이 같이 있었잖아요. 내일 또 해요.
-  goto hub
+  goto @invite
 
 node invite_ok_n
   when affinity -2..2
@@ -262,4 +263,10 @@ node bye_k
   when affinity 7..10
   face smile
   say 빨리 와. 안 오면 내가 찾으러 나갈 거야. 무서워도.
+  goto @end
+
+node memory_01
+  face smile
+  say 지아가 손전등을 내려놓았다. 고친 배선 아래서 처음으로 편안한 웃음을 보였다.
+  say 혼자서는 여기까지 못 고쳤을 거예요. 다음에도 같이 해요.
   goto @end

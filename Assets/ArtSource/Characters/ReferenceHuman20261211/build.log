@@ -1,0 +1,16 @@
+00:00.047  color_management | Using config from OCIO: "C:\Program Files\WindowsApps\BlenderFoundation.Blender_5.3.0.0_x64__ppwjx1n5r4v9t\Blender\5.3\datafiles\colormanagement\config.ocio"
+F:\Git Repository\Project_Tarkov\Tools\Characters\build_attached_human_fourview.py:35: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new(name);m.use_nodes=True;m.diffuse_color=(*color,1)
+F:\Git Repository\Project_Tarkov\Tools\Characters\build_attached_human_fourview.py:99: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new(name+' unmodified reference');m.use_nodes=True
+GUIDE Front {'stroke_edges': 12594, 'source_cells': 331, 'planar_faces': 341}
+GUIDE Left {'stroke_edges': 7965, 'source_cells': 180, 'planar_faces': 199}
+GUIDE Back {'stroke_edges': 14682, 'source_cells': 303, 'planar_faces': 318}
+GUIDE Right {'stroke_edges': 7982, 'source_cells': 172, 'planar_faces': 192}
+00:13.204  reports          | WARNING Path 'C:\Program Files\WindowsApps\BlenderFoundation.Blender_5.3.0.0_x64__ppwjx1n5r4v9t\Blender\5.3\datafiles\assets\brushes\essentials_brushes-gp_draw.blend' cannot be made relative for Material 'Dots Stroke'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+00:13.204  reports          | WARNING Path 'C:\Program Files\WindowsApps\BlenderFoundation.Blender_5.3.0.0_x64__ppwjx1n5r4v9t\Blender\5.3\datafiles\assets\brushes\essentials_brushes-gp_draw.blend' cannot be made relative for Material 'Material'
+Info: Saved as "reference-human-fourview.blend"
+SAVED {"vertices": 1175, "faces": 661, "nonmanifold_edges": 113, "boundary_edges": 108, "guides": {"Front": {"stroke_edges": 12594, "source_cells": 331, "planar_faces": 341}, "Left": {"stroke_edges": 7965, "source_cells": 180, "planar_faces": 199}, "Back": {"stroke_edges": 14682, "source_cells": 303, "planar_faces": 318}, "Right": {"stroke_edges": 7982, "source_cells": 172, "planar_faces": 192}}}
+
+Blender quit

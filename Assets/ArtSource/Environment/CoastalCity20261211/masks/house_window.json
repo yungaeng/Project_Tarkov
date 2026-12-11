@@ -1,0 +1,41 @@
+{
+  "apertureWidthMeters": 2.0,
+  "apertureHeightMeters": 1.4,
+  "generator": "deterministic rectangular mask; no third-party tracing dependencies",
+  "contours": [
+    {
+      "role": "outer",
+      "points": [
+        [
+          0.16796875,
+          0.1328125
+        ],
+        [
+          0.83203125,
+          0.1328125
+        ],
+        [
+          0.83203125,
+          0.8671875
+        ],
+        [
+          0.16796875,
+          0.8671875
+        ]
+      ]
+    }
+  ],
+  "imageSize": [
+    256,
+    256
+  ],
+  "heightMeters": 1.9,
+  "id": "house_window",
+  "sourceSha256": "530205f3e86bc9fe484c462568dce336d6026f5b1100c95b89ba3bafc4317f08",
+  "schema": "game-room.opening-cutter.v1",
+  "widthMeters": 3.0,
+  "kind": "window",
+  "depthMeters": 0.25,
+  "sillMeters": 1.05,
+  "source": "house_window.png"
+}

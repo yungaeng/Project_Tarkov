@@ -21,9 +21,12 @@
 #include "Animation/SkeletalAnimation.h"
 #include "Core/Input.h"
 #define private public
+#define protected public
+#include "Game/Hideout/HideoutScene.h"
 #include "Game/Raid/RaidScene.h"
 #include "Scene/SceneManager.h"
 #undef private
+#undef protected
 #include "Core/AssetLifetime.h"
 #include "Core/RuntimePaths.h"
 #include "Graphics/Renderer.h"
@@ -83,7 +86,7 @@ static void TradeCases() {
     const auto initial=h.trading.Price({ItemType::Bandage,1});
     Check(h.trading.StageFromTrader(s,0,0,0),"stage purchase");
     Check(h.trading.Price({ItemType::Bandage,1})==initial&&h.trading.History(s.trader,ItemType::Bandage).bought==0,"reservation has no market impact");
-    h.trading.Rollback(s,h.storage);
+    h.trading.Rollback(s,h);
     Check(h.trading.History(s.trader,ItemType::Bandage).bought==0,"rollback has no history");
     Check(h.trading.StageFromTrader(s,0,0,0),"restage purchase");
     auto money=h.rubles;auto quote=h.trading.BuyTotal(s);
@@ -104,7 +107,7 @@ static void TradeCases() {
     const auto history=Serialized(h.trading),disk=ReadSave();money=h.rubles;
     const auto blocker=RuntimePaths::Save("hideout.tmp");Check(std::filesystem::create_directory(blocker),"save blocker");
     Check(!h.trading.Commit(s,h)&&h.rubles==money&&Serialized(h.trading)==history&&ReadSave()==disk,"failed trade leaves money history and disk unchanged");
-    Check(std::filesystem::remove(blocker),"remove empty test blocker");h.trading.Rollback(s,h.storage);
+    Check(std::filesystem::remove(blocker),"remove empty test blocker");h.trading.Rollback(s,h);
     for(int i=0;i<ItemTypeCount;++i) {
         const auto type=static_cast<ItemType>(i);ItemStack one{type,1},two{type,2};
         h.trading.GetTrader(TraderId::WeaponAmmo).loyalty=11;h.trading.GetTrader(TraderId::MedicalFood).loyalty=-1000;
@@ -172,35 +175,37 @@ static void Capture(GLFWwindow* window,const std::filesystem::path& file) {
 static void SceneCases(GLFWwindow* window,const std::filesystem::path& out) {
     auto initial=Fresh();SceneManager manager;
     {
-        RaidScene scene(manager,initial);scene.Init();
+        HideoutScene scene(manager,initial);scene.Init();
         Check(scene.hideout.trading.MarketCycle()==0,"scene initialization cannot update economy");
         const auto saved=ReadSave(),original=Serialized(scene.hideout.trading);
         const auto blocker=RuntimePaths::Save("hideout.tmp");Check(std::filesystem::create_directory(blocker),"scene save blocker");
-        scene.deployRequested=true;scene.Update(.01f);
-        Check(scene.raid.phase==RaidPhase::Hideout&&Serialized(scene.hideout.trading)==original&&ReadSave()==saved,"failed actual entry rolls back entire economy");
+        scene.StartRaid();
+        Check(Serialized(scene.hideout.trading)==original&&ReadSave()==saved,"failed entry preserves hideout economy");
         Check(std::filesystem::remove(blocker),"remove scene blocker");
-        scene.deployRequested=true;scene.Update(.01f);Check(scene.raid.phase==RaidPhase::Active&&scene.hideout.trading.MarketCycle()==1,"actual entry updates economy once");
+        manager.pendingScene.reset();
+        RaidScene raidScene(manager,scene.hideout);raidScene.Init();raidScene.Render();raidScene.CommitLoad();
+        Check(raidScene.raid.phase==RaidPhase::Active&&raidScene.hideout.trading.MarketCycle()==1,"actual entry updates economy once");
         MarketSupply actual{};
-        for(const auto& item:scene.loot.WorldItems())AddMarketSupply(actual,item.stack);
-        for(const auto& enemy:scene.combat.Enemies()) {
+        for(const auto& item:raidScene.loot.WorldItems())AddMarketSupply(actual,item.stack);
+        for(const auto& enemy:raidScene.combat.Enemies()) {
             for(const auto& item:enemy.inventory.Items())AddMarketSupply(actual,item);
             for(const auto& item:enemy.wornEquipment.Items())AddMarketSupply(actual,item);
             for(int slot=0;slot<ClothingSlotCount;++slot)if(enemy.body.clothingMask&(1u<<slot))AddMarketSupply(actual,{ClothingType(slot),1});
             if(enemy.rifle)AddMarketSupply(actual,{ItemType::Rifle,1,0,30,true});
         }
-        if(const auto* inventory=scene.combat.SpawnedRescueInventory())
+        if(const auto* inventory=raidScene.combat.SpawnedRescueInventory())
             for(const auto& item:inventory->Items())AddMarketSupply(actual,item);
-        for(int i=0;i<ItemTypeCount;++i)Check(scene.hideout.trading.Market(static_cast<ItemType>(i)).raidSupply==actual[i],"market uses actual spawned units");
+        for(int i=0;i<ItemTypeCount;++i)Check(raidScene.hideout.trading.Market(static_cast<ItemType>(i)).raidSupply==actual[i],"market uses actual spawned units");
         Hideout disk;disk.Load();Check(disk.ready&&disk.trading.MarketCycle()==1,"entry persists cycle before gameplay");
-        scene.deployRequested=true;scene.Update(.01f);Check(scene.hideout.trading.MarketCycle()==1,"active scene cannot redepart");scene.deployRequested=false;
-        scene.player->vitals.Damage(1000);scene.Update(.01f);Check(scene.summary.settlement==RaidSummary::Settlement::Saved,"death settlement saved");
-        scene.raid.returnToHideout=true;scene.Update(.01f);
-        Check(scene.raid.phase==RaidPhase::Hideout&&scene.hideout.trading.MarketCycle()==1,"return does not redraw market");
-        scene.hideoutTradingPanel=true;scene.tradeSession.trader=TraderId::MedicalFood;scene.Render();
+        raidScene.player->vitals.Damage(1000);raidScene.Update(.01f);Check(raidScene.summary.settlement==RaidSummary::Settlement::Saved,"death settlement saved");
+        raidScene.raid.returnToHideout=true;raidScene.Update(.01f);
+        Check(dynamic_cast<HideoutScene*>(manager.pendingScene.get())&&raidScene.hideout.trading.MarketCycle()==1,"return requests hideout without redrawing market");
+        scene.hideout=raidScene.hideout;manager.pendingScene.reset();raidScene.Shutdown();
+        scene.SetHideoutUi(HideoutUi::Trade);scene.tradeSession.trader=TraderId::MedicalFood;scene.Render();
         Capture(window,out/"market-positive.png");
         scene.hideout.trading.GetTrader(TraderId::MedicalFood).loyalty=-6;scene.Render();Capture(window,out/"market-negative.png");
         scene.tradeSession.tab=Tab::Quests;scene.Render();Capture(window,out/"quest-deadlines.png");
-        scene.hideoutTradingPanel=false;scene.hideoutPrompt=1;
+        scene.SetHideoutUi(HideoutUi::None);scene.hideoutPrompt=1;
         auto* expired=scene.hideout.trading.FindProgress(101);expired->status=QuestStatus::Active;expired->raidsUsed=2;
         auto* another=scene.hideout.trading.FindProgress(301);another->status=QuestStatus::Active;another->raidsUsed=1;
         const auto pending=Serialized(scene.hideout.trading);
@@ -232,8 +237,7 @@ static void SceneCases(GLFWwindow* window,const std::filesystem::path& out) {
         Check(scene.hideout.Save(),"save after UI test");scene.Shutdown();
     }
     {
-        RaidScene reloaded(manager);reloaded.Init();Check(reloaded.hideout.trading.MarketCycle()==1,"restart keeps prices and cycle");
-        reloaded.deployRequested=true;reloaded.Update(.01f);Check(reloaded.hideout.trading.MarketCycle()==2,"second actual entry updates once");
+        RaidScene reloaded(manager);reloaded.Init();reloaded.Render();reloaded.CommitLoad();Check(reloaded.hideout.trading.MarketCycle()==2,"second actual entry updates once");
         reloaded.raid.remaining=0;reloaded.Update(.01f);Check(reloaded.hideout.trading.MarketCycle()==2,"MIA keeps updated market");
         reloaded.Shutdown();
     }

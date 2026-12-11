@@ -1,4 +1,39 @@
-# Inventory item photographs
+# Runtime UI style — 2026-12-11
+
+Current inventory atlas `items.png` is **4 columns × 5 rows**, 256 px cells,
+1024×1280 RGBA. Cells 0–17 follow `ItemType` IDs; the last two cells are empty.
+`InventoryUi::Picture` uses quarter-width and fifth-height UVs for every item,
+including Food and Hotpants. Earlier 4×4 photograph documentation below is history.
+
+Icons use runtime OBJ or TKCHAR08 equipment geometry and its palettes, with the
+same orthographic lighting and transparent backgrounds. Backpack geometry mirrors
+`CharacterVisual::CreateBackpackShell` and its main pockets; Food uses the existing
+UI ration silhouette because no dedicated world mesh exists. These two are
+reconstructed representations; the character and weapon geometry is unchanged.
+Sources and per-cell provenance: `../ArtSource/UI/RuntimeStyle20261211/`.
+Rebuild with `Tools/UI/render_runtime_icons.py` in background Blender, then
+`Tools/UI/PackRuntimeUi.ps1`. Packing uses explicit pixel units to avoid DPI scaling.
+
+`main_menu.png` and `loading.png` blend simplified game environment forms with the
+existing traders' muted PC-98 illustration palette and dithered shading.
+The startup button is drawn in code with the same flat olive panel, thin border,
+and hover accent as the inventory; `start_button.png` is a legacy unused asset.
+The three original trader portrait PNGs are unchanged.
+
+Dialogue portraits live in `../Dialogue/Portraits/`: five adult identities,
+six faces each (`neutral`, `smile`, `worry`, `angry`, `sad`, `shy`). They have no
+default outfit and use a face/neck/bare-shoulder crop above the chest.
+Current dialogue scripts automatically use seoyun (medic), jia (engineer), and
+narin (trainer). Survivor and merchant sets are prepared for future dialogue;
+they do not replace the trading portraits. `PackRuntimeUi.ps1 -Portraits` crops
+the 3×2 source sheets without repainting or removing their alpha. Portrait PNGs
+are included in the MSBuild runtime copy list.
+
+Generation used built-in image_gen. Exact prompts and identity reference roles
+are saved in `../ArtSource/UI/RuntimeStyle20261211/generation-prompts.json`.
+Previous menu/loading/icon assets are backed up in `.build/ui-style-20261211/`.
+
+# Previous inventory item photographs (superseded)
 
 Asset: `items.png`. Initially created 2026-11-03 with the built-in `image_gen` tool. On **2026-12-03**, underwear cells 5, 6 and 15 (zero-based) were replaced with direct renders of the actual runtime garment meshes and equipment palettes: female inner top, corrected female thong, and unchanged male trunks. They are not AI reinterpretations or product-photo references.
 

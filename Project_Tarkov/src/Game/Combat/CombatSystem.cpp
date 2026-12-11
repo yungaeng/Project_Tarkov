@@ -1,5 +1,7 @@
+#include "../../Core/Logger.h"
 #include "CombatSystem.h"
 #include "../World/IndustrialZone.h"
+#include "../World/CoastalCity.h"
 #include "../Config/RaidConfig.h"
 #include "../Character/Player.h"
 #include "LootSystem.h"
@@ -38,8 +40,7 @@ namespace
         if (length < 0.001f) return true;
         float hit;
         if (world.RayGround(from, delta / length, length, hit)) return false;
-        for (const auto& box : world.GetBoxes())
-            if (RayBox(from, delta / length, box.min, box.max, length, hit)) return false;
+        if(world.RayObstacles(from,delta/length,length,hit))return false;
         return true;
     }
     bool CoverPathClear(const CollisionWorld& world, glm::vec3 from, glm::vec3 to,
@@ -149,6 +150,7 @@ namespace
 
 void CombatSystem::Init(const CollisionWorld& world, const glm::vec3& playerSpawn)
 {
+    scavsFriendly = false;
     gunshotAudio.Init();
     enemies.clear();
     kills.clear();
@@ -163,8 +165,10 @@ void CombatSystem::Init(const CollisionWorld& world, const glm::vec3& playerSpaw
     for (int attempt = 0; attempt < requested * 128 && enemies.size() < static_cast<std::size_t>(requested); ++attempt)
     {
         Enemy enemy;
-        auto position = anchors[anchorIndex(random)];
-        if (attempt % 16 != 0) position += glm::vec3(offset(random), 0, offset(random));
+        const auto anchor=anchorIndex(random);const auto& spawn=IndustrialZone::EnemySpawnAt(anchor);
+        auto position=spawn.position;
+        if(attempt%16!=0)position=IndustrialZone::ToWorld(spawn,{offset(random),0,offset(random)});
+        enemy.body.rotation.y=spawn.yaw;
         position.y = world.GroundHeight(position.x, position.z);
         const float radius = enemy.body.GetSettings().bodyRadius;
         if (!std::isfinite(position.y) ||
@@ -174,13 +178,14 @@ void CombatSystem::Init(const CollisionWorld& world, const glm::vec3& playerSpaw
         if (std::any_of(enemies.begin(), enemies.end(), [&](const Enemy& other) {
             return glm::length(glm::vec2(position.x - other.body.position.x, position.z - other.body.position.z)) < 2.5f;
         })) continue;
-        enemy.reactionDelay = reaction(random);
+        const auto* region=IndustrialZone::RegionAt(position);
+        enemy.reactionDelay = reaction(random)*(region && region->kind=="military"?.75f:1.f);
         enemy.attackTimer = enemy.reactionDelay;
         enemy.inventory.ConfigureGear(enemy.body.clothingMask);
         enemy.wornEquipment.SetSlotCapacity(80);
         enemy.body.SetCollisionWorld(&world);
         enemy.body.position = enemy.home = enemy.lastSeen = position;
-        enemy.inventory.TryAdd({ItemType::Ammo, 20});
+        enemy.inventory.TryAdd({ItemType::Ammo, region && region->kind=="military"?30:20});
         enemy.inventory.TryAdd({ItemType::Bandage, 1});
         enemy.inventory.TryAdd({ItemType::Water, 1});
         const int magazineSlot = (enemy.body.clothingMask & ClothingBit(ItemType::Vest)) ? 12 : -100;
@@ -189,7 +194,7 @@ void CombatSystem::Init(const CollisionWorld& world, const glm::vec3& playerSpaw
         enemy.visual->Init();
         enemies.push_back(std::move(enemy));
     }
-    std::cout << "[Raid] Enemies spawned: " << enemies.size() << " / requested " << requested << '\n';
+    Logger::Stream() << "[Raid] Enemies spawned: " << enemies.size() << " / requested " << requested << '\n';
     fireModeDisplayTime = 0;
     magazine = 30;
     equipped = true;
@@ -205,9 +210,10 @@ bool CombatSystem::SpawnRescueSurvivor(const glm::vec3& playerSpawn, const Colli
 {
     if (profileIndex<0 || profileIndex>=3) return false;
     static std::mt19937 randomEngine(std::random_device{}());
-    std::uniform_real_distribution<float> coordinate(-220.f,220.f);
+    std::uniform_real_distribution<float> coordinateX(-230.f,230.f),coordinateZ(-340.f,340.f);
     for (int attempt=0;attempt<256;++attempt) {
-        glm::vec3 candidate{coordinate(randomEngine),0,coordinate(randomEngine)};
+        glm::vec3 candidate{coordinateX(randomEngine),0,coordinateZ(randomEngine)};
+        if(!CoastalCity::IsLand(candidate.x,candidate.z))continue;
         candidate.y=world.GroundHeight(candidate.x,candidate.z);
         if (!std::isfinite(candidate.y)) continue;
         if (glm::length(glm::vec2(candidate.x-playerSpawn.x,candidate.z-playerSpawn.z))<35.f ||
@@ -242,6 +248,22 @@ bool CombatSystem::CanInteractWithRescue(const Player& player, const CollisionWo
     const float distance=glm::length(glm::vec2(
         player.position.x-rescue.body.position.x,player.position.z-rescue.body.position.z));
     return distance<2.8f && Visible(world,Eye(player),Eye(rescue.body));
+}
+
+int CombatSystem::FindTalkableScav(const Player& player, const CollisionWorld& world) const
+{
+    if (!scavsFriendly || !player.vitals.Alive()) return -1;
+    int nearest = -1;
+    float range = 2.8f;
+    for (std::size_t i = 0; i < enemies.size(); ++i) {
+        const auto& enemy = enemies[i];
+        const float distance = glm::length(player.position - enemy.body.position);
+        if (enemy.health > 0 && distance < range && Visible(world, Eye(player), Eye(enemy.body))) {
+            nearest = static_cast<int>(i);
+            range = distance;
+        }
+    }
+    return nearest;
 }
 
 int CombatSystem::LivingEnemies() const
@@ -288,11 +310,29 @@ bool CombatSystem::TryReload(Player& player)
     }
     reloadWeapon = weapon->id;
     reload = 2;
+    GameAudio::Get().Play(GameSound::ReloadOut,.42f);
+    return true;
+}
+
+bool CombatSystem::TryMelee(Player& player, const Camera& camera)
+{
+    const auto* weapon = ActiveWeapon();
+    if (!player.vitals.Alive() || (equipped && weapon && IsWeapon(weapon->type)) ||
+        player.IsProne() || player.IsLooting() || handling > 0 || reload > 0 || melee > 0)
+        return false;
+    melee = CharacterVisual::MeleeSeconds;
+    meleeStrikePending = false;
+    meleeDirection = glm::vec3(camera.front.x, 0, camera.front.z);
+    if (glm::length(meleeDirection) > .001f) meleeDirection = glm::normalize(meleeDirection);
+    else meleeDirection = {0, 0, 1};
+    player.rotation.y = glm::degrees(std::atan2(meleeDirection.x, meleeDirection.z));
     return true;
 }
 
 void CombatSystem::Update(float dt, Player& player, Camera& camera, const CollisionWorld& world, LootSystem& loot, bool enabled)
 {
+    for(auto& enemy:enemies)enemy.body.SetCollisionWorld(&world);
+    if(rescue.available)rescue.body.SetCollisionWorld(&world);
     elapsedSeconds += dt;
     fireModeDisplayTime = (std::max)(0.f,fireModeDisplayTime-dt);
     fired = false;
@@ -312,6 +352,7 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
             else { activeSlot = slot; equipped = inventory.At(slot) != nullptr; }
             reload = 0;
             melee=0;handling=CharacterVisual::WeaponHandlingSeconds;
+            GameAudio::Get().Play(GameSound::Gear,.32f);
         }
     }
     auto* weapon = inventory.At(activeSlot) ? inventory.Edit(inventory.At(activeSlot)->id) : nullptr;
@@ -320,49 +361,46 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
     const float previousMelee=melee;
     melee=(std::max)(0.f,melee-dt);
     if(enabled&&previousMelee>.35f&&melee<=.35f) meleeStrikePending=true;
-    if(enabled&&!equipped&&!player.IsProne()&&!player.IsLooting()&&handling==0&&melee==0&&Input::GetKeyDown(GLFW_KEY_X)) {
-        melee=CharacterVisual::MeleeSeconds;
-        meleeDirection=glm::vec3(camera.front.x,0,camera.front.z);
-        if(glm::length(meleeDirection)>.001f) meleeDirection=glm::normalize(meleeDirection);
-        else meleeDirection={0,0,1};
-        player.rotation.y=glm::degrees(std::atan2(meleeDirection.x,meleeDirection.z));
-    }
-    if (enabled && equipped && weapon && Input::GetKeyDown(GLFW_KEY_B)) {
+    if (enabled && Input::MouseDown(GLFW_MOUSE_BUTTON_LEFT)) TryMelee(player, camera);
+    if (enabled && Equipped() && weapon && Input::GetKeyDown(GLFW_KEY_B)) {
         weapon->fireMode = static_cast<FireMode>((static_cast<int>(weapon->fireMode) + 1) % 3);
         fireModeDisplayTime=2.f;
+        GameAudio::Get().Play(GameSound::Click,.25f);
     }
     if (reload > 0) {
         reload = (std::max)(0.0f, reload - dt);
         if (reload == 0) {
             if (weapon && weapon->id == reloadWeapon &&
                 inventory.IsReloadSource(reloadMagazine, weapon->type, player.clothingMask))
-                inventory.InsertMagazine(reloadMagazine, reloadWeapon);
+            {
+                if(inventory.InsertMagazine(reloadMagazine, reloadWeapon))
+                    GameAudio::Get().Play(GameSound::ReloadIn,.45f);
+            }
             weapon = inventory.At(activeSlot) ? inventory.Edit(inventory.At(activeSlot)->id) : nullptr;
             magazine = weapon ? weapon->rounds : 0;
         }
     }
-    if (enabled && equipped && weapon && handling==0 && Input::GetKeyDown(GLFW_KEY_R) && reload == 0) {
+    if (enabled && Equipped() && weapon && handling==0 && Input::GetKeyDown(GLFW_KEY_R) && reload == 0) {
         TryReload(player);
     }
-    aiming = enabled && equipped && handling==0 && melee==0 && reload == 0 && Input::Mouse(GLFW_MOUSE_BUTTON_RIGHT);
+    aiming = enabled && Equipped() && handling==0 && melee==0 && reload == 0 && Input::Mouse(GLFW_MOUSE_BUTTON_RIGHT);
     camera.fieldOfView = aiming ? 50.0f : 75.0f;
-    if (enabled && equipped && handling==0 && melee==0 && reload == 0 && cooldown == 0 && weapon && weapon->fireMode != FireMode::Safe &&
+    if (enabled && Equipped() && handling==0 && melee==0 && reload == 0 && cooldown == 0 && weapon && weapon->fireMode != FireMode::Safe &&
         (weapon->fireMode == FireMode::Auto ? Input::Mouse(GLFW_MOUSE_BUTTON_LEFT) : Input::MouseDown(GLFW_MOUSE_BUTTON_LEFT)))
     {
-        if (!weapon->magazineInserted || magazine == 0) { message = "탄약 소진 - R키로 재장전하세요"; messageTime = 2; }
+        if (!weapon->magazineInserted || magazine == 0) { message = "탄약 소진 - R키로 재장전하세요"; messageTime = 2; cooldown=.25f; GameAudio::Get().Play(GameSound::Click,.35f); }
         else
         {
             --magazine;
             weapon->rounds = magazine;
             fired = true;
-            gunshotAudio.Play();
+            GameAudio::Get().Play(weapon->type==ItemType::Pistol?GameSound::Pistol:GameSound::Rifle,.65f);
             cooldown = 0.15f;
             // Camera selects an aim point; the second ray starts at the player's eye,
             // so the third-person camera cannot shoot around intervening cover.
             float nearest = 100, hit = 0;
             if (world.RayGround(camera.position, camera.front, nearest, hit)) nearest = hit;
-            for (const auto& box : world.GetBoxes())
-                if (RayBox(camera.position, camera.front, box.min, box.max, nearest, hit)) nearest = hit;
+            if(world.RayObstacles(camera.position,camera.front,nearest,hit))nearest=hit;
             for (const auto& enemy : enemies)
                 if (enemy.health > 0 && HitBody(enemy.body, camera.position, camera.front, nearest, hit)) nearest = hit;
             if (rescue.available && rescue.health>0 &&
@@ -377,8 +415,7 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
                 const auto direction = delta / length;
                 nearest = length + 0.01f;
                 if (world.RayGround(origin, direction, nearest, hit)) nearest = hit;
-                for (const auto& box : world.GetBoxes())
-                    if (RayBox(origin, direction, box.min, box.max, nearest, hit)) nearest = hit;
+                if(world.RayObstacles(origin,direction,nearest,hit))nearest=hit;
                 if (rescue.available && rescue.health>0 &&
                     HitBody(rescue.body,origin,direction,nearest,hit) && hit<nearest)
                     nearest=hit;
@@ -473,10 +510,15 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
             enemy.deadTime += dt;
             continue;
         }
+        if (scavsFriendly) {
+            enemy.state = EnemyState::Patrol;
+            enemy.suppressionTimer = enemy.searchTimer = 0;
+            enemy.aimPitch = 0;
+        }
         const bool wasCover = enemy.state == EnemyState::Cover;
         enemy.suppressionTimer = (std::max)(0.f, enemy.suppressionTimer - dt);
         enemy.coverRecheck = (std::max)(0.f, enemy.coverRecheck - dt);
-        if (fired && glm::length(player.position - enemy.body.position) < RaidConfig::EnemyGunshotHearingRange) {
+        if (!scavsFriendly && fired && glm::length(player.position - enemy.body.position) < RaidConfig::EnemyGunshotHearingRange) {
             enemy.threatPosition = player.position;
             enemy.threatEyeHeight = player.GetEyeHeight();
             enemy.suppressionTimer = RaidConfig::EnemySuppressionSeconds;
@@ -490,13 +532,13 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
         const Character* targetBody=&player;
         bool targetingRescue=false;
         float distance=glm::length(player.position-enemy.body.position);
-        bool seesTarget=player.vitals.Alive() && distance<RaidConfig::EnemyDetectionRange &&
+        bool seesTarget=!scavsFriendly && player.vitals.Alive() && distance<RaidConfig::EnemyDetectionRange &&
             Visible(world,Eye(enemy.body),Eye(player));
         if (seesTarget && enemy.suppressionTimer > 0) {
             enemy.threatPosition = player.position;
             enemy.threatEyeHeight = player.GetEyeHeight();
         }
-        if (rescue.recruited && rescue.health>0) {
+        if (!scavsFriendly && rescue.recruited && rescue.health>0) {
             const float rescueDistance=glm::length(rescue.body.position-enemy.body.position);
             if (rescueDistance<RaidConfig::EnemyDetectionRange && (!seesTarget || rescueDistance<distance) &&
                 Visible(world,Eye(enemy.body),Eye(rescue.body))) {
@@ -516,7 +558,7 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
                 enemy.attackTimer = (std::max)(enemy.attackTimer, enemy.reactionDelay);
             enemy.state = nextState;
         }
-        else if (fired && distance < RaidConfig::EnemyGunshotHearingRange)
+        else if (!scavsFriendly && fired && distance < RaidConfig::EnemyGunshotHearingRange)
         {
             // A shot reveals its source position, not visibility through cover.
             enemy.lastSeen = player.position;
@@ -600,6 +642,10 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
             }
         }
         enemy.body.Update(dt);
+        if(Input::IsFocused()&&enemy.health>0){
+            const float transmission=Visible(world,Eye(enemy.body),camera.position)?1.f:.22f;
+            enemy.movementAudio.Update(enemy.body,camera.position,camera.front,GameSound::StepHard,false,transmission);
+        }else enemy.movementAudio.Reset();
         if (enemy.state == EnemyState::Cover && coverPeeking)
         {
             // Recheck the actual eye position after crouching, peeking and movement.
@@ -615,7 +661,7 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
                     distance = rescueDistance; seesTarget = true;
                 }
             }
-            if (enemy.attackTimer == 0 && seesTarget)
+            if (!scavsFriendly && enemy.attackTimer == 0 && seesTarget)
             {
                 const int hitPart = (static_cast<int>(enemyIndex) + static_cast<int>(elapsedSeconds)) % BodyPartCount;
                 if (targetingRescue) {
@@ -623,6 +669,7 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
                 } else {
                     player.vitals.Damage(static_cast<BodyPart>(hitPart), 40);
                     hitReceived=true;
+                    GameAudio::Get().Play(GameSound::Hit,.55f);
                 }
                 enemy.fired = true;
                 if (Input::IsFocused()) {
@@ -632,7 +679,8 @@ void CombatSystem::Update(float dt, Player& player, Camera& camera, const Collis
                     const float rightLength = glm::length(right);
                     const float pan = soundDistance > .001f && rightLength > .001f ?
                         glm::dot(offset / soundDistance, right / rightLength) : 0.f;
-                    gunshotAudio.Play(.55f / (1.f + soundDistance * soundDistance / 100.f), pan);
+                    const float transmission=Visible(world,Eye(enemy.body),camera.position)?1.f:.3f;
+                    gunshotAudio.Play(transmission*.55f / (1.f + soundDistance * soundDistance / 100.f), pan);
                 }
                 enemy.attackTimer = RaidConfig::EnemyFireInterval;
             }
@@ -713,15 +761,15 @@ void CombatSystem::ResolveMelee(Player& player,const CharacterVisual& visual,con
 {
     if(!meleeStrikePending) return;
     meleeStrikePending=false;
-    if(!player.vitals.Alive()||equipped||melee<=0||player.IsLooting()||player.IsProne()) return;
+    const auto* weapon = ActiveWeapon();
+    if(!player.vitals.Alive()||(equipped && weapon && IsWeapon(weapon->type))||melee<=0||player.IsLooting()||player.IsProne()) return;
     glm::vec3 torso,fist;float radius=0;
     if(!visual.MeleeStrikeSegment(player,torso,fist,radius)) return;
     const float reach=glm::length(fist-torso);
     const auto direction=(fist-torso)/reach;
     float nearest=reach,hit=0;
     if(world.RayGround(torso,direction,nearest,hit))nearest=hit;
-    for(const auto& box:world.GetBoxes())
-        if(RayBox(torso,direction,box.min-glm::vec3(radius),box.max+glm::vec3(radius),nearest,hit)) nearest=hit;
+    if(world.RayObstacles(torso,direction,nearest,hit,glm::vec3(radius)))nearest=hit;
     int victim=-1;
     for(std::size_t i=0;i<enemies.size();++i)
         if(enemies[i].health>0&&HitBody(enemies[i].body,torso,direction,nearest,hit,radius)&&hit<nearest) {
@@ -777,6 +825,7 @@ bool CombatSystem::TakeCorpseItem(int index, StackId id, Player& player)
     auto pickup = stack; pickup.slot = -100;
     if (!player.GetInventory().Pickup(pickup)) return false;
     enemy.inventory.Remove(id, stack.quantity);
+    GameAudio::Get().Play(GameSound::Pickup,.3f);
     return true;
 }
 
@@ -786,6 +835,7 @@ bool CombatSystem::TakeCorpseRifle(int index, Player& player)
     auto& enemy = enemies[static_cast<std::size_t>(index)];
     if (!enemy.rifle || !player.GetInventory().Pickup({ItemType::Rifle, 1, 0, 30, true})) return false;
     enemy.rifle = false;
+    GameAudio::Get().Play(GameSound::Pickup,.35f);
     return true;
 }
 

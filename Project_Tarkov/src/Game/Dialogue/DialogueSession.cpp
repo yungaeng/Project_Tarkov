@@ -8,15 +8,20 @@ const std::string kEmpty;
 constexpr int kMaxHops = 64;   // goto 순환으로 인한 무한 루프 방지
 }
 
-bool Session::Start(const Script& s, Context ctx, const std::string& entryGroup, EffectHandler onEffect)
+bool Session::Start(const Script& s, Context ctx, const std::string& entryGroup, bool replay)
 {
     Stop();
-    followUp = FollowUp::None;
+    result={};result.replay=replay;stagedFlags.clear();usedDaily.clear();
     error.clear();
     script = &s;
     context = std::move(ctx);
-    handler = std::move(onEffect);
-    const Node* first = s.Resolve(entryGroup, context);
+    const auto externalFlags=context.hasFlag;
+    const auto externalDaily=context.dailyAvailable;
+    context.hasFlag=[this,externalFlags](const std::string& flag){return stagedFlags.count(flag)>0 || (externalFlags && externalFlags(flag));};
+    context.dailyAvailable=[this,externalDaily](const std::string& key){return usedDaily.count(key)==0 && (!externalDaily || externalDaily(key));};
+    replayMode=replay;
+    const Node* first = s.Find(entryGroup);
+    if(!first)first=s.Resolve(entryGroup, context);
     if (!first) { error = "시작 노드를 찾을 수 없습니다: " + entryGroup; script = nullptr; return false; }
     state = State::Showing;
     hops = 0;
@@ -26,10 +31,15 @@ bool Session::Start(const Script& s, Context ctx, const std::string& entryGroup,
 
 void Session::Stop()
 {
-    state = State::Idle;
-    current = nullptr;
-    beforeGift = nullptr;
-    page = 0;
+    state = State::Idle;current=nullptr;beforeGift=nullptr;page=0;
+    result={};stagedFlags.clear();usedDaily.clear();
+}
+
+void Session::Finish(FollowUp followUp)
+{
+    state=State::Idle;current=nullptr;beforeGift=nullptr;page=0;
+    result.completed=true;result.replay=replayMode;
+    result.followUp=replayMode?FollowUp::None:followUp;
 }
 
 // CG 가 지정된 노드는 "cg/<이름>", 아니면 표정 이름을 돌려줍니다.
@@ -59,17 +69,24 @@ std::vector<int> Session::VisibleChoices() const
 
 void Session::ApplyEffects(const Node& node)
 {
-    for (const auto& effect : node.effects) {
-        if (!effect.daily.empty() && context.dailyAvailable && !context.dailyAvailable(effect.daily)) continue;
-        if (effect.kind == Effect::Kind::Affinity)
-            context.affinity = std::clamp(context.affinity + effect.amount, MinAffinity, MaxAffinity);
-        if (handler) handler(effect);   // 호스트가 하루 1회 표시와 실제 저장 상태 변경을 담당
+    if(replayMode)return;
+    for(const auto& effect:node.effects) {
+        if(!effect.daily.empty() && context.dailyAvailable && !context.dailyAvailable(effect.daily))continue;
+        if(effect.kind==Effect::Kind::Affinity) {
+            const int before=context.affinity;
+            context.affinity=static_cast<int>(std::clamp(std::int64_t(context.affinity)+effect.amount,std::int64_t(MinAffinity),std::int64_t(MaxAffinity)));
+            result.affinityDelta+=context.affinity-before;
+        } else if(effect.kind==Effect::Kind::SetFlag) {
+            stagedFlags.insert(effect.key);result.setFlags.push_back(effect.key);
+        } else if(effect.kind==Effect::Kind::UnlockEvent)result.eventIds.push_back(effect.key);
+        if(!effect.daily.empty())usedDaily.insert(effect.daily);
+        result.effects.push_back(effect);
     }
 }
 
 void Session::Enter(const Node* node)
 {
-    if (!node) { Stop(); return; }
+    if (!node) { Finish(); return; }
     if (++hops > kMaxHops) { error = "goto 순환이 감지되었습니다: " + node->id; Stop(); return; }
     current = node;
     faceKey = node->cg.empty() ? node->face : "cg/" + node->cg;
@@ -79,18 +96,19 @@ void Session::Enter(const Node* node)
     ApplyEffects(*node);
     // 문구도 선택지도 없는 노드(효과만 있는 중계 노드)는 바로 다음으로 넘어갑니다.
     if (node->lines.empty() && node->choices.empty()) {
-        if (!node->next.empty()) GoTo(node->next); else Stop();
+        if (!node->next.empty()) GoTo(node->next); else Finish();
     }
 }
 
 void Session::GoTo(const std::string& target)
 {
-    if (target == "@end") { Stop(); return; }
+    if(replayMode && IsSpecialTarget(target)){Finish();return;}
+    if (target == "@end") { Finish(); return; }
     if (target == "@gift") { beforeGift = current; state = State::WaitingGift; ++token; return; }
-    if (target == "@quest") { followUp = FollowUp::Quest; Stop(); return; }
-    if (target == "@invite") { followUp = FollowUp::Invite; Stop(); return; }
-    if (target == "@switch") { followUp = FollowUp::Switch; Stop(); return; }
-    if (target == "@ending") { followUp = FollowUp::Ending; Stop(); return; }
+    if (target == "@quest") { Finish(FollowUp::Quest); return; }
+    if (target == "@invite") { Finish(FollowUp::Invite); return; }
+    if (target == "@switch") { Finish(FollowUp::Switch); return; }
+    if (target == "@ending") { Finish(FollowUp::Ending); return; }
 
     if (!target.empty() && target.back() == '?') {
         const Node* resolved = script->Resolve(target.substr(0, target.size() - 1), context);
@@ -109,7 +127,7 @@ void Session::Advance()
     if (!OnLastPage()) { ++page; ++token; return; }
     if (!VisibleChoices().empty()) return;          // 선택지가 있으면 선택해야 진행
     if (!current->next.empty()) GoTo(current->next);
-    else Stop();
+    else Finish();
 }
 
 void Session::Choose(int choiceIndex)
@@ -145,11 +163,11 @@ void Session::GiftChosen(const std::string& itemKey, const std::string& itemName
     GoTo(std::string(group) + "?");
 }
 
-FollowUp Session::TakeFollowUp()
+Result Session::TakeResult()
 {
-    const FollowUp result = followUp;
-    followUp = FollowUp::None;
-    return result;
+    if(Active())return {};
+    Result finished=std::move(result);result={};
+    return finished;
 }
 
 } // namespace Dialogue

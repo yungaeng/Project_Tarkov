@@ -1,0 +1,273 @@
+{
+  "name": "Merchant",
+  "role": "GoldenMerchant",
+  "staged_runtime": "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Merchant\\Runtime",
+  "source_native": "merchant-fourview-work.blend",
+  "rigged_native": "merchant-rigged.blend",
+  "rig_object": "GoldenMerchant.Rig",
+  "native_objects": [
+    "GoldenMerchant.Body",
+    "GoldenMerchant.Head",
+    "GoldenMerchant.Hair",
+    "GoldenMerchant.Garment.1",
+    "GoldenMerchant.Garment.2",
+    "GoldenMerchant.Garment.8",
+    "GoldenMerchant.Garment.10",
+    "GoldenMerchant.Garment.4"
+  ],
+  "source_objects": [
+    "Merchant.Body.Final.003",
+    "Merchant.Head.Final.003",
+    "Merchant.Hair.Rebuilt_From_Original.002"
+  ],
+  "objects": [
+    {
+      "source": "Merchant.Body.Final.003",
+      "native": "GoldenMerchant.Body",
+      "triangles": 3664
+    },
+    {
+      "source": "Merchant.Head.Final.003",
+      "native": "GoldenMerchant.Head",
+      "triangles": 458
+    },
+    {
+      "source": "Merchant.Hair.Rebuilt_From_Original.002",
+      "native": "GoldenMerchant.Hair",
+      "triangles": 6340
+    }
+  ],
+  "joints": 76,
+  "vertices": 54246,
+  "triangles": 18082,
+  "garment_triangles": {
+    "0": 10462,
+    "1": 2424,
+    "2": 2164,
+    "8": 1040,
+    "10": 1044,
+    "4": 948
+  },
+  "source_geometry_unchanged": true,
+  "reference_geometry_unchanged": true,
+  "common_rig_unchanged": true,
+  "medic_trainer_unchanged": true,
+  "runtime_installed": true,
+  "source_geometry_hashes": {
+    "Merchant.Body.Final.003": "ae1e57393e6ba7b1079a8c27999b4cb630d1178194d168f22592093b213c3031",
+    "Merchant.Head.Final.003": "9c0eeadc38271421fe66f4288c0ca71a4f7c63c1e8abbe384050e2aeb3d64c2b",
+    "Merchant.Hair.Rebuilt_From_Original.002": "c8ed08552ed2697f6abb5de68fb706604fd8ab4cd89ec59302f5532cb6648282"
+  },
+  "reference_geometry_hashes": {
+    "Merchant.Body.Front.SourceCells.003": "9d5ac28b27fde5e824c1a1af5c03a91853c07a2217723aa9888f0ff6f3d5b08a",
+    "Merchant.03_merchant_bald_v2.png.002.Front.OriginalPNG.004": "0d72711e658d956c9e6596d64ea85e8e9869c76417eb0bc2b9b2ed9e1cf097b9",
+    "Merchant.Body.Left.SourceCells.003": "2fe11b72c71a71fec0b32397e1c6b05c7af9e74f46f185c44371ac429557c250",
+    "Merchant.03_merchant_bald_v2.png.002.Left.OriginalPNG.004": "5275344992a30bac40ae8970dcde0140c3eccc89c1e3bf1d2ab29cdeb8a5bfd3",
+    "Merchant.Body.Back.SourceCells.003": "394cc3ffe875eed7831746d6de63e2c9abcafc4b9f04a720c51880512a862e76",
+    "Merchant.03_merchant_bald_v2.png.002.Back.OriginalPNG.004": "c5afebd3b26602b3d6272674230e12c37a04b5f67471a4913c38c80123dbfe4e",
+    "Merchant.Body.Right.SourceCells.003": "46c25cfff86f35e1302dbde8f222571a12498c4308a00c95b19ec0be27a307c0",
+    "Merchant.03_merchant_bald_v2.png.002.Right.OriginalPNG.004": "383a9db0ac0eedce7228aa857ef0c388f29e6152c19771cb699df961b60186d7",
+    "Merchant.Hair.Front.OriginalStrokes.003": "3493e6ce0a610a237614d8a6821075d92ab9018b673868ab21bf8c2db41ae872",
+    "Merchant.03_merchant_hair_v2.png.002.Front.OriginalPNG.004": "5e2c2a665afddaddac83b41e7d40aacebb50f4631b87a16b8a8befb7763fca30",
+    "Merchant.Hair.Left.OriginalStrokes.003": "a80bdc9338dba05713949b06e075114ff96daf8c4785d7360d5ee56f79a2d780",
+    "Merchant.03_merchant_hair_v2.png.002.Left.OriginalPNG.004": "f1d5d31014f3f2e10b7cfad191b2a36a9dae06eb97c34cd4b1d9520c2bc93195",
+    "Merchant.Hair.Back.OriginalStrokes.003": "2f1ab760081838e5eac506a282263db9f48fb135ebbbec17ecc9330377e2f621",
+    "Merchant.03_merchant_hair_v2.png.002.Back.OriginalPNG.004": "6ede2824f95bebfba8149eca9cc8d26529613b9ef8362f49cc1da74243753e14",
+    "Merchant.Hair.Right.OriginalStrokes.003": "612365fabc610235375ae05a5bc7eed01d1cbf67ebc471d6d459e6c5b7e8e6a3",
+    "Merchant.03_merchant_hair_v2.png.002.Right.OriginalPNG.004": "ce59d4de8010dfecbfdda6188f1cfda9a7ce216e8c010e6c4edf18b55aef1d2b"
+  },
+  "common_rig_sha256": "70b3890c571c4d14bda19447479a7e4550fe38c97d2e8e1403905a6594d006cb",
+  "protected_runtime_hashes": {
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\CombatMedic\\character.mesh": "a28483852bc579af4894931e6026041f9f7e19756b9ec4dc4114c1b68e447918",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\CombatMedic\\character.png": "d11e821a9df37c4ae0f549184910e7485e21bf03527f29a95c9e722a87d5f243",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\CombatMedic\\equipment.png": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\CombatMedic\\surface.coverage": "a302d0a3a5815b30a3709f7096756cd4eec4d87d01e3f17dda76ec13998e52b4",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\FitnessTrainer\\character.mesh": "250a5b0144745ee0abc1a7d0a1344b3482f676d296f9ce8829c8290bd7e7aedb",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\FitnessTrainer\\character.png": "f9ff703346cd6ed9ab3536b5251bf874a9e03ead0c157df80b377a60239589dd",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\FitnessTrainer\\equipment.png": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\FitnessTrainer\\surface.coverage": "a302d0a3a5815b30a3709f7096756cd4eec4d87d01e3f17dda76ec13998e52b4"
+  },
+  "sha256": "48af919657c67ebbddf8cbd79a2a28306eb90aedb8aa5adbb99dc698d0f66752",
+  "pose_check_pending": false,
+  "offline_pose_review": [
+    {
+      "clip": "unarmed walk",
+      "time_seconds": 0.15,
+      "frame": 1,
+      "native_runtime_max_error_mm": 0.003968094592216737,
+      "all_parts_max_error_mm": {
+        "GoldenMerchant.Body.006": 0.003968094592216737,
+        "GoldenMerchant.Garment.026": 0.0027216203263344223,
+        "GoldenMerchant.Garment.027": 0.00038944876807046674,
+        "GoldenMerchant.Garment.028": 0.00047109827278665414,
+        "GoldenMerchant.Garment.029": 0.0002634178031930877,
+        "GoldenMerchant.Garment.030": 0.00025572564516953254,
+        "GoldenMerchant.Hair.006": 0.00038005264833142904,
+        "GoldenMerchant.Head.006": 0.00036286698764222624
+      }
+    },
+    {
+      "clip": "unarmed walk",
+      "time_seconds": 0.45,
+      "frame": 16,
+      "native_runtime_max_error_mm": 0.006560725921733996,
+      "all_parts_max_error_mm": {
+        "GoldenMerchant.Body.006": 0.006560725921733996,
+        "GoldenMerchant.Garment.026": 0.005054503749475734,
+        "GoldenMerchant.Garment.027": 0.0007244420622300442,
+        "GoldenMerchant.Garment.028": 0.0007289394622227555,
+        "GoldenMerchant.Garment.029": 0.0003672010162577512,
+        "GoldenMerchant.Garment.030": 0.00031989684657578063,
+        "GoldenMerchant.Hair.006": 0.00028942413031391844,
+        "GoldenMerchant.Head.006": 0.0002611957213723377
+      }
+    },
+    {
+      "clip": "unarmed walk",
+      "time_seconds": 0.75,
+      "frame": 31,
+      "native_runtime_max_error_mm": 0.002893560337898518,
+      "all_parts_max_error_mm": {
+        "GoldenMerchant.Body.006": 0.002893560337898518,
+        "GoldenMerchant.Garment.026": 0.0011043962218575346,
+        "GoldenMerchant.Garment.027": 0.0026192605895856372,
+        "GoldenMerchant.Garment.028": 0.0029172995457904323,
+        "GoldenMerchant.Garment.029": 0.0007275769484591183,
+        "GoldenMerchant.Garment.030": 0.0006191607306694011,
+        "GoldenMerchant.Hair.006": 0.0004796844705642613,
+        "GoldenMerchant.Head.006": 0.0004770844766243866
+      }
+    },
+    {
+      "clip": "farming",
+      "time_seconds": 0,
+      "frame": 61,
+      "native_runtime_max_error_mm": 0.0008074518383229573,
+      "all_parts_max_error_mm": {
+        "GoldenMerchant.Body.006": 0.0008074518383229573,
+        "GoldenMerchant.Garment.026": 0.0005709789761288739,
+        "GoldenMerchant.Garment.027": 0.0003875018246157719,
+        "GoldenMerchant.Garment.028": 0.0004347112105513377,
+        "GoldenMerchant.Garment.029": 0.00030144942289805275,
+        "GoldenMerchant.Garment.030": 0.00024328741233431837,
+        "GoldenMerchant.Hair.006": 0.0004917383193969727,
+        "GoldenMerchant.Head.006": 0.0003877166459339168
+      }
+    },
+    {
+      "clip": "farming",
+      "time_seconds": 0.6,
+      "frame": 76,
+      "native_runtime_max_error_mm": 0.0007528036549591874,
+      "all_parts_max_error_mm": {
+        "GoldenMerchant.Body.006": 0.0007528036549591874,
+        "GoldenMerchant.Garment.026": 0.0005331201499700045,
+        "GoldenMerchant.Garment.027": 0.0004824502638745927,
+        "GoldenMerchant.Garment.028": 0.0005439561690526287,
+        "GoldenMerchant.Garment.029": 0.0002617530103115912,
+        "GoldenMerchant.Garment.030": 0.0002569928282058385,
+        "GoldenMerchant.Hair.006": 0.0002811792260127319,
+        "GoldenMerchant.Head.006": 0.00024586915969848633
+      }
+    },
+    {
+      "clip": "farming",
+      "time_seconds": 1.2,
+      "frame": 91,
+      "native_runtime_max_error_mm": 0.0008074518383229573,
+      "all_parts_max_error_mm": {
+        "GoldenMerchant.Body.006": 0.0008074518383229573,
+        "GoldenMerchant.Garment.026": 0.0005709789761288739,
+        "GoldenMerchant.Garment.027": 0.0003875018246157719,
+        "GoldenMerchant.Garment.028": 0.0004347112105513377,
+        "GoldenMerchant.Garment.029": 0.00030144942289805275,
+        "GoldenMerchant.Garment.030": 0.00024328741233431837,
+        "GoldenMerchant.Hair.006": 0.0004917383193969727,
+        "GoldenMerchant.Head.006": 0.0003877166459339168
+      }
+    },
+    {
+      "clip": "farming",
+      "time_seconds": 1.8,
+      "frame": 106,
+      "native_runtime_max_error_mm": 0.0008563388263723207,
+      "all_parts_max_error_mm": {
+        "GoldenMerchant.Body.006": 0.0008563388263723207,
+        "GoldenMerchant.Garment.026": 0.0006154738792199904,
+        "GoldenMerchant.Garment.027": 0.00037170856247146193,
+        "GoldenMerchant.Garment.028": 0.0003865875022583553,
+        "GoldenMerchant.Garment.029": 0.00029816870751943667,
+        "GoldenMerchant.Garment.030": 0.0003114800658226227,
+        "GoldenMerchant.Hair.006": 0.00036863436927953307,
+        "GoldenMerchant.Head.006": 0.0002546924609419696
+      }
+    },
+    {
+      "clip": "farming",
+      "time_seconds": 2.4,
+      "frame": 121,
+      "native_runtime_max_error_mm": 0.0008074518383229573,
+      "all_parts_max_error_mm": {
+        "GoldenMerchant.Body.006": 0.0008074518383229573,
+        "GoldenMerchant.Garment.026": 0.0005709789761288739,
+        "GoldenMerchant.Garment.027": 0.0003875018246157719,
+        "GoldenMerchant.Garment.028": 0.0004347112105513377,
+        "GoldenMerchant.Garment.029": 0.00030144942289805275,
+        "GoldenMerchant.Garment.030": 0.00024328741233431837,
+        "GoldenMerchant.Hair.006": 0.0004917383193969727,
+        "GoldenMerchant.Head.006": 0.0003877166459339168
+      }
+    }
+  ],
+  "pending": "Manual whole-raid gameplay and arbitrary terrain/obstacles are outside the completed fixed-support production contact fixtures.",
+  "wardrobe_review_captures": [
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Merchant\\WardrobeReview\\clothed-front.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Merchant\\WardrobeReview\\clothed-left.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Merchant\\WardrobeReview\\clothed-back.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Merchant\\WardrobeReview\\clothed-right.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Merchant\\WardrobeReview\\underwear-front.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Merchant\\WardrobeReview\\underwear-left.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Merchant\\WardrobeReview\\underwear-back.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Merchant\\WardrobeReview\\underwear-right.png"
+  ],
+  "native_pose_animation_frames": [
+    1,
+    16,
+    31,
+    61,
+    76,
+    91,
+    106,
+    121
+  ],
+  "installed_files_sha256": {
+    "Assets\\Models\\Player\\GoldenMerchant\\character.mesh": "48af919657c67ebbddf8cbd79a2a28306eb90aedb8aa5adbb99dc698d0f66752",
+    "Assets\\Models\\Player\\GoldenMerchant\\character.png": "e0843203d2fafeae4f7277584536b1e1b243638ad5cffb867b46e562f40e995f",
+    "Assets\\Models\\Player\\GoldenMerchant\\equipment.png": "0e1f6080add74518de6bfe14fb698145d0ddacd9502b6bb9ff014e4fe6b61226",
+    "Assets\\Models\\Player\\GoldenMerchant\\surface.coverage": "c5fa7181c047262eb7d5d78361c011d08c22fb7ef8c22421215c32bb60259d24",
+    "Project_Tarkov\\x64\\Debug\\Assets\\Models\\Player\\GoldenMerchant\\character.mesh": "48af919657c67ebbddf8cbd79a2a28306eb90aedb8aa5adbb99dc698d0f66752",
+    "Project_Tarkov\\x64\\Debug\\Assets\\Models\\Player\\GoldenMerchant\\character.png": "e0843203d2fafeae4f7277584536b1e1b243638ad5cffb867b46e562f40e995f",
+    "Project_Tarkov\\x64\\Debug\\Assets\\Models\\Player\\GoldenMerchant\\equipment.png": "0e1f6080add74518de6bfe14fb698145d0ddacd9502b6bb9ff014e4fe6b61226",
+    "Project_Tarkov\\x64\\Debug\\Assets\\Models\\Player\\GoldenMerchant\\surface.coverage": "c5fa7181c047262eb7d5d78361c011d08c22fb7ef8c22421215c32bb60259d24",
+    "Project_Tarkov\\x64\\Release\\Assets\\Models\\Player\\GoldenMerchant\\character.mesh": "48af919657c67ebbddf8cbd79a2a28306eb90aedb8aa5adbb99dc698d0f66752",
+    "Project_Tarkov\\x64\\Release\\Assets\\Models\\Player\\GoldenMerchant\\character.png": "e0843203d2fafeae4f7277584536b1e1b243638ad5cffb867b46e562f40e995f",
+    "Project_Tarkov\\x64\\Release\\Assets\\Models\\Player\\GoldenMerchant\\equipment.png": "0e1f6080add74518de6bfe14fb698145d0ddacd9502b6bb9ff014e4fe6b61226",
+    "Project_Tarkov\\x64\\Release\\Assets\\Models\\Player\\GoldenMerchant\\surface.coverage": "c5fa7181c047262eb7d5d78361c011d08c22fb7ef8c22421215c32bb60259d24"
+  },
+  "game_build_run": true,
+  "player_saves_modified": false,
+  "final_character_source_vertices": 5554,
+  "motion_review_scope": [
+    "unarmed_walk",
+    "farming"
+  ],
+  "motion_review_sources": [
+    "Assets/Animations/Characters/Imported/Quaternius/UAL1_Standard.glb#Walk_Loop",
+    "Assets/Animations/Characters/CorpseLoot.anim",
+    "Assets/Animations/Characters/CorpseSearch.anim"
+  ],
+  "motion_review_limitations": "Offline authored poses only; world corpse placement/contact IK and continuous game execution not performed.",
+  "special_farming_review": "SpecialFarmingReview\\report.json",
+  "special_farming_case_count": 9,
+  "runtime_contact_review": "../RuntimeContactReview/summary.json"
+}

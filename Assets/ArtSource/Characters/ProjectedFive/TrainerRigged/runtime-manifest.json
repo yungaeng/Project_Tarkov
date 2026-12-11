@@ -2,14 +2,14 @@
   "source": "02_Trainer_Hair/trainer-design-alignment.blend",
   "runtime": "Assets/Models/Player/FitnessTrainer",
   "joints": 80,
-  "triangles": 14246,
+  "triangles": 16138,
   "garment_triangles": {
     "0": 7950,
     "7": 768,
-    "4": 121,
+    "4": 1132,
     "1": 1165,
     "2": 2146,
-    "3": 267,
+    "3": 1148,
     "6": 327,
     "8": 572,
     "10": 930
@@ -83,9 +83,9 @@
       "triangles": 434
     }
   ],
-  "sha256": "5d41c47bf514d3c40452509952761c6c71d01297f7987ccede4d5f9c666076cf",
+  "sha256": "250a5b0144745ee0abc1a7d0a1344b3482f676d296f9ce8829c8290bd7e7aedb",
   "original_sha256": "fa31ecf39dc3d7ab17fe283d81c871b41d1808e8794840789bc2d8d5fbd085e3",
-  "pending": "Full user-controlled raid, all terrain contacts and continuous-motion visual acceptance",
+  "pending": "In-game movement, inventory garment switching and weapon-grip acceptance; build/game run not performed",
   "offline_pose_review": [
     {
       "clip": "idle",
@@ -134,5 +134,37 @@
   },
   "wardrobe_regression": "Four roles: visibility, hotpants swap, inner-layer suppression, isolated save/reload passed",
   "game_application_launched": false,
-  "current_native": "trainer-runtime-20261207.blend"
+  "current_native": "trainer-underwear-fixed.blend",
+  "underwear_repair": {
+    "tags": {
+      "3": {
+        "triangles": 1148,
+        "boundary_edges": 0
+      },
+      "4": {
+        "triangles": 1132,
+        "boundary_edges": 0
+      }
+    },
+    "all_non_underwear_records_preserved": true,
+    "non_underwear_sha256": "c9c5c347097861a8240bbfcf5a89aef4900002b8ec8af245671815f0a3022d65",
+    "body_geometry_unchanged": true,
+    "skin_coverage": "Intact shoulders, arms and torso beneath open bra areas; no rectangular bra skin deletion",
+    "design": "Sleeveless scoop-front sports bra, shoulder straps and racerback; continuous waist band, tapered front and narrow rear thong strip",
+    "sha256": "250a5b0144745ee0abc1a7d0a1344b3482f676d296f9ce8829c8290bd7e7aedb",
+    "role": "FitnessTrainer",
+    "reference": "CombatMedic underwear panels; fitted on exact trainer runtime skin triangles, ribcage width x1.10, pelvis width x1.20, body landmark height mapping",
+    "date": "2026-12-11",
+    "game_build_run": false,
+    "orthographic_comparison_views": [
+      "front",
+      "back",
+      "left",
+      "right"
+    ],
+    "runtime_copies_synchronized": [
+      "Debug",
+      "Release"
+    ]
+  }
 }

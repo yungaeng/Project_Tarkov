@@ -110,7 +110,7 @@ namespace WorldGeometry {
             if ((block.shape >= Shape::BurnBarrel && block.shape <= Shape::Campfire) ||
                 block.shape >= Shape::Grass) continue;
             const auto material=ResolveMaterial(block);
-            const Key key{static_cast<int>(std::floor(block.center.x/50)),static_cast<int>(std::floor(block.center.z/50)),
+            const Key key{static_cast<int>(std::floor(block.center.x/64)),static_cast<int>(std::floor(block.center.z/64)),
                 static_cast<int>(block.color.r*255),static_cast<int>(block.color.g*255),static_cast<int>(block.color.b*255),static_cast<int>(material)};
             auto& group=groups[key]; group.color=block.color; group.material=material;
             if(block.shape==Shape::Terrain) {
@@ -118,14 +118,17 @@ namespace WorldGeometry {
                     float sx=block.rotation.x+x,sz=block.rotation.z+z;
                     return Vertex{block.center+glm::vec3(x,RaidTerrain::Height(sx,sz),z),RaidTerrain::Normal(sx,sz),{0,0}};
                 };
-                for(int z=0;z<20;++z)for(int x=0;x<20;++x) {
-                    float px=-25+x*2.5f,pz=-25+z*2.5f;
-                    auto a=point(px,pz),b=point(px+2.5f,pz),c=point(px,pz+2.5f),d=point(px+2.5f,pz+2.5f);
+                const int nx=static_cast<int>(std::ceil(block.size.x/2.5f)),nz=static_cast<int>(std::ceil(block.size.z/2.5f));
+                for(int z=0;z<nz;++z)for(int x=0;x<nx;++x) {
+                    const float px=-block.size.x*.5f+x*2.5f,pz=-block.size.z*.5f+z*2.5f;
+                    const float qx=(std::min)(px+2.5f,block.size.x*.5f),qz=(std::min)(pz+2.5f,block.size.z*.5f);
+                    auto a=point(px,pz),b=point(qx,pz),c=point(px,qz),d=point(qx,qz);
                     for(auto v:{a,c,b,b,c,d}) {group.vertices.push_back(v);group.low=glm::min(group.low,v.pos);group.high=glm::max(group.high,v.pos);}
                 }
                 continue;
             }
             glm::mat4 transform=glm::translate(glm::mat4(1),block.center);
+            transform=glm::rotate(transform,glm::radians(block.worldYaw),{0,1,0});
             transform=glm::rotate(transform,glm::radians(block.rotation.x),{1,0,0});
             transform=glm::rotate(transform,glm::radians(block.rotation.y),{0,1,0});
             transform=glm::rotate(transform,glm::radians(block.rotation.z),{0,0,1});

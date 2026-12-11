@@ -1,4 +1,5 @@
 #include "RaidMapResources.h"
+#include "CoastalCity.h"
 #include "IndustrialDetails.h"
 #include "../../Core/AssetLifetime.h"
 #include "../../Core/LoadingTimer.h"
@@ -15,7 +16,9 @@ std::shared_ptr<RaidMapResources> RaidMapResources::Acquire()
     const bool importedPlants = shared->vegetation.Init();
     IndustrialZone::AddDetails(shared->collision, blocks, importedPlants);
     shared->collision.BuildIndex();
+    shared->city.Build();
     WorldGeometry::Bake(blocks, shared->batches);
+    CoastalCity::AppendMeshes(shared->batches);
     shared->vegetation.Build(blocks);
     if (!shared->campProps.Init(blocks))
         throw std::runtime_error("Unable to load camp prop meshes or shaders");

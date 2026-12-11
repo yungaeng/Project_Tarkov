@@ -1,0 +1,4 @@
+# event id person bit minAffinity maxAffinity requiresFlag entryNode
+event seoyun_01 0 0 7 10 - memory_01
+event jia_01 1 0 7 10 - memory_01
+event narin_01 2 0 7 10 - memory_01

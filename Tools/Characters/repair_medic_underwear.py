@@ -31,14 +31,19 @@ def clip(poly,distance):
 
 def stable_hash(records):return hashlib.sha256(b''.join(struct.pack('<8f4I4fI',*v) for v in records)).hexdigest()
 
-def run():
+def run(role='CombatMedic',audit_folder=None):
+    if role not in ('CombatMedic','FitnessTrainer'):raise ValueError(role)
+    OUT=ROOT/'Assets/ArtSource/Characters/ProjectedFive'/('MedicRigged' if role=='CombatMedic' else 'TrainerRigged')
+    AUDIT=ROOT/'.build'/(audit_folder or ('medic-underwear-20261207' if role=='CombatMedic' else 'trainer-underwear-20261211'))
+    DEST=ROOT/'Assets/Models/Player'/role
+    native_name='medic-underwear-fixed.blend' if role=='CombatMedic' else 'trainer-underwear-fixed.blend'
     AUDIT.mkdir(parents=True,exist_ok=True);backup=AUDIT/'before-package';backup.mkdir(exist_ok=True)
     for p in DEST.iterdir():
         if p.is_file() and not (backup/p.name).exists():shutil.copy2(p,backup/p.name)
     joints,vs,ix=load_mesh(DEST/'character.mesh');names=[j['name'] for j in joints]
     preserved=[vs[i] for k in range(0,len(ix),3) if vs[ix[k]][16] not in (3,4) for i in ix[k:k+3]]
     before_hash=stable_hash(preserved)
-    body=bpy.data.objects['CombatMedic.Body'];rig=bpy.data.objects['CombatMedic.Rig']
+    body=bpy.data.objects[role+'.Body'];rig=bpy.data.objects[role+'.Rig']
     me=body.data;me.update();me.calc_loop_triangles()
     body_hash=hashlib.sha256(repr([tuple(v.co) for v in me.vertices]).encode()).hexdigest()
     coords=[Vector((v.co.x*100,v.co.z*100,-v.co.y*100)) for v in me.vertices]
@@ -48,7 +53,8 @@ def run():
     # later triangulation of nonplanar quads. Fit the exact installed triangles,
     # otherwise fabric can pass through skin despite sharing the source quad.
     manifest=json.loads((OUT/'runtime-manifest.json').read_text(encoding='utf-8'))
-    body_triangles=next(o['triangles'] for o in manifest['objects'] if o['source']=='Medic.Body')
+    body_source='Medic.Body' if role=='CombatMedic' else 'Trainer_Bald.ConnectedMesh'
+    body_triangles=next(o['triangles'] for o in manifest['objects'] if o['source']==body_source)
     body_records=[vs[i] for i in ix if vs[i][16]==0][:body_triangles*3]
     averaged={}
     def key(p):return tuple(round(x,5) for x in p)
@@ -73,6 +79,15 @@ def run():
         [lambda p:104.95+.14*abs(p.x)-p.y,lambda p:p.z+2.5,lambda p:.9+.37*(p.y-90.5)-abs(p.x)],
         [lambda p:104.95+.14*abs(p.x)-p.y,lambda p:-2.5-p.z,lambda p:.65-abs(p.x)],
     ]
+    def design_coordinate(p,tag):
+        if role=='CombatMedic':return p
+        # Retain the medic's panel/strap design, fitted to the trainer's own
+        # wider ribcage and pelvis. No body or medic geometry is rescaled.
+        if tag==4:return Vector((p.x/1.20,90.5+(p.y-90.5)*(15.5/17.5),p.z))
+        anchors=[(125.,123.),(136.,135.5),(150.,145.)]
+        a,b=anchors[:2] if p.y<136. else anchors[1:]
+        y=a[1]+(p.y-a[0])*(b[1]-a[1])/(b[0]-a[0])
+        return Vector((p.x/1.10,y,p.z))
     generated={};counts={}
     for tag,domains in [(3,bra),(4,thong)]:
         verts=[];vnorm=[];ws=[];faces=[];lookup={}
@@ -88,7 +103,7 @@ def run():
                     part=clip(poly,lambda p:sign*p.x)
                     planes=[lambda p:14.-abs(p.x),lambda p:p.y-(123. if tag==3 else 90.5),lambda p:(146.5 if tag==3 else 109.)-p.y]+domain
                     for plane in planes:
-                        if part:part=clip(part,plane)
+                        if part:part=clip(part,lambda p,plane=plane:plane(design_coordinate(p,tag)))
                     for k in range(1,len(part)-1):
                         a,b,c=[part[i] for i in (0,k,k+1)]
                         if (b[0]-a[0]).cross(c[0]-a[0]).length<1e-6:continue
@@ -101,12 +116,12 @@ def run():
         ws.extend([w.copy() for w in ws[:]])
         faces+= [tuple(i+outer_count for i in reversed(f)) for f in faces[:]]
         for a,b in boundary:faces.extend([(b,a,a+outer_count),(b,a+outer_count,b+outer_count)])
-        name='CombatMedic.Garment.'+str(tag);old=bpy.data.objects.get(name)
+        name=role+'.Garment.'+str(tag);old=bpy.data.objects.get(name)
         if old:bpy.data.objects.remove(old,do_unlink=True)
         mesh=bpy.data.meshes.new(name);mesh.from_pydata([(p.x*.01,-p.z*.01,p.y*.01) for p in verts],[],faces);mesh.update()
         bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));closed=sum(e.is_boundary for e in bm.edges);bm.to_mesh(mesh);bm.free()
         obj=bpy.data.objects.new(name,mesh);rig.users_collection[0].objects.link(obj);obj.parent=rig;obj['garment']=tag
-        mesh.materials.append(bpy.data.materials['CombatMedic.EquipmentPalette']);uv=mesh.uv_layers.new();u=((2 if tag==3 else 3)+.5)/8
+        mesh.materials.append(bpy.data.materials[role+'.EquipmentPalette']);uv=mesh.uv_layers.new();u=((2 if tag==3 else 3)+.5)/8
         for l in mesh.loops:uv.data[l.index].uv=(u,.5)
         for n in names:obj.vertex_groups.new(name=n)
         for i,w in enumerate(ws):
@@ -137,11 +152,16 @@ def run():
     for o in rig.children:
         if 'Garment.' in o.name:o.hide_render=o.get('garment') not in (3,4);o.hide_set(o.hide_render)
     report={'tags':counts,'all_non_underwear_records_preserved':True,'non_underwear_sha256':before_hash,'body_geometry_unchanged':True,'skin_coverage':'Intact shoulders, arms and torso beneath open bra areas; no rectangular bra skin deletion','design':'Sleeveless scoop-front sports bra, shoulder straps and racerback; continuous waist band, tapered front and narrow rear thong strip','sha256':hashlib.sha256(raw).hexdigest()}
+    report['role']=role
+    if role=='FitnessTrainer':
+        report['reference']='CombatMedic underwear panels; fitted on exact trainer runtime skin triangles, ribcage width x1.10, pelvis width x1.20, body landmark height mapping'
+        report['date']='2026-12-11'
+        report['game_build_run']=False
     (AUDIT/'geometry-audit.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     mpath=OUT/'runtime-manifest.json';m=json.loads(mpath.read_text(encoding='utf-8'));m['sha256']=report['sha256'];m['triangles']=len(records)//3
     for tag in (3,4):m['garment_triangles'][str(tag)]=counts[tag]['triangles']
-    m['underwear_repair']=report;m['current_native']='medic-underwear-fixed.blend';mpath.write_text(json.dumps(m,ensure_ascii=False,indent=2),encoding='utf-8')
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'medic-underwear-fixed.blend'))
+    m['underwear_repair']=report;m['current_native']=native_name;mpath.write_text(json.dumps(m,ensure_ascii=False,indent=2),encoding='utf-8')
+    bpy.ops.wm.save_as_mainfile(filepath=str(OUT/native_name))
     print(json.dumps(report))
 
 if __name__=='__main__':

@@ -1,0 +1,233 @@
+{
+  "name": "Survivor",
+  "sources": {
+    "05_survivor.png": "692dc4d9b0c0b4a2ba085540e328192be9a098e63000392a3a9ed38055950303",
+    "05_survivor_hair_v2.png": "0687e0535beb9fcec1b8adaf4c78e906f6187825aff51406c655721a2351b6d8"
+  },
+  "body_views": {
+    "Front": {
+      "crop": [
+        15,
+        0,
+        530,
+        1024
+      ],
+      "origin": [
+        273,
+        984
+      ],
+      "source_cells": 410,
+      "vertices": 973,
+      "faces": 520
+    },
+    "Left": {
+      "crop": [
+        545,
+        0,
+        725,
+        1024
+      ],
+      "origin": [
+        624,
+        984
+      ],
+      "source_cells": 263,
+      "vertices": 524,
+      "faces": 306
+    },
+    "Back": {
+      "crop": [
+        745,
+        0,
+        1240,
+        1024
+      ],
+      "origin": [
+        995,
+        984
+      ],
+      "source_cells": 387,
+      "vertices": 978,
+      "faces": 459
+    },
+    "Right": {
+      "crop": [
+        1250,
+        0,
+        1425,
+        1024
+      ],
+      "origin": [
+        1327,
+        984
+      ],
+      "source_cells": 255,
+      "vertices": 528,
+      "faces": 303
+    }
+  },
+  "hair_source_locks": {
+    "Front": {
+      "source_lock_regions": 27,
+      "visible_region_locks_built": 25,
+      "source_surface_triangles": 551
+    },
+    "Left": {
+      "source_lock_regions": 23,
+      "visible_region_locks_built": 21,
+      "source_surface_triangles": 619
+    },
+    "Back": {
+      "source_lock_regions": 22,
+      "visible_region_locks_built": 19,
+      "source_surface_triangles": 643
+    },
+    "Right": {
+      "source_lock_regions": 24,
+      "visible_region_locks_built": 22,
+      "source_surface_triangles": 616
+    }
+  },
+  "hair_registration": {
+    "uniform_pixels_per_metre": 1850.0,
+    "anchor_pixel_y": 3380.0,
+    "views": [
+      [
+        "Front",
+        0,
+        545,
+        280
+      ],
+      [
+        "Left",
+        545,
+        1100,
+        815
+      ],
+      [
+        "Back",
+        1100,
+        1620,
+        1360
+      ],
+      [
+        "Right",
+        1620,
+        2172,
+        1905
+      ]
+    ]
+  },
+  "parts": {
+    "Survivor.Body.Final": {
+      "vertices": 1835,
+      "triangles": 3666,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    "Survivor.Head.Fitted.020": {
+      "vertices": 231,
+      "triangles": 458,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    "Survivor.Hair.Rebuilt_From_Original.018": {
+      "vertices": 4096,
+      "triangles": 7740,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    }
+  },
+  "exact_four_view_polygon_match": false,
+  "runtime_installed": false,
+  "status": "Final construction in progress; render and runtime gates pending.",
+  "source_conflicts": [
+    "Front and back widths and grid placements differ. Side arms are down while front and back arms use A pose.",
+    "No bald source supplied; covered skull inferred inside original hair silhouette."
+  ],
+  "total_vertices": 6162,
+  "rendered_from_reloaded_saved_file": true,
+  "review_images": [
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Survivor\\Review\\front-reference-vs-mesh.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Survivor\\Review\\left-reference-vs-mesh.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Survivor\\Review\\back-reference-vs-mesh.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Survivor\\Review\\right-reference-vs-mesh.png"
+  ],
+  "body_connectivity": "Medic accepted anatomical topology, independently fitted to target source masks; prior direct cell reconstruction preserved separately.",
+  "frontal_hair_opening_cut_from_original_alpha": true,
+  "role": "KoreanSurvivor",
+  "retarget_config": {
+    "role": "KoreanSurvivor",
+    "floor": 984,
+    "body": "05_survivor.png",
+    "hair": "05_survivor_hair_v2.png",
+    "full": "05_survivor.png",
+    "hscale": 1850.0,
+    "anchor": 3380.0,
+    "y": [
+      24,
+      147,
+      180,
+      240,
+      360,
+      430,
+      510,
+      680,
+      930,
+      984
+    ],
+    "shoulder": [
+      0.168,
+      0.012,
+      1.418
+    ],
+    "elbow": [
+      0.255,
+      0.02,
+      1.16
+    ],
+    "wrist": [
+      0.36,
+      0.02,
+      0.94
+    ],
+    "hand_scale": [
+      0.95,
+      1.02,
+      0.95
+    ],
+    "arm_scale": 1.0,
+    "head_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "headtop": 1.748,
+    "hviews": [
+      [
+        "Front",
+        0,
+        545,
+        280
+      ],
+      [
+        "Left",
+        545,
+        1100,
+        815
+      ],
+      [
+        "Back",
+        1100,
+        1620,
+        1360
+      ],
+      [
+        "Right",
+        1620,
+        2172,
+        1905
+      ]
+    ]
+  }
+}

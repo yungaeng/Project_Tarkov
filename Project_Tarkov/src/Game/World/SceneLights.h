@@ -1,6 +1,7 @@
 #pragma once
 #include "../../Graphics/EnvironmentLighting.h"
 #include "CampLocations.h"
+#include "IndustrialZone.h"
 #include <cstdint>
 namespace SceneLights {
     inline glm::vec3 RoomLamp(int room) {return {3.f+room*6.f,2.80f,-4.f};}
@@ -19,10 +20,10 @@ namespace SceneLights {
     inline void Camps(float time,glm::vec3 offset=glm::vec3(0),bool append=false) {
         using namespace EnvironmentLighting;
         if(!append) ClearPoints();
-        for(std::size_t i=0;i<CampLocations::camps.size();++i) {
-            const float phase=6.2831853f*std::fmod(time,4.f)/4.f;
-            const float flicker=1.f+.25f*std::sin(7.f*phase)+.2083f*std::cos(13.f*phase);
-            AddPoint(CampLocations::FireBase(i)+offset+glm::vec3(0,.36f,0),7.f,{1.f,.32f,.065f},5.f*flicker);
-        }
+        for(const auto& p:IndustrialZone::Points())if(p.type=="military_tent")
+            AddPoint(p.position+offset+glm::vec3(0,2.6f,0),8.f,{1.f,.81f,.52f},1.5f);
+        const auto& gate=IndustrialZone::MainCheckpoint();
+        AddPoint(IndustrialZone::ToWorld(gate,{-24,1,-43})+offset,12.f,{1.f,.88f,.58f},3.f);
+        AddPoint(IndustrialZone::ToWorld(gate,{-15,3,-38})+offset,8.f,{.77f,.84f,1.f},1.8f);
     }
 }

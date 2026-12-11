@@ -1,3 +1,5 @@
-# prefab x z storage radius [room]; room -1/all, 0/first room
-pelicanCase 3.65 -6.8 4 1.25 0
-bed 1.1 -4.8 -1 1.5
+# prefab kind index x z radius room; room -1/all, 0/first room
+pelicanCase storage 4 3.65 -6.8 1.25 0
+bed bed -1 1.1 -4.8 1.5 -1
+statusBoard board 0 4.8 -2.4 1.4 0
+memoryAlbum gallery 0 4.8 -4.5 1.4 0

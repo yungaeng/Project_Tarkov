@@ -75,7 +75,6 @@ void Hideout::RestoreActiveProfile()
 bool Hideout::AutoArrangeStash(int room, int furniture)
 {
     if (!ready) return false;
-    auto before=*this;
     if (room == -1 && furniture == -1) storage.AutoArrange();
     else {
         if (room < 0 || room >= HideoutRoomCount || furniture < 0 || furniture >= FurnitureCount) {
@@ -84,7 +83,7 @@ bool Hideout::AutoArrangeStash(int room, int furniture)
         }
         FurnitureStorageAt(room,static_cast<HideoutFurniture>(furniture)).AutoArrange();
     }
-    if (!Save()) { const auto failure=message; *this=std::move(before); message=failure; return false; }
+    MarkChanged();
     return true;
 }
 
@@ -96,18 +95,16 @@ bool Hideout::TransferFurnitureItem(int room, HideoutFurniture furniture, StackI
         message = "가구 보관함을 찾을 수 없습니다.";
         return false;
     }
-    auto updated = *this;
-    auto& storage = updated.FurnitureStorageAt(room, furniture);
-    auto& source = store ? updated.loadout : storage;
-    auto& destination = store ? storage : updated.loadout;
+    auto& furnitureInventory = FurnitureStorageAt(room, furniture);
+    auto& source = store ? loadout : furnitureInventory;
+    auto& destination = store ? furnitureInventory : loadout;
     const auto* item = source.Find(id);
     if (!item || !MatchesStorageFilter(FilterFor(furniture),item->type) ||
         !source.TransferTo(id,destination,slot)) {
         message = store ? "이 가구에는 해당 종류의 아이템만 보관할 수 있습니다." : "꺼낼 아이템이 없거나 휴대 공간이 부족합니다.";
         return false;
     }
-    if (!updated.Save()) { message = updated.message; return false; }
-    *this = std::move(updated);
+    MarkChanged();
     return true;
 }
 
@@ -134,26 +131,25 @@ bool Hideout::ConsolidateEquipmentStorage()
 bool Hideout::DropToFloor(const InventoryCommands::Command& command, const glm::vec3& position, const CollisionWorld& world)
 {
     if (!ready || command.action!=InventoryCommands::Action::Move) return false;
-    auto next=*this;
+    auto nextInventory=loadout;auto nextFloor=floorLoot;auto nextClothing=clothingMask;
     std::vector<ItemStack> dropped;
     if (command.item.source==2 && command.item.id>=1 && command.item.id<=ClothingSlotCount) {
         const auto type=ClothingType(static_cast<int>(command.item.id)-1,appearance==PlayerAppearance::Male,clothingMask);
         ItemStack garment{type,1};
-        if (!next.loadout.DetachClothing(type,next.clothingMask,garment)) return false;
+        if (!nextInventory.DetachClothing(type,nextClothing,garment)) return false;
         dropped.push_back(std::move(garment));
     } else if (command.item.source==0) {
-        const auto* item=next.loadout.Find(command.item.id);
+        const auto* item=nextInventory.Find(command.item.id);
         if (!item) return false;
         dropped.push_back(*item);
-        next.loadout.Remove(item->id,item->quantity);
+        nextInventory.Remove(item->id,item->quantity);
     } else return false;
     for (const auto& item:dropped)
-        if (!next.floorLoot.DropNear(position,item,world)) {
+        if (!nextFloor.DropNear(position,item,world)) {
             message="아이템을 내려놓을 바닥 공간이 없습니다.";
             return false;
         }
-    if (!next.Save()) { message=next.message; return false; }
-    *this=std::move(next);
+    loadout=std::move(nextInventory);floorLoot=std::move(nextFloor);clothingMask=nextClothing;MarkChanged();
     message="아이템을 바닥에 내려놓았습니다. 바라보고 F로 회수하세요.";
     return true;
 }
@@ -161,7 +157,7 @@ bool Hideout::DropToFloor(const InventoryCommands::Command& command, const glm::
 bool Hideout::TakeFromFloor(const InventoryCommands::Command& command, Player& player, const CollisionWorld& world)
 {
     if (!ready || command.item.source!=3) return false;
-    auto next=*this;
+    auto nextFloor=floorLoot;
     auto candidate=player;
     candidate.GetInventory()=loadout;
     candidate.clothingMask=clothingMask;
@@ -169,16 +165,13 @@ bool Hideout::TakeFromFloor(const InventoryCommands::Command& command, Player& p
     candidate.vitals=vitals;
     bool taken=false;
     if (command.action==InventoryCommands::Action::Move && command.destination==0)
-        taken=next.floorLoot.TakeNearby(command.item.id,candidate,world,command.slot);
+        taken=nextFloor.TakeNearby(command.item.id,candidate,world,command.slot);
     else if (command.action==InventoryCommands::Action::Use)
-        taken=next.floorLoot.EquipNearby(command.item.id,candidate,world);
+        taken=nextFloor.EquipNearby(command.item.id,candidate,world);
     else if (command.action==InventoryCommands::Action::Move && command.destination==2)
-        taken=next.floorLoot.EquipNearby(command.item.id,candidate,world,command.slot);
+        taken=nextFloor.EquipNearby(command.item.id,candidate,world,command.slot);
     if (!taken) { message="줍기/착용 불가: 거리, 휴대 공간과 장비 종류를 확인하세요."; return false; }
-    next.loadout=candidate.GetInventory();
-    next.clothingMask=candidate.clothingMask;
-    if (!next.Save()) { message=next.message; return false; }
-    *this=std::move(next);
+    loadout=candidate.GetInventory();clothingMask=candidate.clothingMask;floorLoot=std::move(nextFloor);MarkChanged();
     player.GetInventory()=loadout;
     player.clothingMask=clothingMask;
     message="바닥 아이템을 회수했습니다.";
@@ -187,6 +180,8 @@ bool Hideout::TakeFromFloor(const InventoryCommands::Command& command, Player& p
 
 bool Hideout::Save(bool requireStashSpace)
 {
+    MarkChanged();
+    if(deferredWrites) return true;
     if (!ready) { message = "프로필을 사용할 수 없습니다. 저장 파일을 복구한 뒤 다시 실행하세요."; return false; }
     if (activeScav<0 || activeScav>=static_cast<int>(scavProfiles.size()) ||
         !std::isfinite(activeScale.x) || !std::isfinite(activeScale.y) || !std::isfinite(activeScale.z) ||
@@ -211,7 +206,7 @@ bool Hideout::Save(bool requireStashSpace)
     if (error) { message = "저장 폴더를 만들 수 없습니다. 변경 사항이 저장되지 않았습니다."; return false; }
     std::ofstream out(RuntimePaths::Save("hideout.tmp"), std::ios::trunc);
     out << std::setprecision(std::numeric_limits<float>::max_digits10);
-    out << "HIDEOUT 28\n" << static_cast<int>(appearance) << ' ' << clothingMask << ' '
+    out << "HIDEOUT 29\n" << static_cast<int>(appearance) << ' ' << clothingMask << ' '
         << rubles << ' ' << rescuedSurvivors << ' ' << rescuedRoomMask << ' '
         << scavDeployLocked << '\n';
     auto writeInventory = [&](const Inventory& inventory) {
@@ -257,10 +252,24 @@ bool Hideout::Save(bool requireStashSpace)
         out << health.Hydration() << ' ' << health.Stamina() << '\n';
     }
     relations.Write(out);
+    story.Write(out);
     out << "END\n";
     out.flush();
     const bool written = static_cast<bool>(out);
     out.close();
+    if(written && !out.fail()) {
+        std::error_code backupError;
+        const auto previous=RuntimePaths::Save("hideout.txt");
+        if(std::filesystem::exists(previous,backupError)) {
+            const auto stagedBackup=RuntimePaths::Save("hideout.backup.tmp");
+            if(backupError || !std::filesystem::copy_file(previous,stagedBackup,
+                std::filesystem::copy_options::overwrite_existing,backupError) ||
+                !MoveFileExW(stagedBackup.c_str(),RuntimePaths::Save("hideout.v29.backup.latest.txt").c_str(),
+                    MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH)) {
+                message="기존 저장의 복구 백업을 만들지 못했습니다. 변경 사항은 메모리에 유지됩니다.";return false;
+            }
+        } else if(backupError){message="기존 저장을 확인하지 못했습니다.";return false;}
+    }
     if (!written || out.fail() || !MoveFileExW(RuntimePaths::Save("hideout.tmp").c_str(), RuntimePaths::Save("hideout.txt").c_str(),
         MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
         message = "저장 실패. 여유 공간과 파일 권한을 확인하고 종료 전에 다시 시도하세요.";
@@ -268,6 +277,7 @@ bool Hideout::Save(bool requireStashSpace)
     }
     message = "은신처를 저장했습니다.";
     recoveryPendingSave = false;
+    dirty = false;
     return true;
 }
 
@@ -276,6 +286,59 @@ static bool StoreGarment(Inventory& storage, ItemType type)
     while (!storage.TryAdd({type,1}))
         if (!storage.SetSlotCapacity(storage.SlotCapacity()+10)) return false;
     return true;
+}
+
+bool Hideout::Flush()
+{
+    if(!dirty)return true;
+    const bool previous=deferredWrites;
+    deferredWrites=false;
+    const bool saved=Save();
+    deferredWrites=previous;
+    return saved;
+}
+
+bool Hideout::StartNewGame()
+{
+    // Explicit recovery-screen choice. Preserve every existing profile first.
+    std::error_code error;
+    const auto path=RuntimePaths::Save("hideout.txt");
+    if(std::filesystem::exists(path,error)) {
+        bool preserved=false;
+        for(unsigned i=0;i<10000;++i) {
+            const auto backup=RuntimePaths::Save("hideout.newgame."+std::to_string(i)+".backup.txt");
+            if(std::filesystem::exists(backup,error)){if(error)break;continue;}
+            preserved=std::filesystem::copy_file(path,backup,std::filesystem::copy_options::none,error);
+            break;
+        }
+        if(!preserved){message="기존 저장 파일을 보존할 수 없어 새 게임을 취소했습니다.";return false;}
+    } else if(error){message="저장 파일을 확인할 수 없습니다.";return false;}
+    Hideout next;
+    next.loadout.ConfigureGear(next.clothingMask);
+    next.storage.SetSlotCapacity(80);
+    for(auto& inv:next.furnitureStorage)inv.SetSlotCapacity(80);
+    for(int type=0;type<11;++type)if(next.stash[type]) {
+        auto& inv=type==static_cast<int>(ItemType::Water)?next.furnitureStorage[0]:next.storage;
+        if(!inv.TryAdd({static_cast<ItemType>(type),next.stash[type]})){message="새 프로필 물자를 배치하지 못했습니다.";return false;}
+    }
+    if(!next.loadout.TryAdd({ItemType::Rifle,1,0,30,true,-1})||!SeedStarterSupplies(next)) {
+        message="새 프로필을 준비하지 못했습니다.";return false;
+    }
+    next.ready=true;
+    if(!next.Save()){message=next.message;return false;}
+    *this=std::move(next);return true;
+}
+
+void Hideout::AdvanceStoryDay()
+{
+    relations.NextDay();
+    for(int person=0;person<static_cast<int>(scavProfiles.size());++person) {
+        const int room=scavProfiles[person].assignedRoom;
+        if(room>0 && room<HideoutRoomCount)
+            story.rooms[room].visitor=scavProfiles[person].unlocked && !story.rooms[room].locked &&
+                relations.Affinity(person)>=3 && (relations.day+person)%3==0;
+    }
+    MarkChanged();
 }
 
 bool Hideout::SeedStarterSupplies(Hideout& hideout)
@@ -328,7 +391,13 @@ bool Hideout::ChangeAppearance(PlayerAppearance next, int releasedSurvivorRoom)
         --updated.rescuedSurvivors;
         for (auto& profile : updated.scavProfiles) {
             if (profile.assignedRoom != releasedSurvivorRoom) continue;
-            updated.trading.ResetOwnerQuests(static_cast<int>(&profile - updated.scavProfiles.data()));
+            const int person=static_cast<int>(&profile-updated.scavProfiles.data());
+            updated.trading.ResetOwnerQuests(person);
+            updated.relations.people[person]={};
+            updated.story.rooms[releasedSurvivorRoom]={};
+            const char* names[]={"seoyun_","jia_","narin_"};
+            for(auto it=updated.relations.flags.begin();it!=updated.relations.flags.end();)
+                if(it->rfind(names[person],0)==0)it=updated.relations.flags.erase(it);else ++it;
             for (auto item : profile.inventory.Items()) {
                 item.slot = -100;
                 while (!updated.storage.TryAdd(item))
@@ -360,7 +429,7 @@ std::vector<std::string> Hideout::RecoveryBackups() const
     for(std::filesystem::directory_iterator it(root,error),end; !error && it!=end; it.increment(error)) {
         if(!it->is_regular_file(error) || error) continue;
         const auto name=it->path().filename().string();
-        if(name.rfind("hideout.v",0)!=0 ||
+        if(name.rfind("hideout.",0)!=0 ||
             name.find(".backup") == std::string::npos ||
             it->path().extension()!=".txt") continue;
         const auto modified=it->last_write_time(error);
@@ -450,6 +519,7 @@ bool Hideout::RestoreBackup(std::size_t index)
 void Hideout::Load()
 {
     ready=false;
+    message="저장 파일을 읽거나 변환하지 못했습니다. 원본은 보존했습니다.";
     std::error_code error;
     const bool exists = std::filesystem::exists(RuntimePaths::Save("hideout.txt"), error);
     if (error) { message = "은신처 저장 폴더를 읽을 수 없습니다."; return; }
@@ -480,7 +550,7 @@ void Hideout::Load()
     int savedVersion=0;
     file >> header >> savedVersion;
     const int sourceVersion=savedVersion;
-    if (header=="HIDEOUT" && savedVersion>28) {
+    if (header=="HIDEOUT" && savedVersion>29) {
         message="현재 게임에서 지원하지 않는 저장 버전입니다. 원본을 보존했습니다.";
         return;
     }
@@ -507,7 +577,7 @@ void Hideout::Load()
         savedVersion=27;
     }
     std::istream& in=*source;
-    if (header=="HIDEOUT" && (savedVersion>=10 && savedVersion<=28)) {
+    if (header=="HIDEOUT" && (savedVersion>=10 && savedVersion<=29)) {
         Hideout next;
         int appearanceId = 0;
         bool valid = savedVersion < 12 || ((in >> appearanceId) && appearanceId >= 0 && appearanceId <= static_cast<int>(PlayerAppearance::Male));
@@ -542,13 +612,17 @@ void Hideout::Load()
             int capacity=0,count=0;
             if (!(in >> capacity >> count) || count<0 || count>1000000) return false;
             if (isStorage) { if (capacity<80 || !inventory.SetSlotCapacity(capacity)) return false; }
-            else if (capacity!=InventorySlotsForGear(gearMask) || !inventory.ConfigureGear(gearMask)) return false;
+            else if (capacity<0 || capacity>1000000 || !inventory.ConfigureGear(gearMask)) return false;
             for (int i=0;i<count;++i) {
                 int type=-1,inserted=0,mode=0;
                 ItemStack item{ItemType::Bandage,0};
                 if (!(in >> type >> item.quantity >> item.slot >> item.rounds >> inserted >> mode) ||
-                    type<0 || type>=ItemTypeCount || (savedVersion<17 && type>=static_cast<int>(ItemType::Food)) ||
+                    type<0 || (savedVersion<17 && type>=static_cast<int>(ItemType::Food)) ||
                     mode<0 || mode>2 || inserted<0 || inserted>1) return false;
+                if(type>=ItemTypeCount) {
+                    if(item.quantity<1 || (savedVersion>=27 && !SkipItemContents(in)))return false;
+                    continue;
+                }
                 item.type=static_cast<ItemType>(type); item.magazineInserted=inserted!=0; item.fireMode=static_cast<FireMode>(mode);
                 if (item.quantity<1 || item.quantity>GetItemDefinition(item.type).maxStack ||
                     item.rounds<0 || item.rounds>MagazineCapacity(item.type) ||
@@ -558,7 +632,14 @@ void Hideout::Load()
                     item.slot == -100) return false;
                 if (savedVersion>=27 && !ReadItemContents(in,item)) return false;
                 if (savedVersion>=11) {
-                    if (inventory.Covering(item.slot) || !inventory.TryAdd(item)) return false;
+                    if (inventory.Covering(item.slot) || !inventory.TryAdd(item)) {
+                        if (capacity==InventorySlotsForGear(gearMask) || isStorage) return false;
+                        item.slot=-100;
+                        if(!inventory.TryAdd(item)) {
+                            while(!next.storage.TryAdd(item))
+                                if(!next.storage.SetSlotCapacity(next.storage.SlotCapacity()+10))return false;
+                        }
+                    }
                 } else {
                     if (inventory.TryAdd(item)) continue;
                     item.slot=-100;
@@ -623,10 +704,11 @@ void Hideout::Load()
                 ItemStack item{ItemType::Bandage,0};
                 glm::vec3 position{};
                 valid=static_cast<bool>(in >> type >> item.quantity >> item.rounds >> inserted >> mode
-                    >> position.x >> position.y >> position.z) && type>=0 && type<ItemTypeCount &&
+                    >> position.x >> position.y >> position.z) && type>=0 &&
                     inserted>=0 && inserted<=1 && mode>=0 && mode<=2 &&
                     std::isfinite(position.x) && std::isfinite(position.y) && std::isfinite(position.z);
                 if (!valid) break;
+                if(type>=ItemTypeCount) {valid=item.quantity>0 && (savedVersion<27 || SkipItemContents(in));continue;}
                 item.type=static_cast<ItemType>(type);
                 item.magazineInserted=inserted!=0;
                 item.fireMode=static_cast<FireMode>(mode);
@@ -725,6 +807,7 @@ void Hideout::Load()
             valid=valid && (next.appearance==PlayerAppearance::Male || next.scavProfiles[next.activeScav].unlocked);
         }
         if (valid && savedVersion >= 28) valid = next.relations.Read(in);
+        if (valid && savedVersion >= 29) valid = next.story.Read(in);
         std::string end,extra;
         valid=valid && next.vitals.Restore(body,hydration,stamina) && static_cast<bool>(in >> end) && end=="END";
         if (in >> extra) valid=false;
@@ -734,9 +817,9 @@ void Hideout::Load()
             next.activeScale=next.scavProfiles[next.activeScav].scale;
         next.CaptureActiveProfile();
         if (savedVersion<13) {
-            if (!StoreGarment(next.storage,ItemType::Trunks)) return;
+            if (!StoreGarment(next.storage,ItemType::Trunks)) {message="구형 의류를 옮길 공간이 없습니다.";return;}
             if (next.appearance==PlayerAppearance::Male && (next.clothingMask & ClothingBit(ItemType::UnderShirt))) {
-                if (!StoreGarment(next.storage,ItemType::UnderShirt)) return;
+                if (!StoreGarment(next.storage,ItemType::UnderShirt)) {message="구형 상의를 옮길 공간이 없습니다.";return;}
                 next.clothingMask &= ~ClothingBit(ItemType::UnderShirt);
             }
         }
@@ -759,11 +842,11 @@ void Hideout::Load()
             return;
         }
         file.close();
-        if (sourceVersion < 28 && !BackupLegacySave(sourceVersion)) {
+        if (sourceVersion < 29 && !BackupLegacySave(sourceVersion)) {
             message="기존 프로필 백업을 만들 수 없습니다. 원본 저장은 보존했습니다.";
             return;
         }
-        if (sourceVersion < 28 && !next.Save()) {
+        if (sourceVersion < 29 && !next.Save()) {
             message=next.message;
             return;
         }
@@ -885,7 +968,6 @@ void Hideout::RefreshWeapons()
 bool Hideout::DrinkWater(StackId id, bool fromStash)
 {
     if (!ready) return false;
-    auto before = *this;
     Inventory* source = &loadout;
     if (fromStash) {
         if (id) {
@@ -908,14 +990,13 @@ bool Hideout::DrinkWater(StackId id, bool fromStash)
     const auto* item = source->Find(id);
     if (!item || item->type != ItemType::Water || !vitals.Drink()) { message = "물이 없거나 수분이 가득 찼습니다."; return false; }
     source->Remove(id, 1);
-    if (!Save()) { auto failure = message; *this = std::move(before); message = failure; return false; }
+    MarkChanged();
     return true;
 }
 
 bool Hideout::HealBodyPart(BodyPart part, bool fromStash)
 {
     if (!ready) return false;
-    auto before = *this;
     Inventory* source = &loadout;
     if (fromStash) {
         for (int room=0; room<HideoutRoomCount; ++room) {
@@ -926,11 +1007,11 @@ bool Hideout::HealBodyPart(BodyPart part, bool fromStash)
     }
     if (!source->Count(ItemType::Bandage) || !vitals.Heal(part)) { message = "붕대가 없거나 치료할 필요가 없습니다."; return false; }
     source->Take(ItemType::Bandage, 1);
-    if (!Save()) { auto failure = message; *this = std::move(before); message = failure; return false; }
+    MarkChanged();
     return true;
 }
 
-bool Hideout::Depart()
+bool Hideout::Depart(Hideout* protectedSnapshot)
 {
     if (!ready || recoveryPendingSave) return false;
     const bool isScav = appearance == PlayerAppearance::Female;
@@ -993,7 +1074,10 @@ bool Hideout::Depart()
     away.rifle = false;
     away.magazine = 0;
     away.clothingMask = 0;
-    if (!away.Save()) { message = away.message; return false; }
+    if(protectedSnapshot) {
+        away.deferredWrites=false;
+        *protectedSnapshot=std::move(away);
+    } else if (!away.Save()) { message = away.message; return false; }
     *this = std::move(departing);
     return true;
 }
@@ -1061,7 +1145,6 @@ bool Hideout::Recover(const Inventory& items, bool weapon, int rounds, std::uint
     }
     if(updated.ActiveCharacterId()==CharacterId::KoreanSurvivor)
         updated.trading.CompleteRaidQuests(updated);
-    updated.relations.NextDay();
     // Apply once, then retry only the file write on the result screen.
     updated.recoveryPendingSave=true;
     const bool saved=updated.Save();

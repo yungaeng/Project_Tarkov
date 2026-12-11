@@ -35,7 +35,8 @@ struct GiftInput {
 
 class View {
 public:
-    ViewInput Draw(const Session& session, const PortraitProvider& portraits, float deltaTime);
+    ViewInput Draw(const Session& session, const PortraitProvider& portraits, float deltaTime,
+        const std::function<void(float,float)>& modelPortrait = {});
     GiftInput DrawGiftPicker(const std::string& title, const std::vector<GiftOption>& options);
 
     float charsPerSecond = 40.f;   // 타자 효과 속도 (0 이면 즉시 표시)

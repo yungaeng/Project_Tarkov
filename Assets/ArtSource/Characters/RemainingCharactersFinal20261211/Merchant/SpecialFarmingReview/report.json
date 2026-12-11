@@ -1,0 +1,162 @@
+{
+  "character": "Merchant",
+  "cases": [
+    {
+      "case": "corpse-search",
+      "source": "CorpseLoot.anim",
+      "loop_source": "CorpseSearch.anim",
+      "duration_seconds": 2.4,
+      "numerical_samples": 66,
+      "native_pose_checkpoints": 5,
+      "maximum_skinning_error_mm": 0.0008104355952860833,
+      "captures": [
+        "SpecialFarmingReview\\corpse-search-0.0-front.png",
+        "SpecialFarmingReview\\corpse-search-0.0-left.png",
+        "SpecialFarmingReview\\corpse-search-0.0-back.png",
+        "SpecialFarmingReview\\corpse-search-0.0-right.png",
+        "SpecialFarmingReview\\corpse-search-0.6-front.png",
+        "SpecialFarmingReview\\corpse-search-0.6-left.png",
+        "SpecialFarmingReview\\corpse-search-0.6-back.png",
+        "SpecialFarmingReview\\corpse-search-0.6-right.png"
+      ]
+    },
+    {
+      "case": "hideout-kneel",
+      "source": "HideoutKneel.anim",
+      "loop_source": null,
+      "duration_seconds": 0,
+      "numerical_samples": 1,
+      "native_pose_checkpoints": 1,
+      "maximum_skinning_error_mm": 0.0010243154330718339,
+      "captures": [
+        "SpecialFarmingReview\\hideout-kneel-0.0-front.png",
+        "SpecialFarmingReview\\hideout-kneel-0.0-left.png",
+        "SpecialFarmingReview\\hideout-kneel-0.0-back.png",
+        "SpecialFarmingReview\\hideout-kneel-0.0-right.png"
+      ]
+    },
+    {
+      "case": "bed-enemy",
+      "source": "BedLootEnemy.anim",
+      "loop_source": null,
+      "duration_seconds": 0,
+      "numerical_samples": 1,
+      "native_pose_checkpoints": 1,
+      "maximum_skinning_error_mm": 0.0008065043213978761,
+      "captures": [
+        "SpecialFarmingReview\\bed-enemy-0.0-front.png",
+        "SpecialFarmingReview\\bed-enemy-0.0-left.png",
+        "SpecialFarmingReview\\bed-enemy-0.0-back.png",
+        "SpecialFarmingReview\\bed-enemy-0.0-right.png"
+      ]
+    },
+    {
+      "case": "bed-player",
+      "source": "BedLootPlayer.anim",
+      "loop_source": "BedLootPlayerLoop.anim",
+      "duration_seconds": 1.6,
+      "numerical_samples": 47,
+      "native_pose_checkpoints": 5,
+      "maximum_skinning_error_mm": 0.0013664766344647485,
+      "captures": [
+        "SpecialFarmingReview\\bed-player-0.0-front.png",
+        "SpecialFarmingReview\\bed-player-0.0-left.png",
+        "SpecialFarmingReview\\bed-player-0.0-back.png",
+        "SpecialFarmingReview\\bed-player-0.0-right.png",
+        "SpecialFarmingReview\\bed-player-0.4-front.png",
+        "SpecialFarmingReview\\bed-player-0.4-left.png",
+        "SpecialFarmingReview\\bed-player-0.4-back.png",
+        "SpecialFarmingReview\\bed-player-0.4-right.png"
+      ]
+    },
+    {
+      "case": "bed-third",
+      "source": "BedLootThird.anim",
+      "loop_source": null,
+      "duration_seconds": 3.0,
+      "numerical_samples": 193,
+      "native_pose_checkpoints": 5,
+      "maximum_skinning_error_mm": 0.0012250734958278867,
+      "captures": [
+        "SpecialFarmingReview\\bed-third-0.0-front.png",
+        "SpecialFarmingReview\\bed-third-0.0-left.png",
+        "SpecialFarmingReview\\bed-third-0.0-back.png",
+        "SpecialFarmingReview\\bed-third-0.0-right.png",
+        "SpecialFarmingReview\\bed-third-0.75-front.png",
+        "SpecialFarmingReview\\bed-third-0.75-left.png",
+        "SpecialFarmingReview\\bed-third-0.75-back.png",
+        "SpecialFarmingReview\\bed-third-0.75-right.png"
+      ]
+    },
+    {
+      "case": "bed-fourth",
+      "source": "BedLootFourth.anim",
+      "loop_source": null,
+      "duration_seconds": 3.0,
+      "numerical_samples": 193,
+      "native_pose_checkpoints": 5,
+      "maximum_skinning_error_mm": 0.0008518904111467522,
+      "captures": [
+        "SpecialFarmingReview\\bed-fourth-0.0-front.png",
+        "SpecialFarmingReview\\bed-fourth-0.0-left.png",
+        "SpecialFarmingReview\\bed-fourth-0.0-back.png",
+        "SpecialFarmingReview\\bed-fourth-0.0-right.png",
+        "SpecialFarmingReview\\bed-fourth-0.75-front.png",
+        "SpecialFarmingReview\\bed-fourth-0.75-left.png",
+        "SpecialFarmingReview\\bed-fourth-0.75-back.png",
+        "SpecialFarmingReview\\bed-fourth-0.75-right.png"
+      ]
+    },
+    {
+      "case": "bed-third-target",
+      "source": "BedLootThirdTarget.anim",
+      "loop_source": null,
+      "duration_seconds": 0.0,
+      "numerical_samples": 1,
+      "native_pose_checkpoints": 1,
+      "maximum_skinning_error_mm": 0.0010928610588456396,
+      "captures": [
+        "SpecialFarmingReview\\bed-third-target-0.0-front.png",
+        "SpecialFarmingReview\\bed-third-target-0.0-left.png",
+        "SpecialFarmingReview\\bed-third-target-0.0-back.png",
+        "SpecialFarmingReview\\bed-third-target-0.0-right.png"
+      ]
+    },
+    {
+      "case": "bed-fourth-target",
+      "source": "BedLootFourthTarget.anim",
+      "loop_source": null,
+      "duration_seconds": 0.0,
+      "numerical_samples": 1,
+      "native_pose_checkpoints": 1,
+      "maximum_skinning_error_mm": 0.0010928610588456396,
+      "captures": [
+        "SpecialFarmingReview\\bed-fourth-target-0.0-front.png",
+        "SpecialFarmingReview\\bed-fourth-target-0.0-left.png",
+        "SpecialFarmingReview\\bed-fourth-target-0.0-back.png",
+        "SpecialFarmingReview\\bed-fourth-target-0.0-right.png"
+      ]
+    },
+    {
+      "case": "bed-rest",
+      "source": "Death.anim",
+      "loop_source": null,
+      "duration_seconds": 0,
+      "numerical_samples": 1,
+      "native_pose_checkpoints": 1,
+      "maximum_skinning_error_mm": 0.0005727407803966,
+      "captures": [
+        "SpecialFarmingReview\\bed-rest-0.0-front.png",
+        "SpecialFarmingReview\\bed-rest-0.0-left.png",
+        "SpecialFarmingReview\\bed-rest-0.0-back.png",
+        "SpecialFarmingReview\\bed-rest-0.0-right.png"
+      ]
+    }
+  ],
+  "game_run": false,
+  "scope": "All nine authored farming/bed pose branches; installed mesh, every authored key and midpoint plus 24 Hz; native skin checkpoints and four-view captures.",
+  "limitations": "No actual world/bed/corpse placement, collision, target-dependent player hand fitting or terrain contact acceptance. Root world offsets are excluded from the isolated mesh renders.",
+  "mesh_sha256": "48af919657c67ebbddf8cbd79a2a28306eb90aedb8aa5adbb99dc698d0f66752",
+  "visual_acceptance": "Corrected knee/foot pose and four-view review; see separate production contact validation.",
+  "production_contact_review": "../../RuntimeContactReview/summary.json"
+}

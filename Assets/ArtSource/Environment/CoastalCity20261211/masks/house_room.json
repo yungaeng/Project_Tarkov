@@ -1,0 +1,41 @@
+{
+  "apertureWidthMeters": 1.2,
+  "apertureHeightMeters": 2.35,
+  "generator": "deterministic rectangular mask; no third-party tracing dependencies",
+  "contours": [
+    {
+      "role": "outer",
+      "points": [
+        [
+          0.2265625,
+          0
+        ],
+        [
+          0.7734375,
+          0
+        ],
+        [
+          0.7734375,
+          0.82421875
+        ],
+        [
+          0.2265625,
+          0.82421875
+        ]
+      ]
+    }
+  ],
+  "imageSize": [
+    256,
+    256
+  ],
+  "heightMeters": 2.85,
+  "id": "house_room",
+  "sourceSha256": "ba0c9d114a1e502a4d967236167b03cb22ed96a518c92b3990b750c94e8bf24b",
+  "schema": "game-room.opening-cutter.v1",
+  "widthMeters": 2.2,
+  "kind": "door",
+  "depthMeters": 0.18,
+  "sillMeters": 0,
+  "source": "house_room.png"
+}

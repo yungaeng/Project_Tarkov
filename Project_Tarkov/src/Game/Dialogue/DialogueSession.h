@@ -6,18 +6,31 @@
 #include <functional>
 #include <string>
 #include <vector>
+#include <set>
 
 namespace Dialogue {
 
 // 대화가 끝난 뒤 호스트가 이어서 실행해야 하는 동작
 enum class FollowUp { None, Quest, Invite, Switch, Ending };
 
+struct Result {
+    bool completed=false;
+    bool replay=false;
+    int affinityDelta=0;
+    std::vector<Effect> effects;
+    std::vector<std::string> setFlags,eventIds;
+    FollowUp followUp=FollowUp::None;
+};
+
 class Session {
 public:
-    using EffectHandler = std::function<void(const Effect&)>;
-
+    Session()=default;
+    Session(const Session&)=delete;
+    Session& operator=(const Session&)=delete;
+    Session(Session&&)=delete;
+    Session& operator=(Session&&)=delete;
     // entryGroup 예: "entry" → entry_first, entry_h, entry_c ... 중 조건에 맞는 첫 노드
-    bool Start(const Script& script, Context context, const std::string& entryGroup, EffectHandler handler);
+    bool Start(const Script& script, Context context, const std::string& entryGroup, bool replay = false);
     void Stop();
 
     bool Active() const { return state != State::Idle; }
@@ -39,7 +52,7 @@ public:
     // itemKey가 비어 있으면 취소. itemName은 {item} 치환에 사용됩니다.
     void GiftChosen(const std::string& itemKey, const std::string& itemName);
 
-    FollowUp TakeFollowUp();
+    Result TakeResult();
     const std::string& LastError() const { return error; }
 
 private:
@@ -48,19 +61,21 @@ private:
     void GoTo(const std::string& target);
     void Enter(const Node* node);
     void ApplyEffects(const Node& node);
+    void Finish(FollowUp followUp=FollowUp::None);
 
     const Script* script = nullptr;
     Context context;
-    EffectHandler handler;
+    Result result;
+    std::set<std::string> stagedFlags,usedDaily;
     State state = State::Idle;
     const Node* current = nullptr;
     const Node* beforeGift = nullptr;
     std::size_t page = 0;
     std::uint64_t token = 0;
     int hops = 0;
-    FollowUp followUp = FollowUp::None;
     std::string faceKey;
     std::string error;
+    bool replayMode=false;
 };
 
 } // namespace Dialogue

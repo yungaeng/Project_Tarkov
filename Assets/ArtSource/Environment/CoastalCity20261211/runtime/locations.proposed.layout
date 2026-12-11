@@ -1,0 +1,145 @@
+LAYOUT 2
+# DRAFT ONLY. Not loaded by the game; scale, roads and collision need approval.
+poi spawn S1 -17.575 0 -123.092 0
+poi spawn S2 102.941 0 33.895 0
+poi spawn S3 -157.461 0 16.056 0
+poi spawn S4 -79.268 0 85.273 0
+poi spawn S5 115.136 0 156.63 0
+poi exit X1 -19.727 0 -230.842 0
+poi exit X2 -197.633 0 -28.186 0
+poi exit X3 221.306 0 303.627 0
+poi exit X4 2.511 0 150.922 0
+poi building house_explore_000 -6.111 0 -205.867 -36.03187675652341 house_explore
+poi building house_explore_001 -71.377 0 -195.877 -36.03187675652341 house_explore
+poi building house_explore_002 -12.066 0 -162.339 -36.03187675652341 house_explore
+poi building house_explore_003 -118.723 0 -148.067 -36.03187675652341 house_explore
+poi building house_explore_004 -27.618 0 -148.067 -36.03187675652341 house_explore
+poi building house_explore_005 -91.822 0 -86.478 -36.03187675652341 house_explore
+poi building house_explore_006 -24.032 0 -81.705 -36.03187675652341 house_explore
+poi building house_explore_007 34.181 0 -59.962 -36.03187675652341 house_explore
+poi building house_explore_008 83.392 0 -26.938 -36.03187675652341 house_explore
+poi building house_explore_009 -27.375 0 -37.463 -36.03187675652341 house_explore
+poi building house_explore_010 -111.061 0 -22.604 -36.03187675652341 house_explore
+poi building house_explore_011 9.051 0 9.998 -36.03187675652341 house_explore
+poi building house_explore_012 138.809 0 25.332 -36.03187675652341 house_explore
+poi building house_explore_013 111.199 0 -129.43 -36.03187675652341 house_explore
+poi building house_explore_014 -74.247 0 120.951 -36.03187675652341 house_explore
+poi building house_explore_015 -21.879 0 117.868 -36.03187675652341 house_explore
+poi building house_explore_016 159.739 0 185.66 -36.03187675652341 house_explore
+poi building house_explore_017 123.027 0 215.857 -36.03187675652341 house_explore
+poi building house_explore_018 177.547 0 240.119 -36.03187675652341 house_explore
+poi building shop_lobby_019 86.442 0 -94.549 -36.03187675652341 shop_lobby
+poi building shop_lobby_020 156.026 0 -16.056 -36.03187675652341 shop_lobby
+poi building shop_lobby_021 165.984 0 62.089 -36.03187675652341 shop_lobby
+poi building shop_lobby_022 136.062 0 139.714 -36.03187675652341 shop_lobby
+poi building shop_lobby_023 39.813 0 152.349 -36.03187675652341 shop_lobby
+poi building shop_lobby_024 -119.799 0 49.601 -36.03187675652341 shop_lobby
+poi building shop_lobby_025 -101.493 0 63.152 -36.03187675652341 shop_lobby
+poi building shop_lobby_026 -57.874 0 64.806 -36.03187675652341 shop_lobby
+poi building shop_lobby_027 -134.505 0 8.92 -36.03187675652341 shop_lobby
+poi building shop_lobby_028 -74.017 0 -71.001 -36.03187675652341 shop_lobby
+poi building shop_lobby_029 121.593 0 -53.162 -36.03187675652341 shop_lobby
+poi building shop_lobby_030 73.71 0 -11.595 -36.03187675652341 shop_lobby
+poi building shop_lobby_031 55.734 0 34.567 -36.03187675652341 shop_lobby
+poi building shop_lobby_032 31.923 0 70.287 -36.03187675652341 shop_lobby
+poi building shop_lobby_033 -8.967 0 98.117 -36.03187675652341 shop_lobby
+poi building shop_lobby_034 -195.3 0 -4.104 -36.03187675652341 shop_lobby
+poi building facade_035 -149.38 0 -169.531 -36.03187675652341 facade_closed
+poi building facade_036 -167.103 0 -145.166 -36.03187675652341 facade_closed
+poi building facade_037 -180.607 0 -126.602 -36.03187675652341 facade_closed
+poi building facade_038 -39.358 0 -220.787 -36.03187675652341 facade_closed
+poi building facade_039 -88.307 0 -153.493 -36.03187675652341 facade_closed
+poi building facade_040 -139.257 0 -124.911 -36.03187675652341 facade_closed
+poi building facade_041 -183.987 0 -63.418 -36.03187675652341 facade_closed
+poi building facade_042 39.439 0 -229.114 -36.03187675652341 facade_closed
+poi building facade_043 -60.461 0 -133.238 -36.03187675652341 facade_closed
+poi building facade_044 -40.737 0 -118.891 -36.03187675652341 facade_closed
+poi building facade_045 -73.964 0 -114.674 -36.03187675652341 facade_closed
+poi building facade_046 -54.24 0 -100.327 -36.03187675652341 facade_closed
+poi building facade_047 -154.14 0 -4.451 -36.03187675652341 facade_closed
+poi building facade_048 80.788 0 -227.423 -36.03187675652341 facade_closed
+poi building facade_049 100.512 0 -213.076 -36.03187675652341 facade_closed
+poi building facade_050 67.284 0 -208.859 -36.03187675652341 facade_closed
+poi building facade_051 87.008 0 -194.512 -36.03187675652341 facade_closed
+poi building facade_052 49.561 0 -184.494 -36.03187675652341 facade_closed
+poi building facade_053 -12.891 0 -98.636 -36.03187675652341 facade_closed
+poi building facade_054 6.833 0 -84.289 -36.03187675652341 facade_closed
+poi building facade_055 -44.117 0 -55.707 -36.03187675652341 facade_closed
+poi building facade_056 -55.62 0 1.569 -36.03187675652341 facade_closed
+poi building facade_057 -88.847 0 5.786 -36.03187675652341 facade_closed
+poi building facade_058 -69.123 0 20.133 -36.03187675652341 facade_closed
+poi building facade_059 -106.57 0 30.151 -36.03187675652341 facade_closed
+poi building facade_060 -86.846 0 44.498 -36.03187675652341 facade_closed
+poi building facade_061 -118.072 0 87.427 -36.03187675652341 facade_closed
+poi building facade_062 146.081 0 -217.186 -36.03187675652341 facade_closed
+poi building facade_063 128.358 0 -192.821 -36.03187675652341 facade_closed
+poi building facade_064 148.082 0 -178.474 -36.03187675652341 facade_closed
+poi building facade_065 114.854 0 -174.257 -36.03187675652341 facade_closed
+poi building facade_066 134.578 0 -159.91 -36.03187675652341 facade_closed
+poi building facade_067 52.402 0 -88.399 -36.03187675652341 facade_closed
+poi building facade_068 72.126 0 -74.052 -36.03187675652341 facade_closed
+poi building facade_069 3.453 0 -21.105 -36.03187675652341 facade_closed
+poi building facade_070 -27.774 0 21.824 -36.03187675652341 facade_closed
+poi building facade_071 -8.05 0 36.171 -36.03187675652341 facade_closed
+poi building facade_072 -41.277 0 40.388 -36.03187675652341 facade_closed
+poi building facade_073 -52.779 0 97.664 -36.03187675652341 facade_closed
+poi building facade_074 162.424 0 -139.655 -36.03187675652341 facade_closed
+poi building facade_075 144.701 0 -115.29 -36.03187675652341 facade_closed
+poi building facade_076 131.198 0 -96.726 -36.03187675652341 facade_closed
+poi building facade_077 6.293 0 74.99 -36.03187675652341 facade_closed
+poi building facade_078 -42.656 0 142.284 -36.03187675652341 facade_closed
+poi building facade_079 -22.932 0 156.632 -36.03187675652341 facade_closed
+poi building facade_080 118.317 0 62.447 -36.03187675652341 facade_closed
+poi building facade_081 104.813 0 81.011 -36.03187675652341 facade_closed
+poi building facade_082 146.163 0 82.701 -36.03187675652341 facade_closed
+poi building facade_083 165.887 0 97.049 -36.03187675652341 facade_closed
+poi building facade_084 132.659 0 101.265 -36.03187675652341 facade_closed
+poi building facade_085 152.383 0 115.613 -36.03187675652341 facade_closed
+poi building facade_086 114.936 0 125.63 -36.03187675652341 facade_closed
+poi building facade_087 83.71 0 168.56 -36.03187675652341 facade_closed
+poi building facade_088 103.434 0 182.907 -36.03187675652341 facade_closed
+poi building facade_089 70.207 0 187.123 -36.03187675652341 facade_closed
+poi building facade_090 89.931 0 201.471 -36.03187675652341 facade_closed
+poi building facade_091 180.229 0 135.867 -36.03187675652341 facade_closed
+poi building facade_092 162.506 0 160.233 -36.03187675652341 facade_closed
+poi building facade_093 182.23 0 174.58 -36.03187675652341 facade_closed
+poi building facade_094 196.573 0 213.399 -36.03187675652341 facade_closed
+poi building facade_095 165.347 0 256.328 -36.03187675652341 facade_closed
+poi building facade_096 52.117 0 -46.43 -36.03187675652341 facade_closed
+poi building facade_097 172.782 0 41.342 -36.03187675652341 facade_closed
+poi building facade_098 -2.838 0 -66.001 -36.03187675652341 facade_closed
+poi building facade_099 42.411 0 -33.087 -36.03187675652341 facade_closed
+poi building facade_100 23.0 0 -6.401 -36.03187675652341 facade_closed
+poi building facade_101 169.043 0 -32.787 -36.03187675652341 facade_closed
+poi building facade_102 -104.682 0 -68.672 -36.03187675652341 facade_closed
+poi building facade_103 -89.599 0 -57.701 -36.03187675652341 facade_closed
+poi building facade_104 -44.349 0 -24.787 -36.03187675652341 facade_closed
+poi building facade_105 -78.843 0 -9.073 -36.03187675652341 facade_closed
+poi building facade_106 148.454 0 217.469 -36.03187675652341 facade_closed
+poi building facade_107 138.749 0 230.812 -36.03187675652341 facade_closed
+poi building facade_108 214.165 0 285.669 -36.03187675652341 facade_closed
+poi building facade_109 -1.327 0 169.727 -36.03187675652341 facade_closed
+poi building facade_110 106.188 0 140.82 -36.03187675652341 facade_closed
+poi building facade_111 41.528 0 134.591 -36.03187675652341 facade_closed
+poi building facade_112 56.611 0 145.563 -36.03187675652341 facade_closed
+poi building facade_113 132.027 0 200.419 -36.03187675652341 facade_closed
+poi checkpoint_minor CP1 187.21 0 -102.998 0
+poi checkpoint_minor CP2 -3.07 0 -241.406 0
+poi checkpoint_minor CP3 -113.093 0 -190.15 0
+poi checkpoint_minor CP4 -80.405 0 -35.088 0
+poi checkpoint_minor CP5 172.327 0 17.462 0
+poi checkpoint_minor CP6 190.132 0 292.985 0
+poi checkpoint_minor CP7 2.511 0 150.922 0
+poi checkpoint_minor CP8 45.961 0 -8.813 0
+poi checkpoint_main CP_MAIN 218.436 0 -145.927 0
+poi enemy_spawn guard_01 181.133 0 -150.922 0
+poi enemy_spawn guard_02 183.286 0 -132.369 0
+poi enemy_spawn guard_03 57.747 0 -21.764 0
+poi enemy_spawn guard_04 85.725 0 -9.633 0
+poi enemy_spawn guard_05 -171.808 0 -45.312 0
+poi enemy_spawn guard_06 -163.917 0 -30.327 0
+poi enemy_spawn guard_07 52.009 0 96.69 0
+poi enemy_spawn guard_08 73.529 0 121.665 0
+poi enemy_spawn guard_09 -55.595 0 -194.45 0
+poi enemy_spawn guard_10 -40.531 0 -163.766 0
+region city outskirts -250 -360 250 360

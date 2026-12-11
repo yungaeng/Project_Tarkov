@@ -1,5 +1,6 @@
 #pragma once
 #include "../Character/Character.h"
+#include "../Character/MovementAudio.h"
 #include "../../Core/GunshotAudio.h"
 #include "../../Animation/CharacterVisual.h"
 #include "../Raid/RaidSummary.h"
@@ -13,6 +14,7 @@ class Shader;
 enum class EnemyState { Patrol, Chase, Approach, Search, Cover, Dead };
 struct Enemy
 {
+    MovementAudio movementAudio;
     Character body;
     glm::vec3 home{0}, lastSeen{0};
     float health = 100, attackTimer = 1, searchTimer = 0;
@@ -66,7 +68,8 @@ public:
     const Inventory* SpawnedRescueInventory() const { return rescue.available ? &rescue.inventory : nullptr; }
     int Magazine() const { const auto* w = ActiveWeapon(); return w ? w->rounds : 0; }
     bool TryReload(Player& player);
-    bool Equipped() const { return equipped; }
+    bool TryMelee(Player& player, const Camera& camera);
+    bool Equipped() const { const auto* weapon = ActiveWeapon(); return equipped && weapon && IsWeapon(weapon->type); }
     bool HasWeapon() const { return carried && (carried->At(-1) || carried->At(-2) || carried->At(-3)); }
     bool HasRifle() const { return carried && (carried->At(-1) || carried->At(-2)); }
     void SetLoadout(Inventory& inventory) { carried = &inventory; activeSlot = inventory.At(-1) ? -1 : inventory.At(-2) ? -2 : -3; equipped = ActiveWeapon() != nullptr; }
@@ -79,6 +82,9 @@ public:
     bool HitReceived() const { return hitReceived; }
     float MeleeTime() const { return melee; }
     const std::string& Message() const { return message; }
+    void SetScavsFriendly(bool friendly) { scavsFriendly = friendly; }
+    bool ScavsFriendly() const { return scavsFriendly; }
+    int FindTalkableScav(const Player& player, const CollisionWorld& world) const;
     int LivingEnemies() const;
     const std::vector<Enemy>& Enemies() const {return enemies;}
     const std::vector<KillRecord>& KillRecords() const { return kills; }
@@ -91,6 +97,7 @@ public:
     void CancelInput() { reload = melee = handling = 0; aiming = false; meleeStrikePending=false; }
     void Reset() { carried = nullptr; gunshotAudio.Reset(); enemies.clear(); kills.clear(); rescue = RescueSurvivor{}; elapsedSeconds = 0; CancelInput(); }
 private:
+    bool scavsFriendly = false;
     GunshotAudio gunshotAudio;
     std::vector<Enemy> enemies;
     std::vector<KillRecord> kills;

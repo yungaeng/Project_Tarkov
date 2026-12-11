@@ -29,20 +29,20 @@ Windows / C++17 / OpenGL 3.3 기반의 싱글플레이 타르코프형 게임 �
 
 1. Windows에 Git과 Visual Studio 2022 C++ 데스크톱 개발 도구(MSVC v143·Windows SDK)를 설치합니다.
 2. 이 비공개 개발 저장소를 clone/pull합니다. 실행용 모션 51개, 캐릭터 5종과 나머지 게임 자원이 포함되므로 별도 모델·모션 다운로드는 필요 없습니다.
-3. 저장소 루트에서 아래 명령을 실행합니다. vcpkg가 없으면 고정 baseline으로 준비하고 의존성 복원·Debug x64 빌드·자원/DLL 복사 후 게임을 시작합니다. 최초 의존성 복원에는 인터넷이 필요합니다.
+3. 저장소 루트에서 아래 명령을 실행합니다. vcpkg가 없으면 고정 baseline으로 준비하고 의존성 복원·Release x64 빌드·자원/DLL 복사 후 게임을 시작합니다. 최초 의존성 복원에는 인터넷이 필요합니다.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\SetupWorkspace.ps1 -Build -Run
 ```
 
-실행 파일은 `Project_Tarkov/x64/Debug/`에 생성됩니다. 다운로드·빌드 없이 자원 해시와 개발 도구만 확인하려면 `-CheckOnly`, Release 구성은 `-Configuration Release`를 사용합니다. Blender와 Python/Node는 게임 빌드·실행에 필요하지 않습니다. 완전한 오프라인 최초 빌드를 의미하지 않습니다.
+실행 파일은 기본적으로 `Project_Tarkov/x64/Release/Project_Tarkov.exe` 하나를 사용하며 루트 `Play.cmd`로 실행합니다. 다운로드·빌드 없이 자원 해시와 개발 도구만 확인하려면 `-CheckOnly`, 별도 디버깅이 필요하면 `-Configuration Debug`를 사용합니다. Blender와 Python/Node는 게임 빌드·실행에 필요하지 않습니다. 완전한 오프라인 최초 빌드를 의미하지 않습니다.
 
 자세한 환경·실행·저장 경로·문제 해결은 [개발된 내용의 빌드와 실행](docs/IMPLEMENTED.md#2-빌드와-실행)을 참고하세요. 캐릭터 제작 도구는 [Tools 사용 안내](Tools/README.md)에 정리했습니다.
 
 ## 현재 범위
 
-- 500×500m 산업단지, 주요 건물 5개, 적 5명, 월드 루팅 20곳.
-- 25분 레이드, 무작위 스폰 2곳, 기본 탈출구 2곳.
+- 500×720m 해안 도시, 격자 블록과 주 검문소→항만 대로 1개, 건물 113동, 스캐브 10명.
+- 25분 레이드, 스폰 5곳, 시간에 따라 개방·폐쇄되는 탈출구 4곳.
 - 이동·점프·웅크리기·포복, 1/3인칭, 소총 전투, 시체 수색.
 - 부위 체력·수분·스태미나, 장비 착탈, 펠리컨 케이스 창고와 방별 보관함, 바닥 아이템 및 개인 장비·HP·구조 외형을 보존하는 v27 프로필 저장(이전 v24/v25/v26 호환, 가방 내부 아이템 보존).
 

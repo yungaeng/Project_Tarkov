@@ -33,7 +33,7 @@ struct LoadingIndicator::Impl
     HWND lastForeground=nullptr;
     unsigned phase=0;
     ULONGLONG animationStarted=0;
-    std::unique_ptr<Gdiplus::Image> mainImage, loadingImage, buttonImage;
+    std::unique_ptr<Gdiplus::Image> mainImage, loadingImage;
     void Join()
     {
         if (!worker.joinable()) return;
@@ -96,7 +96,7 @@ struct LoadingIndicator::Impl
     {
         RECT r{}; GetClientRect(window,&r);
         const float s=(std::min)(r.right/1600.f,r.bottom/900.f);
-        return {r.right*.085f,r.bottom*(Menu()?.53f:.64f),360*s,120*s};
+        return {r.right*.085f,r.bottom*(Menu()?.53f:.64f),320*s,64*s};
     }
     void UpdateButton(HWND window)
     {
@@ -164,7 +164,13 @@ struct LoadingIndicator::Impl
         // Only the ready main menu has a button. Loading never waits for input.
         if (menu) {
             const auto rect=ButtonRect(window);
-            g.DrawImage(buttonImage.get(),rect);
+            POINT cursor{}; GetCursorPos(&cursor); ScreenToClient(window,&cursor);
+            const bool hovered=rect.Contains(float(cursor.x),float(cursor.y));
+            SolidBrush panel(hovered?Color(245,64,69,52):Color(235,35,41,35));
+            Pen border(hovered?Color(255,214,195,127):Color(255,91,102,93),1.f*s);
+            SolidBrush accent(Color(255,187,175,137));
+            g.FillRectangle(&panel,rect); g.DrawRectangle(&border,rect);
+            g.FillRectangle(&accent,rect.X,rect.Y,3.f*s,rect.Height);
             Font font(&family,28*s,FontStyleRegular,UnitPixel);
             SolidBrush ink(Color(255,245,237,207));
             StringFormat centered;
@@ -230,7 +236,7 @@ struct LoadingIndicator::Impl
         struct Shutdown { ULONG_PTR token; ~Shutdown(){Gdiplus::GdiplusShutdown(token);} } shutdown{token};
         struct ResetImages {
             Impl* self;
-            ~ResetImages(){self->buttonImage.reset();self->loadingImage.reset();self->mainImage.reset();}
+            ~ResetImages(){self->loadingImage.reset();self->mainImage.reset();}
         } resetImages{this};
         auto load=[](const char* path) {
             auto image=std::make_unique<Gdiplus::Image>(RuntimePaths::Asset(path).c_str());
@@ -239,7 +245,6 @@ struct LoadingIndicator::Impl
         };
         mainImage=load(AssetCatalog::UI_main_menu_png);
         loadingImage=load(AssetCatalog::UI_loading_png);
-        buttonImage=load(AssetCatalog::UI_start_button_png);
         const auto instance=GetModuleHandleW(nullptr);
         static const ATOM atom=[instance] {
             WNDCLASSW cls{}; cls.lpfnWndProc=Procedure; cls.hInstance=instance;
@@ -253,7 +258,7 @@ struct LoadingIndicator::Impl
         if (!window) throw std::runtime_error("Loading UI window creation failed");
         SetWindowLongPtrW(window,GWLP_HWNDPARENT,reinterpret_cast<LONG_PTR>(game));
         // Use a real Windows button for hit testing, focus, capture and click
-        // notifications. The authored texture is only its owner-drawn surface.
+        // notifications. Paint draws the same flat panel used by the game HUD.
         actionButton=CreateWindowExW(0,L"BUTTON",L"게임 실행",WS_CHILD|WS_TABSTOP|BS_OWNERDRAW,
             0,0,1,1,window,reinterpret_cast<HMENU>(static_cast<INT_PTR>(ActionId)),instance,nullptr);
         if (!actionButton) { DestroyWindow(window); throw std::runtime_error("Loading action button creation failed"); }
@@ -296,7 +301,7 @@ struct LoadingIndicator::Impl
         actionButton=nullptr;
         if (frameBitmap) DeleteObject(frameBitmap);
         frameBitmap=nullptr;
-        buttonImage.reset(); loadingImage.reset(); mainImage.reset();
+        loadingImage.reset(); mainImage.reset();
     }
 };
 

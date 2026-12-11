@@ -1,1356 +1,1696 @@
-{
-  "format": 1,
-  "description": "Files copied by CopyRuntimeAssets; game-specific private development repository",
-  "files": [
-    {
-      "path": "Animations/Characters/BedLootEnemy.anim",
-      "bytes": 742,
-      "sha256": "9f93884ffda8f4fd2236c117021112ffdc6a8b9380630aba4fcf88f9a8a7d572"
-    },
-    {
-      "path": "Animations/Characters/BedLootFourth.anim",
-      "bytes": 297912,
-      "sha256": "1bf8baea88472753419b477dba7d8f9d08640af155d97f0c955e6634e3144165"
-    },
-    {
-      "path": "Animations/Characters/BedLootFourthTarget.anim",
-      "bytes": 5031,
-      "sha256": "a6e0c63b6cba8cdbb3686bee28ed40222126f72c0d62c3b4951261c0f45b79b3"
-    },
-    {
-      "path": "Animations/Characters/BedLootPlayer.anim",
-      "bytes": 1028,
-      "sha256": "fc99fc0dd4aa08e3807548e7e6bb01d2e4527ea2cc78014dc3891b6ddf752e54"
-    },
-    {
-      "path": "Animations/Characters/BedLootPlayerLoop.anim",
-      "bytes": 190,
-      "sha256": "10d336f7785168836e8cfd16797ab0db78b30d198ffa80f8ea745a656248b3dd"
-    },
-    {
-      "path": "Animations/Characters/BedLootThird.anim",
-      "bytes": 303545,
-      "sha256": "0b6a20e727a1a305f5875fd85d3910215b384fff0edfa61179f5ab5ecdd4fdd6"
-    },
-    {
-      "path": "Animations/Characters/BedLootThirdTarget.anim",
-      "bytes": 5018,
-      "sha256": "43a0dd142aba7d7c430dae654faf68fe91ff7838a91f2d8dbd169431f86aaff6"
-    },
-    {
-      "path": "Animations/Characters/CorpseLoot.anim",
-      "bytes": 1377,
-      "sha256": "5326769b9329e8fbfd8a7363231da93637cacef06412870b6c935b03b9178f24"
-    },
-    {
-      "path": "Animations/Characters/CorpseSearch.anim",
-      "bytes": 387,
-      "sha256": "89d08fa251ea2d72b8fa86e573a626107617ec90b13af541541cf5f1d4079d49"
-    },
-    {
-      "path": "Animations/Characters/Death.anim",
-      "bytes": 732,
-      "sha256": "6d3c3886f196b2983ed0d3c5fa99f12d810f9c12e00def98ee191f1aca10adf7"
-    },
-    {
-      "path": "Animations/Characters/HideoutKneel.anim",
-      "bytes": 1365,
-      "sha256": "3e9f7304c633290d5fe3301cff6d9d8bd615a5d41637d244e77f0daa98cd2ef2"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/death crouching headshot front.fbx",
-      "bytes": 446273,
-      "sha256": "8c2cb1cf3587f52bbb5e17adec1b379df9aec0d6cb90d1bc2ff59079af4d4426"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/death from the back.fbx",
-      "bytes": 554241,
-      "sha256": "36cde9824fbbf7054d7f9e885ac38268538c5ef4fb994722ae620fc20073d342"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/death from the front.fbx",
-      "bytes": 589825,
-      "sha256": "b51cb9b9e028541e19418a9b1d783a3e218c4e3ff9edb50931d4c8732d04da8f"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/idle aiming.fbx",
-      "bytes": 427665,
-      "sha256": "06724a62d77e0f558e27428532bb98dff3e9ad592b8918056541c67e81f885b4"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/idle crouching aiming.fbx",
-      "bytes": 427665,
-      "sha256": "f7873f7d4487152b5bdb4b35e3327c4715a3cc38b4a097088f63a00995939094"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/idle crouching.fbx",
-      "bytes": 427665,
-      "sha256": "f5725b9fcd23d6ba4ba9d19e02a21a674bfc1eb8e5840f1dcb9c352598087e2e"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/idle.fbx",
-      "bytes": 427665,
-      "sha256": "a13208bd141084216453adadd6299bcbc02a23826182972b3f387c91b43a5981"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/jump down.fbx",
-      "bytes": 316353,
-      "sha256": "0e268e21c7111222ef0e0f2d412659a41057798b0f238791baa5bdd225b5a91b"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/jump loop.fbx",
-      "bytes": 338769,
-      "sha256": "5f8f1919d7f3c5d01740eff67a70aa0f96d674b9f4a998de5d09bde33f819b02"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/jump up.fbx",
-      "bytes": 305585,
-      "sha256": "5e560d25c2239d8904256410f061548daff88285917b2309a875ce9c1d643235"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/Prone_Firing_Rifle.fbx",
-      "bytes": 345792,
-      "sha256": "a55855c3ca6f0e176d214907cbc1b288198756d55addca4d008935e61e37e81a"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/Prone_Idle.fbx",
-      "bytes": 705152,
-      "sha256": "1d29fa1c6e54ddc855cdb0d2582f81c9d430ce45d509db9a72bfa15b0dd7fb7b"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/Prone_Reloading.fbx",
-      "bytes": 830896,
-      "sha256": "4b4cc654506d280efef6269a0a5a289c08c0eb60233673e7b869acee8ab1a705"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/Rifle_Kneel_Idle.fbx",
-      "bytes": 397952,
-      "sha256": "79f4dc780d70995f2005778c2105d87caebfc1808f06051d6895afe24134da6f"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/Rifle_Kneel_To_Aim.fbx",
-      "bytes": 352816,
-      "sha256": "035e83abb186791ae4adf9e217161c2b353eeca1825c51db88d64ee00c71b1d5"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/Rifle_Kneel_To_Prone.fbx",
-      "bytes": 487488,
-      "sha256": "a084cbec1350d541777d87a4348c84720720176f04d54633f9c303d500aba224"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/Rifle_Prone_To_Kneel.fbx",
-      "bytes": 487376,
-      "sha256": "0ac17060eece47f1d523a7ceebb7c5ec4a1f5174513cf7656fd11f006f8ccccf"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/Rifle_Pull_Out.fbx",
-      "bytes": 490800,
-      "sha256": "7998164aefafe083ed3f732554809ad3794047efb16530d8d1d8179fa1fe02f8"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/Rifle_Put_Away.fbx",
-      "bytes": 521360,
-      "sha256": "84b58a32d8e40577beb735df236ad65e1d41f93f46b5d450b0898d21a0efeb3c"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/run backward left.fbx",
-      "bytes": 382657,
-      "sha256": "4e9860f2fd46f49fe41f0fc9cfa542d03b0656d919df8235ded8721e7cdcb0d0"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/run backward right.fbx",
-      "bytes": 383601,
-      "sha256": "8c71ed1014f4251b4118f34ca74da9ae4fd77feed31da26e334e1bdeddfef2ca"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/run backward.fbx",
-      "bytes": 381041,
-      "sha256": "e2f650ba1276a3fa32500ce707cfc40f14ef3603c48c3b371c09968a4d846b94"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/run forward left.fbx",
-      "bytes": 383601,
-      "sha256": "dcc0acb15472c90e88ad2e5f7d4e27de83be68680ee2bf2b242546fd8589fa2c"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/run forward right.fbx",
-      "bytes": 382801,
-      "sha256": "fe46f8a8614beb94fb8216d92ee149c0422f39379ab0d152d019f0fe1da7de16"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/run forward.fbx",
-      "bytes": 382945,
-      "sha256": "bd606d27d004468b515cb8fef32d84a1bb3d5855376792499b40677f78de6834"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/run left.fbx",
-      "bytes": 383601,
-      "sha256": "dff9f2c600e9e52a3c27111d78ee409492e3c2539465ee693a0b05d5c05539aa"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/run right.fbx",
-      "bytes": 382593,
-      "sha256": "979a53e829b919ab486406c5165da61de805403bd3fc8c3094afed4af3df8c74"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/sprint backward left.fbx",
-      "bytes": 383601,
-      "sha256": "7332fd73cdea46b1d2809646702764fdb204713ce3dd7171b3549d0ed8ad663f"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/sprint backward right.fbx",
-      "bytes": 383057,
-      "sha256": "4cd12406d905b2ad86b2b62eb7ffe3d6ac7f847f5ffb789b031f304c140c3cef"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/sprint backward.fbx",
-      "bytes": 383601,
-      "sha256": "98ddb153c589c3951d6c573a4b324cb2766d450a54ec1b1c7664cbb3913ecdb2"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/sprint forward left.fbx",
-      "bytes": 383601,
-      "sha256": "e41f870df1e652293877cce55ab911fb529fac0b1ad4b00d9266c0b2d5976988"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/sprint forward right.fbx",
-      "bytes": 381329,
-      "sha256": "a415bf4330ce1a0b0f652e0e47a71fa0b2680221a6d244f2ced3ca8082e95d74"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/sprint forward.fbx",
-      "bytes": 386113,
-      "sha256": "0f19d094e8ee1310b36d51dba76365956a0668b38f187dd4011feff065243654"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/sprint left.fbx",
-      "bytes": 383313,
-      "sha256": "ad9719d0f43cfcbb7fc8826197b45bb91ba3ba7a3d4977a94a452678e34a4d08"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/sprint right.fbx",
-      "bytes": 383777,
-      "sha256": "c2b748539237099cbf0e484dc5ce1f97514ba0e88fd3475e81ef1e4a9db463be"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/walk backward left.fbx",
-      "bytes": 343089,
-      "sha256": "8fff78bd48b8b706160504c80c50b773fc117a42fe20c93e8000f3e321828ada"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/walk backward right.fbx",
-      "bytes": 343089,
-      "sha256": "59b2d9805feecedfcbda0018e20ddd882e1461215c7033e1e56b33b130d275d6"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/walk backward.fbx",
-      "bytes": 343089,
-      "sha256": "1342af6a454bff9fbae30ad263368244c8baf1c3d3507027f9697ce22989b1f4"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/walk crouching backward left.fbx",
-      "bytes": 343089,
-      "sha256": "661fef4f088922f288d64997d1fbc02621315b0aa963d1644189c2a49525601c"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/walk crouching backward right.fbx",
-      "bytes": 343377,
-      "sha256": "46f06ba1f904a9febde26ef88fd3b6e5b353b38817b894f103d420f441adb2a2"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/walk crouching backward.fbx",
-      "bytes": 343281,
-      "sha256": "849692f4290b3adfef59f57cba2c5b7faa507fc1a5a42b65a401d9563def86a0"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/walk crouching forward left.fbx",
-      "bytes": 343377,
-      "sha256": "277077feb96cbb0312ccd1ca0b8c732607286600334857aa470d4a256c8be906"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/walk crouching forward right.fbx",
-      "bytes": 343089,
-      "sha256": "ad86b7384294cbfbb129cd98e0bd0ad2f4ac2c308363881985523065adb66aa8"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/walk crouching forward.fbx",
-      "bytes": 343313,
-      "sha256": "6861d7b8e09b398170c45f2858d449c6b6f7e1480d8d986a377aaf22ddc65dec"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/walk crouching left.fbx",
-      "bytes": 343233,
-      "sha256": "cf4d3f47b8b8ac4d54c3055eb583c47e02fb493fb05a9741328caf98a4d771ab"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/walk crouching right.fbx",
-      "bytes": 343313,
-      "sha256": "90e372b32b96c06229ebf0509f2632c0b37ae67eb147e364b0c98bfe7d64cf1e"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/walk forward left.fbx",
-      "bytes": 343089,
-      "sha256": "ce649f295d2173016bc2c9e8f4d5cb3869ac7f4bc113cca2b4ed997c231855c5"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/walk forward right.fbx",
-      "bytes": 343089,
-      "sha256": "4fa2da10185eea8bbd696b609c18afe771143129531e8b17d31fe2feb2701e52"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/walk forward.fbx",
-      "bytes": 343601,
-      "sha256": "20bdeedc70132d9707442ed6c0c991353865c58e5b4df60e896786a92ac98848"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/walk left.fbx",
-      "bytes": 343233,
-      "sha256": "63defabf4234e40a213c468ea435b5b718afcc4f153683a8afffab274c32e162"
-    },
-    {
-      "path": "Animations/Characters/Imported/Mixamo/walk right.fbx",
-      "bytes": 343233,
-      "sha256": "08454237982d7580172931fb5134dfb33786e9aed70492909fbd771ffd81481f"
-    },
-    {
-      "path": "Animations/Characters/Imported/Quaternius/UAL1_Standard.glb",
-      "bytes": 7618436,
-      "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997"
-    },
-    {
-      "path": "Animations/Characters/ProneCrawl.anim",
-      "bytes": 700,
-      "sha256": "e172eb5644f5486f75f891f57a7da875fc3574204c40b39c1cde75821f5604f4"
-    },
-    {
-      "path": "Animations/Characters/RifleAim.anim",
-      "bytes": 175,
-      "sha256": "c63df6cc60c8cd08f9994f96a13bf387846aca6f4f8d906a7a1000c1d85c6d68"
-    },
-    {
-      "path": "Animations/Characters/RifleRecoil.anim",
-      "bytes": 301,
-      "sha256": "9c89e7a992e893bcb9c607f9ee15ab9f329ce7caf2b778d0becdbd3fbf389149"
-    },
-    {
-      "path": "Animations/Characters/RifleReload.anim",
-      "bytes": 355,
-      "sha256": "d343d227f5361e0d2af38eacc87fc363f7589cc47206c8f134dce4cc6e5ec29f"
-    },
-    {
-      "path": "Animations/Characters/UnarmedProne.anim",
-      "bytes": 536,
-      "sha256": "2b2b80d3a78c60e392450ea12b20844bfcf0bc640d1d7e835f31ee0a6226bbdf"
-    },
-    {
-      "path": "Animations/Weapons/Aim.anim",
-      "bytes": 106,
-      "sha256": "ec3761a9531dccb81b7bdb272db53f21434ab385e61914099ca9f4e983993c17"
-    },
-    {
-      "path": "Animations/Weapons/Crouch.anim",
-      "bytes": 126,
-      "sha256": "2c0a2ccbfaed10bcf216f2e9667c04c9d93829196880f1cfb174dbaa643c33a5"
-    },
-    {
-      "path": "Animations/Weapons/Equip.anim",
-      "bytes": 90,
-      "sha256": "d371ed92296e7f24104bda0b3db1bd4bd6057beec2e5077b04c20e28808e23b3"
-    },
-    {
-      "path": "Animations/Weapons/Fire.anim",
-      "bytes": 240,
-      "sha256": "8872c925018860c0f6e04f80598d540100cf09dd216ef8acd2c0f7a8c7fc3691"
-    },
-    {
-      "path": "Animations/Weapons/Holster.anim",
-      "bytes": 89,
-      "sha256": "95c82088efd8367c18ebc36f4b9135b93f9691415bf82999e1a669d7ca7fdd06"
-    },
-    {
-      "path": "Animations/Weapons/Idle.anim",
-      "bytes": 194,
-      "sha256": "2e05788fcd3d4504b91ef61432d178f491ce4bd8bdc05cfcf3ff1724222addd9"
-    },
-    {
-      "path": "Animations/Weapons/PistolFire.anim",
-      "bytes": 251,
-      "sha256": "e644a3545848167e9e99f0fa5b0fce2db0fc9ab00c4357be9fff24234e9c956a"
-    },
-    {
-      "path": "Animations/Weapons/PistolReload.anim",
-      "bytes": 393,
-      "sha256": "9764dcffb401e6030529c9b3256ba7c796e9a5a163770c36cb5200f8fe2f2682"
-    },
-    {
-      "path": "Animations/Weapons/Reload.anim",
-      "bytes": 375,
-      "sha256": "f1e7654299eb38cb0ab241391f469f6f844f1a64ce8ee424cd6ca94745cef615"
-    },
-    {
-      "path": "Animations/Weapons/Run.anim",
-      "bytes": 241,
-      "sha256": "0fcde857e1a6b57695392c4d2d5955d844f30db3300791967e78c3ac5e8e3885"
-    },
-    {
-      "path": "Dialogue/guard.dlg",
-      "bytes": 1322,
-      "sha256": "e62e55decce6219f76cd65a38e4c83172b43125302a6024b966fbf7db6612371"
-    },
-    {
-      "path": "Dialogue/jia.dlg",
-      "bytes": 7594,
-      "sha256": "28b9a730cacecbdd736af8712326fb2a496b2458a1e2a13623e443a651dc9e93"
-    },
-    {
-      "path": "Dialogue/narin.dlg",
-      "bytes": 7701,
-      "sha256": "936e291587ac2d706706e6b6ee664a7d44fbaa15238626a3e11c422447994f60"
-    },
-    {
-      "path": "Dialogue/seoyun.dlg",
-      "bytes": 9276,
-      "sha256": "53300a64f4dca2ee2a93744c133048cd149a97be0f3160657df781b85cf67926"
-    },
-    {
-      "path": "Licenses/ANIMATION_NOTICES.txt",
-      "bytes": 1875,
-      "sha256": "cc70ea5c42805f561602b740ce2265085f5f1c466d5bea7f564174a713ce75a2"
-    },
-    {
-      "path": "Licenses/AnimationSources.json",
-      "bytes": 20848,
-      "sha256": "acb88cecd6facab42fe68ba7c892c2a6d34ec2c69407a4919bdc53ee14427d66"
-    },
-    {
-      "path": "Licenses/CC0-1.0.txt",
-      "bytes": 7048,
-      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
-    },
-    {
-      "path": "Licenses/CHARACTER_SOURCES.txt",
-      "bytes": 2064,
-      "sha256": "1a71ffe27c9cfae1a6567b1d4659e884bbdcc73d3d981c413de0ddde75d59295"
-    },
-    {
-      "path": "Licenses/ENVIRONMENT_NOTICES.txt",
-      "bytes": 1012,
-      "sha256": "4bb5a1da4d737365010b8793da9e136c0e17c2f6c7dd72e0fa45a27e565d1d6d"
-    },
-    {
-      "path": "Licenses/HIDEOUT_NOTICES.txt",
-      "bytes": 706,
-      "sha256": "1e683f26fca1f83c95d05db18d61fa7eec5107331d67cc3e5699e10439a64834"
-    },
-    {
-      "path": "Licenses/Mixamo-Additional-Terms-20210623.pdf",
-      "bytes": 17012,
-      "sha256": "5e069efd3c60b03bb708d5780ec121477746fe7f21d39d38aa7fa651bf44cfa3"
-    },
-    {
-      "path": "Licenses/Quaternius-CC0.txt",
-      "bytes": 332,
-      "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061"
-    },
-    {
-      "path": "Licenses/UI_SOURCES.txt",
-      "bytes": 1606,
-      "sha256": "a00bf49b1d76b51154a969cb3f05ddf63cc2466e73dcf6435942c46e6ac13c28"
-    },
-    {
-      "path": "Licenses/VEGETATION_NOTICES.txt",
-      "bytes": 1093,
-      "sha256": "c52db4e884026b623c46af928345c0c7bf4aac5b36658b7538a5dc6dec4c11b8"
-    },
-    {
-      "path": "Maps/Hideout/Prefabs/bed.parts",
-      "bytes": 383,
-      "sha256": "555035288487a40c6a5c1ae2159b236d041df617d9c137ac8f985a54676a8d18"
-    },
-    {
-      "path": "Maps/Hideout/Prefabs/chair.parts",
-      "bytes": 455,
-      "sha256": "c49e60d7bc893064bbaeb74269ab9abae8106464e23bd19816b49dae9d495b83"
-    },
-    {
-      "path": "Maps/Hideout/Prefabs/medicalTable.parts",
-      "bytes": 1007,
-      "sha256": "20840d4b9b4aa6eccec8691eb6df38d5913bea5a73b14680c7e259c0066a578e"
-    },
-    {
-      "path": "Maps/Hideout/Prefabs/pelicanCase.parts",
-      "bytes": 2439,
-      "sha256": "fd7188c523ccf146c5cfc54e283e8b24e5a0bc42410fca5395dde9c67808eb2f"
-    },
-    {
-      "path": "Maps/Hideout/Prefabs/refrigerator.parts",
-      "bytes": 486,
-      "sha256": "c92d880448893b5cfb23b5dbf2b5a9a65d5fe845b87ca5908d515531c0244a65"
-    },
-    {
-      "path": "Maps/Hideout/Prefabs/wardrobe.parts",
-      "bytes": 901,
-      "sha256": "e2bf74f9775c3e61703aa1ccbcba7f0a8275fbb3163f7b1516cbdf85f0c475c6"
-    },
-    {
-      "path": "Maps/Hideout/Prefabs/weaponRack.parts",
-      "bytes": 830,
-      "sha256": "e2acc2cf04283c6c5a5f348b655b934d176be7d9c1488634e8e9154ac31b78f1"
-    },
-    {
-      "path": "Maps/Hideout/room.layout",
-      "bytes": 113,
-      "sha256": "95d80cd7a41df653cae8b634711e30eb30491c81bac3a7ebf7f3690daabe5bc4"
-    },
-    {
-      "path": "Maps/Hideout/shell.layout",
-      "bytes": 9602,
-      "sha256": "2c76d5755b49f99f6decae401e74071bd2447ca86fbcbe55973d220ba57a583d"
-    },
-    {
-      "path": "Maps/IndustrialZone/locations.layout",
-      "bytes": 328,
-      "sha256": "16b07d423628fabe438bbb9c8683aae185262332397979248c8ea32faf944d1c"
-    },
-    {
-      "path": "Models/CampProps/BurnBarrel.bin",
-      "bytes": 4976648,
-      "sha256": "44ef6940353b9b2ac2caa3e95ff2d7262595d1a89300c6b6d63e78a980115c94"
-    },
-    {
-      "path": "Models/CampProps/Campfire.bin",
-      "bytes": 5368328,
-      "sha256": "e690a4221175282ecee974702d3f5e6ecc9c63b38df985ce33854e3d7c654d86"
-    },
-    {
-      "path": "Models/CampProps/FieldTent.bin",
-      "bytes": 2027528,
-      "sha256": "441fd5fe48ff19800ad074491898792dac91c4c093b22390dfc0eb54a4cebc62"
-    },
-    {
-      "path": "Models/Hideout/mat00_class0.bin",
-      "bytes": 150824,
-      "sha256": "9b68596f69ca3efa17f757c28147582e6c96189e6e5be42b490dc36d97e41637"
-    },
-    {
-      "path": "Models/Hideout/mat00/Diffuse.png",
-      "bytes": 195,
-      "sha256": "107363f02e91b87b65cbec65c699ea901b552fa1317406c70437d523dd0d27a0"
-    },
-    {
-      "path": "Models/Hideout/mat00/Normal.png",
-      "bytes": 196,
-      "sha256": "eb5909700fb95f82d9847fc12c1fa2db8336010ea4e8fee509bc845c523213ab"
-    },
-    {
-      "path": "Models/Hideout/mat00/Roughness.png",
-      "bytes": 196,
-      "sha256": "09bd15b5f2a729a6e58be8aa6b41fde8c59b7202c3723061196ab92ddc0b21d5"
-    },
-    {
-      "path": "Models/Hideout/mat01_class0.bin",
-      "bytes": 372872,
-      "sha256": "7510695283bcc300d52dfbcb7d9a5aa94b9ccbc354adf2bdb161bfea20b83b32"
-    },
-    {
-      "path": "Models/Hideout/mat02_class0.bin",
-      "bytes": 7174248,
-      "sha256": "68eacfe9b42bc8503fd853782153ba5b9c05e4f31fdb6ee398298a2ba937d23a"
-    },
-    {
-      "path": "Models/Hideout/mat02_class1.bin",
-      "bytes": 59592,
-      "sha256": "8b9b48537dfb32ec78804b901f6dbbcaa1543bc14642e9d261fedf892c894e37"
-    },
-    {
-      "path": "Models/Hideout/mat02_class3.bin",
-      "bytes": 29608,
-      "sha256": "d1352edd162b5562990948dff1602e86f37bc726dbe9e831694de7036d5f5721"
-    },
-    {
-      "path": "Models/Hideout/mat02_class4.bin",
-      "bytes": 29928,
-      "sha256": "cd5f22e96d8f27995737030c9b1a372a7736728f3217aeebc3dbf0c91a4c761b"
-    },
-    {
-      "path": "Models/Hideout/mat02_class5.bin",
-      "bytes": 29544,
-      "sha256": "3b31cbaf3d83968e5f8deac40e9c809345ffe96de2619d8c8827cb819b2007e7"
-    },
-    {
-      "path": "Models/Hideout/mat02_class6.bin",
-      "bytes": 29544,
-      "sha256": "eb7026a2d7bb27463328f4b77b3e1bafed1b4f50a14ce42a892261f57b89dbe4"
-    },
-    {
-      "path": "Models/Hideout/mat02_class7.bin",
-      "bytes": 29544,
-      "sha256": "e545c73cd9e67098ec10a2a281437020bb1647523a7180fea2ed07048e7a66c1"
-    },
-    {
-      "path": "Models/Hideout/mat02/Diffuse.png",
-      "bytes": 326,
-      "sha256": "f876771c0f7dc7b0da13c6aa3ad02eedfedebebd4921fe8c1c0a2219a3726d1f"
-    },
-    {
-      "path": "Models/Hideout/mat02/Normal.png",
-      "bytes": 4515,
-      "sha256": "62402baeef92eeda8b67dcdd8e90705e9591a7a421608a4a7509c08c18f91e04"
-    },
-    {
-      "path": "Models/Hideout/mat02/Roughness.png",
-      "bytes": 323,
-      "sha256": "25f5e9f9f353d911030d0f5fa946c8bcc79644d18b3728a3d2baf1e3eef3abc6"
-    },
-    {
-      "path": "Models/Hideout/mat03_class0.bin",
-      "bytes": 3436968,
-      "sha256": "14354452375fc8ad65d60a9b7058b31fa5d89b882d88bb7e6f6a6c843ffc4136"
-    },
-    {
-      "path": "Models/Hideout/mat03/Diffuse.png",
-      "bytes": 319,
-      "sha256": "98a82beae4a0e9c465f9d9d890a4acf2474371031f775d0a2b4c1664df7836eb"
-    },
-    {
-      "path": "Models/Hideout/mat03/Normal.png",
-      "bytes": 4515,
-      "sha256": "62402baeef92eeda8b67dcdd8e90705e9591a7a421608a4a7509c08c18f91e04"
-    },
-    {
-      "path": "Models/Hideout/mat03/Roughness.png",
-      "bytes": 308,
-      "sha256": "ed576afc1e0fe452688b2e05e0953797693a7f6b1907ead1f6bd746459aa166f"
-    },
-    {
-      "path": "Models/Hideout/mat04_class0.bin",
-      "bytes": 29096,
-      "sha256": "86dd37a23f4c4e2f6e7ee84614a3640165a678dafe0a2eeb2b598365f4252b17"
-    },
-    {
-      "path": "Models/Hideout/mat04/Diffuse.png",
-      "bytes": 196,
-      "sha256": "7b5264b90be6fb5b446847608117ae914dfa55894c13683c7ee444453647cc89"
-    },
-    {
-      "path": "Models/Hideout/mat04/Normal.png",
-      "bytes": 4515,
-      "sha256": "62402baeef92eeda8b67dcdd8e90705e9591a7a421608a4a7509c08c18f91e04"
-    },
-    {
-      "path": "Models/Hideout/mat04/Roughness.png",
-      "bytes": 196,
-      "sha256": "8ef34ae8dec88a2d8eb64acc50317b50ae794534b5209f5e78cec25cc506f878"
-    },
-    {
-      "path": "Models/Hideout/mat05_class0.bin",
-      "bytes": 308744,
-      "sha256": "de069de4c04e6b31fd172f7495012f1c95edea5463c89236e97c24a7822d9ff0"
-    },
-    {
-      "path": "Models/Hideout/mat05_class1.bin",
-      "bytes": 231224,
-      "sha256": "faa143a294cde47c28c760a0e342ad75b40c7f84e4569562bf92c390775cbb3d"
-    },
-    {
-      "path": "Models/Hideout/mat05/Diffuse.png",
-      "bytes": 786927,
-      "sha256": "1db8f7738d1f8e27c9a4e0b9df8a75c50f3c9eb4a3e502b8befbd77d32ec0736"
-    },
-    {
-      "path": "Models/Hideout/mat05/Normal.png",
-      "bytes": 16448,
-      "sha256": "ba9ffa86beaf3204556dad1bb3d0842c0e115bf5fc49bffd128634f4042530be"
-    },
-    {
-      "path": "Models/Hideout/mat05/Roughness.png",
-      "bytes": 389981,
-      "sha256": "0aa7c19ffc8f54be4c68387b452d00166f1b09ebfe52edcc826f32969fd8a322"
-    },
-    {
-      "path": "Models/Hideout/mat06_class1.bin",
-      "bytes": 116360,
-      "sha256": "d78f42c0475ff713eec855dc91217ee812832f79c3da3676f10652930ab5fc21"
-    },
-    {
-      "path": "Models/Hideout/mat06/Diffuse.png",
-      "bytes": 196,
-      "sha256": "f587684c1691080e82d003eac0887b850febaab097c50d9a8352f919a3f972d7"
-    },
-    {
-      "path": "Models/Hideout/mat06/Normal.png",
-      "bytes": 183178,
-      "sha256": "fb65b7352f0b2e00d7dd5b7453bfb3af818ac861d040aa1bf451fb91cf08a145"
-    },
-    {
-      "path": "Models/Hideout/mat06/Roughness.png",
-      "bytes": 196,
-      "sha256": "444be59d11673d4f06dfb2d192882c3e2fa9739a7f5b5a4c29d83d0635405c2f"
-    },
-    {
-      "path": "Models/Hideout/mat07_class1.bin",
-      "bytes": 119272,
-      "sha256": "b931d4ef97e8ca6d8774205b6ab6b2d1ca3c0a0a5ef4bc42556650770a15587b"
-    },
-    {
-      "path": "Models/Hideout/mat07/Diffuse.png",
-      "bytes": 196,
-      "sha256": "f8eedb3ae97ab34238d9a93607b39ef8ef7375bb1dfdc6fa3648d7db5644db9f"
-    },
-    {
-      "path": "Models/Hideout/mat07/Normal.png",
-      "bytes": 261520,
-      "sha256": "77a67861daf10fbd2288bc2bb5d3898c75b9d78c1c366217832958740f5f828e"
-    },
-    {
-      "path": "Models/Hideout/mat07/Roughness.png",
-      "bytes": 196,
-      "sha256": "09bd15b5f2a729a6e58be8aa6b41fde8c59b7202c3723061196ab92ddc0b21d5"
-    },
-    {
-      "path": "Models/Hideout/mat08_class1.bin",
-      "bytes": 106120,
-      "sha256": "e215acda97d176e7c0eb5b3357a41da1160c9aa37cac2e7460487ac6080fc0a6"
-    },
-    {
-      "path": "Models/Hideout/mat08/Diffuse.png",
-      "bytes": 292,
-      "sha256": "7641c1e7ec84f2229c60b2c60d3d23841213ffde7c9319493d227092c81ba6a9"
-    },
-    {
-      "path": "Models/Hideout/mat08/Normal.png",
-      "bytes": 196,
-      "sha256": "eb5909700fb95f82d9847fc12c1fa2db8336010ea4e8fee509bc845c523213ab"
-    },
-    {
-      "path": "Models/Hideout/mat08/Roughness.png",
-      "bytes": 299,
-      "sha256": "862eb7d3fd0f5d81c202bf281836af09fa6b6064e664aa7bd4c1fa624f8f052c"
-    },
-    {
-      "path": "Models/Hideout/mat09_class2.bin",
-      "bytes": 491976,
-      "sha256": "c0a280e7d3ad1d9b5a4b14925b4d2f61009b366e188a09300849f102f771e206"
-    },
-    {
-      "path": "Models/Hideout/mat09/Diffuse.png",
-      "bytes": 195,
-      "sha256": "4b4166b8cda46ea14d3503d42880b124cd96c1f934fab037f83eedbfb62e4b3f"
-    },
-    {
-      "path": "Models/Hideout/mat09/Normal.png",
-      "bytes": 265123,
-      "sha256": "1210ee86d05b5d2607a60715a6164d63829e15c5fff0015ab33f2e2582d5aac1"
-    },
-    {
-      "path": "Models/Hideout/mat09/Roughness.png",
-      "bytes": 196,
-      "sha256": "3ff9759ae3743c20b9e1664ad5f7761b4b0e78245df1282afae9df8770b9a792"
-    },
-    {
-      "path": "Models/Hideout/mat10_class3.bin",
-      "bytes": 340008,
-      "sha256": "5967fa0906ab6ca6e7ca04037a9c2389c3818d667ed5ee892ea0f8ebdcf12a42"
-    },
-    {
-      "path": "Models/Hideout/mat10/Diffuse.png",
-      "bytes": 195,
-      "sha256": "ab21dd4adc14461109f7bc386e123281f88e960ac373d557ee84976c6daaf1d3"
-    },
-    {
-      "path": "Models/Hideout/mat10/Normal.png",
-      "bytes": 46497,
-      "sha256": "00ac8df0e56d0a2cafad97012679d966ebb69aa0f14e8c86900d742f57c0da99"
-    },
-    {
-      "path": "Models/Hideout/mat10/Roughness.png",
-      "bytes": 196,
-      "sha256": "0175a6ab7c1a9d2fb1a0611725b96f35322d9dd6f1ff6a99760541e429c9de2c"
-    },
-    {
-      "path": "Models/Hideout/mat11_class3.bin",
-      "bytes": 149800,
-      "sha256": "e8520e10bc20583614b7fc1fafdbe7526a4abb6340e9c013948f7adc71a2dfa5"
-    },
-    {
-      "path": "Models/Hideout/mat11/Diffuse.png",
-      "bytes": 195,
-      "sha256": "da180cb7d04a7786f4f71573e5d78b6ed945e54a55b28d3c8df957035f78380c"
-    },
-    {
-      "path": "Models/Hideout/mat11/Normal.png",
-      "bytes": 56204,
-      "sha256": "454613ff4b49c830b29d6da098ec1a6309f2ca9c693799554a2444723cc9b7c2"
-    },
-    {
-      "path": "Models/Hideout/mat11/Roughness.png",
-      "bytes": 196,
-      "sha256": "3135c3f83019d99d0dd70838b2d9c7fcd2a0445c04ad4ad14e133050c4c7efcc"
-    },
-    {
-      "path": "Models/Hideout/mat12_class0.bin",
-      "bytes": 114312,
-      "sha256": "fd24b4316099952fd2665c0a5cb0ea2889a58f717f9fa139ead83a09eed9f05c"
-    },
-    {
-      "path": "Models/Hideout/mat12_class3.bin",
-      "bytes": 84472,
-      "sha256": "35cb3b969fb97bdd468a3666be710040d1126f3d912f2db89f0b3a9d1cdab3c5"
-    },
-    {
-      "path": "Models/Hideout/mat12_class4.bin",
-      "bytes": 15064,
-      "sha256": "3e95a59725129627f604181c952e1f6b67ac78de6d0da1d571f463464b4f6d24"
-    },
-    {
-      "path": "Models/Hideout/mat12_class5.bin",
-      "bytes": 14936,
-      "sha256": "992b35dbdb2be1e07f6bd095ac7ec7812f443e8c9a82f1c87e77e6965d8c7b94"
-    },
-    {
-      "path": "Models/Hideout/mat12_class6.bin",
-      "bytes": 14936,
-      "sha256": "9f6bef0da95bb2df2e563d5809f9f69cf3f2431a43add446419c0819efc1e58a"
-    },
-    {
-      "path": "Models/Hideout/mat12_class7.bin",
-      "bytes": 15064,
-      "sha256": "819eb2e2f8889609f9a28180a3456ce1ad88aedb568ab33a706b824f3013d821"
-    },
-    {
-      "path": "Models/Hideout/mat12/Diffuse.png",
-      "bytes": 184,
-      "sha256": "8447fcb79b5bfdc9b290ebae36546f09347e5f367805902e4f31aa07ba81f0f7"
-    },
-    {
-      "path": "Models/Hideout/mat12/Normal.png",
-      "bytes": 4515,
-      "sha256": "62402baeef92eeda8b67dcdd8e90705e9591a7a421608a4a7509c08c18f91e04"
-    },
-    {
-      "path": "Models/Hideout/mat12/Roughness.png",
-      "bytes": 184,
-      "sha256": "8447fcb79b5bfdc9b290ebae36546f09347e5f367805902e4f31aa07ba81f0f7"
-    },
-    {
-      "path": "Models/Hideout/mat13_class4.bin",
-      "bytes": 14552,
-      "sha256": "11f48667fb1a7e8d11633f7ea1c1d8692341fee9c937e00e48742cfcd16e6532"
-    },
-    {
-      "path": "Models/Hideout/mat13_class5.bin",
-      "bytes": 15576,
-      "sha256": "3eddeea415666cd5430d0aa721ea6756bb63292af5ce08c8c8b0df2ce327c5b9"
-    },
-    {
-      "path": "Models/Hideout/mat13_class6.bin",
-      "bytes": 15576,
-      "sha256": "1e90607e08787dee8a6324dce8f883987921f02795a3a98bc1fdc6a1922f6e7a"
-    },
-    {
-      "path": "Models/Hideout/mat13_class7.bin",
-      "bytes": 14552,
-      "sha256": "26e6329fac7da2cdf85f34d0fcb239ecd28119c9ae9271a6e520d8dbb308948b"
-    },
-    {
-      "path": "Models/Hideout/mat13/Diffuse.png",
-      "bytes": 196,
-      "sha256": "bd221fd59d6e128dcd0c9da28b38d2d9490daeee2c233fe5c4c68577a560f958"
-    },
-    {
-      "path": "Models/Hideout/mat13/Normal.png",
-      "bytes": 196,
-      "sha256": "eb5909700fb95f82d9847fc12c1fa2db8336010ea4e8fee509bc845c523213ab"
-    },
-    {
-      "path": "Models/Hideout/mat13/Roughness.png",
-      "bytes": 195,
-      "sha256": "2514ae7ccfd573778da8ec96013fda20a0052c58bd012d08789af6fd8a27b005"
-    },
-    {
-      "path": "Models/Hideout/mat14_class0.bin",
-      "bytes": 2152520,
-      "sha256": "8a8edfee7bdcdbf614b675a38124e5b9baf50a5d877e0f7bab3b657c26eea45f"
-    },
-    {
-      "path": "Models/Hideout/mat14/Diffuse.png",
-      "bytes": 387573,
-      "sha256": "b0faef62a11f2c9b60e124f483971202117365422ca839f0716a8d934abf1ccb"
-    },
-    {
-      "path": "Models/Hideout/mat14/Normal.png",
-      "bytes": 15887,
-      "sha256": "12463c7f27847d0a53ae20a302b5214bb0c8c8180b91f67f94f6f1bcdb4d0362"
-    },
-    {
-      "path": "Models/Hideout/mat14/Roughness.png",
-      "bytes": 210496,
-      "sha256": "ddb4915b7566a97ba4496a98b6eea27504c405d453438e754bbc5212529b3e51"
-    },
-    {
-      "path": "Models/Hideout/scene.txt",
-      "bytes": 1350,
-      "sha256": "f87e8439934adaac130cb68344f222d947c0789c72cda80d9636cd975feab0b5"
-    },
-    {
-      "path": "Models/Items/AmmoTin.obj",
-      "bytes": 442981,
-      "sha256": "6a714075f65264c41a8da24f61dcb351f5342d5cbfcc4b3d1d881e7ea40784b6"
-    },
-    {
-      "path": "Models/Items/Bandage.obj",
-      "bytes": 421467,
-      "sha256": "a94d33438938960ff73a832a726d984f1f7fd66d6e145144e2d50cb6301eaa50"
-    },
-    {
-      "path": "Models/Items/SupplyPalette.png",
-      "bytes": 356,
-      "sha256": "2f2c355e4d00230be7fb7775770da0e8cb776082a1164aad4b9e9343ed29c531"
-    },
-    {
-      "path": "Models/Items/WaterBottle.obj",
-      "bytes": 292777,
-      "sha256": "09e915c89c9353b05e91297550ff3e19b10a99346eca4a15db047e66cf718a90"
-    },
-    {
-      "path": "Models/Items/WaterBottleShell.obj",
-      "bytes": 834497,
-      "sha256": "cb6b53585533d6d8965bd74fbbf37c06f216a3fac8f363cf9a3b24d2d62bfeee"
-    },
-    {
-      "path": "Models/Items/WorldMagazine.obj",
-      "bytes": 1131605,
-      "sha256": "0d8365f44493b8177c7430c27b88174cf6594f86e09bd03a3078206d6953fc3d"
-    },
-    {
-      "path": "Models/Items/WorldPistol.obj",
-      "bytes": 3547453,
-      "sha256": "ba3eab10bdd4cc26300eeaccac52c0d8246f198233e431d83c5624bea153c504"
-    },
-    {
-      "path": "Models/Items/WorldPistolInsertedMagazine.obj",
-      "bytes": 368967,
-      "sha256": "85cc8c31c85e217f5c9a6481a74a48d21ba24cbdf5db0fd3790738850b18b72d"
-    },
-    {
-      "path": "Models/Items/WorldPistolMagazine.obj",
-      "bytes": 369388,
-      "sha256": "265d93725c3053482f6ca39e699f64706c87b1d5e0e9cb2a4502bc84319af42b"
-    },
-    {
-      "path": "Models/Items/WorldRifle.obj",
-      "bytes": 8746070,
-      "sha256": "1c0d4d783df0862a074fab911dd2d8b08cda8c888100636d7b775c847545f526"
-    },
-    {
-      "path": "Models/Items/WorldRifleInsertedMagazine.obj",
-      "bytes": 1130033,
-      "sha256": "071b6975029b2bee7dfd04a7276577926912b6cda1f474d42d84368ac58fc85e"
-    },
-    {
-      "path": "Models/Player/CombatMedic/character.mesh",
-      "bytes": 3213763,
-      "sha256": "a28483852bc579af4894931e6026041f9f7e19756b9ec4dc4114c1b68e447918"
-    },
-    {
-      "path": "Models/Player/CombatMedic/character.png",
-      "bytes": 181,
-      "sha256": "d11e821a9df37c4ae0f549184910e7485e21bf03527f29a95c9e722a87d5f243"
-    },
-    {
-      "path": "Models/Player/CombatMedic/equipment.png",
-      "bytes": 310,
-      "sha256": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513"
-    },
-    {
-      "path": "Models/Player/CombatMedic/surface.coverage",
-      "bytes": 33,
-      "sha256": "a302d0a3a5815b30a3709f7096756cd4eec4d87d01e3f17dda76ec13998e52b4"
-    },
-    {
-      "path": "Models/Player/FacilitiesEngineer/character.mesh",
-      "bytes": 1641799,
-      "sha256": "0a738657c7ff7ed26c1a0678594438ad0b38f4fd081b04eadf84ce698cf6d668"
-    },
-    {
-      "path": "Models/Player/FacilitiesEngineer/character.png",
-      "bytes": 197,
-      "sha256": "ff3b8fff48b9d5e300d8019958d6e2521896c6b5f72898da6b6e3912c1742b90"
-    },
-    {
-      "path": "Models/Player/FacilitiesEngineer/equipment.png",
-      "bytes": 310,
-      "sha256": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513"
-    },
-    {
-      "path": "Models/Player/FacilitiesEngineer/surface.coverage",
-      "bytes": 31,
-      "sha256": "d489b795f0408faee4fb089c92af131e4830c42795afefd1334707eed1c340bb"
-    },
-    {
-      "path": "Models/Player/FitnessTrainer/character.mesh",
-      "bytes": 3079755,
-      "sha256": "5d41c47bf514d3c40452509952761c6c71d01297f7987ccede4d5f9c666076cf"
-    },
-    {
-      "path": "Models/Player/FitnessTrainer/character.png",
-      "bytes": 144,
-      "sha256": "f9ff703346cd6ed9ab3536b5251bf874a9e03ead0c157df80b377a60239589dd"
-    },
-    {
-      "path": "Models/Player/FitnessTrainer/equipment.png",
-      "bytes": 310,
-      "sha256": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513"
-    },
-    {
-      "path": "Models/Player/FitnessTrainer/surface.coverage",
-      "bytes": 31,
-      "sha256": "d489b795f0408faee4fb089c92af131e4830c42795afefd1334707eed1c340bb"
-    },
-    {
-      "path": "Models/Player/GoldenMerchant/character.mesh",
-      "bytes": 858801,
-      "sha256": "90f8189820781c6bfee0dbb14013997d3dcfc2f7cf08abf00dd492b708a58dc8"
-    },
-    {
-      "path": "Models/Player/GoldenMerchant/character.png",
-      "bytes": 167,
-      "sha256": "74827f64f7047c332a941e9ae90631b22d13a6afc1677611c9a9a44caf886a13"
-    },
-    {
-      "path": "Models/Player/GoldenMerchant/equipment.png",
-      "bytes": 308,
-      "sha256": "0e1f6080add74518de6bfe14fb698145d0ddacd9502b6bb9ff014e4fe6b61226"
-    },
-    {
-      "path": "Models/Player/GoldenMerchant/surface.coverage",
-      "bytes": 33,
-      "sha256": "ada3db6b790d90eaddb62b114bfcd6e02de2f92670f907f75f068bcb7125ad95"
-    },
-    {
-      "path": "Models/Player/humanoid.rig",
-      "bytes": 8909,
-      "sha256": "70b3890c571c4d14bda19447479a7e4550fe38c97d2e8e1403905a6594d006cb"
-    },
-    {
-      "path": "Models/Player/KoreanSurvivor/character.mesh",
-      "bytes": 1296849,
-      "sha256": "11986b891d492db657c630c8fe345d457cb5ea0a7a20691005e49c732b8223e6"
-    },
-    {
-      "path": "Models/Player/KoreanSurvivor/character.png",
-      "bytes": 165,
-      "sha256": "4d75d1c93289957f8273d45ed035377fa4e0f32ea40083eea35ca4fc1b9f1d68"
-    },
-    {
-      "path": "Models/Player/KoreanSurvivor/equipment.png",
-      "bytes": 310,
-      "sha256": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513"
-    },
-    {
-      "path": "Models/Player/KoreanSurvivor/surface.coverage",
-      "bytes": 31,
-      "sha256": "fb807b6b77483bf55a6dd673546b03e32f32f342d94fa28315e818e5fa339548"
-    },
-    {
-      "path": "Models/Vegetation/GrassTuft/lod0.bin",
-      "bytes": 28912,
-      "sha256": "4e827066879d48fe738d87814620c74813856a04f46b89f4067639ee34c56806"
-    },
-    {
-      "path": "Models/Vegetation/GrassTuft/lod0.txt",
-      "bytes": 109,
-      "sha256": "8737cdbad49b057934a63df4e976f11c5daa636d03409c83804e3733d0ec4479"
-    },
-    {
-      "path": "Models/Vegetation/GrassTuft/lod1.bin",
-      "bytes": 15128,
-      "sha256": "d6871c20ce00b246d48227665b9592a2ed4f2d2d0c716acdfdc415563a01ddf2"
-    },
-    {
-      "path": "Models/Vegetation/GrassTuft/lod1.txt",
-      "bytes": 109,
-      "sha256": "18a0b5dcf554fe05efd29ba58230db063af272d2c60f1224cdfb11d79bba5060"
-    },
-    {
-      "path": "Models/Vegetation/GrassTuft/palette.png",
-      "bytes": 94,
-      "sha256": "d61135c0ce33c81a0a97319d67e665f7d1eda6f9c346e22659b560d4b83519a3"
-    },
-    {
-      "path": "Models/Vegetation/SlenderSapling/lod0.bin",
-      "bytes": 211544,
-      "sha256": "f7b3fc0975b321f2688289b83515664da4eb78792eab599d071639f84097ad22"
-    },
-    {
-      "path": "Models/Vegetation/SlenderSapling/lod0.txt",
-      "bytes": 130,
-      "sha256": "1456804e884b313f372828fd6b1c73e3dac0dff8f6f4cc40369569e52985d24b"
-    },
-    {
-      "path": "Models/Vegetation/SlenderSapling/lod1.bin",
-      "bytes": 163160,
-      "sha256": "da437deb375213eea5e56c7997b92ec552566acc86c137d3d8f8f6ac86b82640"
-    },
-    {
-      "path": "Models/Vegetation/SlenderSapling/lod1.txt",
-      "bytes": 130,
-      "sha256": "1d8c8ede9634665e12811e5bb3b379ac31d5f65b67cf4d86923e7abd8c6e5c3f"
-    },
-    {
-      "path": "Models/Vegetation/SlenderSapling/palette.png",
-      "bytes": 94,
-      "sha256": "44e8914bbb73478eb43529e5c42e3a27db275f91487a010371ea0f89e5233956"
-    },
-    {
-      "path": "Models/Vegetation/WaistShrub/lod0.bin",
-      "bytes": 100168,
-      "sha256": "efe4d8908bf049fbc7289a942865be2899aad71abb651495a5f1dbb874568462"
-    },
-    {
-      "path": "Models/Vegetation/WaistShrub/lod0.txt",
-      "bytes": 127,
-      "sha256": "e71cf776c4827b4a90b5c8f5e63e5c2387623cddda729dfe9ab8b9249d512b89"
-    },
-    {
-      "path": "Models/Vegetation/WaistShrub/lod1.bin",
-      "bytes": 72520,
-      "sha256": "c9d6eccf80686d6347aa187887478cfdfd278cd67adb047c8f6c10c3b8c5f87f"
-    },
-    {
-      "path": "Models/Vegetation/WaistShrub/lod1.txt",
-      "bytes": 127,
-      "sha256": "9d58244ce4eff622fd3fbbeaef12c29630051ce372d07f666c1c452fec7f9421"
-    },
-    {
-      "path": "Models/Vegetation/WaistShrub/palette.png",
-      "bytes": 94,
-      "sha256": "d61135c0ce33c81a0a97319d67e665f7d1eda6f9c346e22659b560d4b83519a3"
-    },
-    {
-      "path": "Models/Weapons/Bolt.obj",
-      "bytes": 196672,
-      "sha256": "4c54f431b1f11eb3cb1814036fe1dedae602aa570a4324e2ac889c781c9f72ca"
-    },
-    {
-      "path": "Models/Weapons/K2Palette.png",
-      "bytes": 298,
-      "sha256": "840adfbff1b790748f9f1f58eca44359228baf35d666fb7ca206bbb00922e626"
-    },
-    {
-      "path": "Models/Weapons/Magazine.obj",
-      "bytes": 1121819,
-      "sha256": "f1d6fd91cf68ebb685d46a70b62513e69e65e1310f7fa4267d2e906b84390b83"
-    },
-    {
-      "path": "Models/Weapons/MuzzleFlash.obj",
-      "bytes": 29666,
-      "sha256": "76cf99fba41f5c29e504cf79fd58186a2ca227fe24e869874896ae1dee9abd3e"
-    },
-    {
-      "path": "Models/Weapons/Pistol.obj",
-      "bytes": 2482678,
-      "sha256": "4943cf9ed5de4ef69deb9d8f0fc285984bb6ab2433dee92be56a4877131b9c1e"
-    },
-    {
-      "path": "Models/Weapons/PistolMagazine.obj",
-      "bytes": 366834,
-      "sha256": "50785065af72dd0ce0f7847f89435a2334539eb91f773c06bece2f5b5623d94a"
-    },
-    {
-      "path": "Models/Weapons/PistolMuzzleFlash.obj",
-      "bytes": 29666,
-      "sha256": "174be65231348b694988e6528cf2ca7f8a9db4763e16f93cd071cc65e2c6ad4b"
-    },
-    {
-      "path": "Models/Weapons/PistolPalette.png",
-      "bytes": 235,
-      "sha256": "cd8cd2a2c807736dc57714f696c924b6661dd3f94b6a0ffb99ec9d30ae3a83c8"
-    },
-    {
-      "path": "Models/Weapons/PistolSlide.obj",
-      "bytes": 1005161,
-      "sha256": "63b02e9153cbe387002be0007ed576745c6f87575330b52bb96f44ce77382b83"
-    },
-    {
-      "path": "Models/Weapons/Rifle.obj",
-      "bytes": 8426121,
-      "sha256": "f060f7632e45df127833fb769195fe8b248eaf2de6ba68d60e68c9439b1b719f"
-    },
-    {
-      "path": "Shaders/camp_props.fs",
-      "bytes": 1636,
-      "sha256": "9986e6b349e2eaf8ceaff37bf5205f807efe0c06ea8b62c7d23aadeb9d4d9c45"
-    },
-    {
-      "path": "Shaders/camp_props.vs",
-      "bytes": 563,
-      "sha256": "5b25d2804b3cc3bc83bbd487bbb8011a68fd36d4afaf6238fd8962fb4b8d1f53"
-    },
-    {
-      "path": "Shaders/cube.fs",
-      "bytes": 13211,
-      "sha256": "d70b8fc807760c181cddf9ff8f4c2385ac10cf00a86156357c9972641cde116f"
-    },
-    {
-      "path": "Shaders/cube.vs",
-      "bytes": 4150,
-      "sha256": "518de8cc162ce84b74660bcf4ac383ce72d420ae03739818eda9af716b1435f2"
-    },
-    {
-      "path": "Shaders/sky.fs",
-      "bytes": 2975,
-      "sha256": "91d1ee280ff3a00c08c3dca83058f34f4456bbc1b8680dd8c460dcb83a7d05b3"
-    },
-    {
-      "path": "Shaders/sky.vs",
-      "bytes": 155,
-      "sha256": "0403baba0b8fae0db49713a3eb449ba165a82929666255e2484a5912d3f09aec"
-    },
-    {
-      "path": "Shaders/vegetation.fs",
-      "bytes": 1694,
-      "sha256": "f33e75f382399666c57cecca5af5fff1c3558b90e86ece3754b7baca898eae92"
-    },
-    {
-      "path": "Shaders/vegetation.vs",
-      "bytes": 1040,
-      "sha256": "4a28b6290d37800c18a04efc31adf3d88281e1ce08b14445c2011a319ff105be"
-    },
-    {
-      "path": "Shaders/world_material.fs",
-      "bytes": 6240,
-      "sha256": "1b567ab14a3c17b06bd6862574e0b346eabe47b08ae6017f3ce8d8aaf9579c97"
-    },
-    {
-      "path": "Shaders/world_material.vs",
-      "bytes": 447,
-      "sha256": "6163c9a8921be871dd70481c09a41ce2a27df54980a664a95cd5f0acf9b0464c"
-    },
-    {
-      "path": "Textures/Environment/asphalt_02/arm.jpg",
-      "bytes": 296770,
-      "sha256": "56bd8e591a3db579846fcb5185f60b0651e0bd4ea85c3529c339e6746243c9cf"
-    },
-    {
-      "path": "Textures/Environment/asphalt_02/Diffuse.jpg",
-      "bytes": 731707,
-      "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed"
-    },
-    {
-      "path": "Textures/Environment/asphalt_02/nor_gl.jpg",
-      "bytes": 1240122,
-      "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3"
-    },
-    {
-      "path": "Textures/Environment/brick_wall_10/arm.jpg",
-      "bytes": 631880,
-      "sha256": "5249c139d7c31cc0c8dcdf20ae049cd7590e44d95a0e49d38ea2ea2a8051900e"
-    },
-    {
-      "path": "Textures/Environment/brick_wall_10/Diffuse.jpg",
-      "bytes": 772402,
-      "sha256": "6acfca2cecd9861f0531b7bc2179c8ca74c9f8535f53166de676af40f2e8f6df"
-    },
-    {
-      "path": "Textures/Environment/brick_wall_10/nor_gl.jpg",
-      "bytes": 910631,
-      "sha256": "8aa54a734885d7e3a3630629580b63c76418af4af1474fec599f06aa5508d037"
-    },
-    {
-      "path": "Textures/Environment/concrete_wall_006/arm.jpg",
-      "bytes": 963446,
-      "sha256": "b5ab58c363e1802611c30bc456066d32b3f9b9697fb73d6acc983b8390a662ac"
-    },
-    {
-      "path": "Textures/Environment/concrete_wall_006/Diffuse.jpg",
-      "bytes": 769415,
-      "sha256": "fea247dd085cd05d8deb335234c834764d622029da351f8bcc8913935316bacd"
-    },
-    {
-      "path": "Textures/Environment/concrete_wall_006/nor_gl.jpg",
-      "bytes": 1195078,
-      "sha256": "4ff16bb96fc2df3ef71d22007151aff1d8bf7cb10a493d3f8e973213a99dd428"
-    },
-    {
-      "path": "Textures/Environment/forest_ground_04/arm.jpg",
-      "bytes": 882694,
-      "sha256": "1dea651a5626530a08544804a616847bfb47b97bb93ecb8c84f13c4f1d498d83"
-    },
-    {
-      "path": "Textures/Environment/forest_ground_04/Diffuse.jpg",
-      "bytes": 1113899,
-      "sha256": "50a4dda30875020c64385261aa7e00e2155b592302fa6794165f58fae73cbd2c"
-    },
-    {
-      "path": "Textures/Environment/forest_ground_04/nor_gl.jpg",
-      "bytes": 1326812,
-      "sha256": "9c3a0200e02ce40edffbbf9f5f623ef08ea9b1b7812b556182ec978f88887151"
-    },
-    {
-      "path": "Textures/Environment/rusty_metal_04/arm.jpg",
-      "bytes": 787679,
-      "sha256": "b040e35ed5e885d04b465761782a5d0ebd241175f562821f8fba35a12dccb789"
-    },
-    {
-      "path": "Textures/Environment/rusty_metal_04/Diffuse.jpg",
-      "bytes": 938338,
-      "sha256": "37c6757c5b6b2229f61423c7e5013f970e4dafb48070d35f53ed6d08958ed288"
-    },
-    {
-      "path": "Textures/Environment/rusty_metal_04/nor_gl.jpg",
-      "bytes": 896980,
-      "sha256": "9c432bee334e65e73ff0b20676dd3f0efbed3f91d261a13dc03b9c8c1a4f4eec"
-    },
-    {
-      "path": "Textures/Environment/wood_planks_dirt/arm.jpg",
-      "bytes": 561389,
-      "sha256": "a07318d2e53dfd574dd2751a9ea9367ab6a9e891e2f7f55aa4d7aea9f5e2fc27"
-    },
-    {
-      "path": "Textures/Environment/wood_planks_dirt/Diffuse.jpg",
-      "bytes": 918123,
-      "sha256": "230bb4aabaebde24ead3ae593a48f8f45e93705aaf3cfdc438589bb49c2a7af3"
-    },
-    {
-      "path": "Textures/Environment/wood_planks_dirt/nor_gl.jpg",
-      "bytes": 515002,
-      "sha256": "877bf561c0bc83a583238c5133c221026ff25052f8f567174c6b285af4b74f0e"
-    },
-    {
-      "path": "UI/items.png",
-      "bytes": 1636312,
-      "sha256": "2bf7bf323fb200d9d467403f7a42b414e7b95a713d1d82d5b175d9f713929add"
-    },
-    {
-      "path": "UI/loading.png",
-      "bytes": 2108101,
-      "sha256": "d0b32a1d4d31ed673b18d2d4e089eca16426788ba09784a6edf2451a96faaadf"
-    },
-    {
-      "path": "UI/main_menu.png",
-      "bytes": 2278719,
-      "sha256": "b077d728b1034b32d16155aa61966031684628663ce2b914c8d5fba19d815b5f"
-    },
-    {
-      "path": "UI/start_button.png",
-      "bytes": 2519368,
-      "sha256": "f26be219145d11ff075c6f50b3a2db805551924566814630fda55d378285e49d"
-    },
-    {
-      "path": "UI/trader_gear.png",
-      "bytes": 2422007,
-      "sha256": "e9750bb805ad5fd07428c8b969c76fe3e8dcde37425f821d6ad2278a6b9a0f50"
-    },
-    {
-      "path": "UI/trader_medical.png",
-      "bytes": 2729263,
-      "sha256": "ec3f230ad1936e456993062091fcae727e5c5399be92ea9ef6bf75f08486ae51"
-    },
-    {
-      "path": "UI/trader_weapon.png",
-      "bytes": 2059883,
-      "sha256": "6cefd262da8c1c3039bb9102de4532acf28b6c88d1c7430b59c43323d92f43c9"
-    }
-  ]
+﻿{
+    "format":  1,
+    "description":  "Files copied by CopyRuntimeAssets; game-specific private development repository",
+    "files":  [
+                  {
+                      "path":  "Animations/Characters/BedLootEnemy.anim",
+                      "bytes":  742,
+                      "sha256":  "9f93884ffda8f4fd2236c117021112ffdc6a8b9380630aba4fcf88f9a8a7d572"
+                  },
+                  {
+                      "path":  "Animations/Characters/BedLootFourth.anim",
+                      "bytes":  297912,
+                      "sha256":  "1bf8baea88472753419b477dba7d8f9d08640af155d97f0c955e6634e3144165"
+                  },
+                  {
+                      "path":  "Animations/Characters/BedLootFourthTarget.anim",
+                      "bytes":  5031,
+                      "sha256":  "a6e0c63b6cba8cdbb3686bee28ed40222126f72c0d62c3b4951261c0f45b79b3"
+                  },
+                  {
+                      "path":  "Animations/Characters/BedLootPlayer.anim",
+                      "bytes":  1028,
+                      "sha256":  "fc99fc0dd4aa08e3807548e7e6bb01d2e4527ea2cc78014dc3891b6ddf752e54"
+                  },
+                  {
+                      "path":  "Animations/Characters/BedLootPlayerLoop.anim",
+                      "bytes":  190,
+                      "sha256":  "10d336f7785168836e8cfd16797ab0db78b30d198ffa80f8ea745a656248b3dd"
+                  },
+                  {
+                      "path":  "Animations/Characters/BedLootThird.anim",
+                      "bytes":  303545,
+                      "sha256":  "0b6a20e727a1a305f5875fd85d3910215b384fff0edfa61179f5ab5ecdd4fdd6"
+                  },
+                  {
+                      "path":  "Animations/Characters/BedLootThirdTarget.anim",
+                      "bytes":  5018,
+                      "sha256":  "43a0dd142aba7d7c430dae654faf68fe91ff7838a91f2d8dbd169431f86aaff6"
+                  },
+                  {
+                      "path":  "Animations/Characters/CorpseLoot.anim",
+                      "bytes":  1377,
+                      "sha256":  "5326769b9329e8fbfd8a7363231da93637cacef06412870b6c935b03b9178f24"
+                  },
+                  {
+                      "path":  "Animations/Characters/CorpseSearch.anim",
+                      "bytes":  387,
+                      "sha256":  "89d08fa251ea2d72b8fa86e573a626107617ec90b13af541541cf5f1d4079d49"
+                  },
+                  {
+                      "path":  "Animations/Characters/Death.anim",
+                      "bytes":  732,
+                      "sha256":  "6d3c3886f196b2983ed0d3c5fa99f12d810f9c12e00def98ee191f1aca10adf7"
+                  },
+                  {
+                      "path":  "Animations/Characters/HideoutKneel.anim",
+                      "bytes":  1365,
+                      "sha256":  "3e9f7304c633290d5fe3301cff6d9d8bd615a5d41637d244e77f0daa98cd2ef2"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/death crouching headshot front.fbx",
+                      "bytes":  446273,
+                      "sha256":  "8c2cb1cf3587f52bbb5e17adec1b379df9aec0d6cb90d1bc2ff59079af4d4426"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/death from the back.fbx",
+                      "bytes":  554241,
+                      "sha256":  "36cde9824fbbf7054d7f9e885ac38268538c5ef4fb994722ae620fc20073d342"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/death from the front.fbx",
+                      "bytes":  589825,
+                      "sha256":  "b51cb9b9e028541e19418a9b1d783a3e218c4e3ff9edb50931d4c8732d04da8f"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/idle aiming.fbx",
+                      "bytes":  427665,
+                      "sha256":  "06724a62d77e0f558e27428532bb98dff3e9ad592b8918056541c67e81f885b4"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/idle crouching aiming.fbx",
+                      "bytes":  427665,
+                      "sha256":  "f7873f7d4487152b5bdb4b35e3327c4715a3cc38b4a097088f63a00995939094"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/idle crouching.fbx",
+                      "bytes":  427665,
+                      "sha256":  "f5725b9fcd23d6ba4ba9d19e02a21a674bfc1eb8e5840f1dcb9c352598087e2e"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/idle.fbx",
+                      "bytes":  427665,
+                      "sha256":  "a13208bd141084216453adadd6299bcbc02a23826182972b3f387c91b43a5981"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/jump down.fbx",
+                      "bytes":  316353,
+                      "sha256":  "0e268e21c7111222ef0e0f2d412659a41057798b0f238791baa5bdd225b5a91b"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/jump loop.fbx",
+                      "bytes":  338769,
+                      "sha256":  "5f8f1919d7f3c5d01740eff67a70aa0f96d674b9f4a998de5d09bde33f819b02"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/jump up.fbx",
+                      "bytes":  305585,
+                      "sha256":  "5e560d25c2239d8904256410f061548daff88285917b2309a875ce9c1d643235"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/Prone_Firing_Rifle.fbx",
+                      "bytes":  345792,
+                      "sha256":  "a55855c3ca6f0e176d214907cbc1b288198756d55addca4d008935e61e37e81a"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/Prone_Idle.fbx",
+                      "bytes":  705152,
+                      "sha256":  "1d29fa1c6e54ddc855cdb0d2582f81c9d430ce45d509db9a72bfa15b0dd7fb7b"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/Prone_Reloading.fbx",
+                      "bytes":  830896,
+                      "sha256":  "4b4cc654506d280efef6269a0a5a289c08c0eb60233673e7b869acee8ab1a705"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/Rifle_Kneel_Idle.fbx",
+                      "bytes":  397952,
+                      "sha256":  "79f4dc780d70995f2005778c2105d87caebfc1808f06051d6895afe24134da6f"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/Rifle_Kneel_To_Aim.fbx",
+                      "bytes":  352816,
+                      "sha256":  "035e83abb186791ae4adf9e217161c2b353eeca1825c51db88d64ee00c71b1d5"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/Rifle_Kneel_To_Prone.fbx",
+                      "bytes":  487488,
+                      "sha256":  "a084cbec1350d541777d87a4348c84720720176f04d54633f9c303d500aba224"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/Rifle_Prone_To_Kneel.fbx",
+                      "bytes":  487376,
+                      "sha256":  "0ac17060eece47f1d523a7ceebb7c5ec4a1f5174513cf7656fd11f006f8ccccf"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/Rifle_Pull_Out.fbx",
+                      "bytes":  490800,
+                      "sha256":  "7998164aefafe083ed3f732554809ad3794047efb16530d8d1d8179fa1fe02f8"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/Rifle_Put_Away.fbx",
+                      "bytes":  521360,
+                      "sha256":  "84b58a32d8e40577beb735df236ad65e1d41f93f46b5d450b0898d21a0efeb3c"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/run backward left.fbx",
+                      "bytes":  382657,
+                      "sha256":  "4e9860f2fd46f49fe41f0fc9cfa542d03b0656d919df8235ded8721e7cdcb0d0"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/run backward right.fbx",
+                      "bytes":  383601,
+                      "sha256":  "8c71ed1014f4251b4118f34ca74da9ae4fd77feed31da26e334e1bdeddfef2ca"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/run backward.fbx",
+                      "bytes":  381041,
+                      "sha256":  "e2f650ba1276a3fa32500ce707cfc40f14ef3603c48c3b371c09968a4d846b94"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/run forward left.fbx",
+                      "bytes":  383601,
+                      "sha256":  "dcc0acb15472c90e88ad2e5f7d4e27de83be68680ee2bf2b242546fd8589fa2c"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/run forward right.fbx",
+                      "bytes":  382801,
+                      "sha256":  "fe46f8a8614beb94fb8216d92ee149c0422f39379ab0d152d019f0fe1da7de16"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/run forward.fbx",
+                      "bytes":  382945,
+                      "sha256":  "bd606d27d004468b515cb8fef32d84a1bb3d5855376792499b40677f78de6834"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/run left.fbx",
+                      "bytes":  383601,
+                      "sha256":  "dff9f2c600e9e52a3c27111d78ee409492e3c2539465ee693a0b05d5c05539aa"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/run right.fbx",
+                      "bytes":  382593,
+                      "sha256":  "979a53e829b919ab486406c5165da61de805403bd3fc8c3094afed4af3df8c74"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/sprint backward left.fbx",
+                      "bytes":  383601,
+                      "sha256":  "7332fd73cdea46b1d2809646702764fdb204713ce3dd7171b3549d0ed8ad663f"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/sprint backward right.fbx",
+                      "bytes":  383057,
+                      "sha256":  "4cd12406d905b2ad86b2b62eb7ffe3d6ac7f847f5ffb789b031f304c140c3cef"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/sprint backward.fbx",
+                      "bytes":  383601,
+                      "sha256":  "98ddb153c589c3951d6c573a4b324cb2766d450a54ec1b1c7664cbb3913ecdb2"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/sprint forward left.fbx",
+                      "bytes":  383601,
+                      "sha256":  "e41f870df1e652293877cce55ab911fb529fac0b1ad4b00d9266c0b2d5976988"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/sprint forward right.fbx",
+                      "bytes":  381329,
+                      "sha256":  "a415bf4330ce1a0b0f652e0e47a71fa0b2680221a6d244f2ced3ca8082e95d74"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/sprint forward.fbx",
+                      "bytes":  386113,
+                      "sha256":  "0f19d094e8ee1310b36d51dba76365956a0668b38f187dd4011feff065243654"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/sprint left.fbx",
+                      "bytes":  383313,
+                      "sha256":  "ad9719d0f43cfcbb7fc8826197b45bb91ba3ba7a3d4977a94a452678e34a4d08"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/sprint right.fbx",
+                      "bytes":  383777,
+                      "sha256":  "c2b748539237099cbf0e484dc5ce1f97514ba0e88fd3475e81ef1e4a9db463be"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/walk backward left.fbx",
+                      "bytes":  343089,
+                      "sha256":  "8fff78bd48b8b706160504c80c50b773fc117a42fe20c93e8000f3e321828ada"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/walk backward right.fbx",
+                      "bytes":  343089,
+                      "sha256":  "59b2d9805feecedfcbda0018e20ddd882e1461215c7033e1e56b33b130d275d6"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/walk backward.fbx",
+                      "bytes":  343089,
+                      "sha256":  "1342af6a454bff9fbae30ad263368244c8baf1c3d3507027f9697ce22989b1f4"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/walk crouching backward left.fbx",
+                      "bytes":  343089,
+                      "sha256":  "661fef4f088922f288d64997d1fbc02621315b0aa963d1644189c2a49525601c"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/walk crouching backward right.fbx",
+                      "bytes":  343377,
+                      "sha256":  "46f06ba1f904a9febde26ef88fd3b6e5b353b38817b894f103d420f441adb2a2"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/walk crouching backward.fbx",
+                      "bytes":  343281,
+                      "sha256":  "849692f4290b3adfef59f57cba2c5b7faa507fc1a5a42b65a401d9563def86a0"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/walk crouching forward left.fbx",
+                      "bytes":  343377,
+                      "sha256":  "277077feb96cbb0312ccd1ca0b8c732607286600334857aa470d4a256c8be906"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/walk crouching forward right.fbx",
+                      "bytes":  343089,
+                      "sha256":  "ad86b7384294cbfbb129cd98e0bd0ad2f4ac2c308363881985523065adb66aa8"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/walk crouching forward.fbx",
+                      "bytes":  343313,
+                      "sha256":  "6861d7b8e09b398170c45f2858d449c6b6f7e1480d8d986a377aaf22ddc65dec"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/walk crouching left.fbx",
+                      "bytes":  343233,
+                      "sha256":  "cf4d3f47b8b8ac4d54c3055eb583c47e02fb493fb05a9741328caf98a4d771ab"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/walk crouching right.fbx",
+                      "bytes":  343313,
+                      "sha256":  "90e372b32b96c06229ebf0509f2632c0b37ae67eb147e364b0c98bfe7d64cf1e"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/walk forward left.fbx",
+                      "bytes":  343089,
+                      "sha256":  "ce649f295d2173016bc2c9e8f4d5cb3869ac7f4bc113cca2b4ed997c231855c5"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/walk forward right.fbx",
+                      "bytes":  343089,
+                      "sha256":  "4fa2da10185eea8bbd696b609c18afe771143129531e8b17d31fe2feb2701e52"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/walk forward.fbx",
+                      "bytes":  343601,
+                      "sha256":  "20bdeedc70132d9707442ed6c0c991353865c58e5b4df60e896786a92ac98848"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/walk left.fbx",
+                      "bytes":  343233,
+                      "sha256":  "63defabf4234e40a213c468ea435b5b718afcc4f153683a8afffab274c32e162"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Mixamo/walk right.fbx",
+                      "bytes":  343233,
+                      "sha256":  "08454237982d7580172931fb5134dfb33786e9aed70492909fbd771ffd81481f"
+                  },
+                  {
+                      "path":  "Animations/Characters/Imported/Quaternius/UAL1_Standard.glb",
+                      "bytes":  7618436,
+                      "sha256":  "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997"
+                  },
+                  {
+                      "path":  "Animations/Characters/ProneCrawl.anim",
+                      "bytes":  700,
+                      "sha256":  "e172eb5644f5486f75f891f57a7da875fc3574204c40b39c1cde75821f5604f4"
+                  },
+                  {
+                      "path":  "Animations/Characters/RifleAim.anim",
+                      "bytes":  175,
+                      "sha256":  "c63df6cc60c8cd08f9994f96a13bf387846aca6f4f8d906a7a1000c1d85c6d68"
+                  },
+                  {
+                      "path":  "Animations/Characters/RifleRecoil.anim",
+                      "bytes":  301,
+                      "sha256":  "9c89e7a992e893bcb9c607f9ee15ab9f329ce7caf2b778d0becdbd3fbf389149"
+                  },
+                  {
+                      "path":  "Animations/Characters/RifleReload.anim",
+                      "bytes":  355,
+                      "sha256":  "d343d227f5361e0d2af38eacc87fc363f7589cc47206c8f134dce4cc6e5ec29f"
+                  },
+                  {
+                      "path":  "Animations/Characters/UnarmedProne.anim",
+                      "bytes":  536,
+                      "sha256":  "2b2b80d3a78c60e392450ea12b20844bfcf0bc640d1d7e835f31ee0a6226bbdf"
+                  },
+                  {
+                      "path":  "Animations/Weapons/Aim.anim",
+                      "bytes":  106,
+                      "sha256":  "ec3761a9531dccb81b7bdb272db53f21434ab385e61914099ca9f4e983993c17"
+                  },
+                  {
+                      "path":  "Animations/Weapons/Crouch.anim",
+                      "bytes":  126,
+                      "sha256":  "2c0a2ccbfaed10bcf216f2e9667c04c9d93829196880f1cfb174dbaa643c33a5"
+                  },
+                  {
+                      "path":  "Animations/Weapons/Equip.anim",
+                      "bytes":  90,
+                      "sha256":  "d371ed92296e7f24104bda0b3db1bd4bd6057beec2e5077b04c20e28808e23b3"
+                  },
+                  {
+                      "path":  "Animations/Weapons/Fire.anim",
+                      "bytes":  240,
+                      "sha256":  "8872c925018860c0f6e04f80598d540100cf09dd216ef8acd2c0f7a8c7fc3691"
+                  },
+                  {
+                      "path":  "Animations/Weapons/Holster.anim",
+                      "bytes":  89,
+                      "sha256":  "95c82088efd8367c18ebc36f4b9135b93f9691415bf82999e1a669d7ca7fdd06"
+                  },
+                  {
+                      "path":  "Animations/Weapons/Idle.anim",
+                      "bytes":  194,
+                      "sha256":  "2e05788fcd3d4504b91ef61432d178f491ce4bd8bdc05cfcf3ff1724222addd9"
+                  },
+                  {
+                      "path":  "Animations/Weapons/PistolFire.anim",
+                      "bytes":  251,
+                      "sha256":  "e644a3545848167e9e99f0fa5b0fce2db0fc9ab00c4357be9fff24234e9c956a"
+                  },
+                  {
+                      "path":  "Animations/Weapons/PistolReload.anim",
+                      "bytes":  393,
+                      "sha256":  "9764dcffb401e6030529c9b3256ba7c796e9a5a163770c36cb5200f8fe2f2682"
+                  },
+                  {
+                      "path":  "Animations/Weapons/Reload.anim",
+                      "bytes":  375,
+                      "sha256":  "f1e7654299eb38cb0ab241391f469f6f844f1a64ce8ee424cd6ca94745cef615"
+                  },
+                  {
+                      "path":  "Animations/Weapons/Run.anim",
+                      "bytes":  241,
+                      "sha256":  "0fcde857e1a6b57695392c4d2d5955d844f30db3300791967e78c3ac5e8e3885"
+                  },
+                  {
+                      "path":  "Audio/bandage.wav",
+                      "bytes":  76844,
+                      "sha256":  "8ec2c1e615145c40ed7146c6ce7b8bf7416757ae0c97039fdac9a53b241cd75b"
+                  },
+                  {
+                      "path":  "Audio/breath.wav",
+                      "bytes":  81644,
+                      "sha256":  "0e06aa5186550f484d2dfd97d0e2ada850ab28433e4ca084f89b44befc67ad22"
+                  },
+                  {
+                      "path":  "Audio/click.wav",
+                      "bytes":  11564,
+                      "sha256":  "0949f45c9e654bcc66a50672e706844b408558a1b2269bc554174e74a402cdb1"
+                  },
+                  {
+                      "path":  "Audio/drink.wav",
+                      "bytes":  67244,
+                      "sha256":  "f9f132254ce8098899ccc8b7a5cde6f64a4898d9f0a46459a3e978974dd9161a"
+                  },
+                  {
+                      "path":  "Audio/eat.wav",
+                      "bytes":  57644,
+                      "sha256":  "8c415d9e0064027aafa537d61bcf771b13506c6cf44e67b64f29839755d0d831"
+                  },
+                  {
+                      "path":  "Audio/gear.wav",
+                      "bytes":  40364,
+                      "sha256":  "822fa69c722ffb9899429c75046746147e4c00e72336b1f932e2d7646f99a88f"
+                  },
+                  {
+                      "path":  "Audio/hit.wav",
+                      "bytes":  25004,
+                      "sha256":  "5c4abd0e26eb834f052a0ec97b0f02f8e94896b46af24e59866cb72b37c2fb0f"
+                  },
+                  {
+                      "path":  "Audio/jump.wav",
+                      "bytes":  21164,
+                      "sha256":  "b3c5d39f7b1f59763cca17a374cdf827a029e32d8a9cdecce14ad3d19d08e4e0"
+                  },
+                  {
+                      "path":  "Audio/land.wav",
+                      "bytes":  38444,
+                      "sha256":  "bbcc122f0028df4c59be6afeacff4a5c8e990b61ff9ec5782d231b4b83af07c2"
+                  },
+                  {
+                      "path":  "Audio/manifest.json",
+                      "bytes":  7601,
+                      "sha256":  "1fb1b478994fe74c1cc09a75ebd845a3375e957078b471863371b828c614682e"
+                  },
+                  {
+                      "path":  "Audio/pickup.wav",
+                      "bytes":  28844,
+                      "sha256":  "54d5e1039ce5906856ff5f8c4954cd678f2982c9cbaf2dd440ed0f93273b93fa"
+                  },
+                  {
+                      "path":  "Audio/pistol.wav",
+                      "bytes":  62444,
+                      "sha256":  "6b841afea13a2a237d036d65e3d1877435c1989ad752ffe00caad7457454f81e"
+                  },
+                  {
+                      "path":  "Audio/reload_in.wav",
+                      "bytes":  38444,
+                      "sha256":  "584b12343018ea2aefd786b8d686fe173aac5ec5b93a392ff2ef8ae19f948629"
+                  },
+                  {
+                      "path":  "Audio/reload_out.wav",
+                      "bytes":  33644,
+                      "sha256":  "bac3cc6b99bebbc1a3ef022cc7a429355919d3b4ad37503d82d4f0b7fa44ee3a"
+                  },
+                  {
+                      "path":  "Audio/rifle.wav",
+                      "bytes":  62444,
+                      "sha256":  "3fa7fd36caf20946973bbc26384baf1be894276dc2cd3466c34b1de1f9fd6901"
+                  },
+                  {
+                      "path":  "Audio/search.wav",
+                      "bytes":  62444,
+                      "sha256":  "e86f03b3f9b5421683fc5108be2e7cca03e008d3b2c2552ee05ef8ee875ecef8"
+                  },
+                  {
+                      "path":  "Audio/step_gravel_0.wav",
+                      "bytes":  28844,
+                      "sha256":  "5464b6d285326d9258feb7580beed8f1a1cbae3720b6286597ba6f6ab74d58f7"
+                  },
+                  {
+                      "path":  "Audio/step_gravel_1.wav",
+                      "bytes":  28844,
+                      "sha256":  "07522f67906d5d99ff91d011912143a5007dddc68a48b5e495ddc8c4afa76481"
+                  },
+                  {
+                      "path":  "Audio/step_gravel_2.wav",
+                      "bytes":  28844,
+                      "sha256":  "190fb963c8f0e161fa490805a34754df2434b8b8983dfad38446267423dfbe9c"
+                  },
+                  {
+                      "path":  "Audio/step_hard_0.wav",
+                      "bytes":  28844,
+                      "sha256":  "35ada5f7aa5cbf77cb3bd85f2d5d480b78f2e8d9efe6790b94fba2b5bc3662b8"
+                  },
+                  {
+                      "path":  "Audio/step_hard_1.wav",
+                      "bytes":  28844,
+                      "sha256":  "09cfc57a8403de7a403601a5a0c32f3a6570125a9fee8e4036d8ff7b49d035fd"
+                  },
+                  {
+                      "path":  "Audio/step_hard_2.wav",
+                      "bytes":  28844,
+                      "sha256":  "399d8695fddb9b9af840a8a82242ed429db6022c7880557716cdda6d5fa2ca3d"
+                  },
+                  {
+                      "path":  "Audio/step_metal_0.wav",
+                      "bytes":  28844,
+                      "sha256":  "207ab20d2848b2f396b49b5300709ef1aa6fb032c18b97436d4641fcff61257b"
+                  },
+                  {
+                      "path":  "Audio/step_metal_1.wav",
+                      "bytes":  28844,
+                      "sha256":  "de6739807719879d0693ad638d52e1e5a6560b90d26c3fbda6f974d2f099789b"
+                  },
+                  {
+                      "path":  "Audio/step_metal_2.wav",
+                      "bytes":  28844,
+                      "sha256":  "a512a019e7e5474458e35c32ef480ee69d8ea5e8159cddb31a79cdc89a259c8f"
+                  },
+                  {
+                      "path":  "Audio/step_wood_0.wav",
+                      "bytes":  28844,
+                      "sha256":  "c4829e0a3c545211383cbb1356a30fc5ba7673fd6979dc068b86c21d975555eb"
+                  },
+                  {
+                      "path":  "Audio/step_wood_1.wav",
+                      "bytes":  28844,
+                      "sha256":  "9133297356ab76112f15b2bc8cc17f6c54aef8dd9a75d79ef971636facd80511"
+                  },
+                  {
+                      "path":  "Audio/step_wood_2.wav",
+                      "bytes":  28844,
+                      "sha256":  "6f15080c10cd7851ee7b8baed4a403c0dea0e5b6ce019f664e9b28eb05af127f"
+                  },
+                  {
+                      "path":  "Dialogue/events.layout",
+                      "bytes":  176,
+                      "sha256":  "94561b65c7d65ce5167d362ea0a57331575f9973e1d4ad31340a9b0c1a978b73"
+                  },
+                  {
+                      "path":  "Dialogue/guard.dlg",
+                      "bytes":  1363,
+                      "sha256":  "3b97cdf4685bdd999836e57fc277135cc5d4f950e9243e6495124cc105a3a812"
+                  },
+                  {
+                      "path":  "Dialogue/jia.dlg",
+                      "bytes":  8161,
+                      "sha256":  "62be5a414d870c454baa20f8ac77acaa5d05e942309725e94e511390021dd415"
+                  },
+                  {
+                      "path":  "Dialogue/narin.dlg",
+                      "bytes":  8282,
+                      "sha256":  "79ad500ab69a455126fbc306a3172ccebbb1560c541fd47073c785aac1b0c0fc"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/jia_angry.png",
+                      "bytes":  601653,
+                      "sha256":  "1517cd92400f005d6102512b2f2cda4a1a39796295cdb8bd614ae0418b50c098"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/jia_neutral.png",
+                      "bytes":  596422,
+                      "sha256":  "fb23706c875ebace221e543a66501295b0bfacd2f495c39406e50dd78dbbc034"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/jia_sad.png",
+                      "bytes":  599934,
+                      "sha256":  "844061892312fec9623bc874bfbcbd920af163f323222ce769c611f5043e55a0"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/jia_shy.png",
+                      "bytes":  601673,
+                      "sha256":  "1ea32f10b42f11ff538746b29c2b600d39461371c7354574c8c4ae724c44214b"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/jia_smile.png",
+                      "bytes":  597197,
+                      "sha256":  "c26e830337cff04ef81fd01293073b6f635d9cbbf260691ded4418acb330cf87"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/jia_worry.png",
+                      "bytes":  594962,
+                      "sha256":  "3489f3007b414924ad0d345289e3b7e28c0f6e19dad78ad56b44738d13f2d3af"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/merchant_angry.png",
+                      "bytes":  593722,
+                      "sha256":  "5b0453b3bf0ed52cb9370208920329cac9d440ced91a62c6416e7f2ff7e728b5"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/merchant_neutral.png",
+                      "bytes":  594511,
+                      "sha256":  "0fa85a82a06a5a1e73d3f1ed981aa0b9276b93c3dbde9991778cb6e107836594"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/merchant_sad.png",
+                      "bytes":  590042,
+                      "sha256":  "82bb9e00390441a95cf6c4a14caf4c6580aac2f33ffb00fa69cbf741f041d888"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/merchant_shy.png",
+                      "bytes":  594991,
+                      "sha256":  "016ce10e5208796de5f347592a25ec16584237ad2435d669f973545a4e1d3136"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/merchant_smile.png",
+                      "bytes":  593648,
+                      "sha256":  "373380ab6552848e15e5a4c86c266bf591a90ff12163da37aee6035f1fb55533"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/merchant_worry.png",
+                      "bytes":  597944,
+                      "sha256":  "203a7ea0fe433fca555bd43489e7bcbc8b73a2510b98a923582489eee03a7bb4"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/narin_angry.png",
+                      "bytes":  596788,
+                      "sha256":  "317173818361556af10af7a464f2aec6b0141a5cb91191758e33ea4280a4d95d"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/narin_neutral.png",
+                      "bytes":  598917,
+                      "sha256":  "be9c1d38039f1d02051a0355a73faf5a02f2139e72c3b11e6689f9ce5ce267bb"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/narin_sad.png",
+                      "bytes":  592324,
+                      "sha256":  "edac10cc36e571c4a98a9393debfdd6c3c70489ac18d02a57b04ecbfe69f444c"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/narin_shy.png",
+                      "bytes":  595187,
+                      "sha256":  "71504c83bee862f8abd27c7f1df1e6146c8a38253d91689f17cb3a24b4075323"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/narin_smile.png",
+                      "bytes":  598520,
+                      "sha256":  "0ec0bbfc2ea33005b6274087670431aae2afb583a6af4353778efab88901ae71"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/narin_worry.png",
+                      "bytes":  598085,
+                      "sha256":  "daf07d55f991760520227da9ddbce717310e90a25320431c37967f059aebfab6"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/seoyun_angry.png",
+                      "bytes":  589812,
+                      "sha256":  "dbb5b503eba0920c6ea9331d2ac7778d36cfc39a3828879aec9ea3d030c76952"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/seoyun_neutral.png",
+                      "bytes":  597168,
+                      "sha256":  "8c8f0ea9c64744707da1f5fcb7d87e09b6c9a6bd7e8646012920ab5915c5c7f9"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/seoyun_sad.png",
+                      "bytes":  591120,
+                      "sha256":  "27c3faae42ad75c7dfb226b257d8b8687552be5686aea4f3cdf089a69fae993c"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/seoyun_shy.png",
+                      "bytes":  591761,
+                      "sha256":  "17b87764aae48ea2896ab8ba2cafcbdceb730794f0cbb67f5c29d3cc1c59f7f8"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/seoyun_smile.png",
+                      "bytes":  597059,
+                      "sha256":  "cb1d04480df8e6ce1a8c79c44c4565468141e9a24d8bed75e907b068dc4ad83d"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/seoyun_worry.png",
+                      "bytes":  594948,
+                      "sha256":  "9903d6a730de607e3b6fa5bc13c293bdd6e2cc6586b005118b3c9570dfac741b"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/survivor_angry.png",
+                      "bytes":  495790,
+                      "sha256":  "5236775515953f83c2e20d73887d34413ef32482af73df543e144ffd5b17d456"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/survivor_neutral.png",
+                      "bytes":  500030,
+                      "sha256":  "45415ed3090c298eeb8db3d8363449213e8c6ab1c8e994dcc40cba92ebc4685b"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/survivor_sad.png",
+                      "bytes":  491274,
+                      "sha256":  "5bd5d9756be0f305987e148f627e077bc5659ff19cfccec4c1551fd70d91158f"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/survivor_shy.png",
+                      "bytes":  493099,
+                      "sha256":  "2a8d7a0b7c397281488b2c3cdca5a0c7819d8376af1d906f8a48e3f5624da066"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/survivor_smile.png",
+                      "bytes":  498001,
+                      "sha256":  "9179481e7acb24ed2dd1801793c93d29f472a5d91cec1e9bf9378d917c4126ac"
+                  },
+                  {
+                      "path":  "Dialogue/Portraits/survivor_worry.png",
+                      "bytes":  495219,
+                      "sha256":  "c1eea7eb2c9c9867bf76f2d4e0fb328f92696dd0b2f5afe573198d5b14e80a6e"
+                  },
+                  {
+                      "path":  "Dialogue/seoyun.dlg",
+                      "bytes":  9881,
+                      "sha256":  "6c6f15a714c101833cdeab637e154a75887d6e863ae3790b97b11b723462b519"
+                  },
+                  {
+                      "path":  "Licenses/ANIMATION_NOTICES.txt",
+                      "bytes":  1875,
+                      "sha256":  "cc70ea5c42805f561602b740ce2265085f5f1c466d5bea7f564174a713ce75a2"
+                  },
+                  {
+                      "path":  "Licenses/AnimationSources.json",
+                      "bytes":  20848,
+                      "sha256":  "acb88cecd6facab42fe68ba7c892c2a6d34ec2c69407a4919bdc53ee14427d66"
+                  },
+                  {
+                      "path":  "Licenses/AUDIO_NOTICES.txt",
+                      "bytes":  1801,
+                      "sha256":  "aa1fd43c3c16cee8c77bbbb7fc1952b77decc44211f33244e266e9f35ceedb51"
+                  },
+                  {
+                      "path":  "Licenses/CC0-1.0.txt",
+                      "bytes":  7048,
+                      "sha256":  "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+                  },
+                  {
+                      "path":  "Licenses/CHARACTER_SOURCES.txt",
+                      "bytes":  2064,
+                      "sha256":  "1a71ffe27c9cfae1a6567b1d4659e884bbdcc73d3d981c413de0ddde75d59295"
+                  },
+                  {
+                      "path":  "Licenses/ENVIRONMENT_NOTICES.txt",
+                      "bytes":  1012,
+                      "sha256":  "4bb5a1da4d737365010b8793da9e136c0e17c2f6c7dd72e0fa45a27e565d1d6d"
+                  },
+                  {
+                      "path":  "Licenses/HIDEOUT_NOTICES.txt",
+                      "bytes":  706,
+                      "sha256":  "1e683f26fca1f83c95d05db18d61fa7eec5107331d67cc3e5699e10439a64834"
+                  },
+                  {
+                      "path":  "Licenses/Mixamo-Additional-Terms-20210623.pdf",
+                      "bytes":  17012,
+                      "sha256":  "5e069efd3c60b03bb708d5780ec121477746fe7f21d39d38aa7fa651bf44cfa3"
+                  },
+                  {
+                      "path":  "Licenses/Quaternius-CC0.txt",
+                      "bytes":  332,
+                      "sha256":  "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061"
+                  },
+                  {
+                      "path":  "Licenses/UI_SOURCES.txt",
+                      "bytes":  1606,
+                      "sha256":  "a00bf49b1d76b51154a969cb3f05ddf63cc2466e73dcf6435942c46e6ac13c28"
+                  },
+                  {
+                      "path":  "Licenses/VEGETATION_NOTICES.txt",
+                      "bytes":  1093,
+                      "sha256":  "c52db4e884026b623c46af928345c0c7bf4aac5b36658b7538a5dc6dec4c11b8"
+                  },
+                  {
+                      "path":  "Maps/Hideout/Prefabs/bed.parts",
+                      "bytes":  383,
+                      "sha256":  "555035288487a40c6a5c1ae2159b236d041df617d9c137ac8f985a54676a8d18"
+                  },
+                  {
+                      "path":  "Maps/Hideout/Prefabs/chair.parts",
+                      "bytes":  455,
+                      "sha256":  "c49e60d7bc893064bbaeb74269ab9abae8106464e23bd19816b49dae9d495b83"
+                  },
+                  {
+                      "path":  "Maps/Hideout/Prefabs/medicalTable.parts",
+                      "bytes":  1007,
+                      "sha256":  "20840d4b9b4aa6eccec8691eb6df38d5913bea5a73b14680c7e259c0066a578e"
+                  },
+                  {
+                      "path":  "Maps/Hideout/Prefabs/memoryAlbum.parts",
+                      "bytes":  108,
+                      "sha256":  "3335b31d25d8f7bdfb52052d6a84419a98672cce9eb4eae3abbcbcdc9f168bb1"
+                  },
+                  {
+                      "path":  "Maps/Hideout/Prefabs/pelicanCase.parts",
+                      "bytes":  2439,
+                      "sha256":  "fd7188c523ccf146c5cfc54e283e8b24e5a0bc42410fca5395dde9c67808eb2f"
+                  },
+                  {
+                      "path":  "Maps/Hideout/Prefabs/refrigerator.parts",
+                      "bytes":  486,
+                      "sha256":  "c92d880448893b5cfb23b5dbf2b5a9a65d5fe845b87ca5908d515531c0244a65"
+                  },
+                  {
+                      "path":  "Maps/Hideout/Prefabs/statusBoard.parts",
+                      "bytes":  176,
+                      "sha256":  "82fe4d46b2572ceda1ad8cd5b40b03da2536896bd76048cfb25eb2e50627ff79"
+                  },
+                  {
+                      "path":  "Maps/Hideout/Prefabs/wardrobe.parts",
+                      "bytes":  901,
+                      "sha256":  "e2bf74f9775c3e61703aa1ccbcba7f0a8275fbb3163f7b1516cbdf85f0c475c6"
+                  },
+                  {
+                      "path":  "Maps/Hideout/Prefabs/weaponRack.parts",
+                      "bytes":  830,
+                      "sha256":  "e2acc2cf04283c6c5a5f348b655b934d176be7d9c1488634e8e9154ac31b78f1"
+                  },
+                  {
+                      "path":  "Maps/Hideout/room.layout",
+                      "bytes":  201,
+                      "sha256":  "5e95334604322f1667eedccba84c8bc7c056a20643ccc303b684007385761d6b"
+                  },
+                  {
+                      "path":  "Maps/Hideout/shell.layout",
+                      "bytes":  9602,
+                      "sha256":  "2c76d5755b49f99f6decae401e74071bd2447ca86fbcbe55973d220ba57a583d"
+                  },
+                  {
+                      "path":  "Maps/IndustrialZone/checkpoint.route",
+                      "bytes":  84,
+                      "sha256":  "d113976f703b0ff75e521f4efc873c32b942a5f2df08cba9b140fc221254d6c6"
+                  },
+                  {
+                      "path":  "Maps/IndustrialZone/city.layout",
+                      "bytes":  156,
+                      "sha256":  "93e82c42156bc10d33b2b0ef8cd9e95d933c92f20f661cddc57556f72fbbc5f7"
+                  },
+                  {
+                      "path":  "Maps/IndustrialZone/coastal.layout",
+                      "bytes":  11597,
+                      "sha256":  "b0edd0bafa05bb52c50830b47d477f6b9ae44f75600cddbe1738ca3d57512dd5"
+                  },
+                  {
+                      "path":  "Maps/IndustrialZone/coastal-collision.layout",
+                      "bytes":  539801,
+                      "sha256":  "8b679f7c497baf62cbe874737fabe6243b1c794181a388175c863c9ad7290213"
+                  },
+                  {
+                      "path":  "Maps/IndustrialZone/locations.layout",
+                      "bytes":  14503,
+                      "sha256":  "02bc75436cb141a652334334db818aae1eab7274af6cf3ce15fc098df962a451"
+                  },
+                  {
+                      "path":  "Models/CampProps/BurnBarrel.bin",
+                      "bytes":  4976648,
+                      "sha256":  "44ef6940353b9b2ac2caa3e95ff2d7262595d1a89300c6b6d63e78a980115c94"
+                  },
+                  {
+                      "path":  "Models/CampProps/Campfire.bin",
+                      "bytes":  5368328,
+                      "sha256":  "e690a4221175282ecee974702d3f5e6ecc9c63b38df985ce33854e3d7c654d86"
+                  },
+                  {
+                      "path":  "Models/CampProps/FieldTent.bin",
+                      "bytes":  2027528,
+                      "sha256":  "441fd5fe48ff19800ad074491898792dac91c4c093b22390dfc0eb54a4cebc62"
+                  },
+                  {
+                      "path":  "Models/CoastalCity/city.bin",
+                      "bytes":  20108716,
+                      "sha256":  "06c66e64b0c14d6f5a8555008cc48c4ee3ad0ea5eb8a1831a0486b63000cd83c"
+                  },
+                  {
+                      "path":  "Models/CoastalCity/foothills.bin",
+                      "bytes":  232384,
+                      "sha256":  "85e8f8395b2b06bcb071e9c959b060aae6bee9329e869d625bfd013f8e072117"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat00/Diffuse.png",
+                      "bytes":  195,
+                      "sha256":  "107363f02e91b87b65cbec65c699ea901b552fa1317406c70437d523dd0d27a0"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat00/Normal.png",
+                      "bytes":  196,
+                      "sha256":  "eb5909700fb95f82d9847fc12c1fa2db8336010ea4e8fee509bc845c523213ab"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat00/Roughness.png",
+                      "bytes":  196,
+                      "sha256":  "09bd15b5f2a729a6e58be8aa6b41fde8c59b7202c3723061196ab92ddc0b21d5"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat00_class0.bin",
+                      "bytes":  150824,
+                      "sha256":  "9b68596f69ca3efa17f757c28147582e6c96189e6e5be42b490dc36d97e41637"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat01_class0.bin",
+                      "bytes":  372872,
+                      "sha256":  "7510695283bcc300d52dfbcb7d9a5aa94b9ccbc354adf2bdb161bfea20b83b32"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat02/Diffuse.png",
+                      "bytes":  326,
+                      "sha256":  "f876771c0f7dc7b0da13c6aa3ad02eedfedebebd4921fe8c1c0a2219a3726d1f"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat02/Normal.png",
+                      "bytes":  4515,
+                      "sha256":  "62402baeef92eeda8b67dcdd8e90705e9591a7a421608a4a7509c08c18f91e04"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat02/Roughness.png",
+                      "bytes":  323,
+                      "sha256":  "25f5e9f9f353d911030d0f5fa946c8bcc79644d18b3728a3d2baf1e3eef3abc6"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat02_class0.bin",
+                      "bytes":  7174248,
+                      "sha256":  "68eacfe9b42bc8503fd853782153ba5b9c05e4f31fdb6ee398298a2ba937d23a"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat02_class1.bin",
+                      "bytes":  59592,
+                      "sha256":  "8b9b48537dfb32ec78804b901f6dbbcaa1543bc14642e9d261fedf892c894e37"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat02_class3.bin",
+                      "bytes":  29608,
+                      "sha256":  "d1352edd162b5562990948dff1602e86f37bc726dbe9e831694de7036d5f5721"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat02_class4.bin",
+                      "bytes":  29928,
+                      "sha256":  "cd5f22e96d8f27995737030c9b1a372a7736728f3217aeebc3dbf0c91a4c761b"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat02_class5.bin",
+                      "bytes":  29544,
+                      "sha256":  "3b31cbaf3d83968e5f8deac40e9c809345ffe96de2619d8c8827cb819b2007e7"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat02_class6.bin",
+                      "bytes":  29544,
+                      "sha256":  "eb7026a2d7bb27463328f4b77b3e1bafed1b4f50a14ce42a892261f57b89dbe4"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat02_class7.bin",
+                      "bytes":  29544,
+                      "sha256":  "e545c73cd9e67098ec10a2a281437020bb1647523a7180fea2ed07048e7a66c1"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat03/Diffuse.png",
+                      "bytes":  319,
+                      "sha256":  "98a82beae4a0e9c465f9d9d890a4acf2474371031f775d0a2b4c1664df7836eb"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat03/Normal.png",
+                      "bytes":  4515,
+                      "sha256":  "62402baeef92eeda8b67dcdd8e90705e9591a7a421608a4a7509c08c18f91e04"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat03/Roughness.png",
+                      "bytes":  308,
+                      "sha256":  "ed576afc1e0fe452688b2e05e0953797693a7f6b1907ead1f6bd746459aa166f"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat03_class0.bin",
+                      "bytes":  3436968,
+                      "sha256":  "14354452375fc8ad65d60a9b7058b31fa5d89b882d88bb7e6f6a6c843ffc4136"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat04/Diffuse.png",
+                      "bytes":  196,
+                      "sha256":  "7b5264b90be6fb5b446847608117ae914dfa55894c13683c7ee444453647cc89"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat04/Normal.png",
+                      "bytes":  4515,
+                      "sha256":  "62402baeef92eeda8b67dcdd8e90705e9591a7a421608a4a7509c08c18f91e04"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat04/Roughness.png",
+                      "bytes":  196,
+                      "sha256":  "8ef34ae8dec88a2d8eb64acc50317b50ae794534b5209f5e78cec25cc506f878"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat04_class0.bin",
+                      "bytes":  29096,
+                      "sha256":  "86dd37a23f4c4e2f6e7ee84614a3640165a678dafe0a2eeb2b598365f4252b17"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat05/Diffuse.png",
+                      "bytes":  786927,
+                      "sha256":  "1db8f7738d1f8e27c9a4e0b9df8a75c50f3c9eb4a3e502b8befbd77d32ec0736"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat05/Normal.png",
+                      "bytes":  16448,
+                      "sha256":  "ba9ffa86beaf3204556dad1bb3d0842c0e115bf5fc49bffd128634f4042530be"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat05/Roughness.png",
+                      "bytes":  389981,
+                      "sha256":  "0aa7c19ffc8f54be4c68387b452d00166f1b09ebfe52edcc826f32969fd8a322"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat05_class0.bin",
+                      "bytes":  308744,
+                      "sha256":  "de069de4c04e6b31fd172f7495012f1c95edea5463c89236e97c24a7822d9ff0"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat05_class1.bin",
+                      "bytes":  231224,
+                      "sha256":  "faa143a294cde47c28c760a0e342ad75b40c7f84e4569562bf92c390775cbb3d"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat06/Diffuse.png",
+                      "bytes":  196,
+                      "sha256":  "f587684c1691080e82d003eac0887b850febaab097c50d9a8352f919a3f972d7"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat06/Normal.png",
+                      "bytes":  183178,
+                      "sha256":  "fb65b7352f0b2e00d7dd5b7453bfb3af818ac861d040aa1bf451fb91cf08a145"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat06/Roughness.png",
+                      "bytes":  196,
+                      "sha256":  "444be59d11673d4f06dfb2d192882c3e2fa9739a7f5b5a4c29d83d0635405c2f"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat06_class1.bin",
+                      "bytes":  116360,
+                      "sha256":  "d78f42c0475ff713eec855dc91217ee812832f79c3da3676f10652930ab5fc21"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat07/Diffuse.png",
+                      "bytes":  196,
+                      "sha256":  "f8eedb3ae97ab34238d9a93607b39ef8ef7375bb1dfdc6fa3648d7db5644db9f"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat07/Normal.png",
+                      "bytes":  261520,
+                      "sha256":  "77a67861daf10fbd2288bc2bb5d3898c75b9d78c1c366217832958740f5f828e"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat07/Roughness.png",
+                      "bytes":  196,
+                      "sha256":  "09bd15b5f2a729a6e58be8aa6b41fde8c59b7202c3723061196ab92ddc0b21d5"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat07_class1.bin",
+                      "bytes":  119272,
+                      "sha256":  "b931d4ef97e8ca6d8774205b6ab6b2d1ca3c0a0a5ef4bc42556650770a15587b"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat08/Diffuse.png",
+                      "bytes":  292,
+                      "sha256":  "7641c1e7ec84f2229c60b2c60d3d23841213ffde7c9319493d227092c81ba6a9"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat08/Normal.png",
+                      "bytes":  196,
+                      "sha256":  "eb5909700fb95f82d9847fc12c1fa2db8336010ea4e8fee509bc845c523213ab"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat08/Roughness.png",
+                      "bytes":  299,
+                      "sha256":  "862eb7d3fd0f5d81c202bf281836af09fa6b6064e664aa7bd4c1fa624f8f052c"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat08_class1.bin",
+                      "bytes":  106120,
+                      "sha256":  "e215acda97d176e7c0eb5b3357a41da1160c9aa37cac2e7460487ac6080fc0a6"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat09/Diffuse.png",
+                      "bytes":  195,
+                      "sha256":  "4b4166b8cda46ea14d3503d42880b124cd96c1f934fab037f83eedbfb62e4b3f"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat09/Normal.png",
+                      "bytes":  265123,
+                      "sha256":  "1210ee86d05b5d2607a60715a6164d63829e15c5fff0015ab33f2e2582d5aac1"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat09/Roughness.png",
+                      "bytes":  196,
+                      "sha256":  "3ff9759ae3743c20b9e1664ad5f7761b4b0e78245df1282afae9df8770b9a792"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat09_class2.bin",
+                      "bytes":  491976,
+                      "sha256":  "c0a280e7d3ad1d9b5a4b14925b4d2f61009b366e188a09300849f102f771e206"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat10/Diffuse.png",
+                      "bytes":  195,
+                      "sha256":  "ab21dd4adc14461109f7bc386e123281f88e960ac373d557ee84976c6daaf1d3"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat10/Normal.png",
+                      "bytes":  46497,
+                      "sha256":  "00ac8df0e56d0a2cafad97012679d966ebb69aa0f14e8c86900d742f57c0da99"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat10/Roughness.png",
+                      "bytes":  196,
+                      "sha256":  "0175a6ab7c1a9d2fb1a0611725b96f35322d9dd6f1ff6a99760541e429c9de2c"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat10_class3.bin",
+                      "bytes":  340008,
+                      "sha256":  "5967fa0906ab6ca6e7ca04037a9c2389c3818d667ed5ee892ea0f8ebdcf12a42"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat11/Diffuse.png",
+                      "bytes":  195,
+                      "sha256":  "da180cb7d04a7786f4f71573e5d78b6ed945e54a55b28d3c8df957035f78380c"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat11/Normal.png",
+                      "bytes":  56204,
+                      "sha256":  "454613ff4b49c830b29d6da098ec1a6309f2ca9c693799554a2444723cc9b7c2"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat11/Roughness.png",
+                      "bytes":  196,
+                      "sha256":  "3135c3f83019d99d0dd70838b2d9c7fcd2a0445c04ad4ad14e133050c4c7efcc"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat11_class3.bin",
+                      "bytes":  149800,
+                      "sha256":  "e8520e10bc20583614b7fc1fafdbe7526a4abb6340e9c013948f7adc71a2dfa5"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat12/Diffuse.png",
+                      "bytes":  184,
+                      "sha256":  "8447fcb79b5bfdc9b290ebae36546f09347e5f367805902e4f31aa07ba81f0f7"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat12/Normal.png",
+                      "bytes":  4515,
+                      "sha256":  "62402baeef92eeda8b67dcdd8e90705e9591a7a421608a4a7509c08c18f91e04"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat12/Roughness.png",
+                      "bytes":  184,
+                      "sha256":  "8447fcb79b5bfdc9b290ebae36546f09347e5f367805902e4f31aa07ba81f0f7"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat12_class0.bin",
+                      "bytes":  114312,
+                      "sha256":  "fd24b4316099952fd2665c0a5cb0ea2889a58f717f9fa139ead83a09eed9f05c"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat12_class3.bin",
+                      "bytes":  84472,
+                      "sha256":  "35cb3b969fb97bdd468a3666be710040d1126f3d912f2db89f0b3a9d1cdab3c5"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat12_class4.bin",
+                      "bytes":  15064,
+                      "sha256":  "3e95a59725129627f604181c952e1f6b67ac78de6d0da1d571f463464b4f6d24"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat12_class5.bin",
+                      "bytes":  14936,
+                      "sha256":  "992b35dbdb2be1e07f6bd095ac7ec7812f443e8c9a82f1c87e77e6965d8c7b94"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat12_class6.bin",
+                      "bytes":  14936,
+                      "sha256":  "9f6bef0da95bb2df2e563d5809f9f69cf3f2431a43add446419c0819efc1e58a"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat12_class7.bin",
+                      "bytes":  15064,
+                      "sha256":  "819eb2e2f8889609f9a28180a3456ce1ad88aedb568ab33a706b824f3013d821"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat13/Diffuse.png",
+                      "bytes":  196,
+                      "sha256":  "bd221fd59d6e128dcd0c9da28b38d2d9490daeee2c233fe5c4c68577a560f958"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat13/Normal.png",
+                      "bytes":  196,
+                      "sha256":  "eb5909700fb95f82d9847fc12c1fa2db8336010ea4e8fee509bc845c523213ab"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat13/Roughness.png",
+                      "bytes":  195,
+                      "sha256":  "2514ae7ccfd573778da8ec96013fda20a0052c58bd012d08789af6fd8a27b005"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat13_class4.bin",
+                      "bytes":  14552,
+                      "sha256":  "11f48667fb1a7e8d11633f7ea1c1d8692341fee9c937e00e48742cfcd16e6532"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat13_class5.bin",
+                      "bytes":  15576,
+                      "sha256":  "3eddeea415666cd5430d0aa721ea6756bb63292af5ce08c8c8b0df2ce327c5b9"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat13_class6.bin",
+                      "bytes":  15576,
+                      "sha256":  "1e90607e08787dee8a6324dce8f883987921f02795a3a98bc1fdc6a1922f6e7a"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat13_class7.bin",
+                      "bytes":  14552,
+                      "sha256":  "26e6329fac7da2cdf85f34d0fcb239ecd28119c9ae9271a6e520d8dbb308948b"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat14/Diffuse.png",
+                      "bytes":  387573,
+                      "sha256":  "b0faef62a11f2c9b60e124f483971202117365422ca839f0716a8d934abf1ccb"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat14/Normal.png",
+                      "bytes":  15887,
+                      "sha256":  "12463c7f27847d0a53ae20a302b5214bb0c8c8180b91f67f94f6f1bcdb4d0362"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat14/Roughness.png",
+                      "bytes":  210496,
+                      "sha256":  "ddb4915b7566a97ba4496a98b6eea27504c405d453438e754bbc5212529b3e51"
+                  },
+                  {
+                      "path":  "Models/Hideout/mat14_class0.bin",
+                      "bytes":  2152520,
+                      "sha256":  "8a8edfee7bdcdbf614b675a38124e5b9baf50a5d877e0f7bab3b657c26eea45f"
+                  },
+                  {
+                      "path":  "Models/Hideout/scene.txt",
+                      "bytes":  1350,
+                      "sha256":  "f87e8439934adaac130cb68344f222d947c0789c72cda80d9636cd975feab0b5"
+                  },
+                  {
+                      "path":  "Models/Items/AmmoTin.obj",
+                      "bytes":  442981,
+                      "sha256":  "6a714075f65264c41a8da24f61dcb351f5342d5cbfcc4b3d1d881e7ea40784b6"
+                  },
+                  {
+                      "path":  "Models/Items/Bandage.obj",
+                      "bytes":  421467,
+                      "sha256":  "a94d33438938960ff73a832a726d984f1f7fd66d6e145144e2d50cb6301eaa50"
+                  },
+                  {
+                      "path":  "Models/Items/SupplyPalette.png",
+                      "bytes":  356,
+                      "sha256":  "2f2c355e4d00230be7fb7775770da0e8cb776082a1164aad4b9e9343ed29c531"
+                  },
+                  {
+                      "path":  "Models/Items/WaterBottle.obj",
+                      "bytes":  292777,
+                      "sha256":  "09e915c89c9353b05e91297550ff3e19b10a99346eca4a15db047e66cf718a90"
+                  },
+                  {
+                      "path":  "Models/Items/WaterBottleShell.obj",
+                      "bytes":  834497,
+                      "sha256":  "cb6b53585533d6d8965bd74fbbf37c06f216a3fac8f363cf9a3b24d2d62bfeee"
+                  },
+                  {
+                      "path":  "Models/Items/WorldMagazine.obj",
+                      "bytes":  1131605,
+                      "sha256":  "0d8365f44493b8177c7430c27b88174cf6594f86e09bd03a3078206d6953fc3d"
+                  },
+                  {
+                      "path":  "Models/Items/WorldPistol.obj",
+                      "bytes":  3547453,
+                      "sha256":  "ba3eab10bdd4cc26300eeaccac52c0d8246f198233e431d83c5624bea153c504"
+                  },
+                  {
+                      "path":  "Models/Items/WorldPistolInsertedMagazine.obj",
+                      "bytes":  368967,
+                      "sha256":  "85cc8c31c85e217f5c9a6481a74a48d21ba24cbdf5db0fd3790738850b18b72d"
+                  },
+                  {
+                      "path":  "Models/Items/WorldPistolMagazine.obj",
+                      "bytes":  369388,
+                      "sha256":  "265d93725c3053482f6ca39e699f64706c87b1d5e0e9cb2a4502bc84319af42b"
+                  },
+                  {
+                      "path":  "Models/Items/WorldRifle.obj",
+                      "bytes":  8746070,
+                      "sha256":  "1c0d4d783df0862a074fab911dd2d8b08cda8c888100636d7b775c847545f526"
+                  },
+                  {
+                      "path":  "Models/Items/WorldRifleInsertedMagazine.obj",
+                      "bytes":  1130033,
+                      "sha256":  "071b6975029b2bee7dfd04a7276577926912b6cda1f474d42d84368ac58fc85e"
+                  },
+                  {
+                      "path":  "Models/Player/CombatMedic/character.mesh",
+                      "bytes":  3213763,
+                      "sha256":  "a28483852bc579af4894931e6026041f9f7e19756b9ec4dc4114c1b68e447918"
+                  },
+                  {
+                      "path":  "Models/Player/CombatMedic/character.png",
+                      "bytes":  181,
+                      "sha256":  "d11e821a9df37c4ae0f549184910e7485e21bf03527f29a95c9e722a87d5f243"
+                  },
+                  {
+                      "path":  "Models/Player/CombatMedic/equipment.png",
+                      "bytes":  310,
+                      "sha256":  "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513"
+                  },
+                  {
+                      "path":  "Models/Player/CombatMedic/surface.coverage",
+                      "bytes":  33,
+                      "sha256":  "a302d0a3a5815b30a3709f7096756cd4eec4d87d01e3f17dda76ec13998e52b4"
+                  },
+                  {
+                      "path":  "Models/Player/FacilitiesEngineer/character.mesh",
+                      "bytes":  5835649,
+                      "sha256":  "bc32558e01724c9de520fe802af8c76efade3ecf430474984c597719a59add9c"
+                  },
+                  {
+                      "path":  "Models/Player/FacilitiesEngineer/character.png",
+                      "bytes":  146,
+                      "sha256":  "e0843203d2fafeae4f7277584536b1e1b243638ad5cffb867b46e562f40e995f"
+                  },
+                  {
+                      "path":  "Models/Player/FacilitiesEngineer/equipment.png",
+                      "bytes":  310,
+                      "sha256":  "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513"
+                  },
+                  {
+                      "path":  "Models/Player/FacilitiesEngineer/surface.coverage",
+                      "bytes":  33,
+                      "sha256":  "a302d0a3a5815b30a3709f7096756cd4eec4d87d01e3f17dda76ec13998e52b4"
+                  },
+                  {
+                      "path":  "Models/Player/FitnessTrainer/character.mesh",
+                      "bytes":  3488427,
+                      "sha256":  "250a5b0144745ee0abc1a7d0a1344b3482f676d296f9ce8829c8290bd7e7aedb"
+                  },
+                  {
+                      "path":  "Models/Player/FitnessTrainer/character.png",
+                      "bytes":  144,
+                      "sha256":  "f9ff703346cd6ed9ab3536b5251bf874a9e03ead0c157df80b377a60239589dd"
+                  },
+                  {
+                      "path":  "Models/Player/FitnessTrainer/equipment.png",
+                      "bytes":  310,
+                      "sha256":  "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513"
+                  },
+                  {
+                      "path":  "Models/Player/FitnessTrainer/surface.coverage",
+                      "bytes":  33,
+                      "sha256":  "a302d0a3a5815b30a3709f7096756cd4eec4d87d01e3f17dda76ec13998e52b4"
+                  },
+                  {
+                      "path":  "Models/Player/GoldenMerchant/character.mesh",
+                      "bytes":  3908203,
+                      "sha256":  "48af919657c67ebbddf8cbd79a2a28306eb90aedb8aa5adbb99dc698d0f66752"
+                  },
+                  {
+                      "path":  "Models/Player/GoldenMerchant/character.png",
+                      "bytes":  146,
+                      "sha256":  "e0843203d2fafeae4f7277584536b1e1b243638ad5cffb867b46e562f40e995f"
+                  },
+                  {
+                      "path":  "Models/Player/GoldenMerchant/equipment.png",
+                      "bytes":  308,
+                      "sha256":  "0e1f6080add74518de6bfe14fb698145d0ddacd9502b6bb9ff014e4fe6b61226"
+                  },
+                  {
+                      "path":  "Models/Player/GoldenMerchant/surface.coverage",
+                      "bytes":  33,
+                      "sha256":  "c5fa7181c047262eb7d5d78361c011d08c22fb7ef8c22421215c32bb60259d24"
+                  },
+                  {
+                      "path":  "Models/Player/humanoid.rig",
+                      "bytes":  8909,
+                      "sha256":  "70b3890c571c4d14bda19447479a7e4550fe38c97d2e8e1403905a6594d006cb"
+                  },
+                  {
+                      "path":  "Models/Player/KoreanSurvivor/character.mesh",
+                      "bytes":  4671115,
+                      "sha256":  "9ed1c1179f53888aca23178f16109327515da674a3b7c25894e7c5487a852c1e"
+                  },
+                  {
+                      "path":  "Models/Player/KoreanSurvivor/character.png",
+                      "bytes":  146,
+                      "sha256":  "e0843203d2fafeae4f7277584536b1e1b243638ad5cffb867b46e562f40e995f"
+                  },
+                  {
+                      "path":  "Models/Player/KoreanSurvivor/equipment.png",
+                      "bytes":  310,
+                      "sha256":  "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513"
+                  },
+                  {
+                      "path":  "Models/Player/KoreanSurvivor/surface.coverage",
+                      "bytes":  33,
+                      "sha256":  "c5fa7181c047262eb7d5d78361c011d08c22fb7ef8c22421215c32bb60259d24"
+                  },
+                  {
+                      "path":  "Models/Vegetation/GrassTuft/lod0.bin",
+                      "bytes":  28912,
+                      "sha256":  "4e827066879d48fe738d87814620c74813856a04f46b89f4067639ee34c56806"
+                  },
+                  {
+                      "path":  "Models/Vegetation/GrassTuft/lod0.txt",
+                      "bytes":  109,
+                      "sha256":  "8737cdbad49b057934a63df4e976f11c5daa636d03409c83804e3733d0ec4479"
+                  },
+                  {
+                      "path":  "Models/Vegetation/GrassTuft/lod1.bin",
+                      "bytes":  15128,
+                      "sha256":  "d6871c20ce00b246d48227665b9592a2ed4f2d2d0c716acdfdc415563a01ddf2"
+                  },
+                  {
+                      "path":  "Models/Vegetation/GrassTuft/lod1.txt",
+                      "bytes":  109,
+                      "sha256":  "18a0b5dcf554fe05efd29ba58230db063af272d2c60f1224cdfb11d79bba5060"
+                  },
+                  {
+                      "path":  "Models/Vegetation/GrassTuft/palette.png",
+                      "bytes":  94,
+                      "sha256":  "d61135c0ce33c81a0a97319d67e665f7d1eda6f9c346e22659b560d4b83519a3"
+                  },
+                  {
+                      "path":  "Models/Vegetation/SlenderSapling/lod0.bin",
+                      "bytes":  211544,
+                      "sha256":  "f7b3fc0975b321f2688289b83515664da4eb78792eab599d071639f84097ad22"
+                  },
+                  {
+                      "path":  "Models/Vegetation/SlenderSapling/lod0.txt",
+                      "bytes":  130,
+                      "sha256":  "1456804e884b313f372828fd6b1c73e3dac0dff8f6f4cc40369569e52985d24b"
+                  },
+                  {
+                      "path":  "Models/Vegetation/SlenderSapling/lod1.bin",
+                      "bytes":  163160,
+                      "sha256":  "da437deb375213eea5e56c7997b92ec552566acc86c137d3d8f8f6ac86b82640"
+                  },
+                  {
+                      "path":  "Models/Vegetation/SlenderSapling/lod1.txt",
+                      "bytes":  130,
+                      "sha256":  "1d8c8ede9634665e12811e5bb3b379ac31d5f65b67cf4d86923e7abd8c6e5c3f"
+                  },
+                  {
+                      "path":  "Models/Vegetation/SlenderSapling/palette.png",
+                      "bytes":  94,
+                      "sha256":  "44e8914bbb73478eb43529e5c42e3a27db275f91487a010371ea0f89e5233956"
+                  },
+                  {
+                      "path":  "Models/Vegetation/WaistShrub/lod0.bin",
+                      "bytes":  100168,
+                      "sha256":  "efe4d8908bf049fbc7289a942865be2899aad71abb651495a5f1dbb874568462"
+                  },
+                  {
+                      "path":  "Models/Vegetation/WaistShrub/lod0.txt",
+                      "bytes":  127,
+                      "sha256":  "e71cf776c4827b4a90b5c8f5e63e5c2387623cddda729dfe9ab8b9249d512b89"
+                  },
+                  {
+                      "path":  "Models/Vegetation/WaistShrub/lod1.bin",
+                      "bytes":  72520,
+                      "sha256":  "c9d6eccf80686d6347aa187887478cfdfd278cd67adb047c8f6c10c3b8c5f87f"
+                  },
+                  {
+                      "path":  "Models/Vegetation/WaistShrub/lod1.txt",
+                      "bytes":  127,
+                      "sha256":  "9d58244ce4eff622fd3fbbeaef12c29630051ce372d07f666c1c452fec7f9421"
+                  },
+                  {
+                      "path":  "Models/Vegetation/WaistShrub/palette.png",
+                      "bytes":  94,
+                      "sha256":  "d61135c0ce33c81a0a97319d67e665f7d1eda6f9c346e22659b560d4b83519a3"
+                  },
+                  {
+                      "path":  "Models/Weapons/Bolt.obj",
+                      "bytes":  196672,
+                      "sha256":  "4c54f431b1f11eb3cb1814036fe1dedae602aa570a4324e2ac889c781c9f72ca"
+                  },
+                  {
+                      "path":  "Models/Weapons/K2Palette.png",
+                      "bytes":  298,
+                      "sha256":  "840adfbff1b790748f9f1f58eca44359228baf35d666fb7ca206bbb00922e626"
+                  },
+                  {
+                      "path":  "Models/Weapons/Magazine.obj",
+                      "bytes":  1121819,
+                      "sha256":  "f1d6fd91cf68ebb685d46a70b62513e69e65e1310f7fa4267d2e906b84390b83"
+                  },
+                  {
+                      "path":  "Models/Weapons/MuzzleFlash.obj",
+                      "bytes":  29666,
+                      "sha256":  "76cf99fba41f5c29e504cf79fd58186a2ca227fe24e869874896ae1dee9abd3e"
+                  },
+                  {
+                      "path":  "Models/Weapons/Pistol.obj",
+                      "bytes":  2482678,
+                      "sha256":  "4943cf9ed5de4ef69deb9d8f0fc285984bb6ab2433dee92be56a4877131b9c1e"
+                  },
+                  {
+                      "path":  "Models/Weapons/PistolMagazine.obj",
+                      "bytes":  366834,
+                      "sha256":  "50785065af72dd0ce0f7847f89435a2334539eb91f773c06bece2f5b5623d94a"
+                  },
+                  {
+                      "path":  "Models/Weapons/PistolMuzzleFlash.obj",
+                      "bytes":  29666,
+                      "sha256":  "174be65231348b694988e6528cf2ca7f8a9db4763e16f93cd071cc65e2c6ad4b"
+                  },
+                  {
+                      "path":  "Models/Weapons/PistolPalette.png",
+                      "bytes":  235,
+                      "sha256":  "cd8cd2a2c807736dc57714f696c924b6661dd3f94b6a0ffb99ec9d30ae3a83c8"
+                  },
+                  {
+                      "path":  "Models/Weapons/PistolSlide.obj",
+                      "bytes":  1005161,
+                      "sha256":  "63b02e9153cbe387002be0007ed576745c6f87575330b52bb96f44ce77382b83"
+                  },
+                  {
+                      "path":  "Models/Weapons/Rifle.obj",
+                      "bytes":  8426121,
+                      "sha256":  "f060f7632e45df127833fb769195fe8b248eaf2de6ba68d60e68c9439b1b719f"
+                  },
+                  {
+                      "path":  "Shaders/camp_props.fs",
+                      "bytes":  1636,
+                      "sha256":  "9986e6b349e2eaf8ceaff37bf5205f807efe0c06ea8b62c7d23aadeb9d4d9c45"
+                  },
+                  {
+                      "path":  "Shaders/camp_props.vs",
+                      "bytes":  563,
+                      "sha256":  "5b25d2804b3cc3bc83bbd487bbb8011a68fd36d4afaf6238fd8962fb4b8d1f53"
+                  },
+                  {
+                      "path":  "Shaders/cube.fs",
+                      "bytes":  13719,
+                      "sha256":  "a8c226beb002a3a21eb267567e2c1139670a56deebf8c2277f1c47c32d0ff968"
+                  },
+                  {
+                      "path":  "Shaders/cube.vs",
+                      "bytes":  4150,
+                      "sha256":  "518de8cc162ce84b74660bcf4ac383ce72d420ae03739818eda9af716b1435f2"
+                  },
+                  {
+                      "path":  "Shaders/sky.fs",
+                      "bytes":  3267,
+                      "sha256":  "d70d4664d379ca69ff6e2de73b451e41b28ed374c7848d50e8bd64a753f6ecec"
+                  },
+                  {
+                      "path":  "Shaders/sky.vs",
+                      "bytes":  155,
+                      "sha256":  "0403baba0b8fae0db49713a3eb449ba165a82929666255e2484a5912d3f09aec"
+                  },
+                  {
+                      "path":  "Shaders/vegetation.fs",
+                      "bytes":  1694,
+                      "sha256":  "f33e75f382399666c57cecca5af5fff1c3558b90e86ece3754b7baca898eae92"
+                  },
+                  {
+                      "path":  "Shaders/vegetation.vs",
+                      "bytes":  1040,
+                      "sha256":  "4a28b6290d37800c18a04efc31adf3d88281e1ce08b14445c2011a319ff105be"
+                  },
+                  {
+                      "path":  "Shaders/world_material.fs",
+                      "bytes":  6366,
+                      "sha256":  "36792b2fe912d5e9a4924cc980321a6dfa49b256ad781eb45fe8c2a34693fcaa"
+                  },
+                  {
+                      "path":  "Shaders/world_material.vs",
+                      "bytes":  447,
+                      "sha256":  "6163c9a8921be871dd70481c09a41ce2a27df54980a664a95cd5f0acf9b0464c"
+                  },
+                  {
+                      "path":  "Textures/Environment/asphalt_02/arm.jpg",
+                      "bytes":  296770,
+                      "sha256":  "56bd8e591a3db579846fcb5185f60b0651e0bd4ea85c3529c339e6746243c9cf"
+                  },
+                  {
+                      "path":  "Textures/Environment/asphalt_02/Diffuse.jpg",
+                      "bytes":  731707,
+                      "sha256":  "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed"
+                  },
+                  {
+                      "path":  "Textures/Environment/asphalt_02/nor_gl.jpg",
+                      "bytes":  1240122,
+                      "sha256":  "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3"
+                  },
+                  {
+                      "path":  "Textures/Environment/brick_wall_10/arm.jpg",
+                      "bytes":  631880,
+                      "sha256":  "5249c139d7c31cc0c8dcdf20ae049cd7590e44d95a0e49d38ea2ea2a8051900e"
+                  },
+                  {
+                      "path":  "Textures/Environment/brick_wall_10/Diffuse.jpg",
+                      "bytes":  772402,
+                      "sha256":  "6acfca2cecd9861f0531b7bc2179c8ca74c9f8535f53166de676af40f2e8f6df"
+                  },
+                  {
+                      "path":  "Textures/Environment/brick_wall_10/nor_gl.jpg",
+                      "bytes":  910631,
+                      "sha256":  "8aa54a734885d7e3a3630629580b63c76418af4af1474fec599f06aa5508d037"
+                  },
+                  {
+                      "path":  "Textures/Environment/concrete_wall_006/arm.jpg",
+                      "bytes":  963446,
+                      "sha256":  "b5ab58c363e1802611c30bc456066d32b3f9b9697fb73d6acc983b8390a662ac"
+                  },
+                  {
+                      "path":  "Textures/Environment/concrete_wall_006/Diffuse.jpg",
+                      "bytes":  769415,
+                      "sha256":  "fea247dd085cd05d8deb335234c834764d622029da351f8bcc8913935316bacd"
+                  },
+                  {
+                      "path":  "Textures/Environment/concrete_wall_006/nor_gl.jpg",
+                      "bytes":  1195078,
+                      "sha256":  "4ff16bb96fc2df3ef71d22007151aff1d8bf7cb10a493d3f8e973213a99dd428"
+                  },
+                  {
+                      "path":  "Textures/Environment/forest_ground_04/arm.jpg",
+                      "bytes":  882694,
+                      "sha256":  "1dea651a5626530a08544804a616847bfb47b97bb93ecb8c84f13c4f1d498d83"
+                  },
+                  {
+                      "path":  "Textures/Environment/forest_ground_04/Diffuse.jpg",
+                      "bytes":  1113899,
+                      "sha256":  "50a4dda30875020c64385261aa7e00e2155b592302fa6794165f58fae73cbd2c"
+                  },
+                  {
+                      "path":  "Textures/Environment/forest_ground_04/nor_gl.jpg",
+                      "bytes":  1326812,
+                      "sha256":  "9c3a0200e02ce40edffbbf9f5f623ef08ea9b1b7812b556182ec978f88887151"
+                  },
+                  {
+                      "path":  "Textures/Environment/rusty_metal_04/arm.jpg",
+                      "bytes":  787679,
+                      "sha256":  "b040e35ed5e885d04b465761782a5d0ebd241175f562821f8fba35a12dccb789"
+                  },
+                  {
+                      "path":  "Textures/Environment/rusty_metal_04/Diffuse.jpg",
+                      "bytes":  938338,
+                      "sha256":  "37c6757c5b6b2229f61423c7e5013f970e4dafb48070d35f53ed6d08958ed288"
+                  },
+                  {
+                      "path":  "Textures/Environment/rusty_metal_04/nor_gl.jpg",
+                      "bytes":  896980,
+                      "sha256":  "9c432bee334e65e73ff0b20676dd3f0efbed3f91d261a13dc03b9c8c1a4f4eec"
+                  },
+                  {
+                      "path":  "Textures/Environment/wood_planks_dirt/arm.jpg",
+                      "bytes":  561389,
+                      "sha256":  "a07318d2e53dfd574dd2751a9ea9367ab6a9e891e2f7f55aa4d7aea9f5e2fc27"
+                  },
+                  {
+                      "path":  "Textures/Environment/wood_planks_dirt/Diffuse.jpg",
+                      "bytes":  918123,
+                      "sha256":  "230bb4aabaebde24ead3ae593a48f8f45e93705aaf3cfdc438589bb49c2a7af3"
+                  },
+                  {
+                      "path":  "Textures/Environment/wood_planks_dirt/nor_gl.jpg",
+                      "bytes":  515002,
+                      "sha256":  "877bf561c0bc83a583238c5133c221026ff25052f8f567174c6b285af4b74f0e"
+                  },
+                  {
+                      "path":  "UI/items.png",
+                      "bytes":  359237,
+                      "sha256":  "284d0bd9270562c44f9b1632d0df9f6c2b35143b5ab909c09c0c5a7d066cc276"
+                  },
+                  {
+                      "path":  "UI/loading.png",
+                      "bytes":  2023097,
+                      "sha256":  "1a1b55d49d800b52135bf5b12a90adc08b7603bba7ec6422fae32caa824c6b55"
+                  },
+                  {
+                      "path":  "UI/main_menu.png",
+                      "bytes":  1920604,
+                      "sha256":  "473368a98adef6d3f7b60904c50477a7007a0dfd7db50611cb7c2adb7738ee21"
+                  },
+                  {
+                      "path":  "UI/start_button.png",
+                      "bytes":  2519368,
+                      "sha256":  "f26be219145d11ff075c6f50b3a2db805551924566814630fda55d378285e49d"
+                  },
+                  {
+                      "path":  "UI/trader_gear.png",
+                      "bytes":  2422007,
+                      "sha256":  "e9750bb805ad5fd07428c8b969c76fe3e8dcde37425f821d6ad2278a6b9a0f50"
+                  },
+                  {
+                      "path":  "UI/trader_medical.png",
+                      "bytes":  2729263,
+                      "sha256":  "ec3f230ad1936e456993062091fcae727e5c5399be92ea9ef6bf75f08486ae51"
+                  },
+                  {
+                      "path":  "UI/trader_weapon.png",
+                      "bytes":  2059883,
+                      "sha256":  "6cefd262da8c1c3039bb9102de4532acf28b6c88d1c7430b59c43323d92f43c9"
+                  }
+              ]
 }

@@ -29,7 +29,8 @@ std::size_t Utf8Length(const std::string& s)
 
 } // namespace
 
-ViewInput View::Draw(const Session& session, const PortraitProvider& portraits, float dt)
+ViewInput View::Draw(const Session& session, const PortraitProvider& portraits, float dt,
+    const std::function<void(float,float)>& modelPortrait)
 {
     ViewInput input;
     if (!session.Active() || !session.Current()) return input;
@@ -58,7 +59,7 @@ ViewInput View::Draw(const Session& session, const PortraitProvider& portraits, 
         const ImVec2 p0((screen.x - size.x) * 0.5f, topHeight - size.y);
         ImGui::GetWindowDrawList()->AddImage(static_cast<ImTextureID>(static_cast<intptr_t>(portrait.texture)),
                                              p0, {p0.x + size.x, p0.y + size.y}, {0.f, 0.f}, {1.f, 1.f});
-    }
+    } else if(modelPortrait) modelPortrait(screen.x,topHeight);
     ImGui::End();
     ImGui::PopStyleVar(2);
 
@@ -74,13 +75,18 @@ ViewInput View::Draw(const Session& session, const PortraitProvider& portraits, 
     ImGui::SetNextWindowSize({screen.x, bottomHeight}, ImGuiCond_Always);
     ImGui::SetNextWindowBgAlpha(0.88f);
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, {screen.x * 0.06f, 18.f});
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.f);
+    ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(.04f,.05f,.045f,.94f));
+    ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(.17f,.18f,.15f,.9f));
+    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(.30f,.31f,.23f,1.f));
+    ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(.36f,.37f,.27f,1.f));
     ImGui::Begin("##vn_text", nullptr,
                  ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings |
                  ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoNav);
     ImGui::SetWindowFontScale(fontScale);
 
     if (!session.DisplayName().empty())
-        ImGui::TextColored({1.f, 0.85f, 0.45f, 1.f}, "%s", session.DisplayName().c_str());
+        ImGui::TextColored({.84f,.77f,.50f,1.f}, "%s", session.DisplayName().c_str());
     ImGui::Separator();
     ImGui::Spacing();
 
@@ -115,7 +121,8 @@ ViewInput View::Draw(const Session& session, const PortraitProvider& portraits, 
         else if (visible.empty()) input.advance = true;
     }
     ImGui::End();
-    ImGui::PopStyleVar();
+    ImGui::PopStyleColor(4);
+    ImGui::PopStyleVar(2);
     return input;
 }
 

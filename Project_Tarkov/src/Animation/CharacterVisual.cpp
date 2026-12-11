@@ -391,9 +391,18 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
             if (clip.Duration() > 0)
                 bedLootMotionTime = std::fmod(bedLootMotionTime + dt, clip.Duration());
             animation.ApplyModelSpaceMotion(clip, bedLootMotionTime);
-            const auto root = clip.Sample("Root", 0);
-            roomTwoLootRoot = glm::translate(glm::mat4(1), root.position *
-                character.scale * (character.GetSettings().modelScale / .01f));
+            if (!bedLootPoseInitialized) {
+                const auto root = clip.Sample("Root", 0);
+                roomTwoLootRoot = glm::translate(glm::mat4(1), root.position *
+                    character.scale * (character.GetSettings().modelScale / .01f));
+                const auto model=glm::scale(roomTwoLootRoot,character.scale*character.GetSettings().modelScale);
+                float bottom=std::numeric_limits<float>::max();
+                for(const auto& vertex:animation.Vertices())
+                    bottom=(std::min)(bottom,glm::vec3(model*glm::vec4(vertex.position.x,vertex.position.y,vertex.position.z,1)).y);
+                if(std::isfinite(bottom)) roomTwoLootRoot[3].y-=bottom;
+                // Fit once. Re-fitting each frame would slide the planted knees.
+                bedLootPoseInitialized=true;
+            }
             UploadPalette();
             return;
         }
@@ -474,17 +483,18 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
             const float bedYaw=pointsHeadToPillow(0.f)?0.f:180.f;
             hideoutBedYaw=bedYaw;
             hideoutBedRoot=glm::rotate(hideoutBedRoot,glm::radians(bedYaw),glm::vec3(0,1,0));
-            const auto localHead=glm::vec3(hideoutBedRoot*glm::vec4(head,1));
             const glm::vec3 modelScale=character.scale*character.GetSettings().modelScale;
-            hideoutBedRoot[3].x=(hideoutBedCenter.x-character.position.x)/modelScale.x-localHead.x;
-            hideoutBedRoot[3].z=(hideoutBedCenter.z-character.position.z-.78f)/modelScale.z-localHead.z;
+            const auto localHead=glm::vec3(hideoutBedRoot*glm::vec4(head*modelScale,1));
+            // ActorMatrix applies this root in world metres, before mesh scale.
+            hideoutBedRoot[3].x=hideoutBedCenter.x-character.position.x-localHead.x;
+            hideoutBedRoot[3].z=hideoutBedCenter.z-character.position.z-.78f-localHead.z;
             float minimum=(std::numeric_limits<float>::max)();
             for (const auto& vertex : animation.Vertices()) {
                 const glm::vec3 position(vertex.position.x,vertex.position.y,vertex.position.z);
                 minimum=(std::min)(minimum,
                     (hideoutBedRoot*glm::vec4(position*modelScale,1)).y);
             }
-            hideoutBedRoot[3].y=(hideoutBedSurfaceHeight-character.position.y-minimum)/modelScale.y;
+            hideoutBedRoot[3].y=hideoutBedSurfaceHeight-character.position.y-minimum;
             hideoutBedPoseInitialized=true;
         }
         UploadPalette();
@@ -525,6 +535,7 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
             if (!hideoutKneelPoseInitialized) {
                 animation.ResetToBindPose();
                 animation.ApplyMotion(assets->hideoutKneelClip,0,1,true,false);
+                FitHideoutKneel(character);
                 FitLootGround(character,assets->hideoutKneelClip);
                 animation.CapturePose();
                 hideoutKneelPoseInitialized=true;
@@ -535,6 +546,7 @@ void CharacterVisual::Update(float dt, const Character& character, const Charact
             if (!lootPreviewInitialized) {
                 animation.ResetToBindPose();
                 animation.ApplyMotion(assets->lootClip,0,1,true,false,true);
+                FitGroundSearchPose();
                 FitLootGround(character,assets->lootClip);
                 animation.CapturePose();
                 lootClock=0;
@@ -979,6 +991,51 @@ void CharacterVisual::Render(const Character& character, Shader& shader, Camera&
     if (state.hasWeapon && !character.IsLooting()) weapon.Render(actor * weaponModel, shader, camera, width, height);
 }
 
+void CharacterVisual::FitGroundSearchPose()
+{
+    animation.AimBoneDirection("Hips","Spine",{0,.8f,.6f});
+    animation.AimBoneDirection("Spine","Spine1",{0,.15f,.99f});
+    animation.AimBoneDirection("Spine1","Spine2",{0,.15f,.99f});
+    animation.AimBoneDirection("Spine2","Neck",{0,.15f,.99f});
+    animation.AimBoneDirection("Neck","Head",{0,.8f,.2f});
+    for(const std::string side:{"Left","Right"}) {
+        animation.AimBoneDirection(side+"UpLeg",side+"Leg",{0,-1,0});
+        animation.AimBoneDirection(side+"Leg",side+"Foot",{0,.10f,-1});
+        animation.AimBoneDirection(side+"Foot",side+"ToeBase",{0,0,-1});
+    }
+    animation.RefreshPose();
+}
+
+void CharacterVisual::FitHideoutKneel(const Character& character)
+{
+    // Bind-relative Euler angles folded the supporting foot upward. Fit leg
+    // directions in model space and the actual boot sole to the left knee.
+    animation.AimBoneDirection("LeftUpLeg","LeftLeg",{0,-1,0});
+    animation.AimBoneDirection("LeftLeg","LeftFoot",{0,.10f,-1});
+    animation.AimBoneDirection("LeftFoot","LeftToeBase",{0,0,-1});
+    const auto scale=character.scale*character.GetSettings().modelScale;
+    auto supportBottom=[&](const char* name) {
+        const auto joint=animation.NodePosition(name)*scale;
+        float bottom=std::numeric_limits<float>::max();
+        for(const auto& vertex:animation.Vertices()) {
+            const auto point=glm::vec3(vertex.position.x,vertex.position.y,vertex.position.z)*scale;
+            if(std::abs(point.x-joint.x)<.14f && std::abs(point.z-joint.z)<.16f &&
+                std::abs(point.y-joint.y)<.18f) bottom=(std::min)(bottom,point.y);
+        }
+        return std::isfinite(bottom)&&bottom<std::numeric_limits<float>::max()?bottom:joint.y-.05f;
+    };
+    float low=-.6f,high=.8f;
+    for(int step=0;step<18;++step) {
+        const float angle=(low+high)*.5f;
+        animation.AimBoneDirection("RightUpLeg","RightLeg",{0,std::sin(angle),std::cos(angle)});
+        animation.AimBoneDirection("RightLeg","RightFoot",{0,-1,0});
+        animation.AimBoneDirection("RightFoot","RightToeBase",{0,0,1});
+        if(supportBottom("RightFoot")>supportBottom("LeftLeg")) high=angle;
+        else low=angle;
+    }
+    animation.RefreshPose();
+}
+
 void CharacterVisual::FitLootGround(const Character& character,const MotionClip& clip)
 {
     const auto model=glm::scale(clip.Sample("Root",0).Matrix(),character.scale*character.GetSettings().modelScale);
@@ -995,6 +1052,7 @@ glm::vec3 CharacterVisual::FitLootPose(const Character& character, const Charact
 {
     animation.ResetToBindPose();
     animation.ApplyMotion(assets->lootClip, 0, 1, true, false, true);
+    FitGroundSearchPose();
     FitLootGround(character,assets->lootClip);
     lootPoseValid = false;
     lootPoseYaw = corpse.rotation.y +

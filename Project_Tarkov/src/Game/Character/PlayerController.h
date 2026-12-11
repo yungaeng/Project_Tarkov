@@ -10,6 +10,7 @@ public:
     void UpdateMovement(Player& player, const Camera& camera) const;
     bool IsGameplayInputEnabled() const;
     bool IsInventoryOpen() const { return inventoryOpen; }
+    void CloseInventory() { inventoryOpen=false; }
     void SetInputBlocked(bool blocked) { inputBlocked = blocked; }
     void Reset();
 

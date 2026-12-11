@@ -33,10 +33,12 @@ public:
     // Same cycle is idempotent; gaps and stale cycles are rejected.
     bool AdvanceMarketCycle(std::uint64_t cycle, std::uint32_t seed, const MarketSupply& raidSupply);
     bool StageFromTrader(TradeSession& session, int itemIndex, int x, int y);
-    bool StageFromPlayer(TradeSession& session, Hideout& hideout, int itemIndex, int x, int y);
+    bool StageFromPlayer(TradeSession& session, Hideout& hideout, int itemIndex, int x, int y, int source = 1);
+    // Resolve the active character to loadout, and inactive characters to profiles.
+    static Inventory* PlayerInventory(Hideout& hideout, int source);
     bool UnstageBuy(TradeSession& session, int index);
-    bool UnstageSell(TradeSession& session, Inventory& stash, int index);
-    void Rollback(TradeSession& session, Inventory& stash);
+    bool UnstageSell(TradeSession& session, Hideout& hideout, int index);
+    void Rollback(TradeSession& session, Hideout& hideout);
     bool Commit(TradeSession& session, Hideout& hideout);
     bool AcceptQuest(int id, Hideout& hideout);
     bool DeliverQuest(int id, Hideout& hideout);

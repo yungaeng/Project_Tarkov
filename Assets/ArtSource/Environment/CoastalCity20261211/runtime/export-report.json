@@ -1,0 +1,21 @@
+{
+  "source": "coastal-city-source.blend",
+  "groups": 688,
+  "triangles": 209351,
+  "colliders": 7302,
+  "bytes": 20108716,
+  "sha256": "06c66e64b0c14d6f5a8555008cc48c4ee3ad0ea5eb8a1831a0486b63000cd83c",
+  "sourceColliderCounts": {
+    "facade_closed": 1,
+    "shop_lobby": 100,
+    "house_explore": 224,
+    "military_tent_24": 83,
+    "military_tent_command": 39,
+    "military_tent_storage": 163,
+    "barbed_wire": 1,
+    "jersey_barrier": 4
+  },
+  "approval": "User: 인게임에 반영 (2026-12-11)",
+  "runtimeVerified": true,
+  "verificationPath": "runtime/runtime-validation.json"
+}

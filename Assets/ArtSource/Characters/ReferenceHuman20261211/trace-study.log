@@ -1,0 +1,17 @@
+00:00.031  color_management | Using config from OCIO: "C:\Program Files\WindowsApps\BlenderFoundation.Blender_5.3.0.0_x64__ppwjx1n5r4v9t\Blender\5.3\datafiles\colormanagement\config.ocio"
+F:\Git Repository\Project_Tarkov\Tools\Characters\build_attached_human_fourview.py:35: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new(name);m.use_nodes=True;m.diffuse_color=(*color,1)
+F:\Git Repository\Project_Tarkov\Tools\Characters\build_attached_human_fourview.py:99: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new(name+' unmodified reference');m.use_nodes=True
+GUIDE Front {'stroke_edges': 12594, 'source_cells': 403, 'planar_faces': 413}
+GUIDE Left {'stroke_edges': 7965, 'source_cells': 283, 'planar_faces': 288}
+GUIDE Back {'stroke_edges': 14682, 'source_cells': 361, 'planar_faces': 379}
+GUIDE Right {'stroke_edges': 7982, 'source_cells': 277, 'planar_faces': 280}
+00:21.641  reports          | WARNING Path 'C:\Program Files\WindowsApps\BlenderFoundation.Blender_5.3.0.0_x64__ppwjx1n5r4v9t\Blender\5.3\datafiles\assets\brushes\essentials_brushes-gp_draw.blend' cannot be made relative for Material 'Dots Stroke'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+00:21.641  reports          | WARNING Path 'C:\Program Files\WindowsApps\BlenderFoundation.Blender_5.3.0.0_x64__ppwjx1n5r4v9t\Blender\5.3\datafiles\assets\brushes\essentials_brushes-gp_draw.blend' cannot be made relative for Material 'Material'
+Info: Saved as "reference-human-fourview.blend"
+SAVED {"vertices": 1404, "faces": 788, "nonmanifold_edges": 519, "boundary_edges": 500, "guides": {"Front": {"stroke_edges": 12594, "source_cells": 403, "planar_faces": 413}, "Left": {"stroke_edges": 7965, "source_cells": 283, "planar_faces": 288}, "Back": {"stroke_edges": 14682, "source_cells": 361, "planar_faces": 379}, "Right": {"stroke_edges": 7982, "source_cells": 277, "planar_faces": 280}}}
+ARM_SPANS [(210, [(158.0, 385.0)]), (226, [(146.0, 396.0)]), (249, [(141.0, 403.0)]), (260, [(140.0, 404.0)]), (280, [(132.0, 411.0)]), (300, [(122.0, 181.0), (193.0, 353.0), (364.0, 421.0)]), (314, [(117.0, 174.0), (197.0, 349.0), (372.0, 427.0)]), (347, [(95.0, 147.0), (205.0, 341.0), (398.0, 449.0)]), (369, [(81.0, 139.0), (206.0, 339.0), (407.0, 463.0)]), (393, [(71.0, 128.0), (202.0, 344.0), (418.0, 473.0)]), (417, [(62.0, 106.0), (197.0, 349.0), (439.0, 483.0)]), (441, [(51.0, 85.0), (192.0, 354.0), (460.0, 495.0)]), (459, [(45.0, 75.0), (188.0, 358.0), (470.0, 500.0)]), (475, [(40.0, 78.0), (184.0, 364.0), (467.0, 506.0)])]
+
+Blender quit

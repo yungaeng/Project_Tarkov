@@ -1,7 +1,7 @@
 #pragma once
 #include <memory>
 
-// Owns a small voice pool so simultaneous shots do not cut each other off.
+// Compatibility facade; GameAudio owns the shared voice pool.
 class GunshotAudio
 {
 public:

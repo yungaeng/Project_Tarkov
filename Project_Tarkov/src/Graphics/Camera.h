@@ -50,6 +50,6 @@ public:
             glm::radians(fieldOfView),
             (float)w / (float)h,
             0.1f,
-            1000.0f);
+            4000.0f);
     }
 };

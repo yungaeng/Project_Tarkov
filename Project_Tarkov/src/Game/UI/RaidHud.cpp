@@ -7,6 +7,7 @@
 #include "../Raid/RaidSummary.h"
 #include "../Hideout/Hideout.h"
 #include "../World/IndustrialZone.h"
+#include "../World/CoastalCity.h"
 #include "../../Core/WorldClock.h"
 #include <cmath>
 #include <algorithm>
@@ -44,7 +45,8 @@ void DrawExtractionProgress(const RaidStatus& raid)
         std::snprintf(label, sizeof(label), "탈출까지 : %.1f초",
             (std::max)(0.f, RaidConfig::DefaultExtractTime - raid.extraction));
     else
-        std::snprintf(label, sizeof(label), "%s", raid.extractionState == ExtractionState::WaitingForRescue ?
+        std::snprintf(label, sizeof(label), "%s", raid.extractionState==ExtractionState::Closed ?
+            "탈출구가 닫혀 있습니다 · 다른 탈출구를 이용하세요" : raid.extractionState == ExtractionState::WaitingForRescue ?
             "동행자가 탈출 구역에 도착해야 합니다" : "수색을 종료하면 탈출을 시작합니다");
 
     const float width = (std::min)(io.DisplaySize.x - 24.f, counting ? 270.f : 410.f);
@@ -77,13 +79,21 @@ RaidHud::RaidHud() = default;
 
 RaidHud::~RaidHud() { Shutdown(); }
 
+namespace { int HudContextUsers=0; }
+
 void RaidHud::Init(GLFWwindow* window)
 {
     LoadingTimer loadingTimer("HUD and Korean font atlas");
     Shutdown();
+    if(HudContextUsers>0) {
+        if(!itemImages.Load(AssetCatalog::UI_items_png))throw std::runtime_error("Missing inventory image atlas");
+        const char* paths[]={AssetCatalog::UI_trader_weapon_png,AssetCatalog::UI_trader_medical_png,AssetCatalog::UI_trader_gear_png};
+        for(int i=0;i<Trading::TraderCount;++i)if(!traderPortraits[i].Load(paths[i],false))throw std::runtime_error("Missing trader portrait");
+        ++HudContextUsers;contextReady=windowReady=rendererReady=true;return;
+    }
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
-    contextReady = true;
+    contextReady = true;++HudContextUsers;
     ImGui::GetIO().IniFilename = nullptr;
     // Use the system Korean font; ImGui's built-in font has no Hangul glyphs.
     wchar_t windowsDirectory[MAX_PATH]{};
@@ -155,14 +165,18 @@ void RaidHud::RenderRaidStatus(const Player& player, const CombatSystem& combat,
         const auto& exits = IndustrialZone::Exits();
         for (std::size_t index = 0; index < exits.size(); ++index) {
             const bool active = static_cast<int>(index) == raid.assignedExit;
+            const float elapsed=RaidConfig::RaidDuration-raid.remaining;
+            const bool open=CoastalCity::ExitOpen(exits[index].name,elapsed);
             ImGui::TableNextRow(); ImGui::TableSetColumnIndex(0);
             if (active) ImGui::TableSetBgColor(ImGuiTableBgTarget_RowBg0, IM_COL32(44, 65, 20, 180));
             ImGui::TextColored(active ? ImVec4(.87f, .94f, .79f, 1) : ImVec4(.57f, .60f, .56f, 1),
                 "탈출지점 %02d", static_cast<int>(index) + 1);
             ImGui::PushTextWrapPos(); ImGui::TextUnformatted(exits[index].name); ImGui::PopTextWrapPos();
             ImGui::TableSetColumnIndex(1);
-            ImGui::TextColored(active ? ImVec4(.65f, .91f, .19f, 1) : ImVec4(.51f, .54f, .50f, 1),
-                "%s", active ? (raid.extractionState == ExtractionState::CountingDown ? "탈출 중" : "활성") : "비활성");
+            ImGui::TextColored(open ? ImVec4(.65f, .91f, .19f, 1) : ImVec4(.9f, .38f, .28f, 1),
+                "%s", open ? (active&&raid.extractionState==ExtractionState::CountingDown?"탈출 중":"개방") : "폐쇄");
+            const float change=CoastalCity::NextExitChange(exits[index].name,elapsed);
+            if(std::isfinite(change)) {const int until=static_cast<int>(std::ceil(change-elapsed));ImGui::TextDisabled("%s %d:%02d",open?"닫힘":"열림",until/60,until%60);}
             if (active) ImGui::TextDisabled("%.0fm", raid.exitDistance);
         }
         ImGui::EndTable();
@@ -186,7 +200,7 @@ void RaidHud::RenderRaidStatus(const Player& player, const CombatSystem& combat,
 
 void RaidHud::Render(Player& player, LootSystem& loot, CombatSystem& combat, InventoryActions& actions, bool inventoryOpen, RaidStatus& raid,
     const CollisionWorld& world, Shader& shader, Enemy* corpse, int corpseTarget, StackId* takeStack,
-    bool* takeWeapon, bool* closeLoot, bool* rescuePromptOpen, bool* rescueRequested, bool firstPerson)
+    bool* takeWeapon, bool* closeLoot, bool* rescuePromptOpen, bool* rescueRequested, bool firstPerson, bool* pauseMenu)
 {
     if (!rendererReady) return;
     auto& inventory = player.GetInventory();
@@ -218,12 +232,30 @@ void RaidHud::Render(Player& player, LootSystem& loot, CombatSystem& combat, Inv
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
+    if(pauseMenu && *pauseMenu) {
+        const bool wasOpen=*pauseMenu;
+        RenderHideoutPauseMenu(*pauseMenu);
+        if(wasOpen && !*pauseMenu) Input::SetCursorCaptured(true);
+        ImGui::Render();
+        ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+        return;
+    }
+    if(!interactionHint.empty()) {
+        ImGui::SetNextWindowPos({ImGui::GetIO().DisplaySize.x*.5f,ImGui::GetIO().DisplaySize.y*.85f},ImGuiCond_Always,{.5f,0});
+        ImGui::Begin("상호작용",nullptr,ImGuiWindowFlags_NoDecoration|ImGuiWindowFlags_NoInputs|ImGuiWindowFlags_AlwaysAutoResize);
+        ImGui::TextUnformatted(interactionHint.c_str());ImGui::End();
+    }
+
     const auto& io = ImGui::GetIO();
     const ImGuiWindowFlags overlay = ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_AlwaysAutoResize |
         ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoInputs | ImGuiWindowFlags_NoFocusOnAppearing;
     if (raid.phase == RaidPhase::Active) {
         if (Input::IsFocused() && !io.WantTextInput && Input::GetKeyDown(GLFW_KEY_O))
-            raidStatusVisible = !raidStatusVisible;
+        {
+            raidStatusVisible = true;
+            raidStatusUntil = ImGui::GetTime() + 5.0;
+        }
+        if (ImGui::GetTime() >= raidStatusUntil) raidStatusVisible = false;
         if (raidStatusVisible) RenderRaidStatus(player, combat, raid);
         DrawExtractionProgress(raid);
     } else {
@@ -361,6 +393,8 @@ void RaidHud::Shutdown()
     inventoryPreviewVisual.reset();
     itemImages.Reset();
     for(auto& portrait:traderPortraits)portrait.Reset();
+    pending.clear();
+    if(contextReady && --HudContextUsers>0){contextReady=rendererReady=windowReady=false;return;}
     if (rendererReady) ImGui_ImplOpenGL3_Shutdown();
     if (windowReady) ImGui_ImplGlfw_Shutdown();
     if (contextReady) ImGui::DestroyContext();

@@ -1,8 +1,11 @@
+#include "../Core/Logger.h"
 #include "SceneManager.h"
 #include <utility>
 #include "../Core/Time.h"
 #include <chrono>
 #include <iostream>
+#include <exception>
+#include "../Core/Input.h"
 
 void SceneManager::Load(std::unique_ptr<Scene> newScene)
 {
@@ -12,6 +15,7 @@ void SceneManager::Load(std::unique_ptr<Scene> newScene)
     }
 
     auto candidate = std::move(newScene);
+    const bool previousCursor=Input::IsCursorCaptured();
     RunLoading([&] {
         // Scene render backends share the window's ImGui/OpenGL state.
         if (currentScene) {
@@ -22,14 +26,19 @@ void SceneManager::Load(std::unique_ptr<Scene> newScene)
         initializingScene = true;
         try {
             if (candidate) candidate->Init();
+            if (candidate) candidate->Render();
+            if (candidate) candidate->CommitLoad();
         } catch (...) {
+            if(candidate){candidate->Shutdown();candidate.reset();}
+            pendingScene.reset();
+            Input::SetCursorCaptured(previousCursor);
             initializingScene = false;
             throw;
         }
         initializingScene = false;
 
         currentScene = std::move(candidate);
-    }, [this] { if (currentScene) currentScene->Render(); });
+    }, {});
 }
 
 void SceneManager::RunLoading(const std::function<void()>& load, const std::function<void()>& warmup)
@@ -42,7 +51,7 @@ void SceneManager::RunLoading(const std::function<void()>& load, const std::func
         if (beforeLoad) beforeLoad();
         load();
         if (warmup) warmup();
-        std::cout << "[Loading] Scene init: "
+        Logger::Stream() << "[Loading] Scene init: "
             << std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - started).count()
             << " ms\n";
         if (afterLoad) afterLoad(true);
@@ -68,7 +77,17 @@ void SceneManager::ApplyPending()
         return;
 
     auto nextScene = std::move(pendingScene);
-    Load(std::move(nextScene));
+    try {Load(std::move(nextScene));}
+    catch(const std::exception& error) {
+        Logger::Error(error.what());
+        if(!currentScene)throw;
+        currentScene->LoadFailed(error.what());
+    }
+    catch(...) {
+        Logger::Error("Unknown scene transition failure");
+        if(!currentScene)throw;
+        currentScene->LoadFailed("장면을 준비하지 못했습니다. 기존 상태를 유지했습니다.");
+    }
 }
 
 void SceneManager::Update(float deltaTime)

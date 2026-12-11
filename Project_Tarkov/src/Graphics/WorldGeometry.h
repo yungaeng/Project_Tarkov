@@ -17,6 +17,7 @@ namespace WorldGeometry
         Shape shape = Shape::Box;
         glm::vec3 rotation{0}; // Euler angles in degrees; visual geometry only.
         Material material = Material::None;
+        float worldYaw=0; // Parent POI rotation, applied before local Euler rotation.
     };
     struct Batch {
         Mesh mesh;

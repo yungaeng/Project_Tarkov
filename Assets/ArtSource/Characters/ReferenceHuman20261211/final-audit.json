@@ -1,0 +1,10 @@
+{
+  "vertices": 2597,
+  "faces": 2131,
+  "triangles": 5190,
+  "nonmanifold_edges": 0,
+  "boundary_edges": 0,
+  "four_original_frames": true,
+  "five_fingers_per_hand": true,
+  "source_topology_exact_in_four_views": false
+}

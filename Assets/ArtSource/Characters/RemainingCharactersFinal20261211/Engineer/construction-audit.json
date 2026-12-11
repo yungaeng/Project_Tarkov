@@ -1,0 +1,5528 @@
+{
+  "name": "Engineer",
+  "sources": {
+    "01_engineer_bald_v2.png": "6ad6431a7949db7873d77a0d60e91e0f730030906525afbda48d13f5d1eea1bf",
+    "01_engineer_hair_v2.png": "4ff62694d24afcb089cd6219a36dd12b1d54ef506e7e31f1963ef0ff3c751ed1",
+    "01_engineer_v2.png": "d2749e4f9da4464c5e5cda204eff0a47f6060205fec7e5680e735a98e8fda2a2"
+  },
+  "body_views": {
+    "Front": {
+      "crop": [
+        15,
+        0,
+        455,
+        1024
+      ],
+      "origin": [
+        225,
+        996
+      ],
+      "source_cells": 355,
+      "vertices": 745,
+      "faces": 426
+    },
+    "Left": {
+      "crop": [
+        490,
+        0,
+        660,
+        1024
+      ],
+      "origin": [
+        596,
+        996
+      ],
+      "source_cells": 235,
+      "vertices": 486,
+      "faces": 275
+    },
+    "Back": {
+      "crop": [
+        730,
+        0,
+        1175,
+        1024
+      ],
+      "origin": [
+        945,
+        996
+      ],
+      "source_cells": 335,
+      "vertices": 743,
+      "faces": 375
+    },
+    "Right": {
+      "crop": [
+        1260,
+        0,
+        1445,
+        1024
+      ],
+      "origin": [
+        1330,
+        996
+      ],
+      "source_cells": 232,
+      "vertices": 484,
+      "faces": 267
+    }
+  },
+  "hair_source_locks": {
+    "Front": {
+      "source_lock_regions": 36,
+      "visible_region_locks_built": 35,
+      "source_surface_triangles": 1302
+    },
+    "Left": {
+      "source_lock_regions": 33,
+      "visible_region_locks_built": 26,
+      "source_surface_triangles": 886
+    },
+    "Back": {
+      "source_lock_regions": 43,
+      "visible_region_locks_built": 30,
+      "source_surface_triangles": 1016
+    },
+    "Right": {
+      "source_lock_regions": 29,
+      "visible_region_locks_built": 27,
+      "source_surface_triangles": 1051
+    }
+  },
+  "hair_registration": {
+    "uniform_pixels_per_metre": 950.0,
+    "anchor_pixel_y": 1705.0,
+    "views": [
+      [
+        "Front",
+        0,
+        545,
+        290
+      ],
+      [
+        "Left",
+        545,
+        1100,
+        805
+      ],
+      [
+        "Back",
+        1100,
+        1625,
+        1358
+      ],
+      [
+        "Right",
+        1625,
+        2172,
+        1908
+      ]
+    ]
+  },
+  "parts": {
+    "Engineer.Body.Final.028": {
+      "vertices": 1835,
+      "faces": 2016,
+      "triangles": 3666,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    "Engineer.Head.Final.028": {
+      "vertices": 231,
+      "faces": 241,
+      "triangles": 458,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    },
+    "Engineer.Hair.Continuous_Waves.006": {
+      "vertices": 5996,
+      "faces": 7521,
+      "triangles": 11848,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0
+    }
+  },
+  "exact_four_view_polygon_match": false,
+  "runtime_installed": false,
+  "status": "Final construction in progress; render and runtime gates pending.",
+  "source_conflicts": [
+    "Front and back widths and grid placements differ. Side arms are down while front and back arms use A pose."
+  ],
+  "total_vertices": 8062,
+  "rendered_from_reloaded_saved_file": true,
+  "review_images": [
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Engineer\\Review\\front-reference-vs-mesh.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Engineer\\Review\\left-reference-vs-mesh.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Engineer\\Review\\back-reference-vs-mesh.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Engineer\\Review\\right-reference-vs-mesh.png"
+  ],
+  "body_connectivity": "Medic accepted anatomical topology, independently fitted to target source masks; prior direct cell reconstruction preserved separately.",
+  "frontal_hair_opening_cut_from_original_alpha": false,
+  "role": "FacilitiesEngineer",
+  "retarget_config": {
+    "role": "FacilitiesEngineer",
+    "floor": 996,
+    "body": "01_engineer_bald_v2.png",
+    "hair": "01_engineer_hair_v2.png",
+    "full": "01_engineer_v2.png",
+    "hscale": 950.0,
+    "anchor": 1705.0,
+    "y": [
+      55,
+      195,
+      230,
+      280,
+      378,
+      448,
+      505,
+      684,
+      940,
+      996
+    ],
+    "shoulder": [
+      0.14,
+      0.02,
+      1.367
+    ],
+    "elbow": [
+      0.235,
+      0.02,
+      1.156
+    ],
+    "wrist": [
+      0.315,
+      0.02,
+      0.92
+    ],
+    "hand_scale": [
+      0.9,
+      0.9,
+      0.85
+    ],
+    "arm_scale": 0.91,
+    "head_scale": [
+      0.98,
+      0.96,
+      1.0
+    ],
+    "headtop": 1.7118,
+    "hviews": [
+      [
+        "Front",
+        0,
+        545,
+        290
+      ],
+      [
+        "Left",
+        545,
+        1100,
+        805
+      ],
+      [
+        "Back",
+        1100,
+        1625,
+        1358
+      ],
+      [
+        "Right",
+        1625,
+        2172,
+        1908
+      ]
+    ]
+  },
+  "hair_rebuilt_from_scratch": true,
+  "previous_hair_geometry_reused": false,
+  "body_head_and_reference_meshes_unchanged": true,
+  "preserved_mesh_hashes": {
+    "Engineer.Body.Front.SourceCells.018": "e11ec80ac4d90545104021f88e6cc8b59bfea7c1cf53970023ab7306d68035a4",
+    "Engineer.01_engineer_bald_v2.png.004.Front.OriginalPNG.014": "ca772adf5f10c20ee868df993a8430f20cae454b58bee0bfdc765bd5e92057c9",
+    "Engineer.Body.Left.SourceCells.018": "393a98fd027db0922ef83e931bd2145de13972e43f040eb35f816cb573940f9e",
+    "Engineer.01_engineer_bald_v2.png.004.Left.OriginalPNG.014": "0986447b4e8e0d863ca0a2b50dada310bb76aa7db67d04d6c5c6940eda2b31a9",
+    "Engineer.Body.Back.SourceCells.018": "126c942a6b4f90e7ec715ebdfbff536f807e4886357d97df86d71072a3b77bab",
+    "Engineer.01_engineer_bald_v2.png.004.Back.OriginalPNG.014": "383cfb3cf4af14e3cb85ce59cbd9c677af5579615789cab9ec68e6177b0960ed",
+    "Engineer.Body.Right.SourceCells.018": "e06b68d37e141c4c8dda56c8b1d256fb2aa139bd9c68c1f77f26ba52479c7688",
+    "Engineer.01_engineer_bald_v2.png.004.Right.OriginalPNG.014": "897f333bab410b65d6dd268afdfe8718663a006215dbed462808bbe4f1b5bf68",
+    "Engineer.Hair.Front.OriginalStrokes.018": "3f428aab5e1017b7ea5c87352f33a51861b29b083262accb139ee8a7ea291ccc",
+    "Engineer.01_engineer_hair_v2.png.004.Front.OriginalPNG.014": "cfe8ae239d68a8e6e9f103a2ea3f28b8a6fe32d93f2b440ce1e52061e1c2643e",
+    "Engineer.Hair.Left.OriginalStrokes.018": "47cfd8a0859b30efaa588b64368510ceade6da3988c27cf380e0d45405ac0057",
+    "Engineer.01_engineer_hair_v2.png.004.Left.OriginalPNG.014": "089f106987710b8c048bbd9c6942f419454a114db12dd28b6812a06ec6411086",
+    "Engineer.Hair.Back.OriginalStrokes.018": "0c78d056118e1e57f55d0b260d612c300a57d03ae6032b9ee4805f5bbf7b2e33",
+    "Engineer.01_engineer_hair_v2.png.004.Back.OriginalPNG.014": "73f8ed6404622be7d38187d6288cceb084ba6cd3b9492459f6072e13b5cf2b91",
+    "Engineer.Hair.Right.OriginalStrokes.018": "fdc923cc09d038a703eaa9950915ad6922d276d463b8d264d00e611696cebd1a",
+    "Engineer.01_engineer_hair_v2.png.004.Right.OriginalPNG.014": "b250c68d1157437f5b5088dae2b505ececba44bb0b6e07191d90c9f9abe709e3",
+    "Engineer.Head.Final.010": "b1757b355cc102db822cd53fe09d105bdd232bca83fbf49797c5722f7921d23f",
+    "Engineer.Body.Final.010": "9d8ffa2ba0ebaecb93af5af19bf182cead81a12ed516c2f53fc99646d9e6cc4e"
+  },
+  "new_hair_source_locks": [
+    {
+      "view": "Front",
+      "source_region": 0,
+      "boundary_points": 11,
+      "source_surface_triangles": 9
+    },
+    {
+      "view": "Front",
+      "source_region": 1,
+      "boundary_points": 20,
+      "source_surface_triangles": 16
+    },
+    {
+      "view": "Front",
+      "source_region": 2,
+      "boundary_points": 12,
+      "source_surface_triangles": 9
+    },
+    {
+      "view": "Front",
+      "source_region": 3,
+      "boundary_points": 16,
+      "source_surface_triangles": 14
+    },
+    {
+      "view": "Front",
+      "source_region": 4,
+      "boundary_points": 32,
+      "source_surface_triangles": 34
+    },
+    {
+      "view": "Front",
+      "source_region": 5,
+      "boundary_points": 12,
+      "source_surface_triangles": 13
+    },
+    {
+      "view": "Front",
+      "source_region": 6,
+      "boundary_points": 16,
+      "source_surface_triangles": 17
+    },
+    {
+      "view": "Front",
+      "source_region": 7,
+      "boundary_points": 4,
+      "source_surface_triangles": 2
+    },
+    {
+      "view": "Front",
+      "source_region": 8,
+      "boundary_points": 5,
+      "source_surface_triangles": 2
+    },
+    {
+      "view": "Front",
+      "source_region": 9,
+      "boundary_points": 10,
+      "source_surface_triangles": 9
+    },
+    {
+      "view": "Front",
+      "source_region": 10,
+      "boundary_points": 6,
+      "source_surface_triangles": 5
+    },
+    {
+      "view": "Front",
+      "source_region": 11,
+      "boundary_points": 18,
+      "source_surface_triangles": 15
+    },
+    {
+      "view": "Front",
+      "source_region": 12,
+      "boundary_points": 11,
+      "source_surface_triangles": 7
+    },
+    {
+      "view": "Front",
+      "source_region": 13,
+      "boundary_points": 4,
+      "source_surface_triangles": 2
+    },
+    {
+      "view": "Front",
+      "source_region": 14,
+      "boundary_points": 22,
+      "source_surface_triangles": 26
+    },
+    {
+      "view": "Front",
+      "source_region": 15,
+      "boundary_points": 16,
+      "source_surface_triangles": 19
+    },
+    {
+      "view": "Front",
+      "source_region": 16,
+      "boundary_points": 8,
+      "source_surface_triangles": 8
+    },
+    {
+      "view": "Front",
+      "source_region": 17,
+      "boundary_points": 22,
+      "source_surface_triangles": 20
+    },
+    {
+      "view": "Front",
+      "source_region": 18,
+      "boundary_points": 15,
+      "source_surface_triangles": 16
+    },
+    {
+      "view": "Front",
+      "source_region": 19,
+      "boundary_points": 15,
+      "source_surface_triangles": 17
+    },
+    {
+      "view": "Front",
+      "source_region": 20,
+      "boundary_points": 18,
+      "source_surface_triangles": 22
+    },
+    {
+      "view": "Front",
+      "source_region": 21,
+      "boundary_points": 14,
+      "source_surface_triangles": 14
+    },
+    {
+      "view": "Front",
+      "source_region": 22,
+      "boundary_points": 14,
+      "source_surface_triangles": 11
+    },
+    {
+      "view": "Front",
+      "source_region": 23,
+      "boundary_points": 7,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Front",
+      "source_region": 24,
+      "boundary_points": 4,
+      "source_surface_triangles": 2
+    },
+    {
+      "view": "Front",
+      "source_region": 25,
+      "boundary_points": 6,
+      "source_surface_triangles": 7
+    },
+    {
+      "view": "Front",
+      "source_region": 26,
+      "boundary_points": 4,
+      "source_surface_triangles": 2
+    },
+    {
+      "view": "Front",
+      "source_region": 27,
+      "boundary_points": 8,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Front",
+      "source_region": 28,
+      "boundary_points": 10,
+      "source_surface_triangles": 8
+    },
+    {
+      "view": "Front",
+      "source_region": 29,
+      "boundary_points": 8,
+      "source_surface_triangles": 7
+    },
+    {
+      "view": "Front",
+      "source_region": 30,
+      "boundary_points": 11,
+      "source_surface_triangles": 10
+    },
+    {
+      "view": "Front",
+      "source_region": 31,
+      "boundary_points": 12,
+      "source_surface_triangles": 11
+    },
+    {
+      "view": "Front",
+      "source_region": 32,
+      "boundary_points": 8,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Front",
+      "source_region": 33,
+      "boundary_points": 5,
+      "source_surface_triangles": 3
+    },
+    {
+      "view": "Front",
+      "source_region": 34,
+      "boundary_points": 7,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Left",
+      "source_region": 1,
+      "boundary_points": 18,
+      "source_surface_triangles": 13
+    },
+    {
+      "view": "Left",
+      "source_region": 3,
+      "boundary_points": 10,
+      "source_surface_triangles": 12
+    },
+    {
+      "view": "Left",
+      "source_region": 4,
+      "boundary_points": 8,
+      "source_surface_triangles": 7
+    },
+    {
+      "view": "Left",
+      "source_region": 5,
+      "boundary_points": 16,
+      "source_surface_triangles": 16
+    },
+    {
+      "view": "Left",
+      "source_region": 7,
+      "boundary_points": 11,
+      "source_surface_triangles": 11
+    },
+    {
+      "view": "Left",
+      "source_region": 9,
+      "boundary_points": 9,
+      "source_surface_triangles": 8
+    },
+    {
+      "view": "Left",
+      "source_region": 10,
+      "boundary_points": 15,
+      "source_surface_triangles": 15
+    },
+    {
+      "view": "Left",
+      "source_region": 11,
+      "boundary_points": 8,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Left",
+      "source_region": 12,
+      "boundary_points": 8,
+      "source_surface_triangles": 8
+    },
+    {
+      "view": "Left",
+      "source_region": 13,
+      "boundary_points": 15,
+      "source_surface_triangles": 16
+    },
+    {
+      "view": "Left",
+      "source_region": 15,
+      "boundary_points": 12,
+      "source_surface_triangles": 11
+    },
+    {
+      "view": "Left",
+      "source_region": 16,
+      "boundary_points": 7,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Left",
+      "source_region": 17,
+      "boundary_points": 15,
+      "source_surface_triangles": 16
+    },
+    {
+      "view": "Left",
+      "source_region": 18,
+      "boundary_points": 4,
+      "source_surface_triangles": 2
+    },
+    {
+      "view": "Left",
+      "source_region": 19,
+      "boundary_points": 5,
+      "source_surface_triangles": 4
+    },
+    {
+      "view": "Left",
+      "source_region": 20,
+      "boundary_points": 14,
+      "source_surface_triangles": 15
+    },
+    {
+      "view": "Left",
+      "source_region": 21,
+      "boundary_points": 14,
+      "source_surface_triangles": 15
+    },
+    {
+      "view": "Left",
+      "source_region": 22,
+      "boundary_points": 7,
+      "source_surface_triangles": 5
+    },
+    {
+      "view": "Left",
+      "source_region": 23,
+      "boundary_points": 23,
+      "source_surface_triangles": 25
+    },
+    {
+      "view": "Left",
+      "source_region": 24,
+      "boundary_points": 13,
+      "source_surface_triangles": 9
+    },
+    {
+      "view": "Left",
+      "source_region": 25,
+      "boundary_points": 6,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Left",
+      "source_region": 26,
+      "boundary_points": 7,
+      "source_surface_triangles": 4
+    },
+    {
+      "view": "Left",
+      "source_region": 27,
+      "boundary_points": 6,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Left",
+      "source_region": 28,
+      "boundary_points": 8,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Left",
+      "source_region": 29,
+      "boundary_points": 5,
+      "source_surface_triangles": 4
+    },
+    {
+      "view": "Back",
+      "source_region": 1,
+      "boundary_points": 40,
+      "source_surface_triangles": 35
+    },
+    {
+      "view": "Back",
+      "source_region": 2,
+      "boundary_points": 31,
+      "source_surface_triangles": 30
+    },
+    {
+      "view": "Back",
+      "source_region": 3,
+      "boundary_points": 16,
+      "source_surface_triangles": 16
+    },
+    {
+      "view": "Back",
+      "source_region": 4,
+      "boundary_points": 22,
+      "source_surface_triangles": 25
+    },
+    {
+      "view": "Back",
+      "source_region": 5,
+      "boundary_points": 12,
+      "source_surface_triangles": 14
+    },
+    {
+      "view": "Back",
+      "source_region": 6,
+      "boundary_points": 8,
+      "source_surface_triangles": 7
+    },
+    {
+      "view": "Back",
+      "source_region": 7,
+      "boundary_points": 5,
+      "source_surface_triangles": 5
+    },
+    {
+      "view": "Back",
+      "source_region": 8,
+      "boundary_points": 8,
+      "source_surface_triangles": 7
+    },
+    {
+      "view": "Back",
+      "source_region": 9,
+      "boundary_points": 12,
+      "source_surface_triangles": 10
+    },
+    {
+      "view": "Back",
+      "source_region": 10,
+      "boundary_points": 10,
+      "source_surface_triangles": 11
+    },
+    {
+      "view": "Back",
+      "source_region": 11,
+      "boundary_points": 13,
+      "source_surface_triangles": 12
+    },
+    {
+      "view": "Back",
+      "source_region": 12,
+      "boundary_points": 27,
+      "source_surface_triangles": 31
+    },
+    {
+      "view": "Back",
+      "source_region": 13,
+      "boundary_points": 17,
+      "source_surface_triangles": 20
+    },
+    {
+      "view": "Back",
+      "source_region": 14,
+      "boundary_points": 6,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Back",
+      "source_region": 15,
+      "boundary_points": 8,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Back",
+      "source_region": 16,
+      "boundary_points": 4,
+      "source_surface_triangles": 4
+    },
+    {
+      "view": "Back",
+      "source_region": 17,
+      "boundary_points": 6,
+      "source_surface_triangles": 4
+    },
+    {
+      "view": "Back",
+      "source_region": 18,
+      "boundary_points": 9,
+      "source_surface_triangles": 11
+    },
+    {
+      "view": "Back",
+      "source_region": 19,
+      "boundary_points": 5,
+      "source_surface_triangles": 3
+    },
+    {
+      "view": "Back",
+      "source_region": 20,
+      "boundary_points": 25,
+      "source_surface_triangles": 26
+    },
+    {
+      "view": "Back",
+      "source_region": 21,
+      "boundary_points": 9,
+      "source_surface_triangles": 10
+    },
+    {
+      "view": "Back",
+      "source_region": 22,
+      "boundary_points": 4,
+      "source_surface_triangles": 3
+    },
+    {
+      "view": "Back",
+      "source_region": 23,
+      "boundary_points": 6,
+      "source_surface_triangles": 5
+    },
+    {
+      "view": "Back",
+      "source_region": 24,
+      "boundary_points": 12,
+      "source_surface_triangles": 10
+    },
+    {
+      "view": "Back",
+      "source_region": 25,
+      "boundary_points": 4,
+      "source_surface_triangles": 4
+    },
+    {
+      "view": "Back",
+      "source_region": 26,
+      "boundary_points": 9,
+      "source_surface_triangles": 10
+    },
+    {
+      "view": "Back",
+      "source_region": 27,
+      "boundary_points": 6,
+      "source_surface_triangles": 3
+    },
+    {
+      "view": "Back",
+      "source_region": 28,
+      "boundary_points": 5,
+      "source_surface_triangles": 4
+    },
+    {
+      "view": "Back",
+      "source_region": 29,
+      "boundary_points": 9,
+      "source_surface_triangles": 7
+    },
+    {
+      "view": "Back",
+      "source_region": 30,
+      "boundary_points": 11,
+      "source_surface_triangles": 9
+    },
+    {
+      "view": "Back",
+      "source_region": 31,
+      "boundary_points": 9,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Back",
+      "source_region": 32,
+      "boundary_points": 4,
+      "source_surface_triangles": 3
+    },
+    {
+      "view": "Back",
+      "source_region": 33,
+      "boundary_points": 5,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Back",
+      "source_region": 34,
+      "boundary_points": 9,
+      "source_surface_triangles": 7
+    },
+    {
+      "view": "Back",
+      "source_region": 35,
+      "boundary_points": 11,
+      "source_surface_triangles": 12
+    },
+    {
+      "view": "Back",
+      "source_region": 36,
+      "boundary_points": 3,
+      "source_surface_triangles": 1
+    },
+    {
+      "view": "Back",
+      "source_region": 37,
+      "boundary_points": 7,
+      "source_surface_triangles": 5
+    },
+    {
+      "view": "Back",
+      "source_region": 38,
+      "boundary_points": 11,
+      "source_surface_triangles": 11
+    },
+    {
+      "view": "Back",
+      "source_region": 39,
+      "boundary_points": 6,
+      "source_surface_triangles": 5
+    },
+    {
+      "view": "Back",
+      "source_region": 40,
+      "boundary_points": 7,
+      "source_surface_triangles": 7
+    },
+    {
+      "view": "Back",
+      "source_region": 41,
+      "boundary_points": 4,
+      "source_surface_triangles": 3
+    },
+    {
+      "view": "Back",
+      "source_region": 42,
+      "boundary_points": 6,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Back",
+      "source_region": 43,
+      "boundary_points": 9,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Back",
+      "source_region": 44,
+      "boundary_points": 8,
+      "source_surface_triangles": 7
+    },
+    {
+      "view": "Right",
+      "source_region": 1,
+      "boundary_points": 46,
+      "source_surface_triangles": 45
+    },
+    {
+      "view": "Right",
+      "source_region": 2,
+      "boundary_points": 12,
+      "source_surface_triangles": 12
+    },
+    {
+      "view": "Right",
+      "source_region": 4,
+      "boundary_points": 8,
+      "source_surface_triangles": 8
+    },
+    {
+      "view": "Right",
+      "source_region": 6,
+      "boundary_points": 14,
+      "source_surface_triangles": 16
+    },
+    {
+      "view": "Right",
+      "source_region": 7,
+      "boundary_points": 10,
+      "source_surface_triangles": 9
+    },
+    {
+      "view": "Right",
+      "source_region": 8,
+      "boundary_points": 7,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Right",
+      "source_region": 9,
+      "boundary_points": 8,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Right",
+      "source_region": 10,
+      "boundary_points": 9,
+      "source_surface_triangles": 7
+    },
+    {
+      "view": "Right",
+      "source_region": 11,
+      "boundary_points": 5,
+      "source_surface_triangles": 2
+    },
+    {
+      "view": "Right",
+      "source_region": 12,
+      "boundary_points": 5,
+      "source_surface_triangles": 4
+    },
+    {
+      "view": "Right",
+      "source_region": 13,
+      "boundary_points": 13,
+      "source_surface_triangles": 13
+    },
+    {
+      "view": "Right",
+      "source_region": 14,
+      "boundary_points": 21,
+      "source_surface_triangles": 24
+    },
+    {
+      "view": "Right",
+      "source_region": 15,
+      "boundary_points": 6,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Right",
+      "source_region": 16,
+      "boundary_points": 12,
+      "source_surface_triangles": 13
+    },
+    {
+      "view": "Right",
+      "source_region": 17,
+      "boundary_points": 16,
+      "source_surface_triangles": 18
+    },
+    {
+      "view": "Right",
+      "source_region": 18,
+      "boundary_points": 7,
+      "source_surface_triangles": 4
+    },
+    {
+      "view": "Right",
+      "source_region": 19,
+      "boundary_points": 8,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Right",
+      "source_region": 20,
+      "boundary_points": 16,
+      "source_surface_triangles": 16
+    },
+    {
+      "view": "Right",
+      "source_region": 21,
+      "boundary_points": 7,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Right",
+      "source_region": 22,
+      "boundary_points": 8,
+      "source_surface_triangles": 6
+    },
+    {
+      "view": "Right",
+      "source_region": 23,
+      "boundary_points": 7,
+      "source_surface_triangles": 5
+    },
+    {
+      "view": "Right",
+      "source_region": 24,
+      "boundary_points": 8,
+      "source_surface_triangles": 4
+    },
+    {
+      "view": "Right",
+      "source_region": 25,
+      "boundary_points": 10,
+      "source_surface_triangles": 10
+    },
+    {
+      "view": "Right",
+      "source_region": 26,
+      "boundary_points": 7,
+      "source_surface_triangles": 5
+    },
+    {
+      "view": "Right",
+      "source_region": 27,
+      "boundary_points": 6,
+      "source_surface_triangles": 3
+    }
+  ],
+  "scalp_uses_actual_unchanged_head_surface": true,
+  "head_surface_clearance_samples": [
+    {
+      "head_face": 0,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 1,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 2,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 3,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 4,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 6,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 7,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 8,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 10,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 11,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 13,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 14,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 15,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 17,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 18,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 20,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 21,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 27,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 28,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 29,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 30,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 31,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 32,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 33,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 36,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 37,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 41,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 42,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 46,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 47,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 48,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 49,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 50,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 51,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 52,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 53,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 54,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 55,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 56,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 57,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 58,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 59,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 60,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 61,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 62,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 63,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 64,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 65,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 66,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 67,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 68,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 71,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 72,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 73,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 74,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 75,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 76,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 77,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 78,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 79,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 80,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 81,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 82,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 83,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 84,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 85,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 86,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 87,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 88,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 89,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 90,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 91,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 92,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 93,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 94,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 96,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 97,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 98,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 100,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 101,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 102,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 103,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 104,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 105,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 106,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 107,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 108,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 109,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 110,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 111,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 112,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 113,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 114,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 115,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 116,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 117,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 118,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 119,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 120,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 121,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 122,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 123,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 124,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 125,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 126,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 127,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 128,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 129,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 130,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 131,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 132,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 133,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 134,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 135,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 136,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 137,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 138,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 139,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 140,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 141,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 142,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 143,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 145,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 146,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 147,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 149,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 150,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 151,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 152,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 153,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 154,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 155,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 156,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 157,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 158,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 159,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 163,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 164,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 165,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 166,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 167,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 168,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 169,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 170,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 171,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 172,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 173,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 174,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 175,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 176,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 177,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 182,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 183,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 184,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 185,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 186,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 189,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 190,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 192,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 194,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 195,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 196,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 197,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 198,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 199,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 200,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 201,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 202,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 203,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 204,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 205,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 206,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 207,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 208,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 209,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 210,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 211,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 212,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 213,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 214,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 215,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 219,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 220,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 221,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 222,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 223,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 224,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 225,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 226,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 227,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 228,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 230,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 231,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 232,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 233,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 237,
+      "outer_cover_found": true
+    },
+    {
+      "head_face": 239,
+      "outer_cover_found": true
+    }
+  ],
+  "head_surface_clearance_failures": 0,
+  "occluded_internal_head_faces_excluded_from_visible_clearance": [
+    9,
+    16,
+    19,
+    35,
+    69,
+    70,
+    95,
+    99,
+    144,
+    148,
+    160,
+    161,
+    162,
+    181,
+    216,
+    217,
+    218,
+    229,
+    234,
+    235,
+    238,
+    240
+  ],
+  "local_head_face_coverage_repairs": [
+    0,
+    9,
+    50
+  ],
+  "hair_construction": "Continuous six-sided closed wave volumes from source-pixel front curves, coherent rear drape, paired swept parting, single crown curl, actual-head scalp.",
+  "wave_lock_records": [
+    {
+      "name": "FrontWave.L.1",
+      "control_points_m": [
+        [
+          -0.09473684430122375,
+          -0.10000000149011612,
+          1.6473684310913086
+        ],
+        [
+          -0.10818713903427124,
+          -0.10100027918815613,
+          1.6281870603561401
+        ],
+        [
+          -0.12666666507720947,
+          -0.10200054943561554,
+          1.6008187532424927
+        ],
+        [
+          -0.14000000059604645,
+          -0.10000000149011612,
+          1.5736842155456543
+        ],
+        [
+          -0.14362572133541107,
+          -0.0951312929391861,
+          1.5488498210906982
+        ],
+        [
+          -0.14210528135299683,
+          -0.08726176619529724,
+          1.52424955368042
+        ],
+        [
+          -0.13894736766815186,
+          -0.07299256324768066,
+          1.5021052360534668
+        ],
+        [
+          -0.13286548852920532,
+          -0.04782162606716156,
+          1.4840154647827148
+        ],
+        [
+          -0.12514619529247284,
+          -0.01625102572143078,
+          1.4683820009231567
+        ],
+        [
+          -0.12315789610147476,
+          0.011611804366111755,
+          1.4526315927505493
+        ],
+        [
+          -0.13095515966415405,
+          0.03340008109807968,
+          1.4355555772781372
+        ],
+        [
+          -0.14448343217372894,
+          0.051480598747730255,
+          1.4183626174926758
+        ],
+        [
+          -0.15894736349582672,
+          0.0628463476896286,
+          1.4021052122116089
+        ],
+        [
+          -0.1757504791021347,
+          0.06404903531074524,
+          1.3875633478164673
+        ],
+        [
+          -0.19348928332328796,
+          0.058536939322948456,
+          1.3739571571350098
+        ],
+        [
+          -0.20315790176391602,
+          0.0536479614675045,
+          1.3600000143051147
+        ],
+        [
+          -0.20019493997097015,
+          0.05170004814863205,
+          1.3449512720108032
+        ],
+        [
+          -0.18916179239749908,
+          0.05037524178624153,
+          1.3295515775680542
+        ],
+        [
+          -0.1747368425130844,
+          0.05005753040313721,
+          1.3147368431091309
+        ],
+        [
+          -0.15458089113235474,
+          0.050997890532016754,
+          1.3012475967407227
+        ],
+        [
+          -0.13103312253952026,
+          0.052945345640182495,
+          1.288343071937561
+        ],
+        [
+          -0.11578947305679321,
+          0.05553099885582924,
+          1.2747368812561035
+        ],
+        [
+          -0.11403508484363556,
+          0.05888389050960541,
+          1.2598440647125244
+        ],
+        [
+          -0.12058480083942413,
+          0.06287497282028198,
+          1.244249701499939
+        ],
+        [
+          -0.1315789520740509,
+          0.0667482390999794,
+          1.2284210920333862
+        ],
+        [
+          -0.15056529641151428,
+          0.0704798474907875,
+          1.2126705646514893
+        ],
+        [
+          -0.17399610579013824,
+          0.07409361749887466,
+          1.196686029434204
+        ],
+        [
+          -0.18736842274665833,
+          0.0769050195813179,
+          1.1799999475479126
+        ],
+        [
+          -0.18413256108760834,
+          0.07875179499387741,
+          1.1621053218841553
+        ],
+        [
+          -0.17083820700645447,
+          0.079796202480793,
+          1.1435089111328125
+        ],
+        [
+          -0.15263158082962036,
+          0.07984037697315216,
+          1.1252632141113281
+        ],
+        [
+          -0.1268616020679474,
+          0.07868210226297379,
+          1.1065887212753296
+        ],
+        [
+          -0.10960482060909271,
+          0.07652360200881958,
+          1.0882651805877686
+        ],
+        [
+          -0.10281303524971008,
+          0.07377375662326813,
+          1.0736842155456543
+        ],
+        [
+          -0.09271165728569031,
+          0.06994996219873428,
+          1.064561367034912
+        ],
+        [
+          -0.08274921774864197,
+          0.06553482264280319,
+          1.0591812133789062
+        ],
+        [
+          -0.07515804469585419,
+          0.06238509714603424,
+          1.0557894706726074
+        ]
+      ],
+      "half_width_m": 0.026,
+      "half_depth_m": 0.012
+    },
+    {
+      "name": "FrontWave.L.2",
+      "control_points_m": [
+        [
+          -0.031578946858644485,
+          -0.10000000149011612,
+          1.7000000476837158
+        ],
+        [
+          -0.048927877098321915,
+          -0.10057692229747772,
+          1.6719298362731934
+        ],
+        [
+          -0.07329435646533966,
+          -0.10115384310483932,
+          1.6321640014648438
+        ],
+        [
+          -0.09473684430122375,
+          -0.10000000149011612,
+          1.5947368144989014
+        ],
+        [
+          -0.11142300069332123,
+          -0.09892693907022476,
+          1.564327359199524
+        ],
+        [
+          -0.12518519163131714,
+          -0.0961230993270874,
+          1.5362571477890015
+        ],
+        [
+          -0.1315789520740509,
+          -0.08442309498786926,
+          1.5105262994766235
+        ],
+        [
+          -0.1247173473238945,
+          -0.056438423693180084,
+          1.487524390220642
+        ],
+        [
+          -0.11048734188079834,
+          -0.019557584077119827,
+          1.466861605644226
+        ],
+        [
+          -0.10210525989532471,
+          0.011219315230846405,
+          1.4473683834075928
+        ],
+        [
+          -0.10499024391174316,
+          0.030413813889026642,
+          1.4294347763061523
+        ],
+        [
+          -0.11372319608926773,
+          0.04350437596440315,
+          1.412670373916626
+        ],
+        [
+          -0.12526315450668335,
+          0.05192636325955391,
+          1.394736886024475
+        ],
+        [
+          -0.14241714775562286,
+          0.054278865456581116,
+          1.3736844062805176
+        ],
+        [
+          -0.16237817704677582,
+          0.05196277052164078,
+          1.3514620065689087
+        ],
+        [
+          -0.17368420958518982,
+          0.05061613768339157,
+          1.3315789699554443
+        ],
+        [
+          -0.17037037014961243,
+          0.05228487774729729,
+          1.3159843683242798
+        ],
+        [
+          -0.15840154886245728,
+          0.05492306873202324,
+          1.3027290105819702
+        ],
+        [
+          -0.14421053230762482,
+          0.05803096666932106,
+          1.2894736528396606
+        ],
+        [
+          -0.12658870220184326,
+          0.06170353665947914,
+          1.27582848072052
+        ],
+        [
+          -0.10674464702606201,
+          0.06584580987691879,
+          1.2621831893920898
+        ],
+        [
+          -0.09473684430122375,
+          0.06967312097549438,
+          1.2473684549331665
+        ],
+        [
+          -0.09598441421985626,
+          0.07312178611755371,
+          1.2304093837738037
+        ],
+        [
+          -0.10506822168827057,
+          0.07625549286603928,
+          1.2122808694839478
+        ],
+        [
+          -0.11578947305679321,
+          0.07848062366247177,
+          1.1947368383407593
+        ],
+        [
+          -0.12966860830783844,
+          0.07961347699165344,
+          1.1783626079559326
+        ],
+        [
+          -0.145185187458992,
+          0.07983773946762085,
+          1.1625730991363525
+        ],
+        [
+          -0.15157894790172577,
+          0.07911095768213272,
+          1.1473684310913086
+        ],
+        [
+          -0.14265106618404388,
+          0.07724081724882126,
+          1.1327486038208008
+        ],
+        [
+          -0.1246003806591034,
+          0.07441961765289307,
+          1.11871337890625
+        ],
+        [
+          -0.10526315867900848,
+          0.0711817741394043,
+          1.105263113975525
+        ],
+        [
+          -0.10287386178970337,
+          0.06713399291038513,
+          1.0912280082702637
+        ],
+        [
+          -0.09674744307994843,
+          0.06266956776380539,
+          1.0777777433395386
+        ],
+        [
+          -0.08989488333463669,
+          0.05950281396508217,
+          1.0684210062026978
+        ]
+      ],
+      "half_width_m": 0.026,
+      "half_depth_m": 0.012
+    },
+    {
+      "name": "FrontWave.L.3",
+      "control_points_m": [
+        [
+          -0.0021052630618214607,
+          -0.10000000149011612,
+          1.7000000476837158
+        ],
+        [
+          -0.014541911892592907,
+          -0.1000235378742218,
+          1.6746588945388794
+        ],
+        [
+          -0.03200779855251312,
+          -0.10004708915948868,
+          1.6387914419174194
+        ],
+        [
+          -0.04736842215061188,
+          -0.10000000149011612,
+          1.605263113975525
+        ],
+        [
+          -0.05812865495681763,
+          -0.10242435336112976,
+          1.5787523984909058
+        ],
+        [
+          -0.07137894630432129,
+          -0.10477808117866516,
+          1.5545806884765625
+        ],
+        [
+          -0.09664210677146912,
+          -0.09936439245939255,
+          1.5315788984298706
+        ],
+        [
+          -0.09243158251047134,
+          -0.08106640726327896,
+          1.5093567371368408
+        ],
+        [
+          -0.0850631594657898,
+          -0.05500099062919617,
+          1.4883038997650146
+        ],
+        [
+          -0.08421052992343903,
+          -0.028821934014558792,
+          1.4684211015701294
+        ],
+        [
+          -0.08187135308980942,
+          -0.0030611236579716206,
+          1.4497076272964478
+        ],
+        [
+          -0.07742691040039062,
+          0.022813335061073303,
+          1.4321637153625488
+        ],
+        [
+          -0.07578947395086288,
+          0.04274335876107216,
+          1.4157894849777222
+        ],
+        [
+          -0.07929825037717819,
+          0.05296746641397476,
+          1.4009746313095093
+        ],
+        [
+          -0.08561402559280396,
+          0.057247139513492584,
+          1.387329339981079
+        ],
+        [
+          -0.09263157844543457,
+          0.06080876663327217,
+          1.3736841678619385
+        ],
+        [
+          -0.10113060474395752,
+          0.06532162427902222,
+          1.3596490621566772
+        ],
+        [
+          -0.11033138632774353,
+          0.06911643594503403,
+          1.3456141948699951
+        ],
+        [
+          -0.11578947305679321,
+          0.07241170108318329,
+          1.3315789699554443
+        ],
+        [
+          -0.11555555462837219,
+          0.0754399374127388,
+          1.317543864250183
+        ],
+        [
+          -0.11157894879579544,
+          0.07796862721443176,
+          1.3035086393356323
+        ],
+        [
+          -0.10526315867900848,
+          0.07951879501342773,
+          1.2894736528396606
+        ],
+        [
+          -0.09450292587280273,
+          0.07989255338907242,
+          1.27582848072052
+        ],
+        [
+          -0.08140349388122559,
+          0.07928775250911713,
+          1.2621831893920898
+        ],
+        [
+          -0.0736842080950737,
+          0.07781898230314255,
+          1.2473684549331665
+        ],
+        [
+          -0.07559453696012497,
+          0.07531153410673141,
+          1.2302143573760986
+        ],
+        [
+          -0.08288498222827911,
+          0.0719401016831398,
+          1.2118909358978271
+        ],
+        [
+          -0.09052631258964539,
+          0.06834334880113602,
+          1.1947368383407593
+        ],
+        [
+          -0.09925925731658936,
+          0.06447568535804749,
+          1.180311918258667
+        ],
+        [
+          -0.10834307223558426,
+          0.06038268655538559,
+          1.1670564413070679
+        ],
+        [
+          -0.11052631586790085,
+          0.056839682161808014,
+          1.1526315212249756
+        ],
+        [
+          -0.10070175677537918,
+          0.05395787954330444,
+          1.1345807313919067
+        ],
+        [
+          -0.08397660404443741,
+          0.051626067608594894,
+          1.1153606176376343
+        ],
+        [
+          -0.06842105090618134,
+          0.050285957753658295,
+          1.100000023841858
+        ],
+        [
+          -0.1012013629078865,
+          0.0505031980574131,
+          1.090799331665039
+        ],
+        [
+          -0.09811573475599289,
+          0.05171213671565056,
+          1.0854580402374268
+        ],
+        [
+          -0.0950932428240776,
+          0.05265757068991661,
+          1.082105278968811
+        ]
+      ],
+      "half_width_m": 0.022,
+      "half_depth_m": 0.012
+    },
+    {
+      "name": "FrontWave.L.4",
+      "control_points_m": [
+        [
+          -0.05473684147000313,
+          -0.10000000149011612,
+          1.6789473295211792
+        ],
+        [
+          -0.07126705348491669,
+          -0.10083411633968353,
+          1.6521637439727783
+        ],
+        [
+          -0.09399610757827759,
+          -0.10166823863983154,
+          1.6142691373825073
+        ],
+        [
+          -0.11052631586790085,
+          -0.10000000149011612,
+          1.5789474248886108
+        ],
+        [
+          -0.11536062508821487,
+          -0.09641386568546295,
+          1.5507992506027222
+        ],
+        [
+          -0.11399610340595245,
+          -0.09032539278268814,
+          1.525224208831787
+        ],
+        [
+          -0.11052631586790085,
+          -0.0774788036942482,
+          1.5021052360534668
+        ],
+        [
+          -0.10389864444732666,
+          -0.05326000601053238,
+          1.4822221994400024
+        ],
+        [
+          -0.09516569972038269,
+          -0.022283097729086876,
+          1.4647952318191528
+        ],
+        [
+          -0.09157894551753998,
+          0.005865371320396662,
+          1.4473683834075928
+        ],
+        [
+          -0.09695906192064285,
+          0.028779946267604828,
+          1.4292787313461304
+        ],
+        [
+          -0.10748538374900818,
+          0.048866093158721924,
+          1.4111888408660889
+        ],
+        [
+          -0.11894737184047699,
+          0.0637536570429802,
+          1.3926315307617188
+        ],
+        [
+          -0.1325926035642624,
+          0.07114114612340927,
+          1.3730603456497192
+        ],
+        [
+          -0.14717347919940948,
+          0.07333007454872131,
+          1.3530213832855225
+        ],
+        [
+          -0.15473684668540955,
+          0.07485479861497879,
+          1.3336842060089111
+        ],
+        [
+          -0.15115009248256683,
+          0.07734189182519913,
+          1.315165638923645
+        ],
+        [
+          -0.1405458152294159,
+          0.0791647732257843,
+          1.2973490953445435
+        ],
+        [
+          -0.12736842036247253,
+          0.07997815310955048,
+          1.281052589416504
+        ],
+        [
+          -0.10951266437768936,
+          0.07957791537046432,
+          1.267680287361145
+        ],
+        [
+          -0.08908381313085556,
+          0.07816815376281738,
+          1.2558284997940063
+        ],
+        [
+          -0.07684210687875748,
+          0.07601595669984818,
+          1.24210524559021
+        ],
+        [
+          -0.07883041352033615,
+          0.0729711726307869,
+          1.2243274450302124
+        ],
+        [
+          -0.08900585770606995,
+          0.06918392330408096,
+          1.2046782970428467
+        ],
+        [
+          -0.10000000149011612,
+          0.06537163257598877,
+          1.1863157749176025
+        ],
+        [
+          -0.11239765584468842,
+          0.06152922660112381,
+          1.1707602739334106
+        ],
+        [
+          -0.12561403214931488,
+          0.05766177177429199,
+          1.1564912796020508
+        ],
+        [
+          -0.1305263191461563,
+          0.05450187996029854,
+          1.142105221748352
+        ],
+        [
+          -0.12101364880800247,
+          0.052192606031894684,
+          1.1266666650772095
+        ],
+        [
+          -0.1031968742609024,
+          0.05059089511632919,
+          1.111111044883728
+        ],
+        [
+          -0.10421112924814224,
+          0.0500001460313797,
+          1.0968420505523682
+        ],
+        [
+          -0.10178395360708237,
+          0.05102875083684921,
+          1.083508849143982
+        ],
+        [
+          -0.09417091310024261,
+          0.05306832864880562,
+          1.0714619159698486
+        ],
+        [
+          -0.08561956137418747,
+          0.054597124457359314,
+          1.0631579160690308
+        ]
+      ],
+      "half_width_m": 0.022,
+      "half_depth_m": 0.012
+    },
+    {
+      "name": "FrontWave.R.1",
+      "control_points_m": [
+        [
+          0.09473684430122375,
+          -0.10000000149011612,
+          1.6473684310913086
+        ],
+        [
+          0.10907834023237228,
+          -0.10100027918815613,
+          1.6281870603561401
+        ],
+        [
+          0.1288069784641266,
+          -0.10200054943561554,
+          1.6008187532424927
+        ],
+        [
+          0.14322109520435333,
+          -0.10000000149011612,
+          1.5736842155456543
+        ],
+        [
+          0.14761359989643097,
+          -0.0951312929391861,
+          1.5488498210906982
+        ],
+        [
+          0.14669156074523926,
+          -0.08726176619529724,
+          1.52424955368042
+        ],
+        [
+          0.1438746154308319,
+          -0.07299256324768066,
+          1.5021052360534668
+        ],
+        [
+          0.13783584535121918,
+          -0.04782162606716156,
+          1.4840154647827148
+        ],
+        [
+          0.12990215420722961,
+          -0.01625102572143078,
+          1.4683820009231567
+        ],
+        [
+          0.12747393548488617,
+          0.011611804366111755,
+          1.4526315927505493
+        ],
+        [
+          0.1345703899860382,
+          0.03340008109807968,
+          1.4355555772781372
+        ],
+        [
+          0.14717227220535278,
+          0.051480598747730255,
+          1.4183626174926758
+        ],
+        [
+          0.16062231361865997,
+          0.0628463476896286,
+          1.4021052122116089
+        ],
+        [
+          0.17631027102470398,
+          0.06404903531074524,
+          1.3875633478164673
+        ],
+        [
+          0.1928464025259018,
+          0.058536939322948456,
+          1.3739571571350098
+        ],
+        [
+          0.20140397548675537,
+          0.0536479614675045,
+          1.3600000143051147
+        ],
+        [
+          0.19743601977825165,
+          0.05170004814863205,
+          1.3449512720108032
+        ],
+        [
+          0.18548953533172607,
+          0.05037524178624153,
+          1.3295515775680542
+        ],
+        [
+          0.17037896811962128,
+          0.05005753040313721,
+          1.3147368431091309
+        ],
+        [
+          0.1498008370399475,
+          0.050997890532016754,
+          1.3012475967407227
+        ],
+        [
+          0.1260586380958557,
+          0.052945345640182495,
+          1.288343071937561
+        ],
+        [
+          0.11087720841169357,
+          0.05553099885582924,
+          1.2747368812561035
+        ],
+        [
+          0.10948201268911362,
+          0.05888389050960541,
+          1.2598440647125244
+        ],
+        [
+          0.1166476309299469,
+          0.06287497282028198,
+          1.244249701499939
+        ],
+        [
+          0.12842261791229248,
+          0.0667482390999794,
+          1.2284210920333862
+        ],
+        [
+          0.14838062226772308,
+          0.0704798474907875,
+          1.2126705646514893
+        ],
+        [
+          0.1729479879140854,
+          0.07409361749887466,
+          1.196686029434204
+        ],
+        [
+          0.187452495098114,
+          0.0769050195813179,
+          1.1799999475479126
+        ],
+        [
+          0.18534372746944427,
+          0.07875179499387741,
+          1.1621053218841553
+        ],
+        [
+          0.17317208647727966,
+          0.079796202480793,
+          1.1435089111328125
+        ],
+        [
+          0.1559165120124817,
+          0.07984037697315216,
+          1.1252632141113281
+        ],
+        [
+          0.13089901208877563,
+          0.07868210226297379,
+          1.1065887212753296
+        ],
+        [
+          0.10079755634069443,
+          0.07652360200881958,
+          1.0882651805877686
+        ],
+        [
+          0.12597092986106873,
+          0.07377375662326813,
+          1.0736842155456543
+        ],
+        [
+          0.11481691896915436,
+          0.06994996219873428,
+          1.064561367034912
+        ],
+        [
+          0.10485447943210602,
+          0.06553482264280319,
+          1.0591812133789062
+        ],
+        [
+          0.09621067345142365,
+          0.06238509714603424,
+          1.0557894706726074
+        ]
+      ],
+      "half_width_m": 0.026,
+      "half_depth_m": 0.012
+    },
+    {
+      "name": "FrontWave.R.2",
+      "control_points_m": [
+        [
+          0.03578630089759827,
+          -0.10000000149011612,
+          1.6970000267028809
+        ],
+        [
+          0.05341629683971405,
+          -0.10057692229747772,
+          1.6689298152923584
+        ],
+        [
+          0.0781472772359848,
+          -0.10115384310483932,
+          1.6291636228561401
+        ],
+        [
+          0.09969516843557358,
+          -0.10000000149011612,
+          1.5917367935180664
+        ],
+        [
+          0.11608590185642242,
+          -0.09892693907022476,
+          1.561327338218689
+        ],
+        [
+          0.1292935311794281,
+          -0.0961230993270874,
+          1.533257246017456
+        ],
+        [
+          0.1349562704563141,
+          -0.08442309498786926,
+          1.5075262784957886
+        ],
+        [
+          0.1271594911813736,
+          -0.056438423693180084,
+          1.4845243692398071
+        ],
+        [
+          0.11181779205799103,
+          -0.019557584077119827,
+          1.4638614654541016
+        ],
+        [
+          0.10231316834688187,
+          0.011219315230846405,
+          1.4443683624267578
+        ],
+        [
+          0.10406304895877838,
+          0.030413813889026642,
+          1.4264347553253174
+        ],
+        [
+          0.1116500198841095,
+          0.04350437596440315,
+          1.4096704721450806
+        ],
+        [
+          0.12220387160778046,
+          0.05192636325955391,
+          1.3917368650436401
+        ],
+        [
+          0.13855668902397156,
+          0.054278865456581116,
+          1.370684266090393
+        ],
+        [
+          0.1578763872385025,
+          0.05196277052164078,
+          1.3484619855880737
+        ],
+        [
+          0.16879655420780182,
+          0.05061613768339157,
+          1.3285789489746094
+        ],
+        [
+          0.16539227962493896,
+          0.05228487774729729,
+          1.3129843473434448
+        ],
+        [
+          0.1535884588956833,
+          0.05492306873202324,
+          1.2997291088104248
+        ],
+        [
+          0.1397932469844818,
+          0.05803096666932106,
+          1.2864736318588257
+        ],
+        [
+          0.12283425033092499,
+          0.06170353665947914,
+          1.272828459739685
+        ],
+        [
+          0.10388387739658356,
+          0.06584580987691879,
+          1.2591831684112549
+        ],
+        [
+          0.09286745637655258,
+          0.06967312097549438,
+          1.2443684339523315
+        ],
+        [
+          0.09521938860416412,
+          0.07312178611755371,
+          1.2274093627929688
+        ],
+        [
+          0.10550527274608612,
+          0.07625549286603928,
+          1.2092806100845337
+        ],
+        [
+          0.11734718084335327,
+          0.07848062366247177,
+          1.1917368173599243
+        ],
+        [
+          0.13225282728672028,
+          0.07961347699165344,
+          1.1753625869750977
+        ],
+        [
+          0.14871448278427124,
+          0.07983773946762085,
+          1.1595731973648071
+        ],
+        [
+          0.15583112835884094,
+          0.07911095768213272,
+          1.1443684101104736
+        ],
+        [
+          0.14736908674240112,
+          0.07724081724882126,
+          1.1297485828399658
+        ],
+        [
+          0.12956205010414124,
+          0.07441961765289307,
+          1.1157135963439941
+        ],
+        [
+          0.11020994931459427,
+          0.0711817741394043,
+          1.1022632122039795
+        ],
+        [
+          0.08919306844472885,
+          0.06713399291038513,
+          1.0882282257080078
+        ],
+        [
+          0.11885270476341248,
+          0.06266956776380539,
+          1.0747777223587036
+        ],
+        [
+          0.10989488661289215,
+          0.05950281396508217,
+          1.0654211044311523
+        ]
+      ],
+      "half_width_m": 0.026,
+      "half_depth_m": 0.012
+    },
+    {
+      "name": "FrontWave.R.3",
+      "control_points_m": [
+        [
+          0.006651750300079584,
+          -0.10000000149011612,
+          1.694000005722046
+        ],
+        [
+          0.018500912934541702,
+          -0.1000235378742218,
+          1.6686588525772095
+        ],
+        [
+          0.03511158376932144,
+          -0.10004708915948868,
+          1.6327913999557495
+        ],
+        [
+          0.051055341958999634,
+          -0.10000000149011612,
+          1.5992631912231445
+        ],
+        [
+          0.07436643540859222,
+          -0.10242435336112976,
+          1.5727524757385254
+        ],
+        [
+          0.11137894541025162,
+          -0.10477808117866516,
+          1.5485808849334717
+        ],
+        [
+          0.11032631248235703,
+          -0.09936439245939255,
+          1.5255789756774902
+        ],
+        [
+          0.10506315529346466,
+          -0.08106640726327896,
+          1.5033568143844604
+        ],
+        [
+          0.09558947384357452,
+          -0.05500099062919617,
+          1.4823040962219238
+        ],
+        [
+          0.08085263520479202,
+          -0.028821934014558792,
+          1.4624210596084595
+        ],
+        [
+          0.07725419104099274,
+          -0.0030611236579716206,
+          1.4437077045440674
+        ],
+        [
+          0.07249777019023895,
+          0.022813335061073303,
+          1.426163673400879
+        ],
+        [
+          0.07080864906311035,
+          0.04274335876107216,
+          1.4097894430160522
+        ],
+        [
+          0.07456681877374649,
+          0.05296746641397476,
+          1.3949745893478394
+        ],
+        [
+          0.08139229565858841,
+          0.057247139513492584,
+          1.3813294172286987
+        ],
+        [
+          0.08910387754440308,
+          0.06080876663327217,
+          1.367684245109558
+        ],
+        [
+          0.09851018339395523,
+          0.06532162427902222,
+          1.3536491394042969
+        ],
+        [
+          0.10880259424448013,
+          0.06911643594503403,
+          1.339613914489746
+        ],
+        [
+          0.11537402868270874,
+          0.07241170108318329,
+          1.3255789279937744
+        ],
+        [
+          0.11627855896949768,
+          0.0754399374127388,
+          1.3115438222885132
+        ],
+        [
+          0.11346212774515152,
+          0.07796862721443176,
+          1.2975088357925415
+        ],
+        [
+          0.10815535485744476,
+          0.07951879501342773,
+          1.2834737300872803
+        ],
+        [
+          0.0982293039560318,
+          0.07989255338907242,
+          1.26982843875885
+        ],
+        [
+          0.08581294119358063,
+          0.07928775250911713,
+          1.25618314743042
+        ],
+        [
+          0.07852380722761154,
+          0.07781898230314255,
+          1.2413684129714966
+        ],
+        [
+          0.0805717334151268,
+          0.07531153410673141,
+          1.2242143154144287
+        ],
+        [
+          0.08774688094854355,
+          0.0719401016831398,
+          1.2058908939361572
+        ],
+        [
+          0.09503717720508575,
+          0.06834334880113602,
+          1.1887367963790894
+        ],
+        [
+          0.10314641147851944,
+          0.06447568535804749,
+          1.174311876296997
+        ],
+        [
+          0.11137079447507858,
+          0.06038268655538559,
+          1.161056637763977
+        ],
+        [
+          0.11258690804243088,
+          0.056839682161808014,
+          1.1466315984725952
+        ],
+        [
+          0.10167066752910614,
+          0.05395787954330444,
+          1.1285808086395264
+        ],
+        [
+          0.09274253994226456,
+          0.051626067608594894,
+          1.1093605756759644
+        ],
+        [
+          0.08229928463697433,
+          0.050285957753658295,
+          1.093999981880188
+        ],
+        [
+          0.12435925751924515,
+          0.0505031980574131,
+          1.0847992897033691
+        ],
+        [
+          0.12022099643945694,
+          0.05171213671565056,
+          1.0794579982757568
+        ],
+        [
+          0.11719850450754166,
+          0.05265757068991661,
+          1.0761052370071411
+        ]
+      ],
+      "half_width_m": 0.022,
+      "half_depth_m": 0.012
+    },
+    {
+      "name": "FrontWave.R.4",
+      "control_points_m": [
+        [
+          0.0554424412548542,
+          -0.10000000149011612,
+          1.6699473857879639
+        ],
+        [
+          0.07105675339698792,
+          -0.10083411633968353,
+          1.643163800239563
+        ],
+        [
+          0.09249714016914368,
+          -0.10166823863983154,
+          1.605268955230713
+        ],
+        [
+          0.10787713527679443,
+          -0.10000000149011612,
+          1.569947361946106
+        ],
+        [
+          0.11243157833814621,
+          -0.09641386568546295,
+          1.5417993068695068
+        ],
+        [
+          0.10972912609577179,
+          -0.09032539278268814,
+          1.5162242650985718
+        ],
+        [
+          0.10576830804347992,
+          -0.0774788036942482,
+          1.4931052923202515
+        ],
+        [
+          0.09893721342086792,
+          -0.05326000601053238,
+          1.4732221364974976
+        ],
+        [
+          0.09024949371814728,
+          -0.022283097729086876,
+          1.4557952880859375
+        ],
+        [
+          0.08694987744092941,
+          0.005865371320396662,
+          1.4383684396743774
+        ],
+        [
+          0.0928969457745552,
+          0.028779946267604828,
+          1.420278787612915
+        ],
+        [
+          0.10423211008310318,
+          0.048866093158721924,
+          1.4021892547607422
+        ],
+        [
+          0.11662435531616211,
+          0.0637536570429802,
+          1.3836315870285034
+        ],
+        [
+          0.13134025037288666,
+          0.07114114612340927,
+          1.364060401916504
+        ],
+        [
+          0.14711323380470276,
+          0.07333007454872131,
+          1.3440214395523071
+        ],
+        [
+          0.15581244230270386,
+          0.07485479861497879,
+          1.3246842622756958
+        ],
+        [
+          0.1532965451478958,
+          0.07734189182519913,
+          1.3061656951904297
+        ],
+        [
+          0.14370688796043396,
+          0.0791647732257843,
+          1.2883490324020386
+        ],
+        [
+          0.1313367635011673,
+          0.07997815310955048,
+          1.2720526456832886
+        ],
+        [
+          0.11404839158058167,
+          0.07957791537046432,
+          1.2586803436279297
+        ],
+        [
+          0.09397953748703003,
+          0.07816815376281738,
+          1.2468284368515015
+        ],
+        [
+          0.08183681219816208,
+          0.07601595669984818,
+          1.2331053018569946
+        ],
+        [
+          0.08362217247486115,
+          0.0729711726307869,
+          1.215327501296997
+        ],
+        [
+          0.0933336690068245,
+          0.06918392330408096,
+          1.195678472518921
+        ],
+        [
+          0.10367198288440704,
+          0.06537163257598877,
+          1.1773158311843872
+        ],
+        [
+          0.11519183963537216,
+          0.06152922660112381,
+          1.1617603302001953
+        ],
+        [
+          0.12733852863311768,
+          0.05766177177429199,
+          1.1474913358688354
+        ],
+        [
+          0.1311485916376114,
+          0.05450187996029854,
+          1.1331052780151367
+        ],
+        [
+          0.12049608677625656,
+          0.052192606031894684,
+          1.1176667213439941
+        ],
+        [
+          0.10150699317455292,
+          0.05059089511632919,
+          1.1021111011505127
+        ],
+        [
+          0.08359568566083908,
+          0.0500001460313797,
+          1.0878421068191528
+        ],
+        [
+          0.12178395688533783,
+          0.05102875083684921,
+          1.0745086669921875
+        ],
+        [
+          0.10890775918960571,
+          0.05306832864880562,
+          1.0624620914459229
+        ],
+        [
+          0.04574314132332802,
+          0.054597124457359314,
+          1.0541578531265259
+        ]
+      ],
+      "half_width_m": 0.022,
+      "half_depth_m": 0.012
+    },
+    {
+      "name": "RearWave.1",
+      "control_points_m": [
+        [
+          -0.04619999974966049,
+          0.08912727236747742,
+          1.7178000211715698
+        ],
+        [
+          -0.04461226239800453,
+          0.09754958003759384,
+          1.701985239982605
+        ],
+        [
+          -0.04291593283414841,
+          0.1099117323756218,
+          1.6793928146362305
+        ],
+        [
+          -0.04522265866398811,
+          0.12458598613739014,
+          1.6568000316619873
+        ],
+        [
+          -0.053974464535713196,
+          0.14499486982822418,
+          1.6364667415618896
+        ],
+        [
+          -0.06672932207584381,
+          0.16771584749221802,
+          1.616133213043213
+        ],
+        [
+          -0.08027280122041702,
+          0.18085353076457977,
+          1.5957999229431152
+        ],
+        [
+          -0.0943276509642601,
+          0.17803913354873657,
+          1.5754666328430176
+        ],
+        [
+          -0.10917110741138458,
+          0.16564145684242249,
+          1.5551332235336304
+        ],
+        [
+          -0.12242047488689423,
+          0.15087145566940308,
+          1.5347999334335327
+        ],
+        [
+          -0.13330653309822083,
+          0.1342659294605255,
+          1.514466643333435
+        ],
+        [
+          -0.14259850978851318,
+          0.11528804898262024,
+          1.4941332340240479
+        ],
+        [
+          -0.1502213478088379,
+          0.0995384007692337,
+          1.4737999439239502
+        ],
+        [
+          -0.15654021501541138,
+          0.08807355165481567,
+          1.4534666538238525
+        ],
+        [
+          -0.1611899733543396,
+          0.07983691245317459,
+          1.4331333637237549
+        ],
+        [
+          -0.16300000250339508,
+          0.07725916802883148,
+          1.4127999544143677
+        ],
+        [
+          -0.1611899733543396,
+          0.08219253271818161,
+          1.39246666431427
+        ],
+        [
+          -0.15654022991657257,
+          0.0927848070859909,
+          1.3721332550048828
+        ],
+        [
+          -0.1502213478088379,
+          0.10591011494398117,
+          1.3517999649047852
+        ],
+        [
+          -0.14177465438842773,
+          0.1223975419998169,
+          1.3314666748046875
+        ],
+        [
+          -0.13165880739688873,
+          0.14141800999641418,
+          1.3111332654953003
+        ],
+        [
+          -0.12242047488689423,
+          0.15735839307308197,
+          1.2907999753952026
+        ],
+        [
+          -0.11430080980062485,
+          0.16921059787273407,
+          1.270466685295105
+        ],
+        [
+          -0.10705865919589996,
+          0.17798271775245667,
+          1.2501332759857178
+        ],
+        [
+          -0.10251724720001221,
+          0.18108604848384857,
+          1.2297999858856201
+        ],
+        [
+          -0.10141871869564056,
+          0.17666514217853546,
+          1.2094666957855225
+        ],
+        [
+          -0.10302092134952545,
+          0.16657541692256927,
+          1.1891332864761353
+        ],
+        [
+          -0.10692047327756882,
+          0.15379449725151062,
+          1.1687999963760376
+        ],
+        [
+          -0.11467760801315308,
+          0.13650986552238464,
+          1.1462074518203735
+        ],
+        [
+          -0.1247321218252182,
+          0.11653399467468262,
+          1.12361478805542
+        ],
+        [
+          -0.13199999928474426,
+          0.10228177160024643,
+          1.107800006866455
+        ]
+      ],
+      "half_width_m": 0.024,
+      "half_depth_m": 0.013
+    },
+    {
+      "name": "RearWave.2",
+      "control_points_m": [
+        [
+          -0.033250000327825546,
+          0.08912727236747742,
+          1.7178000211715698
+        ],
+        [
+          -0.027951588854193687,
+          0.09824878722429276,
+          1.7014398574829102
+        ],
+        [
+          -0.02125607803463936,
+          0.11153346300125122,
+          1.6780681610107422
+        ],
+        [
+          -0.020676106214523315,
+          0.12659579515457153,
+          1.6546963453292847
+        ],
+        [
+          -0.03069400042295456,
+          0.1464732587337494,
+          1.6336617469787598
+        ],
+        [
+          -0.04682743176817894,
+          0.1681283861398697,
+          1.612627387046814
+        ],
+        [
+          -0.06314203143119812,
+          0.1800631284713745,
+          1.5915926694869995
+        ],
+        [
+          -0.07868672162294388,
+          0.17582003772258759,
+          1.5705580711364746
+        ],
+        [
+          -0.09441258013248444,
+          0.16185659170150757,
+          1.5495234727859497
+        ],
+        [
+          -0.1072385311126709,
+          0.14604714512825012,
+          1.5284889936447144
+        ],
+        [
+          -0.1160941794514656,
+          0.12917523086071014,
+          1.5074543952941895
+        ],
+        [
+          -0.12204993516206741,
+          0.11045734584331512,
+          1.4864197969436646
+        ],
+        [
+          -0.12523595988750458,
+          0.09541725367307663,
+          1.4653853178024292
+        ],
+        [
+          -0.12548406422138214,
+          0.08525877445936203,
+          1.4443507194519043
+        ],
+        [
+          -0.12296248227357864,
+          0.07877813279628754,
+          1.4233161211013794
+        ],
+        [
+          -0.1183059811592102,
+          0.07788780331611633,
+          1.402281641960144
+        ],
+        [
+          -0.11092788726091385,
+          0.08441754430532455,
+          1.3812470436096191
+        ],
+        [
+          -0.10141488164663315,
+          0.09653761982917786,
+          1.3602124452590942
+        ],
+        [
+          -0.09216185659170151,
+          0.110671266913414,
+          1.3391779661178589
+        ],
+        [
+          -0.08324026316404343,
+          0.12747755646705627,
+          1.318143367767334
+        ],
+        [
+          -0.0745786502957344,
+          0.14629743993282318,
+          1.2971088886260986
+        ],
+        [
+          -0.06835757941007614,
+          0.1615770012140274,
+          1.2760742902755737
+        ],
+        [
+          -0.06524772197008133,
+          0.17215745151042938,
+          1.2550396919250488
+        ],
+        [
+          -0.06457839161157608,
+          0.17919759452342987,
+          1.2340052127838135
+        ],
+        [
+          -0.06651810556650162,
+          0.18061979115009308,
+          1.2129706144332886
+        ],
+        [
+          -0.07178383320569992,
+          0.1745852679014206,
+          1.1919360160827637
+        ],
+        [
+          -0.0796586126089096,
+          0.16293282806873322,
+          1.1709015369415283
+        ],
+        [
+          -0.088159941136837,
+          0.14910118281841278,
+          1.1498669385910034
+        ],
+        [
+          -0.09784629940986633,
+          0.13161645829677582,
+          1.1264952421188354
+        ],
+        [
+          -0.10815921425819397,
+          0.1119525134563446,
+          1.103123426437378
+        ],
+        [
+          -0.11544092744588852,
+          0.09796985983848572,
+          1.0867632627487183
+        ]
+      ],
+      "half_width_m": 0.024,
+      "half_depth_m": 0.013
+    },
+    {
+      "name": "RearWave.3",
+      "control_points_m": [
+        [
+          -0.0203000009059906,
+          0.08912727236747742,
+          1.7178000211715698
+        ],
+        [
+          -0.015728991478681564,
+          0.09890866279602051,
+          1.7013957500457764
+        ],
+        [
+          -0.010048857890069485,
+          0.11305715143680573,
+          1.6779613494873047
+        ],
+        [
+          -0.010317900218069553,
+          0.1284310668706894,
+          1.654526710510254
+        ],
+        [
+          -0.021296286955475807,
+          0.1476525217294693,
+          1.633435606956482
+        ],
+        [
+          -0.03822385519742966,
+          0.16809941828250885,
+          1.61234450340271
+        ],
+        [
+          -0.05387837812304497,
+          0.17876379191875458,
+          1.5912535190582275
+        ],
+        [
+          -0.06664451956748962,
+          0.1731492131948471,
+          1.5701624155044556
+        ],
+        [
+          -0.07813762128353119,
+          0.15775209665298462,
+          1.5490714311599731
+        ],
+        [
+          -0.08598152548074722,
+          0.14105378091335297,
+          1.5279802083969116
+        ],
+        [
+          -0.08899956941604614,
+          0.12408406287431717,
+          1.5068891048431396
+        ],
+        [
+          -0.08836840838193893,
+          0.10581313073635101,
+          1.4857978820800781
+        ],
+        [
+          -0.08524180203676224,
+          0.0916329175233841,
+          1.4647070169448853
+        ],
+        [
+          -0.07929599285125732,
+          0.08288231492042542,
+          1.4436159133911133
+        ],
+        [
+          -0.07085475325584412,
+          0.07822242379188538,
+          1.4225249290466309
+        ],
+        [
+          -0.06204313412308693,
+          0.0790284052491188,
+          1.4014337062835693
+        ],
+        [
+          -0.052759379148483276,
+          0.08708928525447845,
+          1.3803426027297974
+        ],
+        [
+          -0.04310525581240654,
+          0.10061605274677277,
+          1.3592514991760254
+        ],
+        [
+          -0.035511188209056854,
+          0.1156168282032013,
+          1.338160514831543
+        ],
+        [
+          -0.030543288215994835,
+          0.13257406651973724,
+          1.317069411277771
+        ],
+        [
+          -0.02763543464243412,
+          0.1510053426027298,
+          1.2959784269332886
+        ],
+        [
+          -0.02751968242228031,
+          0.1654713898897171,
+          1.2748873233795166
+        ],
+        [
+          -0.030963320285081863,
+          0.1746743768453598,
+          1.2537962198257446
+        ],
+        [
+          -0.037199053913354874,
+          0.17991219460964203,
+          1.2327051162719727
+        ],
+        [
+          -0.04465704783797264,
+          0.1796390414237976,
+          1.2116140127182007
+        ],
+        [
+          -0.05367318540811539,
+          0.17205120623111725,
+          1.1905229091644287
+        ],
+        [
+          -0.06391158699989319,
+          0.15895245969295502,
+          1.1694316864013672
+        ],
+        [
+          -0.07279473543167114,
+          0.14420831203460693,
+          1.1483408212661743
+        ],
+        [
+          -0.07960211485624313,
+          0.12669816613197327,
+          1.1249061822891235
+        ],
+        [
+          -0.08505424857139587,
+          0.10754265636205673,
+          1.1014716625213623
+        ],
+        [
+          -0.08873520791530609,
+          0.09396926313638687,
+          1.0850675106048584
+        ]
+      ],
+      "half_width_m": 0.024,
+      "half_depth_m": 0.013
+    },
+    {
+      "name": "RearWave.4",
+      "control_points_m": [
+        [
+          -0.007000000216066837,
+          0.08912727236747742,
+          1.7178000211715698
+        ],
+        [
+          -0.006490882020443678,
+          0.09952262789011002,
+          1.7018938064575195
+        ],
+        [
+          -0.006231532897800207,
+          0.1144675463438034,
+          1.6791706085205078
+        ],
+        [
+          -0.0092479158192873,
+          0.1300734579563141,
+          1.656447172164917
+        ],
+        [
+          -0.01848771423101425,
+          0.14852087199687958,
+          1.6359962224960327
+        ],
+        [
+          -0.031003247946500778,
+          0.16762927174568176,
+          1.6155452728271484
+        ],
+        [
+          -0.04097742959856987,
+          0.176968514919281,
+          1.5950943231582642
+        ],
+        [
+          -0.046659938991069794,
+          0.17005333304405212,
+          1.5746433734893799
+        ],
+        [
+          -0.04980109632015228,
+          0.1533689945936203,
+          1.5541925430297852
+        ],
+        [
+          -0.049834806472063065,
+          0.1359412521123886,
+          1.5337415933609009
+        ],
+        [
+          -0.045864030718803406,
+          0.1190432757139206,
+          1.5132906436920166
+        ],
+        [
+          -0.03878580778837204,
+          0.10140188783407211,
+          1.4928396940231323
+        ],
+        [
+          -0.03072511963546276,
+          0.08822321891784668,
+          1.472388744354248
+        ],
+        [
+          -0.021536819636821747,
+          0.08096792548894882,
+          1.4519377946853638
+        ],
+        [
+          -0.011366063728928566,
+          0.07817533612251282,
+          1.431486964225769
+        ],
+        [
+          -0.0027733263559639454,
+          0.0806695818901062,
+          1.4110360145568848
+        ],
+        [
+          0.0038077346980571747,
+          0.09018106013536453,
+          1.3905850648880005
+        ],
+        [
+          0.008810775354504585,
+          0.10497936606407166,
+          1.3701339960098267
+        ],
+        [
+          0.010976288467645645,
+          0.12069738656282425,
+          1.349683165550232
+        ],
+        [
+          0.009524490684270859,
+          0.13763615489006042,
+          1.3292322158813477
+        ],
+        [
+          0.005235160235315561,
+          0.15549463033676147,
+          1.3087812662124634
+        ],
+        [
+          -0.0008118624682538211,
+          0.16900263726711273,
+          1.2883304357528687
+        ],
+        [
+          -0.00909961573779583,
+          0.17673622071743011,
+          1.2678794860839844
+        ],
+        [
+          -0.019145065918564796,
+          0.1801193356513977,
+          1.2474284172058105
+        ],
+        [
+          -0.02841928042471409,
+          0.17815358936786652,
+          1.2269775867462158
+        ],
+        [
+          -0.03671032190322876,
+          0.16908825933933258,
+          1.2065266370773315
+        ],
+        [
+          -0.04423012211918831,
+          0.15467406809329987,
+          1.1860756874084473
+        ],
+        [
+          -0.0490855947136879,
+          0.1391647607088089,
+          1.165624737739563
+        ],
+        [
+          -0.049634888768196106,
+          0.12180417031049728,
+          1.1429015398025513
+        ],
+        [
+          -0.04751984775066376,
+          0.10334845632314682,
+          1.12017822265625
+        ],
+        [
+          -0.04577288776636124,
+          0.09031994640827179,
+          1.1042720079421997
+        ]
+      ],
+      "half_width_m": 0.024,
+      "half_depth_m": 0.013
+    },
+    {
+      "name": "RearWave.5",
+      "control_points_m": [
+        [
+          0.007000000216066837,
+          0.08912727236747742,
+          1.7178000211715698
+        ],
+        [
+          0.0028905533254146576,
+          0.10008452087640762,
+          1.7024757862091064
+        ],
+        [
+          -0.002852011239156127,
+          0.11575057357549667,
+          1.6805838346481323
+        ],
+        [
+          -0.007698066998273134,
+          0.1315065622329712,
+          1.6586920022964478
+        ],
+        [
+          -0.011397367343306541,
+          0.14906960725784302,
+          1.6389893293380737
+        ],
+        [
+          -0.01420015748590231,
+          0.1667226105928421,
+          1.6192867755889893
+        ],
+        [
+          -0.014327550306916237,
+          0.17469522356987,
+          1.5995839834213257
+        ],
+        [
+          -0.010685321874916553,
+          0.16656333208084106,
+          1.5798813104629517
+        ],
+        [
+          -0.004367695190012455,
+          0.14875108003616333,
+          1.560178518295288
+        ],
+        [
+          0.003121565096080303,
+          0.13076062500476837,
+          1.5404759645462036
+        ],
+        [
+          0.012011152692139149,
+          0.11410325765609741,
+          1.5207732915878296
+        ],
+        [
+          0.02207237482070923,
+          0.09726768732070923,
+          1.5010706186294556
+        ],
+        [
+          0.031115388497710228,
+          0.08522222191095352,
+          1.4813679456710815
+        ],
+        [
+          0.03898521140217781,
+          0.07953473180532455,
+          1.4616652727127075
+        ],
+        [
+          0.045836832374334335,
+          0.07863736152648926,
+          1.441962718963623
+        ],
+        [
+          0.04994535818696022,
+          0.08279493451118469,
+          1.422260046005249
+        ],
+        [
+          0.050556961447000504,
+          0.09366197884082794,
+          1.402557373046875
+        ],
+        [
+          0.048425476998090744,
+          0.10958395898342133,
+          1.382854700088501
+        ],
+        [
+          0.0440874919295311,
+          0.12586216628551483,
+          1.363152027130127
+        ],
+        [
+          0.036936648190021515,
+          0.14261320233345032,
+          1.343449354171753
+        ],
+        [
+          0.027579311281442642,
+          0.15972048044204712,
+          1.323746681213379
+        ],
+        [
+          0.018371185287833214,
+          0.17213545739650726,
+          1.3040440082550049
+        ],
+        [
+          0.00935326237231493,
+          0.17832235991954803,
+          1.2843413352966309
+        ],
+        [
+          0.0004845438525080681,
+          0.17981697618961334,
+          1.2646386623382568
+        ],
+        [
+          -0.006002277601510286,
+          0.17617827653884888,
+          1.2449359893798828
+        ],
+        [
+          -0.009452639147639275,
+          0.16572602093219757,
+          1.2252333164215088
+        ],
+        [
+          -0.010521107353270054,
+          0.1501404196023941,
+          1.2055307626724243
+        ],
+        [
+          -0.00893869623541832,
+          0.13402090966701508,
+          1.1858280897140503
+        ],
+        [
+          -0.0029572469647973776,
+          0.1169833168387413,
+          1.1639361381530762
+        ],
+        [
+          0.005675081629306078,
+          0.09941182285547256,
+          1.1420443058013916
+        ],
+        [
+          0.01198280043900013,
+          0.08705838769674301,
+          1.1267200708389282
+        ]
+      ],
+      "half_width_m": 0.024,
+      "half_depth_m": 0.013
+    },
+    {
+      "name": "RearWave.6",
+      "control_points_m": [
+        [
+          0.0203000009059906,
+          0.08912727236747742,
+          1.7178000211715698
+        ],
+        [
+          0.013915822841227055,
+          0.10058874636888504,
+          1.7026067972183228
+        ],
+        [
+          0.0054742805659770966,
+          0.11689341068267822,
+          1.680902123451233
+        ],
+        [
+          0.0017837097402662039,
+          0.13271605968475342,
+          1.6591973304748535
+        ],
+        [
+          0.006245818454772234,
+          0.14929327368736267,
+          1.6396631002426147
+        ],
+        [
+          0.01545889675617218,
+          0.16538847982883453,
+          1.6201289892196655
+        ],
+        [
+          0.026026155799627304,
+          0.17196662724018097,
+          1.6005946397781372
+        ],
+        [
+          0.037764787673950195,
+          0.16271407902240753,
+          1.5810604095458984
+        ],
+        [
+          0.05085759609937668,
+          0.14394448697566986,
+          1.5615260601043701
+        ],
+        [
+          0.062456198036670685,
+          0.12556369602680206,
+          1.541991949081421
+        ],
+        [
+          0.07195086777210236,
+          0.10931334644556046,
+          1.5224577188491821
+        ],
+        [
+          0.07995133846998215,
+          0.09345179051160812,
+          1.5029233694076538
+        ],
+        [
+          0.08543834835290909,
+          0.08265990763902664,
+          1.4833892583847046
+        ],
+        [
+          0.08808320760726929,
+          0.0785970464348793,
+          1.4638550281524658
+        ],
+        [
+          0.08821462094783783,
+          0.07960385829210281,
+          1.444320797920227
+        ],
+        [
+          0.08579950779676437,
+          0.08538322150707245,
+          1.4247865676879883
+        ],
+        [
+          0.08013805747032166,
+          0.09749723970890045,
+          1.4052523374557495
+        ],
+        [
+          0.07193008810281754,
+          0.11438380926847458,
+          1.3857181072235107
+        ],
+        [
+          0.06324193626642227,
+          0.13105957210063934,
+          1.366183876991272
+        ],
+        [
+          0.053941648453474045,
+          0.14745549857616425,
+          1.3466496467590332
+        ],
+        [
+          0.04416118189692497,
+          0.16364061832427979,
+          1.3271154165267944
+        ],
+        [
+          0.03636275976896286,
+          0.17483855783939362,
+          1.3075811862945557
+        ],
+        [
+          0.031091058626770973,
+          0.1794169694185257,
+          1.288046956062317
+        ],
+        [
+          0.027801401913166046,
+          0.17900818586349487,
+          1.2685127258300781
+        ],
+        [
+          0.027321957051753998,
+          0.17373286187648773,
+          1.2489784955978394
+        ],
+        [
+          0.030424993485212326,
+          0.16199812293052673,
+          1.2294442653656006
+        ],
+        [
+          0.036338236182928085,
+          0.14539682865142822,
+          1.2099100351333618
+        ],
+        [
+          0.0435730405151844,
+          0.12882815301418304,
+          1.190375804901123
+        ],
+        [
+          0.05311611294746399,
+          0.11228381097316742,
+          1.1686711311340332
+        ],
+        [
+          0.06398074328899384,
+          0.09577209502458572,
+          1.1469664573669434
+        ],
+        [
+          0.07171813398599625,
+          0.08421716839075089,
+          1.1317731142044067
+        ]
+      ],
+      "half_width_m": 0.024,
+      "half_depth_m": 0.013
+    },
+    {
+      "name": "RearWave.7",
+      "control_points_m": [
+        [
+          0.033250000327825546,
+          0.08912727236747742,
+          1.7178000211715698
+        ],
+        [
+          0.02882562018930912,
+          0.10103026777505875,
+          1.702166199684143
+        ],
+        [
+          0.0234612338244915,
+          0.11788465827703476,
+          1.6798324584960938
+        ],
+        [
+          0.024789979681372643,
+          0.13368988037109375,
+          1.6574984788894653
+        ],
+        [
+          0.03794902190566063,
+          0.14918965101242065,
+          1.6373980045318604
+        ],
+        [
+          0.05780118703842163,
+          0.16364026069641113,
+          1.6172975301742554
+        ],
+        [
+          0.07656808942556381,
+          0.16880999505519867,
+          1.5971970558166504
+        ],
+        [
+          0.09260807931423187,
+          0.15854406356811523,
+          1.5770965814590454
+        ],
+        [
+          0.10756279528141022,
+          0.13899724185466766,
+          1.55699622631073
+        ],
+        [
+          0.11857882887125015,
+          0.12040236592292786,
+          1.5368956327438354
+        ],
+        [
+          0.12431244552135468,
+          0.10472140461206436,
+          1.5167951583862305
+        ],
+        [
+          0.1261073499917984,
+          0.08999235928058624,
+          1.496694564819336
+        ],
+        [
+          0.1251412183046341,
+          0.08056187629699707,
+          1.476594090461731
+        ],
+        [
+          0.12124823033809662,
+          0.0781642347574234,
+          1.456493616104126
+        ],
+        [
+          0.1145942285656929,
+          0.08106516301631927,
+          1.436393141746521
+        ],
+        [
+          0.10685430467128754,
+          0.08840858191251755,
+          1.416292667388916
+        ],
+        [
+          0.09773008525371552,
+          0.10164853930473328,
+          1.396192193031311
+        ],
+        [
+          0.08751995861530304,
+          0.1193309798836708,
+          1.3760918378829956
+        ],
+        [
+          0.07879434525966644,
+          0.13623766601085663,
+          1.355991244316101
+        ],
+        [
+          0.0719611644744873,
+          0.15211468935012817,
+          1.335890769958496
+        ],
+        [
+          0.06661248207092285,
+          0.16721594333648682,
+          1.3157901763916016
+        ],
+        [
+          0.06409481167793274,
+          0.17708493769168854,
+          1.2956897020339966
+        ],
+        [
+          0.06518615037202835,
+          0.18000909686088562,
+          1.2755892276763916
+        ],
+        [
+          0.0691085010766983,
+          0.17770099639892578,
+          1.2554888725280762
+        ],
+        [
+          0.07487442344427109,
+          0.1708417534828186,
+          1.2353882789611816
+        ],
+        [
+          0.08299054205417633,
+          0.1579417884349823,
+          1.2152878046035767
+        ],
+        [
+          0.0929502323269844,
+          0.14049066603183746,
+          1.1951873302459717
+        ],
+        [
+          0.10224615037441254,
+          0.12363839894533157,
+          1.1750868558883667
+        ],
+        [
+          0.11061377823352814,
+          0.10775259882211685,
+          1.1527528762817383
+        ],
+        [
+          0.1183176264166832,
+          0.09246564656496048,
+          1.1304190158843994
+        ],
+        [
+          0.12364394217729568,
+          0.08182466775178909,
+          1.1147853136062622
+        ]
+      ],
+      "half_width_m": 0.024,
+      "half_depth_m": 0.013
+    },
+    {
+      "name": "RearWave.8",
+      "control_points_m": [
+        [
+          0.04619999974966049,
+          0.08912727236747742,
+          1.7178000211715698
+        ],
+        [
+          0.04773963242769241,
+          0.10140465199947357,
+          1.70155930519104
+        ],
+        [
+          0.050806209444999695,
+          0.11871437728404999,
+          1.678358554840088
+        ],
+        [
+          0.059942521154880524,
+          0.13441826403141022,
+          1.6551575660705566
+        ],
+        [
+          0.07993368059396744,
+          0.14875972270965576,
+          1.6342767477035522
+        ],
+        [
+          0.1059945672750473,
+          0.1614953577518463,
+          1.6133960485458374
+        ],
+        [
+          0.1283126026391983,
+          0.16525685787200928,
+          1.592514991760254
+        ],
+        [
+          0.14413970708847046,
+          0.1540948897600174,
+          1.5716341733932495
+        ],
+        [
+          0.15622396767139435,
+          0.13395880162715912,
+          1.5507533550262451
+        ],
+        [
+          0.16299720108509064,
+          0.11532821506261826,
+          1.5298725366592407
+        ],
+        [
+          0.16271230578422546,
+          0.10037332773208618,
+          1.5089917182922363
+        ],
+        [
+          0.1571163684129715,
+          0.08692394196987152,
+          1.488110899925232
+        ],
+        [
+          0.14988234639167786,
+          0.07894909381866455,
+          1.4672300815582275
+        ],
+        [
+          0.14138394594192505,
+          0.07824062556028366,
+          1.4463492631912231
+        ],
+        [
+          0.13124747574329376,
+          0.08300670236349106,
+          1.4254685640335083
+        ],
+        [
+          0.12202475965023041,
+          0.09184079617261887,
+          1.4045876264572144
+        ],
+        [
+          0.1139669269323349,
+          0.10607440769672394,
+          1.38370680809021
+        ],
+        [
+          0.10682284832000732,
+          0.12437602877616882,
+          1.3628259897232056
+        ],
+        [
+          0.10239105671644211,
+          0.14134472608566284,
+          1.3419451713562012
+        ],
+        [
+          0.10141690820455551,
+          0.15654417872428894,
+          1.3210643529891968
+        ],
+        [
+          0.10315502434968948,
+          0.17041069269180298,
+          1.3001835346221924
+        ],
+        [
+          0.10716784745454788,
+          0.1788521260023117,
+          1.279302716255188
+        ],
+        [
+          0.11408048868179321,
+          0.18009282648563385,
+          1.2584218978881836
+        ],
+        [
+          0.12326784431934357,
+          0.17590844631195068,
+          1.2375410795211792
+        ],
+        [
+          0.1324169933795929,
+          0.16753384470939636,
+          1.2166602611541748
+        ],
+        [
+          0.14151746034622192,
+          0.15359751880168915,
+          1.1957794427871704
+        ],
+        [
+          0.15057972073554993,
+          0.13547095656394958,
+          1.174898624420166
+        ],
+        [
+          0.15732236206531525,
+          0.11850348860025406,
+          1.1540178060531616
+        ],
+        [
+          0.16036094725131989,
+          0.1034349650144577,
+          1.1308168172836304
+        ],
+        [
+          0.16107991337776184,
+          0.08952552080154419,
+          1.1076159477233887
+        ],
+        [
+          0.16135123372077942,
+          0.07990480959415436,
+          1.0913753509521484
+        ]
+      ],
+      "half_width_m": 0.024,
+      "half_depth_m": 0.013
+    },
+    {
+      "name": "PartingSweep.L.1",
+      "control_points_m": [
+        [
+          -0.006000000052154064,
+          -0.014999999664723873,
+          1.7197999954223633
+        ],
+        [
+          -0.012629630044102669,
+          -0.03266666829586029,
+          1.7169851064682007
+        ],
+        [
+          -0.022259259596467018,
+          -0.05733334273099899,
+          1.7126147747039795
+        ],
+        [
+          -0.032999999821186066,
+          -0.07800000160932541,
+          1.70579993724823
+        ],
+        [
+          -0.04485185444355011,
+          -0.09133332967758179,
+          1.696059226989746
+        ],
+        [
+          -0.0578148178756237,
+          -0.10066666454076767,
+          1.6838740110397339
+        ],
+        [
+          -0.07000000029802322,
+          -0.10499999672174454,
+          1.6697999238967896
+        ],
+        [
+          -0.08081482350826263,
+          -0.10322222858667374,
+          1.653836965560913
+        ],
+        [
+          -0.09085185825824738,
+          -0.09644445031881332,
+          1.6359851360321045
+        ],
+        [
+          -0.10000000149011612,
+          -0.08699999749660492,
+          1.6167999505996704
+        ],
+        [
+          -0.10874073952436447,
+          -0.07322221994400024,
+          1.5936148166656494
+        ],
+        [
+          -0.11659260094165802,
+          -0.056777775287628174,
+          1.5690962076187134
+        ],
+        [
+          -0.12200000137090683,
+          -0.04500000178813934,
+          1.551800012588501
+        ]
+      ],
+      "half_width_m": 0.021,
+      "half_depth_m": 0.009
+    },
+    {
+      "name": "PartingSweep.L.2",
+      "control_points_m": [
+        [
+          -0.006000000052154064,
+          -0.014999999664723873,
+          1.7197999954223633
+        ],
+        [
+          -0.012629630044102669,
+          -0.03266666829586029,
+          1.7169851064682007
+        ],
+        [
+          -0.022259259596467018,
+          -0.05733334273099899,
+          1.7126147747039795
+        ],
+        [
+          -0.032999999821186066,
+          -0.07800000160932541,
+          1.70579993724823
+        ],
+        [
+          -0.04440740868449211,
+          -0.09133332967758179,
+          1.696059226989746
+        ],
+        [
+          -0.056925930082798004,
+          -0.10066666454076767,
+          1.6838740110397339
+        ],
+        [
+          -0.07000000029802322,
+          -0.10499999672174454,
+          1.6697999238967896
+        ],
+        [
+          -0.08437036722898483,
+          -0.10322222858667374,
+          1.653836965560913
+        ],
+        [
+          -0.09929630905389786,
+          -0.09644445031881332,
+          1.6359851360321045
+        ],
+        [
+          -0.1120000034570694,
+          -0.08699999749660492,
+          1.6167999505996704
+        ],
+        [
+          -0.12162963300943375,
+          -0.07322221994400024,
+          1.5936148166656494
+        ],
+        [
+          -0.1290370374917984,
+          -0.056777775287628174,
+          1.5690962076187134
+        ],
+        [
+          -0.1340000033378601,
+          -0.04500000178813934,
+          1.551800012588501
+        ]
+      ],
+      "half_width_m": 0.021,
+      "half_depth_m": 0.009
+    },
+    {
+      "name": "TempleSweep.L.1",
+      "control_points_m": [
+        [
+          -0.012000000104308128,
+          -0.019999999552965164,
+          1.7207999229431152
+        ],
+        [
+          -0.025962961837649345,
+          -0.03074074350297451,
+          1.7184666395187378
+        ],
+        [
+          -0.04581481218338013,
+          -0.04503703862428665,
+          1.714688777923584
+        ],
+        [
+          -0.06499999761581421,
+          -0.052000001072883606,
+          1.707800030708313
+        ],
+        [
+          -0.08233332633972168,
+          -0.046888891607522964,
+          1.696911096572876
+        ],
+        [
+          -0.0989999920129776,
+          -0.03444444388151169,
+          1.6829110383987427
+        ],
+        [
+          -0.1120000034570694,
+          -0.017999999225139618,
+          1.6668000221252441
+        ],
+        [
+          -0.12022223323583603,
+          0.0027407435700297356,
+          1.6480222940444946
+        ],
+        [
+          -0.12477777898311615,
+          0.02748148888349533,
+          1.6271333694458008
+        ],
+        [
+          -0.12600000202655792,
+          0.052000001072883606,
+          1.6067999601364136
+        ],
+        [
+          -0.123222216963768,
+          0.07611111551523209,
+          1.5879111289978027
+        ],
+        [
+          -0.11711112409830093,
+          0.10000000894069672,
+          1.5695778131484985
+        ],
+        [
+          -0.10999999940395355,
+          0.11999999731779099,
+          1.551800012588501
+        ],
+        [
+          -0.10140740871429443,
+          0.1348147988319397,
+          1.5329111814498901
+        ],
+        [
+          -0.09181481599807739,
+          0.14574073255062103,
+          1.5145779848098755
+        ],
+        [
+          -0.08500000089406967,
+          0.15299999713897705,
+          1.5017999410629272
+        ]
+      ],
+      "half_width_m": 0.024,
+      "half_depth_m": 0.007
+    },
+    {
+      "name": "TempleSweep.L.2",
+      "control_points_m": [
+        [
+          -0.012000000104308128,
+          -0.019999999552965164,
+          1.7167999744415283
+        ],
+        [
+          -0.025814814493060112,
+          -0.03074074350297451,
+          1.7135037183761597
+        ],
+        [
+          -0.04551851749420166,
+          -0.04503703862428665,
+          1.7083185911178589
+        ],
+        [
+          -0.06499999761581421,
+          -0.052000001072883606,
+          1.6998000144958496
+        ],
+        [
+          -0.08355554938316345,
+          -0.046888891607522964,
+          1.6869481801986694
+        ],
+        [
+          -0.10188888013362885,
+          -0.03444444388151169,
+          1.6707628965377808
+        ],
+        [
+          -0.11599999666213989,
+          -0.017999999225139618,
+          1.6527999639511108
+        ],
+        [
+          -0.12433332949876785,
+          0.0027407435700297356,
+          1.6327999830245972
+        ],
+        [
+          -0.12844444811344147,
+          0.02748148888349533,
+          1.6110221147537231
+        ],
+        [
+          -0.1289999932050705,
+          0.052000001072883606,
+          1.5898000001907349
+        ],
+        [
+          -0.12525925040245056,
+          0.07611111551523209,
+          1.5698740482330322
+        ],
+        [
+          -0.11796295642852783,
+          0.10000000894069672,
+          1.5505037307739258
+        ],
+        [
+          -0.10999999940395355,
+          0.11999999731779099,
+          1.5318000316619873
+        ],
+        [
+          -0.10118518769741058,
+          0.1348147988319397,
+          1.5120962858200073
+        ],
+        [
+          -0.09170369803905487,
+          0.14574073255062103,
+          1.4930591583251953
+        ],
+        [
+          -0.08500000089406967,
+          0.15299999713897705,
+          1.4797999858856201
+        ]
+      ],
+      "half_width_m": 0.021500000000000002,
+      "half_depth_m": 0.007
+    },
+    {
+      "name": "TempleSweep.L.3",
+      "control_points_m": [
+        [
+          -0.012000000104308128,
+          -0.019999999552965164,
+          1.7128000259399414
+        ],
+        [
+          -0.02566666528582573,
+          -0.03074074350297451,
+          1.7085407972335815
+        ],
+        [
+          -0.045222219079732895,
+          -0.04503703862428665,
+          1.7019481658935547
+        ],
+        [
+          -0.06499999761581421,
+          -0.052000001072883606,
+          1.6917999982833862
+        ],
+        [
+          -0.08477777242660522,
+          -0.046888891607522964,
+          1.6769853830337524
+        ],
+        [
+          -0.10477776825428009,
+          -0.03444444388151169,
+          1.6586148738861084
+        ],
+        [
+          -0.11999999731779099,
+          -0.017999999225139618,
+          1.638800024986267
+        ],
+        [
+          -0.12844444811344147,
+          0.0027407435700297356,
+          1.6175777912139893
+        ],
+        [
+          -0.1321111023426056,
+          0.02748148888349533,
+          1.594910979270935
+        ],
+        [
+          -0.13199999928474426,
+          0.052000001072883606,
+          1.5727999210357666
+        ],
+        [
+          -0.1272962987422943,
+          0.07611111551523209,
+          1.5518369674682617
+        ],
+        [
+          -0.11881483346223831,
+          0.10000000894069672,
+          1.531429648399353
+        ],
+        [
+          -0.10999999940395355,
+          0.11999999731779099,
+          1.511799931526184
+        ],
+        [
+          -0.10096295922994614,
+          0.1348147988319397,
+          1.491281509399414
+        ],
+        [
+          -0.09159259498119354,
+          0.14574073255062103,
+          1.4715406894683838
+        ],
+        [
+          -0.08500000089406967,
+          0.15299999713897705,
+          1.457800030708313
+        ]
+      ],
+      "half_width_m": 0.019,
+      "half_depth_m": 0.007
+    },
+    {
+      "name": "PartingSweep.R.1",
+      "control_points_m": [
+        [
+          0.006000000052154064,
+          -0.014999999664723873,
+          1.7197999954223633
+        ],
+        [
+          0.012629630044102669,
+          -0.03266666829586029,
+          1.7169851064682007
+        ],
+        [
+          0.022259259596467018,
+          -0.05733334273099899,
+          1.7126147747039795
+        ],
+        [
+          0.032999999821186066,
+          -0.07800000160932541,
+          1.70579993724823
+        ],
+        [
+          0.04485185444355011,
+          -0.09133332967758179,
+          1.696059226989746
+        ],
+        [
+          0.0578148178756237,
+          -0.10066666454076767,
+          1.6838740110397339
+        ],
+        [
+          0.07000000029802322,
+          -0.10499999672174454,
+          1.6697999238967896
+        ],
+        [
+          0.08081482350826263,
+          -0.10322222858667374,
+          1.653836965560913
+        ],
+        [
+          0.09085185825824738,
+          -0.09644445031881332,
+          1.6359851360321045
+        ],
+        [
+          0.10000000149011612,
+          -0.08699999749660492,
+          1.6167999505996704
+        ],
+        [
+          0.10874073952436447,
+          -0.07322221994400024,
+          1.5936148166656494
+        ],
+        [
+          0.11659260094165802,
+          -0.056777775287628174,
+          1.5690962076187134
+        ],
+        [
+          0.12200000137090683,
+          -0.04500000178813934,
+          1.551800012588501
+        ]
+      ],
+      "half_width_m": 0.021,
+      "half_depth_m": 0.009
+    },
+    {
+      "name": "PartingSweep.R.2",
+      "control_points_m": [
+        [
+          0.006000000052154064,
+          -0.014999999664723873,
+          1.7197999954223633
+        ],
+        [
+          0.012629630044102669,
+          -0.03266666829586029,
+          1.7169851064682007
+        ],
+        [
+          0.022259259596467018,
+          -0.05733334273099899,
+          1.7126147747039795
+        ],
+        [
+          0.032999999821186066,
+          -0.07800000160932541,
+          1.70579993724823
+        ],
+        [
+          0.04440740868449211,
+          -0.09133332967758179,
+          1.696059226989746
+        ],
+        [
+          0.056925930082798004,
+          -0.10066666454076767,
+          1.6838740110397339
+        ],
+        [
+          0.07000000029802322,
+          -0.10499999672174454,
+          1.6697999238967896
+        ],
+        [
+          0.08437036722898483,
+          -0.10322222858667374,
+          1.653836965560913
+        ],
+        [
+          0.09929630905389786,
+          -0.09644445031881332,
+          1.6359851360321045
+        ],
+        [
+          0.1120000034570694,
+          -0.08699999749660492,
+          1.6167999505996704
+        ],
+        [
+          0.12162963300943375,
+          -0.07322221994400024,
+          1.5936148166656494
+        ],
+        [
+          0.1290370374917984,
+          -0.056777775287628174,
+          1.5690962076187134
+        ],
+        [
+          0.1340000033378601,
+          -0.04500000178813934,
+          1.551800012588501
+        ]
+      ],
+      "half_width_m": 0.021,
+      "half_depth_m": 0.009
+    },
+    {
+      "name": "TempleSweep.R.1",
+      "control_points_m": [
+        [
+          0.012000000104308128,
+          -0.019999999552965164,
+          1.7207999229431152
+        ],
+        [
+          0.025962961837649345,
+          -0.03074074350297451,
+          1.7184666395187378
+        ],
+        [
+          0.04581481218338013,
+          -0.04503703862428665,
+          1.714688777923584
+        ],
+        [
+          0.06499999761581421,
+          -0.052000001072883606,
+          1.707800030708313
+        ],
+        [
+          0.08233332633972168,
+          -0.046888891607522964,
+          1.696911096572876
+        ],
+        [
+          0.0989999920129776,
+          -0.03444444388151169,
+          1.6829110383987427
+        ],
+        [
+          0.1120000034570694,
+          -0.017999999225139618,
+          1.6668000221252441
+        ],
+        [
+          0.12022223323583603,
+          0.0027407435700297356,
+          1.6480222940444946
+        ],
+        [
+          0.12477777898311615,
+          0.02748148888349533,
+          1.6271333694458008
+        ],
+        [
+          0.12600000202655792,
+          0.052000001072883606,
+          1.6067999601364136
+        ],
+        [
+          0.123222216963768,
+          0.07611111551523209,
+          1.5879111289978027
+        ],
+        [
+          0.11711112409830093,
+          0.10000000894069672,
+          1.5695778131484985
+        ],
+        [
+          0.10999999940395355,
+          0.11999999731779099,
+          1.551800012588501
+        ],
+        [
+          0.10140740871429443,
+          0.1348147988319397,
+          1.5329111814498901
+        ],
+        [
+          0.09181481599807739,
+          0.14574073255062103,
+          1.5145779848098755
+        ],
+        [
+          0.08500000089406967,
+          0.15299999713897705,
+          1.5017999410629272
+        ]
+      ],
+      "half_width_m": 0.024,
+      "half_depth_m": 0.007
+    },
+    {
+      "name": "TempleSweep.R.2",
+      "control_points_m": [
+        [
+          0.012000000104308128,
+          -0.019999999552965164,
+          1.7167999744415283
+        ],
+        [
+          0.025814814493060112,
+          -0.03074074350297451,
+          1.7135037183761597
+        ],
+        [
+          0.04551851749420166,
+          -0.04503703862428665,
+          1.7083185911178589
+        ],
+        [
+          0.06499999761581421,
+          -0.052000001072883606,
+          1.6998000144958496
+        ],
+        [
+          0.08355554938316345,
+          -0.046888891607522964,
+          1.6869481801986694
+        ],
+        [
+          0.10188888013362885,
+          -0.03444444388151169,
+          1.6707628965377808
+        ],
+        [
+          0.11599999666213989,
+          -0.017999999225139618,
+          1.6527999639511108
+        ],
+        [
+          0.12433332949876785,
+          0.0027407435700297356,
+          1.6327999830245972
+        ],
+        [
+          0.12844444811344147,
+          0.02748148888349533,
+          1.6110221147537231
+        ],
+        [
+          0.1289999932050705,
+          0.052000001072883606,
+          1.5898000001907349
+        ],
+        [
+          0.12525925040245056,
+          0.07611111551523209,
+          1.5698740482330322
+        ],
+        [
+          0.11796295642852783,
+          0.10000000894069672,
+          1.5505037307739258
+        ],
+        [
+          0.10999999940395355,
+          0.11999999731779099,
+          1.5318000316619873
+        ],
+        [
+          0.10118518769741058,
+          0.1348147988319397,
+          1.5120962858200073
+        ],
+        [
+          0.09170369803905487,
+          0.14574073255062103,
+          1.4930591583251953
+        ],
+        [
+          0.08500000089406967,
+          0.15299999713897705,
+          1.4797999858856201
+        ]
+      ],
+      "half_width_m": 0.021500000000000002,
+      "half_depth_m": 0.007
+    },
+    {
+      "name": "TempleSweep.R.3",
+      "control_points_m": [
+        [
+          0.012000000104308128,
+          -0.019999999552965164,
+          1.7128000259399414
+        ],
+        [
+          0.02566666528582573,
+          -0.03074074350297451,
+          1.7085407972335815
+        ],
+        [
+          0.045222219079732895,
+          -0.04503703862428665,
+          1.7019481658935547
+        ],
+        [
+          0.06499999761581421,
+          -0.052000001072883606,
+          1.6917999982833862
+        ],
+        [
+          0.08477777242660522,
+          -0.046888891607522964,
+          1.6769853830337524
+        ],
+        [
+          0.10477776825428009,
+          -0.03444444388151169,
+          1.6586148738861084
+        ],
+        [
+          0.11999999731779099,
+          -0.017999999225139618,
+          1.638800024986267
+        ],
+        [
+          0.12844444811344147,
+          0.0027407435700297356,
+          1.6175777912139893
+        ],
+        [
+          0.1321111023426056,
+          0.02748148888349533,
+          1.594910979270935
+        ],
+        [
+          0.13199999928474426,
+          0.052000001072883606,
+          1.5727999210357666
+        ],
+        [
+          0.1272962987422943,
+          0.07611111551523209,
+          1.5518369674682617
+        ],
+        [
+          0.11881483346223831,
+          0.10000000894069672,
+          1.531429648399353
+        ],
+        [
+          0.10999999940395355,
+          0.11999999731779099,
+          1.511799931526184
+        ],
+        [
+          0.10096295922994614,
+          0.1348147988319397,
+          1.491281509399414
+        ],
+        [
+          0.09159259498119354,
+          0.14574073255062103,
+          1.4715406894683838
+        ],
+        [
+          0.08500000089406967,
+          0.15299999713897705,
+          1.457800030708313
+        ]
+      ],
+      "half_width_m": 0.019,
+      "half_depth_m": 0.007
+    },
+    {
+      "name": "SingleCrownCurl",
+      "control_points_m": [
+        [
+          0.0,
+          -0.014999999664723873,
+          1.6894736289978027
+        ],
+        [
+          -0.0019493178697302938,
+          -0.020185185596346855,
+          1.7023391723632812
+        ],
+        [
+          -0.0050682262517511845,
+          -0.027592593804001808,
+          1.7204678058624268
+        ],
+        [
+          -0.010526316240429878,
+          -0.03500000014901161,
+          1.736842155456543
+        ],
+        [
+          -0.019298246130347252,
+          -0.0416666679084301,
+          1.7495906352996826
+        ],
+        [
+          -0.03040935844182968,
+          -0.04833333566784859,
+          1.760584831237793
+        ],
+        [
+          -0.04210526496171951,
+          -0.054999999701976776,
+          1.7684210538864136
+        ],
+        [
+          -0.05399610474705696,
+          -0.061666667461395264,
+          1.772202730178833
+        ],
+        [
+          -0.06647173315286636,
+          -0.06833333522081375,
+          1.7728265523910522
+        ],
+        [
+          -0.07894736528396606,
+          -0.07500000298023224,
+          1.7715789079666138
+        ],
+        [
+          -0.09161793440580368,
+          -0.08166667073965073,
+          1.768927812576294
+        ],
+        [
+          -0.1042885035276413,
+          -0.08833333849906921,
+          1.764405369758606
+        ],
+        [
+          -0.11578947305679321,
+          -0.0949999988079071,
+          1.75789475440979
+        ],
+        [
+          -0.12631580233573914,
+          -0.10240741074085236,
+          1.7475244998931885
+        ],
+        [
+          -0.13567250967025757,
+          -0.10981482267379761,
+          1.7351657152175903
+        ],
+        [
+          -0.14210526645183563,
+          -0.11500000208616257,
+          1.7263157367706299
+        ]
+      ],
+      "half_width_m": 0.006,
+      "half_depth_m": 0.003
+    }
+  ]
+}

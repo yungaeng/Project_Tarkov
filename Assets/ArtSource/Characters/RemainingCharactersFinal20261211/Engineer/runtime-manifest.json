@@ -1,0 +1,217 @@
+{
+  "name": "Engineer",
+  "role": "FacilitiesEngineer",
+  "staged_runtime": "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Engineer\\Runtime",
+  "source_native": "engineer-fourview-work.blend",
+  "rigged_native": "engineer-rigged.blend",
+  "rig_object": "FacilitiesEngineer.Rig.010",
+  "native_objects": [
+    "FacilitiesEngineer.Body.010",
+    "FacilitiesEngineer.Head.010",
+    "FacilitiesEngineer.Hair.010",
+    "FacilitiesEngineer.Garment.081",
+    "FacilitiesEngineer.Garment.082",
+    "FacilitiesEngineer.Garment.083",
+    "FacilitiesEngineer.Garment.084",
+    "FacilitiesEngineer.Garment.085",
+    "FacilitiesEngineer.Garment.086",
+    "FacilitiesEngineer.Garment.087",
+    "FacilitiesEngineer.Garment.088"
+  ],
+  "source_objects": [
+    "Engineer.Body.Final.030",
+    "Engineer.Head.Final.030",
+    "Engineer.Hair.Continuous_Waves.007"
+  ],
+  "objects": [
+    {
+      "source": "Engineer.Body.Final.030",
+      "native": "FacilitiesEngineer.Body.010",
+      "triangles": 3665
+    },
+    {
+      "source": "Engineer.Head.Final.030",
+      "native": "FacilitiesEngineer.Head.010",
+      "triangles": 458
+    },
+    {
+      "source": "Engineer.Hair.Continuous_Waves.007",
+      "native": "FacilitiesEngineer.Hair.010",
+      "triangles": 11848
+    }
+  ],
+  "joints": 91,
+  "vertices": 81009,
+  "triangles": 27003,
+  "garment_triangles": {
+    "0": 15971,
+    "1": 2420,
+    "2": 2172,
+    "6": 1212,
+    "8": 1036,
+    "10": 1048,
+    "3": 1408,
+    "4": 840,
+    "7": 896
+  },
+  "source_geometry_unchanged": true,
+  "reference_geometry_unchanged": true,
+  "common_rig_unchanged": true,
+  "medic_trainer_unchanged": true,
+  "runtime_installed": true,
+  "source_geometry_hashes": {
+    "Engineer.Body.Final.030": "e4fa0f0f5a86b5c56ec98dfa5d9861ad61c262e5ca0fe18f3a7511ff8e733f01",
+    "Engineer.Head.Final.030": "a1275600d70cd3e56a805712efe060a58ec5547bd587f6721b856d4f7a3aa68a",
+    "Engineer.Hair.Continuous_Waves.007": "4cec2246ae19cfd32e5a7fb4715035ce58bb9750d65f7b0cdd6b20742aa46236"
+  },
+  "reference_geometry_hashes": {
+    "Engineer.Body.Front.SourceCells.037": "50e621f670a0c85ceafa608f78591630513b44e58e3a1652bed5511acd5b8e27",
+    "Engineer.01_engineer_bald_v2.png.004.Front.OriginalPNG.033": "ea1885b203c66f95b134f9dda4bab539c0f93bc272331c0f6f1de54f264336c9",
+    "Engineer.Body.Left.SourceCells.037": "5041bcb3b64bf1d8a702c23db481cd468878f449840688b77a54fba44b46fc04",
+    "Engineer.01_engineer_bald_v2.png.004.Left.OriginalPNG.033": "c0b215a61ba9024711462540269f691dd8d3931a40096a16b95631d8b9c712e1",
+    "Engineer.Body.Back.SourceCells.037": "236b57ce3f42e48a2628c412fe4b02e80ee184ffbfad42bf843429f15b4b110a",
+    "Engineer.01_engineer_bald_v2.png.004.Back.OriginalPNG.033": "c5a61861f303703bd32ec76510fe3b67029f9f9f3fc8087a19765a973e1cefc3",
+    "Engineer.Body.Right.SourceCells.037": "1b7350399e97932bae3aefafc742d6a5c70b3c87fd936218f1503f2f83a81b4c",
+    "Engineer.01_engineer_bald_v2.png.004.Right.OriginalPNG.033": "20e04ff2039324bbbfd3f22d104a60440c1b6123e5a90f2f5e5864ee0e05da62",
+    "Engineer.Hair.Front.OriginalStrokes.037": "8f6a57fb9dc7085b615c902dd2f44f7db412d8ec78f6d52cfa0c21cceecddca1",
+    "Engineer.01_engineer_hair_v2.png.004.Front.OriginalPNG.033": "e0f2b085545a631b7608e89d03dac8485124caeb7e35f17f3dc7556b272085a5",
+    "Engineer.Hair.Left.OriginalStrokes.037": "627e341ceb1de6f97d5a9e827c091ff8b4bf6020d773ec56316aa1490aa46209",
+    "Engineer.01_engineer_hair_v2.png.004.Left.OriginalPNG.033": "58b2121ce82a6484791f42b4d2d0efd75b296c8fdb8a1e5a574962b381ef240f",
+    "Engineer.Hair.Back.OriginalStrokes.037": "083208bede36bef389da8d9fb65772409ac0825d1c367a43e4edcd1b932505af",
+    "Engineer.01_engineer_hair_v2.png.004.Back.OriginalPNG.033": "7e0790d65a70548dc27854c7ef689b29db6a7dcbf67dcb9a1c22d86554194864",
+    "Engineer.Hair.Right.OriginalStrokes.037": "980cdadc15618dc7a8167cb22f243f5c1d49395d83b9e7e6f54610670a14d642",
+    "Engineer.01_engineer_hair_v2.png.004.Right.OriginalPNG.033": "c925be07913843bff1b8816e59d04685f1f899c6a8135cc5ef7521af3189744b"
+  },
+  "common_rig_sha256": "70b3890c571c4d14bda19447479a7e4550fe38c97d2e8e1403905a6594d006cb",
+  "protected_runtime_hashes": {
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\CombatMedic\\character.mesh": "a28483852bc579af4894931e6026041f9f7e19756b9ec4dc4114c1b68e447918",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\CombatMedic\\character.png": "d11e821a9df37c4ae0f549184910e7485e21bf03527f29a95c9e722a87d5f243",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\CombatMedic\\equipment.png": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\CombatMedic\\surface.coverage": "a302d0a3a5815b30a3709f7096756cd4eec4d87d01e3f17dda76ec13998e52b4",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\FitnessTrainer\\character.mesh": "250a5b0144745ee0abc1a7d0a1344b3482f676d296f9ce8829c8290bd7e7aedb",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\FitnessTrainer\\character.png": "f9ff703346cd6ed9ab3536b5251bf874a9e03ead0c157df80b377a60239589dd",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\FitnessTrainer\\equipment.png": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\Models\\Player\\FitnessTrainer\\surface.coverage": "a302d0a3a5815b30a3709f7096756cd4eec4d87d01e3f17dda76ec13998e52b4"
+  },
+  "sha256": "bc32558e01724c9de520fe802af8c76efade3ecf430474984c597719a59add9c",
+  "pose_check_pending": false,
+  "offline_pose_review": [
+    {
+      "clip": "idle",
+      "time_seconds": 0.15,
+      "frame": 1,
+      "native_runtime_max_error_mm": 0.0010447828854893509,
+      "all_parts_max_error_mm": {
+        "FacilitiesEngineer.Body.011": 0.0010447828854893509,
+        "FacilitiesEngineer.Garment.089": 0.0005097525859802164,
+        "FacilitiesEngineer.Garment.090": 0.0003762278087908196,
+        "FacilitiesEngineer.Garment.091": 0.00047743341393680484,
+        "FacilitiesEngineer.Garment.092": 0.000334722373407982,
+        "FacilitiesEngineer.Garment.093": 0.0003690767441441377,
+        "FacilitiesEngineer.Garment.094": 0.0004775097099843557,
+        "FacilitiesEngineer.Garment.095": 0.00023868036984862906,
+        "FacilitiesEngineer.Garment.096": 0.0002897116854075131,
+        "FacilitiesEngineer.Hair.011": 0.0004882298155929982,
+        "FacilitiesEngineer.Head.011": 0.00038519646923506284
+      }
+    },
+    {
+      "clip": "walk forward",
+      "time_seconds": 0.3,
+      "frame": 16,
+      "native_runtime_max_error_mm": 0.0010359254681697309,
+      "all_parts_max_error_mm": {
+        "FacilitiesEngineer.Body.011": 0.0010359254681697309,
+        "FacilitiesEngineer.Garment.089": 0.000675922075701822,
+        "FacilitiesEngineer.Garment.090": 0.00033455098067413226,
+        "FacilitiesEngineer.Garment.091": 0.00046875048198495356,
+        "FacilitiesEngineer.Garment.092": 0.00034215934584155784,
+        "FacilitiesEngineer.Garment.093": 0.00037107799729448656,
+        "FacilitiesEngineer.Garment.094": 0.0006848862883020281,
+        "FacilitiesEngineer.Garment.095": 0.00018390496526570952,
+        "FacilitiesEngineer.Garment.096": 0.0005000361016300654,
+        "FacilitiesEngineer.Hair.011": 0.0006288572503927109,
+        "FacilitiesEngineer.Head.011": 0.00048314013591031654
+      }
+    },
+    {
+      "clip": "run forward",
+      "time_seconds": 0.22,
+      "frame": 31,
+      "native_runtime_max_error_mm": 0.0027823704193926475,
+      "all_parts_max_error_mm": {
+        "FacilitiesEngineer.Body.011": 0.0027823704193926475,
+        "FacilitiesEngineer.Garment.089": 0.0014465367466931492,
+        "FacilitiesEngineer.Garment.090": 0.00030394807687600335,
+        "FacilitiesEngineer.Garment.091": 0.0004769681074595055,
+        "FacilitiesEngineer.Garment.092": 0.00034516779735381905,
+        "FacilitiesEngineer.Garment.093": 0.00024027400458748784,
+        "FacilitiesEngineer.Garment.094": 0.0004987021508915346,
+        "FacilitiesEngineer.Garment.095": 0.000184829406243734,
+        "FacilitiesEngineer.Garment.096": 0.00046585891858586214,
+        "FacilitiesEngineer.Hair.011": 0.0006276644328685805,
+        "FacilitiesEngineer.Head.011": 0.00043019279794158876
+      }
+    },
+    {
+      "clip": "idle crouching",
+      "time_seconds": 0.15,
+      "frame": 46,
+      "native_runtime_max_error_mm": 0.0009127493400045368,
+      "all_parts_max_error_mm": {
+        "FacilitiesEngineer.Body.011": 0.0009127493400045368,
+        "FacilitiesEngineer.Garment.089": 0.0004837859975017785,
+        "FacilitiesEngineer.Garment.090": 0.00032917740992269697,
+        "FacilitiesEngineer.Garment.091": 0.00041895854233233777,
+        "FacilitiesEngineer.Garment.092": 0.00042970218382383323,
+        "FacilitiesEngineer.Garment.093": 0.00032917740992269697,
+        "FacilitiesEngineer.Garment.094": 0.00041992734864703963,
+        "FacilitiesEngineer.Garment.095": 0.00021451979948413326,
+        "FacilitiesEngineer.Garment.096": 0.0003122362236350814,
+        "FacilitiesEngineer.Hair.011": 0.0004789280498024284,
+        "FacilitiesEngineer.Head.011": 0.000279967400849699
+      }
+    }
+  ],
+  "pending": "Manual whole-raid gameplay and arbitrary terrain/obstacles are outside the completed fixed-support production contact fixtures.",
+  "wardrobe_review_captures": [
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Engineer\\WardrobeReview\\clothed-front.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Engineer\\WardrobeReview\\clothed-left.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Engineer\\WardrobeReview\\clothed-back.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Engineer\\WardrobeReview\\clothed-right.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Engineer\\WardrobeReview\\underwear-front.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Engineer\\WardrobeReview\\underwear-left.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Engineer\\WardrobeReview\\underwear-back.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Engineer\\WardrobeReview\\underwear-right.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Engineer\\WardrobeReview\\armored-front.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Engineer\\WardrobeReview\\armored-left.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Engineer\\WardrobeReview\\armored-back.png",
+    "F:\\Git Repository\\Project_Tarkov\\Assets\\ArtSource\\Characters\\RemainingCharactersFinal20261211\\Engineer\\WardrobeReview\\armored-right.png"
+  ],
+  "native_pose_animation_frames": [
+    1,
+    16,
+    31,
+    46
+  ],
+  "installed_files_sha256": {
+    "Assets\\Models\\Player\\FacilitiesEngineer\\character.mesh": "bc32558e01724c9de520fe802af8c76efade3ecf430474984c597719a59add9c",
+    "Assets\\Models\\Player\\FacilitiesEngineer\\character.png": "e0843203d2fafeae4f7277584536b1e1b243638ad5cffb867b46e562f40e995f",
+    "Assets\\Models\\Player\\FacilitiesEngineer\\equipment.png": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513",
+    "Assets\\Models\\Player\\FacilitiesEngineer\\surface.coverage": "a302d0a3a5815b30a3709f7096756cd4eec4d87d01e3f17dda76ec13998e52b4",
+    "Project_Tarkov\\x64\\Debug\\Assets\\Models\\Player\\FacilitiesEngineer\\character.mesh": "bc32558e01724c9de520fe802af8c76efade3ecf430474984c597719a59add9c",
+    "Project_Tarkov\\x64\\Debug\\Assets\\Models\\Player\\FacilitiesEngineer\\character.png": "e0843203d2fafeae4f7277584536b1e1b243638ad5cffb867b46e562f40e995f",
+    "Project_Tarkov\\x64\\Debug\\Assets\\Models\\Player\\FacilitiesEngineer\\equipment.png": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513",
+    "Project_Tarkov\\x64\\Debug\\Assets\\Models\\Player\\FacilitiesEngineer\\surface.coverage": "a302d0a3a5815b30a3709f7096756cd4eec4d87d01e3f17dda76ec13998e52b4",
+    "Project_Tarkov\\x64\\Release\\Assets\\Models\\Player\\FacilitiesEngineer\\character.mesh": "bc32558e01724c9de520fe802af8c76efade3ecf430474984c597719a59add9c",
+    "Project_Tarkov\\x64\\Release\\Assets\\Models\\Player\\FacilitiesEngineer\\character.png": "e0843203d2fafeae4f7277584536b1e1b243638ad5cffb867b46e562f40e995f",
+    "Project_Tarkov\\x64\\Release\\Assets\\Models\\Player\\FacilitiesEngineer\\equipment.png": "633aa36f684a6e544dadd9c922782d4b5f1ebce6f188f1f5e5759bb156313513",
+    "Project_Tarkov\\x64\\Release\\Assets\\Models\\Player\\FacilitiesEngineer\\surface.coverage": "a302d0a3a5815b30a3709f7096756cd4eec4d87d01e3f17dda76ec13998e52b4"
+  },
+  "game_build_run": true,
+  "player_saves_modified": false,
+  "final_character_source_vertices": 8062,
+  "special_farming_review": "SpecialFarmingReview\\report.json",
+  "special_farming_case_count": 9,
+  "runtime_contact_review": "../RuntimeContactReview/summary.json"
+}

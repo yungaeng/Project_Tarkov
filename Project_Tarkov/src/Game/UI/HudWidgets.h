@@ -25,7 +25,8 @@ void DrawStanceSilhouette(ImDrawList*, ImVec2, bool, bool, ImU32);
 void DrawBodyMannequin(const PlayerVitals&, ImVec2, float, ImDrawList* target = nullptr);
 void DrawEquipmentCardFrame(ImVec2, ImVec2, const char*, bool);
 void DrawCharacterPreview(const ImDrawList*, const ImDrawCmd*);
-void DrawHideoutExitMenu(bool&, ImVec2);
+bool DrawHideoutExitMenu(bool&, ImVec2);
+bool HandlePauseMenuEscape();
     template<typename Handler>
     void BodyPartButtons(const PlayerVitals& vitals, ImVec2 origin, float scale, const char* id,
         bool enabled, Handler&& handler)

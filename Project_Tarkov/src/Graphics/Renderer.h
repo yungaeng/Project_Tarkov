@@ -20,7 +20,7 @@ public:
     static void PrepareFrame(Shader& shader, Camera& camera, float width, float height);
     static bool IsVisible(const glm::vec3& minimum, const glm::vec3& maximum,
         const glm::mat4& model, float padding = 0.0f);
-    static void EndFrame(GLFWwindow* window);
+
 
     static void Draw(
         Shader& shader,

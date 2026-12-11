@@ -1,11 +1,15 @@
 #include "../../Core/LoadingTimer.h"
 #include "../../Core/Time.h"
+#include "../../Core/RuntimePaths.h"
+#include "../../Core/Logger.h"
 #include "../../Core/AssetCatalog.h"
 #include "RaidScene.h"
 #include "../../Core/WorldClock.h"
 #include "../World/SceneLights.h"
 #include "RaidResultScene.h"
+#include "../Hideout/HideoutScene.h"
 #include "../World/IndustrialZone.h"
+#include "../World/CoastalCity.h"
 #include "../World/HideoutMap.h"
 #include "../../Core/Input.h"
 #include "../../Scene/SceneManager.h"
@@ -23,55 +27,18 @@
 #include <random>
 #include <utility>
 
-RaidScene::RaidScene(SceneManager& manager)
-    : sceneManager(manager)
-{
-}
-
-RaidScene::RaidScene(SceneManager& manager, Hideout carriedHideout)
-    : hideout(std::move(carriedHideout)), sceneManager(manager), hasProvidedHideout(true)
-{
-}
-
 void RaidScene::Init()
 {
-    raidMap = RaidMapResources::Acquire();
-    collisionWorld = raidMap->collision;
-    worldMaterials.Init();
-    worldMaterials.Prepare(raidMap->batches);
-    sky.Init();
-    raid = RaidStatus{};
-    if (!hasProvidedHideout)
-        hideout.Load();
-    player = std::make_unique<Player>();
-    player->appearance = hideout.appearance;
-    player->characterId = hideout.ActiveCharacterId();
-    player->SetCollisionWorld(&collisionWorld);
-    player->position = IndustrialZone::Spawns()[0];
-    playerController.Reset();
-    camera = Camera{};
-    freeLook = false;
-    firstPerson = false;
-    FollowCamera(camera);
-    if (!shader.LoadFromFile(AssetCatalog::Shaders_cube_vs, AssetCatalog::Shaders_cube_fs))
-        throw std::runtime_error("Shader load failed");
-    cubeMesh.CreateCube();
-    actions.Cancel();
-    focusGeneration = Input::FocusGeneration();
-    hud.Init(glfwGetCurrentContext());
-    // Opt-in camera for asset inspection in a test save.
-    char* setting = nullptr;
-    size_t length = 0;
-    if (_dupenv_s(&setting, &length, "TARKOV_RAID_PORTRAIT") == 0 && setting) {
-        raidPortrait = std::string(setting) == "1";
-        std::free(setting);
-    }
-    EnterHideout();
-    if (raidPortrait) StartRaid();
+    InitPresentation();
+    char* setting=nullptr;size_t length=0;
+    if(_dupenv_s(&setting,&length,"TARKOV_RAID_PORTRAIT")==0 && setting){raidPortrait=std::string(setting)=="1";std::free(setting);}
+    if(!hideout.ready)throw std::runtime_error(hideout.message);
+    PrepareRaid();
 }
 
 void RaidScene::Update(float dt)
 {
+    hud.ApplyPending();
     if (raid.Finished()) {
         if (retrySettlementSave) {
             retrySettlementSave = false;
@@ -84,26 +51,17 @@ void RaidScene::Update(float dt)
             }
         }
         if (raid.returnToHideout && summary.settlement == RaidSummary::Settlement::Saved) {
-            raid.phase = RaidPhase::Hideout;
-            raid.returnToHideout = false;
-            raid.remaining = RaidConfig::RaidDuration;
-            raid.extraction = 0.0f;
-            raid.assignedExit = 0;
-            raid.exitDistance = 0.0f;
-            raid.recovered = Inventory{};
-            raid.recoveredClothing = 0;
-            raid.saveMessage.clear();
-            // No carried pointers or raid entities may outlive the old player.
-            combat.Reset();
-            loot.Reset();
-            EnterHideout();
+            raid.returnToHideout=false;
+            sceneManager.RequestLoad(std::make_unique<HideoutScene>(sceneManager,hideout));
         }
         return;
     }
-    if (raid.phase == RaidPhase::Hideout) {
-        UpdateHideout(dt);
+    if(Input::IsFocused() && Input::GetKeyDown(GLFW_KEY_ESCAPE) && !guardDialogue && !EndingActive()) {
+        HandleEscape();
         return;
     }
+    if(pauseMenuOpen) {cityAmbience.RefreshVolume();player->StopMovement();return;}
+    if(UpdateCheckpoint(dt))return;
     if (rescueRequested) {
         rescueRequested=false;
         if (combat.RecruitRescue()) {
@@ -165,20 +123,22 @@ void RaidScene::Update(float dt)
             if (!collisionWorld.CanOccupy(candidate + glm::vec3(0, .002f, 0), .35f, height)) return false;
             return combat.LootSpaceClear(candidate, corpseTarget);
         };
-        const auto anchor = playerVisual.FitLootPose(*player, corpse->body, *corpse->visual, placementClear);
-        player->position = anchor;
-        player->rotation.y = playerVisual.FittedLootYaw();
-        player->SetLooting(true);
         lootingCorpse = corpseTarget;
-        const auto supports = playerVisual.LootSupports();
-        const auto clearPair = [&](const glm::vec3& candidate) {
-            auto moved = supports;
-            for (auto& support : moved) support += candidate-anchor;
-            return placementClear(candidate,playerVisual.LootPoseHeight(),moved);
-        };
-        if (!playerVisual.BeginFarmingPair(*player,corpse->body,*corpse->visual,clearPair)) {
+        bool fitted=false;
+        for(float approach:{180.f,90.f,-90.f,0.f,135.f,-135.f,45.f,-45.f}) {
+            const auto anchor=playerVisual.FitLootPose(*player,corpse->body,*corpse->visual,placementClear,approach);
+            player->position=anchor;player->rotation.y=playerVisual.FittedLootYaw();player->SetLooting(true);
+            const auto supports=playerVisual.LootSupports();
+            const auto clearPair=[&](const glm::vec3& candidate) {
+                auto moved=supports;
+                for(auto& support:moved)support+=candidate-anchor;
+                return placementClear(candidate,playerVisual.LootPoseHeight(),moved);
+            };
+            if(playerVisual.BeginFarmingPair(*player,corpse->body,*corpse->visual,clearPair,true)){fitted=true;break;}
+        }
+        if (!fitted) {
             CloseCorpseLoot();
-            loot.Notify("수색 대상의 자세를 준비할 수 없습니다.");
+            loot.Notify("수색할 공간이 부족합니다. 시체 옆의 넓은 쪽에서 다시 시도하세요.");
             return;
         }
         corpseLootPanelOpen=true;
@@ -224,6 +184,7 @@ void RaidScene::Update(float dt)
     }
 #endif
     if (lootingCorpse < 0) player->Update(dt);
+    UpdatePlayerAudio(dt,GameSound::StepHard);
     player->vitals.Update(dt, player->IsSprinting() && player->IsMoving());
     if (player->position.y < -30) player->vitals.Damage(100);
     FollowCamera(camera);
@@ -262,17 +223,25 @@ void RaidScene::Update(float dt)
     if (freeLook)
         FollowCamera(previewCamera);
     if (!player->vitals.Alive()) { FinishRaid(RaidPhase::Dead); return; }
+    const float raidElapsed=RaidConfig::RaidDuration-raid.remaining;
+    const int previousExit=raid.assignedExit;
+    int atExit=-1,nearestOpen=-1;float nearestDistance=std::numeric_limits<float>::infinity();
+    for(std::size_t i=0;i<IndustrialZone::Exits().size();++i) {
+        const auto& exit=IndustrialZone::Exits()[i];const auto delta=player->position-exit.position;
+        if(IndustrialZone::Contains(exit,player->position))atExit=static_cast<int>(i);
+        const float distance=glm::length(glm::vec2(delta.x,delta.z));
+        if(CoastalCity::ExitOpen(exit.name,raidElapsed)&&distance<nearestDistance){nearestDistance=distance;nearestOpen=static_cast<int>(i);}
+    }
+    if(atExit>=0)raid.assignedExit=atExit;else if(nearestOpen>=0)raid.assignedExit=nearestOpen;
+    if(previousExit!=raid.assignedExit)raid.extraction=0;
     const auto offset = player->position - IndustrialZone::Exits()[raid.assignedExit].position;
     raid.exitDistance = glm::length(glm::vec2(offset.x, offset.z));
     const auto* rescuedBody=combat.RescueBody();
     const bool rescuedAtExit=!combat.HasRecruitedRescue() ||
-        (rescuedBody &&
-         std::abs(rescuedBody->position.x-IndustrialZone::Exits()[raid.assignedExit].position.x)<=RaidConfig::ExtractRadius &&
-         std::abs(rescuedBody->position.z-IndustrialZone::Exits()[raid.assignedExit].position.z)<=RaidConfig::ExtractRadius &&
-         std::abs(rescuedBody->position.y)<2.f);
-    const bool atAssignedExit = std::abs(offset.x) <= RaidConfig::ExtractRadius &&
-        std::abs(offset.z) <= RaidConfig::ExtractRadius && std::abs(offset.y) < 2.0f;
+        (rescuedBody && IndustrialZone::Contains(IndustrialZone::Exits()[raid.assignedExit],rescuedBody->position));
+    const bool atAssignedExit = IndustrialZone::Contains(IndustrialZone::Exits()[raid.assignedExit],player->position);
     raid.extractionState = !atAssignedExit ? ExtractionState::Outside :
+        !CoastalCity::ExitOpen(IndustrialZone::Exits()[raid.assignedExit].name,raidElapsed) ? ExtractionState::Closed :
         !rescuedAtExit ? ExtractionState::WaitingForRescue :
         lootingCorpse >= 0 ? ExtractionState::Searching : ExtractionState::CountingDown;
     if (raid.extractionState == ExtractionState::CountingDown)
@@ -295,10 +264,6 @@ void RaidScene::Render()
             shader, nullptr, nullptr, &retrySettlementSave, false);
         return;
     }
-    if (raid.phase == RaidPhase::Hideout) {
-        RenderHideoutMap(width, height);
-        return;
-    }
     const int sceneWidth = width;
     glViewport(0, 0, sceneWidth, height);
     Camera viewCamera = freeLook ? previewCamera : camera;
@@ -318,6 +283,7 @@ void RaidScene::Render()
     sky.Render(viewCamera, float(sceneWidth), float(height));
     Renderer::PrepareFrame(shader, viewCamera, float(sceneWidth), float(height));
     worldMaterials.Render(raidMap->batches, shader, viewCamera, float(sceneWidth), float(height));
+    raidMap->city.Render(worldMaterials,shader,viewCamera,float(sceneWidth),float(height));
     std::vector<Vegetation::Contact> plantContacts;
     auto addPlantContact=[&](const Character& actor) {
         plantContacts.push_back({actor.position,actor.GetBodyHeight(),actor.GetSettings().bodyRadius});
@@ -329,9 +295,27 @@ void RaidScene::Render()
     raidMap->vegetation.Render(viewCamera, float(sceneWidth), float(height), plantContacts);
     shader.Bind();
     loot.Render(shader, cubeMesh, viewCamera, static_cast<float>(sceneWidth), static_cast<float>(height));
-    playerVisual.Render(*player, shader, viewCamera,
+    if(!hideout.story.checkpointOpen) {
+        const auto& checkpoint=IndustrialZone::MainCheckpoint();
+        auto gateModel=glm::translate(glm::mat4(1),IndustrialZone::ToWorld(checkpoint,{0,1.3f,-3}));
+        gateModel=glm::rotate(gateModel,glm::radians(checkpoint.yaw),{0,1,0});
+        gateModel=glm::scale(gateModel,glm::vec3(20,.22f,.3f));
+        Renderer::Draw(shader,cubeMesh,viewCamera,gateModel,float(sceneWidth),float(height),{.35f,.32f,.23f});
+    }
+    for(const auto& exit:IndustrialZone::Exits()) {
+        auto lamp=glm::translate(glm::mat4(1),exit.position+glm::vec3(8,3.6f,0));
+        lamp=glm::scale(lamp,glm::vec3(.55f,.55f,.55f));
+        const bool open=CoastalCity::ExitOpen(exit.name,RaidConfig::RaidDuration-raid.remaining);
+        Renderer::Draw(shader,cubeMesh,viewCamera,lamp,float(sceneWidth),float(height),open?glm::vec3(.15f,.85f,.2f):glm::vec3(.95f,.12f,.08f));
+    }
+    // A wall can compress the orbit camera into the player's head on stairs.
+    // Keep the close view readable until there is room for the orbit again.
+    const bool cameraInsidePlayer=!firstPerson && !freeLook && !raidPortrait && lootingCorpse<0 &&
+        glm::length(viewCamera.position-(player->position+glm::vec3(0,player->GetEyeHeight(),0)))<.85f;
+    if(!cameraInsidePlayer)playerVisual.Render(*player, shader, viewCamera,
         static_cast<float>(sceneWidth), static_cast<float>(height), glm::vec3(0.3f, 0.8f, 0.4f), firstPerson && lootingCorpse < 0);
     combat.Render(shader, viewCamera, static_cast<float>(sceneWidth), static_cast<float>(height));
+    checkpointGuardVisual.Render(checkpointGuard,shader,viewCamera,float(sceneWidth),float(height),glm::vec3(1),false);
     raidMap->campProps.Render(viewCamera, float(sceneWidth), float(height), worldSeconds);
     shader.Bind();
     EnvironmentLighting::current = EnvironmentLighting::State{};
@@ -339,10 +323,23 @@ void RaidScene::Render()
     glViewport(0, 0, width, height);
     const int corpsePromptTarget=corpseLootPanelOpen?-1:
         lootingCorpse>=0?lootingCorpse:corpseTarget;
+    if(guardDialogue || EndingActive()){RenderCheckpointDialogue(width,height);return;}
     hud.Render(*player,loot,combat,actions,playerController.IsInventoryOpen(),raid,
         collisionWorld,shader,corpseLootPanelOpen?combat.EditableCorpse(lootingCorpse):nullptr,
         corpsePromptTarget,
-        &takeCorpseStack, &takeCorpseWeapon, &closeLootRequested,&rescuePromptOpen,&rescueRequested,firstPerson);
+        &takeCorpseStack, &takeCorpseWeapon, &closeLootRequested,&rescuePromptOpen,&rescueRequested,firstPerson,&pauseMenuOpen);
+}
+
+void RaidScene::HandleEscape()
+{
+    if(pauseMenuOpen && hud.HandlePauseEscape()) return;
+    if(lootingCorpse>=0) {CloseCorpseLoot();return;}
+    if(rescuePromptOpen) {rescuePromptOpen=false;Input::SetCursorCaptured(true);return;}
+    if(playerController.IsInventoryOpen()) {playerController.CloseInventory();actions.Cancel();Input::SetCursorCaptured(true);return;}
+    pauseMenuOpen=!pauseMenuOpen;
+    player->StopMovement();player->SetSprinting(false);
+    actions.Cancel();combat.CancelInput();
+    Input::SetCursorCaptured(!pauseMenuOpen);
 }
 
 void RaidScene::FinishRaid(RaidPhase result)
@@ -448,87 +445,95 @@ void RaidScene::FinishRaid(RaidPhase result)
     retrySettlementSave = false;
 }
 
-bool RaidScene::RequestClose()
+void RaidScene::PrepareRaid()
 {
-    if (!raid.Finished() || summary.settlement == RaidSummary::Settlement::Saved) return true;
-    summary.closeWarning = true;
-    return false;
+    // Generate the actual supply before saving departure. A rejected/failed
+    // departure never commits stock, history, cycle number or prices.
+    static std::mt19937 randomEngine(std::random_device{}());
+    Hideout departing=hideout;
+    std::vector<double> spawnWeights;
+    for(auto position:IndustrialZone::Spawns()) {
+        const auto* region=IndustrialZone::RegionAt(position);
+        spawnWeights.push_back(region && region->kind=="military"?1.0:region && region->kind=="forest"?3.0:2.0);
+    }
+    departing.spawn=std::discrete_distribution<int>(spawnWeights.begin(),spawnWeights.end())(randomEngine);
+    LootSystem preparedLoot;
+    preparedLoot.Init();
+    preparedLoot.PrepareAssets();
+    combat.Init(raidMap->collision,IndustrialZone::Spawns()[departing.spawn]);
+    if(departing.appearance==PlayerAppearance::Male) {
+        for(int i=0;i<static_cast<int>(departing.scavProfiles.size());++i)
+            if(!departing.scavProfiles[i].unlocked) {
+                combat.SpawnRescueSurvivor(IndustrialZone::Spawns()[departing.spawn],raidMap->collision,i);break;
+            }
+    }
+    Trading::MarketSupply supply{};
+    for(const auto& item:preparedLoot.WorldItems()) Trading::AddMarketSupply(supply,item.stack);
+    for(const auto& enemy:combat.Enemies()) {
+        for(const auto& item:enemy.inventory.Items()) Trading::AddMarketSupply(supply,item);
+        for(const auto& item:enemy.wornEquipment.Items()) Trading::AddMarketSupply(supply,item);
+        for(int slot=0;slot<ClothingSlotCount;++slot)
+            if(enemy.body.clothingMask&(1u<<slot)) Trading::AddMarketSupply(supply,{ClothingType(slot),1});
+        if(enemy.rifle) Trading::AddMarketSupply(supply,{ItemType::Rifle,1,0,30,true});
+    }
+    if(const auto* inventory=combat.SpawnedRescueInventory())
+        for(const auto& item:inventory->Items()) Trading::AddMarketSupply(supply,item);
+    if(!departing.trading.AdvanceMarketCycle(departing.trading.MarketCycle()+1,static_cast<std::uint32_t>(randomEngine()),supply)) {
+        throw std::runtime_error("시세 주기를 갱신할 수 없습니다.");
+    }
+    departing.deferredWrites=false;
+    departureSave=std::make_unique<Hideout>();
+    if(!departing.Depart(departureSave.get()))throw std::runtime_error(departing.message);
+    hideout=std::move(departing);
+    loot=std::move(preparedLoot);
+    LoadRaid();
 }
 
-void RaidScene::StartRaid()
+void RaidScene::CommitLoad()
 {
-    if (!hideout.ready || raid.phase != RaidPhase::Hideout) return;
-    if (!hideout.vitals.Alive()) {
-        hideout.message = "건강 탭에서 피격 부위를 치료한 뒤 출격하세요.";
-        return;
+    if(departureSave) {
+        if(!departureSave->Save())throw std::runtime_error(departureSave->message);
+        departureSave.reset();
     }
-    hideout.trading.Rollback(tradeSession,hideout.storage);
-    if(!tradeSession.buy.empty() || !tradeSession.sell.empty()) {
-        hideout.message="거래 대기 물품을 원위치한 뒤 출격하세요.";
-        return;
-    }
-    sceneManager.RunLoading([this] {
-        // Generate the actual supply before saving departure. A rejected/failed
-        // departure never commits stock, history, cycle number or prices.
-        static std::mt19937 randomEngine(std::random_device{}());
-        Hideout departing=hideout;
-        departing.spawn=std::uniform_int_distribution<int>(0,static_cast<int>(IndustrialZone::Spawns().size())-1)(randomEngine);
-        LootSystem preparedLoot;
-        preparedLoot.Init();
-        preparedLoot.PrepareAssets();
-        combat.Init(raidMap->collision,IndustrialZone::Spawns()[departing.spawn]);
-        if(departing.appearance==PlayerAppearance::Male) {
-            for(int i=0;i<static_cast<int>(departing.scavProfiles.size());++i)
-                if(!departing.scavProfiles[i].unlocked) {
-                    combat.SpawnRescueSurvivor(IndustrialZone::Spawns()[departing.spawn],raidMap->collision,i);break;
-                }
-        }
-        Trading::MarketSupply supply{};
-        for(const auto& item:preparedLoot.WorldItems()) Trading::AddMarketSupply(supply,item.stack);
-        for(const auto& enemy:combat.Enemies()) {
-            for(const auto& item:enemy.inventory.Items()) Trading::AddMarketSupply(supply,item);
-            for(const auto& item:enemy.wornEquipment.Items()) Trading::AddMarketSupply(supply,item);
-            for(int slot=0;slot<ClothingSlotCount;++slot)
-                if(enemy.body.clothingMask&(1u<<slot)) Trading::AddMarketSupply(supply,{ClothingType(slot),1});
-            if(enemy.rifle) Trading::AddMarketSupply(supply,{ItemType::Rifle,1,0,30,true});
-        }
-        if(const auto* inventory=combat.SpawnedRescueInventory())
-            for(const auto& item:inventory->Items()) Trading::AddMarketSupply(supply,item);
-        if(!departing.trading.AdvanceMarketCycle(departing.trading.MarketCycle()+1,static_cast<std::uint32_t>(randomEngine()),supply)) {
-            combat.Reset();hideout.message="시세 주기를 갱신할 수 없습니다.";return;
-        }
-        if(!departing.Depart()) { combat.Reset();hideout.message=departing.message;return; }
-        hideout=std::move(departing);
-        loot=std::move(preparedLoot);
-        tradeSession.open=false;
-        LoadRaid();
-    }, [this] { Render(); });
 }
 
 void RaidScene::LoadRaid()
 {
     LoadingTimer loadingTimer("Start raid");
+    cityAmbience.Init();
     if (!raidMap) raidMap = RaidMapResources::Acquire();
     collisionWorld = raidMap->collision;
+    const auto& checkpoint=IndustrialZone::MainCheckpoint();
+    checkpointGate=collisionWorld.AddGate(IndustrialZone::CollisionBox(checkpoint,{0,1.5f,-3},{20,3,.4f}),!hideout.story.checkpointOpen);
+    checkpointGuard.position=IndustrialZone::ToWorld(checkpoint,{2,0,2});
+    checkpointGuard.position.y=collisionWorld.GroundHeight(checkpointGuard.position.x,checkpointGuard.position.z);
+    checkpointGuard.rotation.y=checkpoint.yaw;
+    checkpointGuard.clothingMask=DefaultClothingMask;
+    checkpointGuardVisual.Init(PlayerAppearance::Male);
+    checkpointGuardVisual.Update(0,checkpointGuard,{false,false,false,false,0,0,false});
+    combat.SetScavsFriendly(hideout.story.hasPass);
+    talkingScav=-1;
+    guardDialogue=false;endingPhase=EndingPhase::None;endingFade=0;endingStalledSeconds=0;
     freeLook = false;
     hud.ResetAmmoIndicator();
     raid = RaidStatus{};
     hud.ResetRaidStatus();
     raid.phase = RaidPhase::Active;
-    raid.assignedExit = hideout.spawn;
+    raid.assignedExit = hideout.spawn % static_cast<int>(IndustrialZone::Exits().size());
     player = std::make_unique<Player>();
     player->appearance = hideout.appearance;
     player->characterId = hideout.ActiveCharacterId();
     player->scale = hideout.activeScale;
     player->SetCollisionWorld(&collisionWorld);
-    player->position = IndustrialZone::Spawns()[hideout.spawn];
+    const auto& spawn=IndustrialZone::SpawnAt(hideout.spawn);
+    player->position=spawn.position;player->rotation.y=spawn.yaw;
     player->GetInventory() = hideout.loadout;
     player->clothingMask = hideout.clothingMask;
     player->vitals = hideout.vitals;
     startingInventory = player->GetInventory();
     startingClothingMask = player->clothingMask;
     playerController.Reset();
-    camera = Camera{};
+    camera = Camera{};camera.yaw=90.f-spawn.yaw;camera.UpdateDirection();
     FollowCamera(camera);
     actions.Cancel();
     combat.SetLoadout(player->GetInventory());
@@ -572,23 +577,6 @@ void RaidScene::FollowCamera(Camera& target) const
     }
 }
 
-void RaidScene::Shutdown()
-{
-    actions.Cancel();
-    hud.Shutdown();
-    combat.Reset();
-    loot.Reset();
-    player.reset();
-    playerVisual.Reset();
-    mapBatches.clear();
-    raidMap.reset();
-    worldMaterials.Clear();
-    sky.Reset();
-    collisionWorld.Clear();
-    cubeMesh.Reset();
-    shader.Reset();
-}
-
 void RaidScene::CloseCorpseLoot()
 {
     playerVisual.SetFarmingPresentation(false);
@@ -608,4 +596,19 @@ void RaidScene::CloseCorpseLoot()
     closeLootRequested = false;
     takeCorpseStack = 0;
     takeCorpseWeapon = false;
+}
+bool RaidScene::RequestClose()
+{
+    if(!raid.Finished() || summary.settlement==RaidSummary::Settlement::Saved)return true;
+    summary.closeWarning=true;return false;
+}
+void RaidScene::LoadFailed(const std::string& error){
+    if(EndingActive()){endingPhase=EndingPhase::Blocked;endingFade=0;hideout.message=error;Input::SetCursorCaptured(false);}
+    else {summary.saveError=error;summary.closeWarning=true;}
+}
+void RaidScene::Shutdown()
+{
+    cityAmbience.Reset();
+    actions.Cancel();dialogue.Stop();checkpointGuardVisual.Reset();combat.Reset();loot.Reset();departureSave.reset();
+    GameplayScene::Shutdown();
 }

@@ -58,7 +58,7 @@ void main() {
         vec3 spec=mix(vec3(.04),a,assetMetallic)*pow(nh,mix(120.0,4.0,rough))*(1.0-rough)*.8;
         vec3 color=a*(ambientColor+lightColor*nl*.85+localLights(position,n))+spec*lightColor;
         color+=a*assetEmission;
-        float fog=smoothstep(85.0,235.0,length(viewPos-position));color=mix(color,pow(fogColor,vec3(2.2)),fog);
+        float fog=smoothstep(120.0,700.0,length(viewPos-position));color=mix(color,pow(fogColor,vec3(2.2)),fog);
         color=clamp((color*(2.51*color+.03))/(color*(2.43*color+.59)+.14),0.0,1.0);
         FragColor=vec4(srgb(color),1);return;
     }
@@ -117,7 +117,7 @@ void main() {
     vec3 color=((1.0-fresnel)*(1.0-metal)*albedo/PI+specular)*lightColor*3.1*nl;
     color+=albedo*ambientColor*mix(.7,1.1,max(geometric.y,0.0))*mix(.55,1.0,arm.r);
     color+=albedo*localLights(position,n);
-    float fog=smoothstep(85.0,235.0,length(viewPos-position));
+    float fog=smoothstep(120.0,700.0,length(viewPos-position));
     color=mix(color,pow(fogColor,vec3(2.2)),fog);
     color=clamp((color*(2.51*color+.03))/(color*(2.43*color+.59)+.14),0.0,1.0);
     FragColor=vec4(srgb(color),1);

@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-12",
+  "cases": 51,
+  "failures": 0,
+  "frames": 11880,
+  "captures": 153,
+  "roles": [
+    "GoldenMerchant",
+    "FacilitiesEngineer",
+    "KoreanSurvivor"
+  ],
+  "scope": "Three half-kneels, three bed rests, and all nine actor/target combinations across corpse search and four bed scenarios.",
+  "runtime": "Production CharacterVisual, SkeletalAnimation, FarmingContact and OpenGL on NVIDIA GTX 1060; fixtures mirror HideoutScene bed dimensions and RaidScene approach retries.",
+  "debug_build_exit_code": 0,
+  "release_build_exit_code": 0,
+  "integration_exit_codes": [
+    0
+  ],
+  "thresholds": {
+    "hand_error_m": 0.035,
+    "support_drift_m": 0.002,
+    "surface_height_error_m": 0.025,
+    "half_kneel_support_difference_m": 0.01
+  },
+  "maximum_hand_error_m": 0.021768,
+  "maximum_support_drift_m": 3.76973E-07,
+  "source_and_executable_sha256": {
+    "Project_Tarkov/src/Animation/CharacterVisual.cpp": "bb0743953375c0dffd33c0ba9ec16110da1186012df3603bb2ad9a0cf4f09bc1",
+    "Project_Tarkov/src/Animation/CharacterVisual.h": "022c888bbb5c4d3c563dcf4fd3d68237538538574488693d8b6fa49aa37000e8",
+    "Project_Tarkov/src/Animation/CharacterFarmingContact.cpp": "86be53d76a732bb3096362bc108f693b133bb12f1ed8e3d3e82193cfe4f23db1",
+    "Project_Tarkov/src/Animation/MotionClip.cpp": "50c6777fc90681f5ce4ad99f96322f2b0abc5a283bee44e35eff7da412c393da",
+    "Project_Tarkov/src/Animation/MotionClip.h": "c44cc3bd657001f6377660ef3b4936d61e64d19cea66d13aac3cf0f3621b60a4",
+    "Project_Tarkov/src/Animation/SkeletalAnimation.cpp": "0df437fe639ea7973dfdacda28ccb3d8fb4fae8d7609ed5bcb031d440300be69",
+    "Project_Tarkov/src/Game/Raid/RaidScene.cpp": "7d044a034f6fd67d1abf57b1c65aac1e818c992046f258c61761ea05e4a9e47f",
+    "Tools/Validation/validate_farming_contacts.cpp": "79321183dcade395f32ebb088ff9aa6e8b87b98f497f6be19f573f90e74e7f8a",
+    "Tools/Validation/validate_farming_contacts.cmd": "abe7f85e9ea6721b1e2e1a03f2e1422b619503fcdba3de75ce65cb80f3d05a11",
+    "Project_Tarkov/x64/Debug/Project_Tarkov.exe": "7d4df7559f9ab1da658faf47739d7564e08466830d37be6af81618da5ba3f9ee",
+    "Project_Tarkov/x64/Release/Project_Tarkov.exe": "7ce47ca4281c095c41b43b111e0538fe5cd1a8e06d65cbd85cf0f420b9f64fe3"
+  },
+  "saves": "Isolated TARKOV_SAVE_ROOT; user saves were not loaded or modified.",
+  "limitations": "Production-engine integration fixtures, not manual main-game UI/whole-raid gameplay; fixed bed/floor supports do not cover every terrain or obstacle arrangement."
+}

@@ -3,8 +3,16 @@
 #include <algorithm>
 #include <istream>
 #include <ostream>
+#include <fstream>
+#include <sstream>
+#include <stdexcept>
 
 namespace Relationship {
+namespace {
+std::vector<EventDef> eventTable;
+std::function<void(const std::string&)> relationshipLogger;
+std::filesystem::path loadedEventPath;
+}
 
 Tier TierOf(int a)
 {
@@ -32,12 +40,38 @@ int System::Affinity(int person) const
     return person >= 0 && person < PersonCount ? people[person].affinity : 0;
 }
 
-int System::Add(int person, int delta)
+const std::vector<EventDef>& System::Events() {return eventTable;}
+void System::LoadEvents(const std::filesystem::path& path,std::function<void(const std::string&)> logger)
+{
+    if(path==loadedEventPath){relationshipLogger=std::move(logger);return;}
+        std::ifstream input(path);
+        if(!input)throw std::runtime_error("Missing relationship events.layout");
+        std::vector<EventDef> result;std::string line;
+        while(std::getline(input,line)) {
+            std::istringstream row(line);std::string tag,extra;EventDef event;
+            if(!(row>>tag)||tag[0]=='#')continue;
+            if(tag!="event" || !(row>>event.id>>event.person>>event.bit>>event.minAffinity>>event.maxAffinity>>event.requiresFlag>>event.node) ||
+                (row>>extra)||event.person<0||event.person>=PersonCount||event.bit<0||event.bit>=MaxEvents||
+                event.minAffinity<MinAffinity||event.maxAffinity>MaxAffinity||event.minAffinity>event.maxAffinity)
+                throw std::runtime_error("Invalid relationship event: "+line);
+            for(const auto& previous:result)if(previous.id==event.id || (previous.person==event.person&&previous.bit==event.bit))
+                throw std::runtime_error("Duplicate relationship event: "+event.id);
+            if(event.requiresFlag=="-")event.requiresFlag.clear();
+            result.push_back(std::move(event));
+        }
+
+    if(result.empty())throw std::runtime_error("Empty relationship event table");
+    eventTable=std::move(result);loadedEventPath=path;relationshipLogger=std::move(logger);
+}
+
+int System::Add(int person, int delta, const std::string& reason)
 {
     if (person < 0 || person >= PersonCount) return 0;
     int& value = people[person].affinity;
     const int before = value;
-    value = std::clamp(value + delta, MinAffinity, MaxAffinity);
+    value = static_cast<int>(std::clamp(std::int64_t(value)+delta,std::int64_t(MinAffinity),std::int64_t(MaxAffinity)));
+    if(relationshipLogger)relationshipLogger("Relationship person="+std::to_string(person)+" reason="+reason+" delta="+std::to_string(value-before));
+    EvaluateEvents(Events());
     return value - before;
 }
 
@@ -57,6 +91,7 @@ bool System::SetFlag(const std::string& name)
 {
     if (name.empty() || name.find_first_of(" \t\r\n") != std::string::npos) return false;
     flags.insert(name);
+    EvaluateEvents(Events());
     return true;
 }
 
@@ -68,7 +103,7 @@ std::vector<std::string> System::EvaluateEvents(const std::vector<EventDef>& tab
         State& state = people[def.person];
         const std::uint32_t mask = 1u << def.bit;
         if (state.unlockedEvents & mask) continue;
-        if (state.affinity < def.minAffinity) continue;
+        if (state.affinity < def.minAffinity || state.affinity > def.maxAffinity) continue;
         if (!def.requiresFlag.empty() && !HasFlag(def.requiresFlag)) continue;
         state.unlockedEvents |= mask;
         unlocked.push_back(def.id);

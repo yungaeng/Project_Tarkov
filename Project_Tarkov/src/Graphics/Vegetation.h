@@ -1,3 +1,4 @@
+#include "../Core/Logger.h"
 #pragma once
 #include "WorldGeometry.h"
 #include "Texture.h"
@@ -106,7 +107,7 @@ public:
         Clear();
         const char* names[]={"GrassTuft","WaistShrub","SlenderSapling"};
         for (int i=0;i<3;++i) if (!Load(resources->assets[i],names[i])) {
-            std::cerr<<"Vegetation asset unavailable: "<<names[i]<<"; using primitive fallback\n";
+            Logger::Stream(true)<<"Vegetation asset unavailable: "<<names[i]<<"; using primitive fallback\n";
             Clear(); return false;
         }
         if (!resources->shader.LoadFromFile("Shaders/vegetation.vs","Shaders/vegetation.fs")) { Clear(); return false; }

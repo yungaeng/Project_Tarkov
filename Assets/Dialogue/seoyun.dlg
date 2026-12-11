@@ -11,10 +11,11 @@ dislikes Ammo
 # 공통 메뉴 (node 안에서 use main 으로 붙입니다)
 # ------------------------------------------------------------------
 menu main
+  choice 함께했던 날을 돌아본다 -> memory_01 if affinity 7..10 if noflag seen_seoyun_01
   choice 이야기한다 -> talk_menu if affinity -6..10
   choice 선물한다 -> @gift if daily gift
   choice 선물한다 -> gift_limit if nodaily gift
-  choice 함께 시간을 보낸다 -> together? if affinity -2..10 if daily together
+  choice 함께 시간을 보낸다 -> together? if affinity -2..10 if daily together if noflag invited
   choice 함께 시간을 보낸다 -> together_done if affinity -2..10 if nodaily together
   choice 개인 임무에 대해 묻는다 -> @quest
   choice 내 방으로 초대한다 -> invite_ok? if affinity -2..10 if noflag invited
@@ -29,7 +30,7 @@ menu main
 node entry_first
   when noflag seoyun_met
   face worry
-  say 구해 주셔서… 정말 고맙습니다. 저는 서윤이에요. 전투 의무병이었고, 지금은 그냥 살아남은 사람이고요.
+  say 구해 주셔서... 정말 고맙습니다. 저는 서윤이에요. 전투 의무병이었고, 지금은 그냥 살아남은 사람이고요.
   say 이곳이 안전한지는 아직 모르겠지만, 다친 사람이 있다면 제가 도울 수 있어요. 필요하면 말씀하세요.
   effect flag seoyun_met
   effect affinity +1
@@ -99,7 +100,7 @@ node talk_day_p
   when affinity 3..10
   face shy
   say 오늘은 오래 기다렸어요. 창밖만 보면서요. 안 그런 척했지만 계속 문 쪽을 봤어요.
-  say 말하고 나니 좀 부끄럽네요. …잊어 주세요.
+  say 말하고 나니 좀 부끄럽네요. ...잊어 주세요.
   effect affinity +1 daily talk
   goto talk_menu
 
@@ -217,21 +218,21 @@ node together_n
   face neutral
   say 그럼 잠깐 앉아요. 이야기를 해도 좋고, 조용히 있어도 좋고요.
   say (한동안 말이 없었다. 창밖에서 바람 소리만 들렸다.)
-  effect affinity +1 daily together
-  goto hub
+
+  goto @invite
 
 node together_p
   when affinity 3..10
   face smile
   say 같이 있어도 돼요? 오늘은 그냥 곁에 있고 싶었어요.
   say (차를 나눠 마시며 한참 이야기를 나눴다.)
-  effect affinity +1 daily together
-  goto hub
+
+  goto @invite
 
 node together_done
   face neutral
   say 오늘은 충분히 같이 있었어요. 내일도 있잖아요.
-  goto hub
+  goto @invite
 
 # ------------------------------------------------------------------
 # 방 초대 (@invite 는 호스트가 방 배치를 바꿉니다)
@@ -284,4 +285,10 @@ node bye_k
   when affinity 7..10
   face smile
   say 약속해 줘요. 꼭 돌아온다고요. …그럼 됐어요.
+  goto @end
+
+node memory_01
+  face smile
+  say 붕대를 세던 손이 잠시 멈췄다. 서윤은 처음 구조됐던 날의 이야기를 꺼냈다.
+  say 이제 이곳에 돌아오면 안심이 돼요. 다친 곳이 없어도 가끔 들러 주세요.
   goto @end

@@ -15,36 +15,10 @@ using InventoryCommands::Command;
 using InventoryCommands::Drag;
 inline void Picture(ImDrawList* draw, ImTextureID texture, ItemType type, ImVec2 p, ImVec2 size, float opacity = 1.f)
 {
-    if (type == ItemType::Food) {
-        const auto color=IM_COL32(173,146,91,static_cast<int>(255*opacity));
-        draw->AddRectFilled({p.x+size.x*.3f,p.y+size.y*.18f},
-            {p.x+size.x*.7f,p.y+size.y*.84f},color,3.f);
-        draw->AddRectFilled({p.x+size.x*.29f,p.y+size.y*.15f},
-            {p.x+size.x*.71f,p.y+size.y*.24f},IM_COL32(198,190,159,static_cast<int>(255*opacity)),2.f);
-        draw->AddText({p.x+size.x*.35f,p.y+size.y*.43f},
-            IM_COL32(30,33,29,static_cast<int>(255*opacity)),"식량");
-        return;
-    }
-
-    if (type == ItemType::Hotpants) {
-        ImVec2 points[]={{p.x+size.x*.18f,p.y+size.y*.18f},{p.x+size.x*.82f,p.y+size.y*.18f},
-            {p.x+size.x*.88f,p.y+size.y*.72f},{p.x+size.x*.54f,p.y+size.y*.72f},
-            {p.x+size.x*.5f,p.y+size.y*.48f},{p.x+size.x*.46f,p.y+size.y*.72f},{p.x+size.x*.12f,p.y+size.y*.72f}};
-        // Two simple leg panels avoid an out-of-range atlas cell for the new ID.
-        draw->AddRectFilled({p.x+size.x*.18f,p.y+size.y*.18f},{p.x+size.x*.82f,p.y+size.y*.43f},IM_COL32(79,91,62,int(255*opacity)),2.f);
-        draw->AddQuadFilled(points[0],{p.x+size.x*.5f,p.y+size.y*.18f},points[4],points[6],IM_COL32(79,91,62,int(255*opacity)));
-        draw->AddQuadFilled({p.x+size.x*.5f,p.y+size.y*.18f},points[1],points[2],points[4],IM_COL32(79,91,62,int(255*opacity)));
-        for (int i=0;i<6;++i) {
-            const float x=.25f+(i%3)*.18f,y=.3f+(i/3)*.16f;
-            draw->AddRectFilled({p.x+size.x*x,p.y+size.y*y},{p.x+size.x*(x+.09f),p.y+size.y*(y+.06f)},
-                i%2?IM_COL32(174,173,132,int(255*opacity)):IM_COL32(48,61,47,int(255*opacity)));
-        }
-        draw->AddLine({p.x+size.x*.18f,p.y+size.y*.24f},{p.x+size.x*.82f,p.y+size.y*.24f},IM_COL32(106,108,114,int(255*opacity)),1.f);
-        return;
-    }
     const int cell = static_cast<int>(type);
-    const ImVec2 uv0((cell % 4) * .25f, (cell / 4) * .25f);
-    const ImVec2 uv1(uv0.x + .25f, uv0.y + .25f);
+    // ItemType IDs map to the runtime mesh atlas: 4 columns, 5 rows.
+    const ImVec2 uv0((cell % 4) * .25f, (cell / 4) * .20f);
+    const ImVec2 uv1(uv0.x + .25f, uv0.y + .20f);
     draw->AddImage(texture, p, {p.x + size.x, p.y + size.y}, uv0, uv1, IM_COL32(255,255,255,static_cast<int>(255*opacity)));
 }
 inline void Target(Command& command, int destination, int slot)

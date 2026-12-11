@@ -1,0 +1,13 @@
+00:00.031  color_management | Using config from OCIO: "C:\Program Files\WindowsApps\BlenderFoundation.Blender_5.3.0.0_x64__ppwjx1n5r4v9t\Blender\5.3\datafiles\colormanagement\config.ocio"
+00:03.469  blend            | Read blend: "F:\Git Repository\Project_Tarkov\Assets\ArtSource\Characters\ReferenceHuman20261211\reference-human-fourview.blend"
+SOURCE_GRID_AUDIT {'vertices': 1830, 'faces': 1255, 'triangles': 3664, 'nonmanifold_edges': 2, 'boundary_edges': 0, 'components': [1830], 'outside_volume_samples': 284}
+00:08.875  render           | Saved: 'F:\Git Repository\Project_Tarkov\Assets\ArtSource\Characters\ReferenceHuman20261211\SourceGridReview\front.png'
+00:08.906  render           | Saved: 'F:\Git Repository\Project_Tarkov\Assets\ArtSource\Characters\ReferenceHuman20261211\SourceGridReview\left.png'
+00:08.984  render           | Saved: 'F:\Git Repository\Project_Tarkov\Assets\ArtSource\Characters\ReferenceHuman20261211\SourceGridReview\back.png'
+00:09.015  render           | Saved: 'F:\Git Repository\Project_Tarkov\Assets\ArtSource\Characters\ReferenceHuman20261211\SourceGridReview\right.png'
+00:09.094  render           | Saved: 'F:\Git Repository\Project_Tarkov\Assets\ArtSource\Characters\ReferenceHuman20261211\SourceGridReview\perspective.png'
+Info: Saved as "reference-human-source-grid.blend"
+SOURCE_GRID_SAVED
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

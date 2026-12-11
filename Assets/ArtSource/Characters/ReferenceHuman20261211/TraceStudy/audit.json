@@ -1,0 +1,28 @@
+{
+  "vertices": 1404,
+  "faces": 788,
+  "nonmanifold_edges": 519,
+  "boundary_edges": 500,
+  "guides": {
+    "Front": {
+      "stroke_edges": 12594,
+      "source_cells": 403,
+      "planar_faces": 413
+    },
+    "Left": {
+      "stroke_edges": 7965,
+      "source_cells": 283,
+      "planar_faces": 288
+    },
+    "Back": {
+      "stroke_edges": 14682,
+      "source_cells": 361,
+      "planar_faces": 379
+    },
+    "Right": {
+      "stroke_edges": 7982,
+      "source_cells": 277,
+      "planar_faces": 280
+    }
+  }
+}

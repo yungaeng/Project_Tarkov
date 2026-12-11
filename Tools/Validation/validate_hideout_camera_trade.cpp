@@ -54,7 +54,7 @@ int main()
     assert(!trading.StageFromTrader(session,0,Trading::StageColumns,0));
     assert(!trading.StageFromTrader(session,0,0,Trading::StageRows));
     assert(trading.StageFromTrader(session,0,0,Trading::StageRows-1));
-    trading.Rollback(session,hideout.storage);
+    trading.Rollback(session,hideout);
     assert(session.buy.empty() && session.sell.empty());
     assert(stock.Count(ItemType::Rifle)==1 && stock.Count(ItemType::Bandage)==1);
     assert(hideout.storage.Count(ItemType::Water)==1);

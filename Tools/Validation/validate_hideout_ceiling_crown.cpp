@@ -31,8 +31,11 @@ int main(int argc,char** argv){
   const glm::vec3 focus(3,1.7f,2),above(3,4.15f,2);
   Require(legacy.ConstrainCamera(focus,above).y>3.05f,"Regression setup no longer reproduces missing ceiling");
   Require(world.ConstrainCamera(focus,above).y<2.8f,"Camera crossed upper-floor ceiling");
+  const glm::vec3 exchangeFocus(28.5f,1.7f,2.7f),exchangeAbove(28.5f,4.15f,2.7f);
+  Require(legacy.ConstrainCamera(exchangeFocus,exchangeAbove).y>3.05f,"Exchange regression no longer reproduces missing ceiling");
+  Require(world.ConstrainCamera(exchangeFocus,exchangeAbove).y<2.8f,"Exchange camera crossed landing ceiling");
   Character actor;ThirdPersonCameraController controller;int sweeps=0;
-  const glm::vec3 places[]={{3,0,2},{9,0,2},{15,0,2},{21,0,2},{25,0,2},{3,0,.5f},{3,0,-.5f},{3,0,-3},{9,0,-3},{15,0,-3},{21,0,-3}};
+  const glm::vec3 places[]={{3,0,2},{9,0,2},{15,0,2},{21,0,2},{25,0,2},{3,0,.5f},{3,0,-.5f},{3,0,-3},{9,0,-3},{15,0,-3},{21,0,-3},{26.5f,0,2},{28.5f,0,2.7f},{30,0,3.4f}};
   for(const auto& feet:places)for(bool crouch:{false,true})for(int yaw=0;yaw<360;yaw+=15)for(float pitch:{-89.f,-75.f,-45.f,0.f,45.f,75.f,89.f}){
    actor.position=feet;actor.SetCrouching(crouch);Camera camera;camera.yaw=float(yaw);camera.pitch=pitch;camera.UpdateDirection();controller.Follow(camera,actor);
    const auto anchor=feet+glm::vec3(0,actor.GetEyeHeight(),0);camera.position=world.ConstrainCamera(anchor,camera.position);

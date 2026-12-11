@@ -71,5 +71,8 @@ def run():
     m['garment_triangles']={str(k):v//3 for k,v in Counter(v[16] for v in records).items()};m['wardrobe']='Existing equipment palette/categories; fitted shells share new body topology and weights; retained fitted thong and helmet'
     path.write_text(json.dumps(m,ensure_ascii=False,indent=2),encoding='utf-8')
     print('Fitted wardrobe',m['garment_triangles'])
+    # Keep the body-fitted sports bra and continuous thong on re-export.
+    from repair_medic_underwear import run as tailor_underwear
+    tailor_underwear('FitnessTrainer')
 
 if __name__=='__main__':run()

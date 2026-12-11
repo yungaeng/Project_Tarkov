@@ -1,0 +1,38 @@
+{
+  "schema": "game-room.milestone-reviews.v1",
+  "roomId": "coastal-city-20261211",
+  "function": {
+    "status": "approved",
+    "approvedBy": "user",
+    "approvedAt": "2026-12-11T03:54:43.313158+00:00",
+    "evidence": [
+      "city-design.json",
+      "coastal-city-source.blend",
+      "runtime/export-report.json"
+    ],
+    "strangestElement": "Checkpoint booths and named landmark buildings remain review masses; final construction needs Form review.",
+    "notes": "Explicit user instructions: 인게임에 반영; 그렇게 만들고 인게임 반영까지. Subsequent terrain, tree and sea-horizon refinements are included in the authorized local implementation."
+  },
+  "form": {
+    "status": "approved",
+    "approvedBy": "user",
+    "approvedAt": "2026-12-11T03:54:43.313158+00:00",
+    "evidence": [
+      "city-design.json",
+      "coastal-city-source.blend",
+      "runtime/export-report.json"
+    ],
+    "strangestElement": "",
+    "notes": "Explicit user instructions: 인게임에 반영; 그렇게 만들고 인게임 반영까지. Subsequent terrain, tree and sea-horizon refinements are included in the authorized local implementation."
+  },
+  "runtime": {
+    "status": "pending",
+    "approvedBy": "",
+    "approvedAt": "",
+    "evidence": [
+      "runtime/runtime-validation.json"
+    ],
+    "strangestElement": "",
+    "notes": "Automated game-code validation is recorded separately; human play acceptance and any external deployment approval are not inferred from tests."
+  }
+}

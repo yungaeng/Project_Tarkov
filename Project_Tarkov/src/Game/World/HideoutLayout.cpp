@@ -10,7 +10,7 @@
 
 namespace {
 struct Part { WorldGeometry::Block block; bool solid=false, blanket=false, wall=false; };
-struct Placement { std::string name; float x=0,z=0,radius=0; int storage=-1,room=-1; std::vector<Part> parts; };
+struct Placement { std::string name;HideoutLayout::Kind kind=HideoutLayout::Kind::None; float x=0,z=0,radius=0; int storage=-1,room=-1; std::vector<Part> parts; };
 bool Finite(glm::vec3 v) { return std::isfinite(v.x)&&std::isfinite(v.y)&&std::isfinite(v.z); }
 const std::vector<Placement>& Placements() {
     static const auto placements=[] {
@@ -21,16 +21,23 @@ const std::vector<Placement>& Placements() {
         while(std::getline(layout,line)) {
             std::istringstream row(line); Placement placement;
             if(!(row>>placement.name) || placement.name[0]=='#') continue;
+            std::string kind;
             if(placement.name.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_")!=std::string::npos ||
-                !(row>>placement.x>>placement.z>>placement.storage>>placement.radius) ||
+                !(row>>kind>>placement.storage>>placement.x>>placement.z>>placement.radius) ||
                 !std::isfinite(placement.x)||!std::isfinite(placement.z)||!std::isfinite(placement.radius)||
                 placement.radius<0 || placement.storage < -1 || placement.storage>4)
                 throw std::runtime_error("Invalid hideout placement: "+line);
+            if(kind=="storage")placement.kind=HideoutLayout::Kind::Storage;
+            else if(kind=="board")placement.kind=HideoutLayout::Kind::Board;
+            else if(kind=="gallery")placement.kind=HideoutLayout::Kind::Gallery;
+            else if(kind=="bed")placement.kind=HideoutLayout::Kind::Bed;
+            else if(kind=="door")placement.kind=HideoutLayout::Kind::Door;
+            else throw std::runtime_error("Unknown interaction kind: "+kind);
             row >> std::ws;
             if (!row.eof() && (!(row >> placement.room) || placement.room < -1 || placement.room > 3))
                 throw std::runtime_error("Invalid hideout room: "+line);
             for(const auto& previous:result)
-                if(previous.name==placement.name || (placement.storage>=0 && previous.storage==placement.storage))
+                if(previous.name==placement.name || (placement.storage>=0 && previous.kind==placement.kind && previous.storage==placement.storage))
                     throw std::runtime_error("Duplicate hideout placement: "+placement.name);
             std::ifstream input(RuntimePaths::Asset(std::string(AssetCatalog::HideoutPrefabs)+placement.name+".parts"));
             if(!input) throw std::runtime_error("Missing hideout prefab: "+placement.name);
@@ -81,11 +88,33 @@ void AppendFurniture(int room,bool blanket,CollisionWorld& world,std::vector<Wor
 int NearestStorage(int room,const glm::vec3& p) {
     int result=-1; float nearest=(std::numeric_limits<float>::max)();
     for(const auto& placement:Placements()) {
-        if(placement.storage<0 || (placement.room>=0 && placement.room!=room)) continue;
+        if(placement.kind!=Kind::Storage || placement.storage<0 || (placement.room>=0 && placement.room!=room)) continue;
         const auto delta=p-Anchor(room,placement.name);
         if(placement.name=="pelicanCase" && delta.z<.4f) continue;
         const float distance=delta.x*delta.x+delta.z*delta.z;
         if(distance<placement.radius*placement.radius && distance<nearest) {nearest=distance;result=placement.storage;}
+    }
+    return result;
+}
+
+void AppendBlanket(int room,std::vector<WorldGeometry::Block>& blocks) {
+    for(const auto& placement:Placements())for(const auto& part:placement.parts) {
+        if(!part.blanket || (placement.room>=0 && placement.room!=room))continue;
+        auto block=part.block;block.center+=glm::vec3(room*6.f+placement.x,0,part.wall?0:placement.z);
+        blocks.push_back(block);
+    }
+}
+
+Interaction NearestInteraction(int room,const glm::vec3& p) {
+    Interaction result;float nearest=(std::numeric_limits<float>::max)();
+    for(const auto& placement:Placements()) {
+        if(placement.room>=0 && placement.room!=room)continue;
+        const auto delta=p-Anchor(room,placement.name);
+        if(placement.name=="pelicanCase" && delta.z<.4f)continue;
+        const float distance=delta.x*delta.x+delta.z*delta.z;
+        if(distance<placement.radius*placement.radius && distance<nearest) {
+            nearest=distance;result={placement.kind,placement.storage,room};
+        }
     }
     return result;
 }

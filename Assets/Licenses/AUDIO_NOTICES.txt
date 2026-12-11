@@ -1,0 +1,33 @@
+Project_Tarkov procedural audio / 2026-12-12
+
+Runtime assets: Assets/Audio/*.wav (27 files)
+Source: Tools/Audio/generate-audio.cjs
+Provenance: Created for this project with deterministic noise, oscillators,
+envelopes and filters. No recorded audio, third-party samples, voices, game
+extractions, AI audio model outputs or external sound libraries are used.
+The existing procedural city ambience is authored in Core/CityAmbience.h.
+
+CC0 1.0 Universal (CC0-1.0)
+To the extent copyright or related rights subsist in these new procedural
+audio assets and their generation script, the contributor dedicates those
+rights to the public domain under CC0 1.0 Universal.
+Commercial use, modification and redistribution are permitted. Attribution
+is not required. This dedication applies to these audio assets and their
+generation script, not to the game code, other assets, or third-party libraries.
+No warranty or endorsement is provided.
+License: https://creativecommons.org/publicdomain/zero/1.0/
+Legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Reproduction: node Tools/Audio/generate-audio.cjs
+Format: RIFF WAV, PCM16, mono, 48000 Hz.
+Assets/Audio/manifest.json records file hashes and basic waveform statistics.
+No purchased pack, subscription, attribution or revenue threshold is needed
+for these generated effects.
+
+External research (not downloaded, incorporated or redistributed):
+- Kenney, Impact Sounds: https://kenney.nl/assets/impact-sounds (CC0)
+- Kenney, RPG Audio: https://kenney.nl/assets/rpg-audio (CC0)
+- Brian MacIntosh / BMacZero, Gun Reload Sound Effects:
+  https://opengameart.org/content/gun-reload-sound-effects (CC0)
+Original download requests were unavailable/HTTP 403 in this session.
+These packs are candidates only; none of their samples are in this game.

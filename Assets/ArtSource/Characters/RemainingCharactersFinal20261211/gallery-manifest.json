@@ -1,0 +1,33 @@
+{
+  "characters": [
+    {
+      "name": "Engineer",
+      "role": "FacilitiesEngineer",
+      "source_vertices": 8062,
+      "runtime_triangles": 27003,
+      "joints": 91,
+      "authoring_scene": "Engineer | Authoring and immutable four-view frames.001",
+      "rig_scene": "Engineer | Rig wardrobe and four motion samples.001"
+    },
+    {
+      "name": "Merchant",
+      "role": "GoldenMerchant",
+      "source_vertices": 5554,
+      "runtime_triangles": 18082,
+      "joints": 76,
+      "authoring_scene": "Merchant | Authoring and immutable four-view frames.001",
+      "rig_scene": "Merchant | Rig wardrobe walk and farming.001"
+    },
+    {
+      "name": "Survivor",
+      "role": "KoreanSurvivor",
+      "source_vertices": 6162,
+      "runtime_triangles": 21614,
+      "joints": 76,
+      "authoring_scene": "Survivor | Authoring and immutable four-view frames.001",
+      "rig_scene": "Survivor | Rig wardrobe and four motion samples.001"
+    }
+  ],
+  "file": "remaining-characters.blend",
+  "preview": "remaining-characters-preview.png"
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "game-room.room-final-report.v1",
+  "roomId": "coastal-city-20261211",
+  "gates": {
+    "function": true,
+    "form": true,
+    "runtime": false
+  },
+  "formChecks": {
+    "floorPlanParity": false,
+    "primaryArrival": true,
+    "symmetry": false,
+    "shell": false,
+    "manifold": false,
+    "booleans": true,
+    "collisions": false,
+    "support": true,
+    "attachmentOrientation": false,
+    "ceilingAttachmentOrientation": false,
+    "seatingOrientation": false,
+    "focalDistribution": false,
+    "heroClearance": false,
+    "colonnades": false,
+    "screenClearance": false,
+    "scale": true,
+    "camera": false,
+    "ceilingCoverage": false,
+    "environmentCoverage": false,
+    "provenance": true
+  },
+  "reviewRenders": {
+    "corners": [],
+    "ceiling": [],
+    "environment": {}
+  },
+  "runtimeChecks": {
+    "vlow": false,
+    "textureTiers": false,
+    "lightmap": false,
+    "lightingManifest": false,
+    "performance": false,
+    "browserCapture": "runtime/runtime-contact-sheet.png",
+    "errors": []
+  },
+  "postmortem": {
+    "observations": [
+      "Actual Release RaidScene rendered; 19 houses traversed on both stair flights.",
+      "Touching-face SAT tolerance previously blocked stepping upward; fixed using the same tolerance as intersection tests.",
+      "Moved the parked truck clear of the ending walking route.",
+      "Terrain/road face normals are now upward; rounded hills use smooth corner normals.",
+      "Removed isolated backdrop rock props and masked sky ridges on the sea-facing horizon.",
+      "Stair edge snag reproduced: conservative handrail bounds encroached on walking clearance; moving rails to x=+/-1.5m fixed all 114 continuous offset round trips.",
+      "World-aligned square character corners and protruding decorative jamb collision snagged oblique approaches. Character collision now uses a round horizontal footprint and continuous sweep/slide; doorway trim is visual while structural walls retain collision."
+    ],
+    "corrections": [
+      "Preserved exact Boolean wall/floor apertures in decomposed OBB collision.",
+      "Final facilities replace five infill lots; 109 urban lots plus four special buildings remain.",
+      "Replaced centre-only stair probes with continuous ascent, landing turn and descent for both stances and lateral offsets."
+    ],
+    "remainingRisks": [
+      "Human continuous play/visual acceptance remains separate from automated hidden-window validation.",
+      "Frame-time profiling and external distribution approval were not performed."
+    ]
+  },
+  "proposedLessons": [
+    {
+      "id": "consistent-contact-tolerance-for-sweeps",
+      "status": "pending",
+      "rule": "Sweeps moving away from a touching support must use the same tolerance as static intersection tests; otherwise stairs and jumps can be blocked by roundoff.",
+      "evidence": [
+        "runtime/runtime-validation.json"
+      ]
+    }
+  ],
+  "validationExceptions": [
+    "The bundled skill validator hard-requires paid Meshy pricing/provider fields. This explicitly authorized local procedural workflow uses no Meshy. No paid fields or human runtime approval are fabricated."
+  ],
+  "automatedValidation": {
+    "passed": true,
+    "captures": 25,
+    "housesTraversed": 19,
+    "failure": "",
+    "isolatedSave": true,
+    "releaseAssetsMatch": true,
+    "releaseExeSha256": "235bc742dbfade64353099c025ea68d7b5a6b674edb137f9b2dc3b54c7fa141f",
+    "validationDate": "2026-12-11",
+    "scope": "Smooth shoreline and stitched distant terrain; 613 seam vertices match the shared ground within 0.000002m; two gate mountain masses removed; four rigs head pixel readback; four actual hideout bed views including selected Seoyun at 21:57; ending save/backup cleanup and main-menu destination in isolated saves; existing RaidScene regressions.",
+    "uphillWalkingProbes": 20,
+    "roadShoulderProbes": 16932,
+    "tentEntranceTraversals": 12,
+    "roomDoorwayTraversals": 912,
+    "lootBodyMinimumGapsMeters": [
+      0.0238799,
+      0.0201559,
+      0.0229876
+    ],
+    "stairRoundTrips": 114,
+    "closedRearEntries": 19,
+    "angledDoorwayRoundTrips": 392,
+    "seamVertices": 613,
+    "bedCameraViews": 4,
+    "firstPersonHeadPixelsAfter": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "endingSaveCleanupVerified": true
+  },
+  "mountainCapture": "runtime/runtime-mountains.png",
+  "foothillCapture": "runtime/runtime-foothills.png"
+}

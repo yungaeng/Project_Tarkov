@@ -9,10 +9,6 @@ void Renderer::BeginFrame()
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
 
-void Renderer::EndFrame(GLFWwindow* window)
-{
-    glfwSwapBuffers(window);
-}
 
 namespace
 {
@@ -89,15 +85,12 @@ void Renderer::Draw(Shader& shader, Mesh& mesh, Camera&, glm::mat4 model,
         shader.SetInt("diffuseTexture", 0);
     }
     if (opacity < 1.0f) {
-        const GLboolean wasBlending = glIsEnabled(GL_BLEND);
-        GLboolean wasDepthWrite = GL_TRUE;
-        glGetBooleanv(GL_DEPTH_WRITEMASK, &wasDepthWrite);
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         glDepthMask(GL_FALSE);
         mesh.Draw();
-        if (!wasBlending) glDisable(GL_BLEND);
-        glDepthMask(wasDepthWrite);
+        glDisable(GL_BLEND);
+        glDepthMask(GL_TRUE);
     } else mesh.Draw();
 }
 

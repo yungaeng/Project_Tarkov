@@ -66,12 +66,14 @@ struct StagedItem {
     ItemStack stack{ItemType::Bandage, 0};
     int stageX = 0, stageY = 0;
     int originSlot = -100;
+    int originSource = 1; // 1: storage, 2: PMC, 3..5: SCAV profiles.
 };
 
 struct TradeSession {
     bool open = false;
     TraderId trader = TraderId::WeaponAmmo;
     Tab tab = Tab::Trade;
+    int sellSource = 1;
     std::vector<StagedItem> buy, sell;
     std::string message;
 };

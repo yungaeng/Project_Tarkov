@@ -1,6 +1,6 @@
 #include "../../Core/AssetCatalog.h"
 #include "RaidResultScene.h"
-#include "RaidScene.h"
+#include "../Hideout/HideoutScene.h"
 #include "../../Scene/SceneManager.h"
 #include "../../Core/Input.h"
 #include "../../Graphics/Renderer.h"
@@ -54,7 +54,7 @@ void RaidResultScene::Update(float)
         return;
 
     returnRequested = false;
-    sceneManager.RequestLoad(std::make_unique<RaidScene>(sceneManager, std::move(hideout)));
+    sceneManager.RequestLoad(std::make_unique<HideoutScene>(sceneManager, std::move(hideout)));
 }
 
 void RaidResultScene::Render()

@@ -1,0 +1,2686 @@
+{
+  "schema": "game-room.layout.v1",
+  "roomId": "coastal-city-20261211",
+  "units": "meters",
+  "surfaces": [
+    {
+      "id": "land",
+      "kind": "terrain",
+      "source": "city-design.json#landPixels"
+    }
+  ],
+  "instances": [
+    {
+      "id": "house_explore_000",
+      "assetId": "house_explore",
+      "position": [
+        -6.111,
+        0,
+        -205.867
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "house_explore_001",
+      "assetId": "house_explore",
+      "position": [
+        -71.377,
+        0,
+        -195.877
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "house_explore_002",
+      "assetId": "house_explore",
+      "position": [
+        -12.066,
+        0,
+        -162.339
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "house_explore_003",
+      "assetId": "house_explore",
+      "position": [
+        -118.723,
+        0,
+        -148.067
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "house_explore_004",
+      "assetId": "house_explore",
+      "position": [
+        -27.618,
+        0,
+        -148.067
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "house_explore_005",
+      "assetId": "house_explore",
+      "position": [
+        -91.822,
+        0,
+        -86.478
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "house_explore_006",
+      "assetId": "house_explore",
+      "position": [
+        -24.032,
+        0,
+        -81.705
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "house_explore_007",
+      "assetId": "house_explore",
+      "position": [
+        34.181,
+        0,
+        -59.962
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "house_explore_008",
+      "assetId": "house_explore",
+      "position": [
+        83.392,
+        0,
+        -26.938
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "house_explore_009",
+      "assetId": "house_explore",
+      "position": [
+        -27.375,
+        0,
+        -37.463
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "house_explore_010",
+      "assetId": "house_explore",
+      "position": [
+        -111.061,
+        0,
+        -22.604
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "house_explore_011",
+      "assetId": "house_explore",
+      "position": [
+        9.051,
+        0,
+        9.998
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "house_explore_012",
+      "assetId": "house_explore",
+      "position": [
+        138.809,
+        0,
+        25.332
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "house_explore_013",
+      "assetId": "house_explore",
+      "position": [
+        111.199,
+        0,
+        -129.43
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "house_explore_014",
+      "assetId": "house_explore",
+      "position": [
+        -74.247,
+        0,
+        120.951
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "house_explore_015",
+      "assetId": "house_explore",
+      "position": [
+        -21.879,
+        0,
+        117.868
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "house_explore_016",
+      "assetId": "house_explore",
+      "position": [
+        159.739,
+        0,
+        185.66
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "house_explore_017",
+      "assetId": "house_explore",
+      "position": [
+        123.027,
+        0,
+        215.857
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "house_explore_018",
+      "assetId": "house_explore",
+      "position": [
+        177.547,
+        0,
+        240.119
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "shop_lobby_019",
+      "assetId": "shop_lobby",
+      "position": [
+        86.442,
+        0,
+        -94.549
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.78,
+        1,
+        0.78
+      ]
+    },
+    {
+      "id": "shop_lobby_020",
+      "assetId": "shop_lobby",
+      "position": [
+        156.026,
+        0,
+        -16.056
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.78,
+        1,
+        0.78
+      ]
+    },
+    {
+      "id": "shop_lobby_021",
+      "assetId": "shop_lobby",
+      "position": [
+        165.984,
+        0,
+        62.089
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.78,
+        1,
+        0.78
+      ]
+    },
+    {
+      "id": "shop_lobby_022",
+      "assetId": "shop_lobby",
+      "position": [
+        136.062,
+        0,
+        139.714
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.78,
+        1,
+        0.78
+      ]
+    },
+    {
+      "id": "shop_lobby_023",
+      "assetId": "shop_lobby",
+      "position": [
+        39.813,
+        0,
+        152.349
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.78,
+        1,
+        0.78
+      ]
+    },
+    {
+      "id": "shop_lobby_024",
+      "assetId": "shop_lobby",
+      "position": [
+        -119.799,
+        0,
+        49.601
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.78,
+        1,
+        0.78
+      ]
+    },
+    {
+      "id": "shop_lobby_025",
+      "assetId": "shop_lobby",
+      "position": [
+        -101.493,
+        0,
+        63.152
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.78,
+        1,
+        0.78
+      ]
+    },
+    {
+      "id": "shop_lobby_026",
+      "assetId": "shop_lobby",
+      "position": [
+        -57.874,
+        0,
+        64.806
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.78,
+        1,
+        0.78
+      ]
+    },
+    {
+      "id": "shop_lobby_027",
+      "assetId": "shop_lobby",
+      "position": [
+        -134.505,
+        0,
+        8.92
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.78,
+        1,
+        0.78
+      ]
+    },
+    {
+      "id": "shop_lobby_028",
+      "assetId": "shop_lobby",
+      "position": [
+        -74.017,
+        0,
+        -71.001
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.78,
+        1,
+        0.78
+      ]
+    },
+    {
+      "id": "shop_lobby_029",
+      "assetId": "shop_lobby",
+      "position": [
+        121.593,
+        0,
+        -53.162
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.78,
+        1,
+        0.78
+      ]
+    },
+    {
+      "id": "shop_lobby_031",
+      "assetId": "shop_lobby",
+      "position": [
+        55.734,
+        0,
+        34.567
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.78,
+        1,
+        0.78
+      ]
+    },
+    {
+      "id": "shop_lobby_032",
+      "assetId": "shop_lobby",
+      "position": [
+        31.923,
+        0,
+        70.287
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.78,
+        1,
+        0.78
+      ]
+    },
+    {
+      "id": "shop_lobby_033",
+      "assetId": "shop_lobby",
+      "position": [
+        -8.967,
+        0,
+        98.117
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.78,
+        1,
+        0.78
+      ]
+    },
+    {
+      "id": "shop_lobby_034",
+      "assetId": "shop_lobby",
+      "position": [
+        -195.3,
+        0,
+        -4.104
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.78,
+        1,
+        0.78
+      ]
+    },
+    {
+      "id": "facade_035",
+      "assetId": "facade_closed",
+      "position": [
+        -149.38,
+        0,
+        -169.531
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.6,
+        1
+      ]
+    },
+    {
+      "id": "facade_036",
+      "assetId": "facade_closed",
+      "position": [
+        -167.103,
+        0,
+        -145.166
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        0.76,
+        1
+      ]
+    },
+    {
+      "id": "facade_037",
+      "assetId": "facade_closed",
+      "position": [
+        -180.607,
+        0,
+        -126.602
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "facade_038",
+      "assetId": "facade_closed",
+      "position": [
+        -39.358,
+        0,
+        -220.787
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.32,
+        1
+      ]
+    },
+    {
+      "id": "facade_039",
+      "assetId": "facade_closed",
+      "position": [
+        -88.307,
+        0,
+        -153.493
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.6,
+        1
+      ]
+    },
+    {
+      "id": "facade_040",
+      "assetId": "facade_closed",
+      "position": [
+        -139.257,
+        0,
+        -124.911
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        0.76,
+        1
+      ]
+    },
+    {
+      "id": "facade_041",
+      "assetId": "facade_closed",
+      "position": [
+        -183.987,
+        0,
+        -63.418
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "facade_042",
+      "assetId": "facade_closed",
+      "position": [
+        39.439,
+        0,
+        -229.114
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.32,
+        1
+      ]
+    },
+    {
+      "id": "facade_043",
+      "assetId": "facade_closed",
+      "position": [
+        -60.461,
+        0,
+        -133.238
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.6,
+        1
+      ]
+    },
+    {
+      "id": "facade_044",
+      "assetId": "facade_closed",
+      "position": [
+        -40.737,
+        0,
+        -118.891
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        0.76,
+        1
+      ]
+    },
+    {
+      "id": "facade_045",
+      "assetId": "facade_closed",
+      "position": [
+        -73.964,
+        0,
+        -114.674
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "facade_046",
+      "assetId": "facade_closed",
+      "position": [
+        -54.24,
+        0,
+        -100.327
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.32,
+        1
+      ]
+    },
+    {
+      "id": "facade_047",
+      "assetId": "facade_closed",
+      "position": [
+        -154.14,
+        0,
+        -4.451
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.6,
+        1
+      ]
+    },
+    {
+      "id": "facade_048",
+      "assetId": "facade_closed",
+      "position": [
+        80.788,
+        0,
+        -227.423
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        0.76,
+        1
+      ]
+    },
+    {
+      "id": "facade_049",
+      "assetId": "facade_closed",
+      "position": [
+        100.512,
+        0,
+        -213.076
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "facade_050",
+      "assetId": "facade_closed",
+      "position": [
+        67.284,
+        0,
+        -208.859
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.32,
+        1
+      ]
+    },
+    {
+      "id": "facade_051",
+      "assetId": "facade_closed",
+      "position": [
+        87.008,
+        0,
+        -194.512
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.6,
+        1
+      ]
+    },
+    {
+      "id": "facade_052",
+      "assetId": "facade_closed",
+      "position": [
+        49.561,
+        0,
+        -184.494
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        0.76,
+        1
+      ]
+    },
+    {
+      "id": "facade_053",
+      "assetId": "facade_closed",
+      "position": [
+        -12.891,
+        0,
+        -98.636
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "facade_054",
+      "assetId": "facade_closed",
+      "position": [
+        6.833,
+        0,
+        -84.289
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.32,
+        1
+      ]
+    },
+    {
+      "id": "facade_055",
+      "assetId": "facade_closed",
+      "position": [
+        -44.117,
+        0,
+        -55.707
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.6,
+        1
+      ]
+    },
+    {
+      "id": "facade_056",
+      "assetId": "facade_closed",
+      "position": [
+        -55.62,
+        0,
+        1.569
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        0.76,
+        1
+      ]
+    },
+    {
+      "id": "facade_057",
+      "assetId": "facade_closed",
+      "position": [
+        -88.847,
+        0,
+        5.786
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "facade_058",
+      "assetId": "facade_closed",
+      "position": [
+        -69.123,
+        0,
+        20.133
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.32,
+        1
+      ]
+    },
+    {
+      "id": "facade_059",
+      "assetId": "facade_closed",
+      "position": [
+        -106.57,
+        0,
+        30.151
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.6,
+        1
+      ]
+    },
+    {
+      "id": "facade_060",
+      "assetId": "facade_closed",
+      "position": [
+        -86.846,
+        0,
+        44.498
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        0.76,
+        1
+      ]
+    },
+    {
+      "id": "facade_061",
+      "assetId": "facade_closed",
+      "position": [
+        -118.072,
+        0,
+        87.427
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "facade_062",
+      "assetId": "facade_closed",
+      "position": [
+        146.081,
+        0,
+        -217.186
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.32,
+        1
+      ]
+    },
+    {
+      "id": "facade_063",
+      "assetId": "facade_closed",
+      "position": [
+        128.358,
+        0,
+        -192.821
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.6,
+        1
+      ]
+    },
+    {
+      "id": "facade_064",
+      "assetId": "facade_closed",
+      "position": [
+        148.082,
+        0,
+        -178.474
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        0.76,
+        1
+      ]
+    },
+    {
+      "id": "facade_065",
+      "assetId": "facade_closed",
+      "position": [
+        114.854,
+        0,
+        -174.257
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "facade_066",
+      "assetId": "facade_closed",
+      "position": [
+        134.578,
+        0,
+        -159.91
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.32,
+        1
+      ]
+    },
+    {
+      "id": "facade_067",
+      "assetId": "facade_closed",
+      "position": [
+        52.402,
+        0,
+        -88.399
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.6,
+        1
+      ]
+    },
+    {
+      "id": "facade_068",
+      "assetId": "facade_closed",
+      "position": [
+        72.126,
+        0,
+        -74.052
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        0.76,
+        1
+      ]
+    },
+    {
+      "id": "facade_069",
+      "assetId": "facade_closed",
+      "position": [
+        3.453,
+        0,
+        -21.105
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "facade_070",
+      "assetId": "facade_closed",
+      "position": [
+        -27.774,
+        0,
+        21.824
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.32,
+        1
+      ]
+    },
+    {
+      "id": "facade_071",
+      "assetId": "facade_closed",
+      "position": [
+        -8.05,
+        0,
+        36.171
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.6,
+        1
+      ]
+    },
+    {
+      "id": "facade_072",
+      "assetId": "facade_closed",
+      "position": [
+        -41.277,
+        0,
+        40.388
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        0.76,
+        1
+      ]
+    },
+    {
+      "id": "facade_073",
+      "assetId": "facade_closed",
+      "position": [
+        -52.779,
+        0,
+        97.664
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "facade_074",
+      "assetId": "facade_closed",
+      "position": [
+        162.424,
+        0,
+        -139.655
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.32,
+        1
+      ]
+    },
+    {
+      "id": "facade_075",
+      "assetId": "facade_closed",
+      "position": [
+        144.701,
+        0,
+        -115.29
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.6,
+        1
+      ]
+    },
+    {
+      "id": "facade_076",
+      "assetId": "facade_closed",
+      "position": [
+        131.198,
+        0,
+        -96.726
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        0.76,
+        1
+      ]
+    },
+    {
+      "id": "facade_077",
+      "assetId": "facade_closed",
+      "position": [
+        6.293,
+        0,
+        74.99
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "facade_078",
+      "assetId": "facade_closed",
+      "position": [
+        -42.656,
+        0,
+        142.284
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.32,
+        1
+      ]
+    },
+    {
+      "id": "facade_079",
+      "assetId": "facade_closed",
+      "position": [
+        -22.932,
+        0,
+        156.632
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.6,
+        1
+      ]
+    },
+    {
+      "id": "facade_080",
+      "assetId": "facade_closed",
+      "position": [
+        118.317,
+        0,
+        62.447
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        0.76,
+        1
+      ]
+    },
+    {
+      "id": "facade_081",
+      "assetId": "facade_closed",
+      "position": [
+        104.813,
+        0,
+        81.011
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "facade_082",
+      "assetId": "facade_closed",
+      "position": [
+        146.163,
+        0,
+        82.701
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.32,
+        1
+      ]
+    },
+    {
+      "id": "facade_083",
+      "assetId": "facade_closed",
+      "position": [
+        165.887,
+        0,
+        97.049
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.6,
+        1
+      ]
+    },
+    {
+      "id": "facade_084",
+      "assetId": "facade_closed",
+      "position": [
+        132.659,
+        0,
+        101.265
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        0.76,
+        1
+      ]
+    },
+    {
+      "id": "facade_085",
+      "assetId": "facade_closed",
+      "position": [
+        152.383,
+        0,
+        115.613
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "facade_086",
+      "assetId": "facade_closed",
+      "position": [
+        114.936,
+        0,
+        125.63
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.32,
+        1
+      ]
+    },
+    {
+      "id": "facade_087",
+      "assetId": "facade_closed",
+      "position": [
+        83.71,
+        0,
+        168.56
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.6,
+        1
+      ]
+    },
+    {
+      "id": "facade_088",
+      "assetId": "facade_closed",
+      "position": [
+        103.434,
+        0,
+        182.907
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        0.76,
+        1
+      ]
+    },
+    {
+      "id": "facade_089",
+      "assetId": "facade_closed",
+      "position": [
+        70.207,
+        0,
+        187.123
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "facade_090",
+      "assetId": "facade_closed",
+      "position": [
+        89.931,
+        0,
+        201.471
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.32,
+        1
+      ]
+    },
+    {
+      "id": "facade_091",
+      "assetId": "facade_closed",
+      "position": [
+        180.229,
+        0,
+        135.867
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.6,
+        1
+      ]
+    },
+    {
+      "id": "facade_092",
+      "assetId": "facade_closed",
+      "position": [
+        162.506,
+        0,
+        160.233
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        0.76,
+        1
+      ]
+    },
+    {
+      "id": "facade_093",
+      "assetId": "facade_closed",
+      "position": [
+        182.23,
+        0,
+        174.58
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "facade_094",
+      "assetId": "facade_closed",
+      "position": [
+        196.573,
+        0,
+        213.399
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.32,
+        1
+      ]
+    },
+    {
+      "id": "facade_095",
+      "assetId": "facade_closed",
+      "position": [
+        165.347,
+        0,
+        256.328
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        1,
+        1.6,
+        1
+      ]
+    },
+    {
+      "id": "facade_096",
+      "assetId": "facade_closed",
+      "position": [
+        52.117,
+        0,
+        -46.43
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.76,
+        0.72
+      ]
+    },
+    {
+      "id": "facade_097",
+      "assetId": "facade_closed",
+      "position": [
+        172.782,
+        0,
+        41.342
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.72,
+        1,
+        0.72
+      ]
+    },
+    {
+      "id": "facade_098",
+      "assetId": "facade_closed",
+      "position": [
+        -2.838,
+        0,
+        -66.001
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.72,
+        1.32,
+        0.72
+      ]
+    },
+    {
+      "id": "facade_101",
+      "assetId": "facade_closed",
+      "position": [
+        169.043,
+        0,
+        -32.787
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.72,
+        1,
+        0.72
+      ]
+    },
+    {
+      "id": "facade_102",
+      "assetId": "facade_closed",
+      "position": [
+        -104.682,
+        0,
+        -68.672
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.72,
+        1.32,
+        0.72
+      ]
+    },
+    {
+      "id": "facade_104",
+      "assetId": "facade_closed",
+      "position": [
+        -44.349,
+        0,
+        -24.787
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.76,
+        0.72
+      ]
+    },
+    {
+      "id": "facade_106",
+      "assetId": "facade_closed",
+      "position": [
+        148.454,
+        0,
+        217.469
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.72,
+        1.32,
+        0.72
+      ]
+    },
+    {
+      "id": "facade_107",
+      "assetId": "facade_closed",
+      "position": [
+        138.749,
+        0,
+        230.812
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.72,
+        1.6,
+        0.72
+      ]
+    },
+    {
+      "id": "facade_108",
+      "assetId": "facade_closed",
+      "position": [
+        214.165,
+        0,
+        285.669
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.76,
+        0.72
+      ]
+    },
+    {
+      "id": "facade_109",
+      "assetId": "facade_closed",
+      "position": [
+        -1.327,
+        0,
+        169.727
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.72,
+        1,
+        0.72
+      ]
+    },
+    {
+      "id": "facade_110",
+      "assetId": "facade_closed",
+      "position": [
+        106.188,
+        0,
+        140.82
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.72,
+        1.32,
+        0.72
+      ]
+    },
+    {
+      "id": "facade_111",
+      "assetId": "facade_closed",
+      "position": [
+        41.528,
+        0,
+        134.591
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.72,
+        1.6,
+        0.72
+      ]
+    },
+    {
+      "id": "facade_112",
+      "assetId": "facade_closed",
+      "position": [
+        56.611,
+        0,
+        145.563
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.76,
+        0.72
+      ]
+    },
+    {
+      "id": "facade_113",
+      "assetId": "facade_closed",
+      "position": [
+        132.027,
+        0,
+        200.419
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ],
+      "scale": [
+        0.72,
+        1,
+        0.72
+      ]
+    },
+    {
+      "id": "tent_main",
+      "assetId": "military_tent_command",
+      "position": [
+        224.892,
+        0,
+        -106.68
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "tent_ring",
+      "assetId": "military_tent_storage",
+      "position": [
+        90.746,
+        0,
+        -7.493
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "tent_plant",
+      "assetId": "military_tent_24",
+      "position": [
+        -165.352,
+        0,
+        -61.011
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "barbed_wire_cp0_-1",
+      "assetId": "barbed_wire",
+      "position": [
+        181.54917103390966,
+        0,
+        -107.11564683000772
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "jersey_barrier_cp0_-1",
+      "assetId": "jersey_barrier",
+      "position": [
+        183.73263363511595,
+        0,
+        -105.5274116241476
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "barbed_wire_cp0_1",
+      "assetId": "barbed_wire",
+      "position": [
+        192.87082896609036,
+        0,
+        -98.88035316999229
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "jersey_barrier_cp0_1",
+      "assetId": "jersey_barrier",
+      "position": [
+        190.68736636488407,
+        0,
+        -100.4685883758524
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "barbed_wire_cp1_-1",
+      "assetId": "barbed_wire",
+      "position": [
+        -8.730828966090339,
+        0,
+        -245.52364683000772
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "jersey_barrier_cp1_-1",
+      "assetId": "jersey_barrier",
+      "position": [
+        -6.547366364884066,
+        0,
+        -243.9354116241476
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "barbed_wire_cp1_1",
+      "assetId": "barbed_wire",
+      "position": [
+        2.59082896609034,
+        0,
+        -237.2883531699923
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "jersey_barrier_cp1_1",
+      "assetId": "jersey_barrier",
+      "position": [
+        0.4073663648840662,
+        0,
+        -238.8765883758524
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "barbed_wire_cp2_-1",
+      "assetId": "barbed_wire",
+      "position": [
+        -121.1798985229862,
+        0,
+        -196.03235261429674
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "jersey_barrier_cp2_-1",
+      "assetId": "jersey_barrier",
+      "position": [
+        -119.56251881838897,
+        0,
+        -194.8558820914374
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "barbed_wire_cp2_1",
+      "assetId": "barbed_wire",
+      "position": [
+        -105.0061014770138,
+        0,
+        -184.26764738570327
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "jersey_barrier_cp2_1",
+      "assetId": "jersey_barrier",
+      "position": [
+        -106.62348118161104,
+        0,
+        -185.44411790856262
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "barbed_wire_cp3_-1",
+      "assetId": "barbed_wire",
+      "position": [
+        -88.4918985229862,
+        0,
+        -40.970352614296736
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "jersey_barrier_cp3_-1",
+      "assetId": "jersey_barrier",
+      "position": [
+        -86.87451881838896,
+        0,
+        -39.79388209143739
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "barbed_wire_cp3_1",
+      "assetId": "barbed_wire",
+      "position": [
+        -72.3181014770138,
+        0,
+        -29.205647385703266
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "jersey_barrier_cp3_1",
+      "assetId": "jersey_barrier",
+      "position": [
+        -73.93548118161104,
+        0,
+        -30.382117908562613
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "barbed_wire_cp4_-1",
+      "assetId": "barbed_wire",
+      "position": [
+        166.66617103390965,
+        0,
+        13.344353169992285
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "jersey_barrier_cp4_-1",
+      "assetId": "jersey_barrier",
+      "position": [
+        168.84963363511594,
+        0,
+        14.932588375852404
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "barbed_wire_cp4_1",
+      "assetId": "barbed_wire",
+      "position": [
+        177.98782896609035,
+        0,
+        21.579646830007714
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "jersey_barrier_cp4_1",
+      "assetId": "jersey_barrier",
+      "position": [
+        175.80436636488406,
+        0,
+        19.991411624147595
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "barbed_wire_cp5_-1",
+      "assetId": "barbed_wire",
+      "position": [
+        184.47117103390966,
+        0,
+        288.8673531699923
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "jersey_barrier_cp5_-1",
+      "assetId": "jersey_barrier",
+      "position": [
+        186.65463363511594,
+        0,
+        290.4555883758524
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "barbed_wire_cp5_1",
+      "assetId": "barbed_wire",
+      "position": [
+        195.79282896609035,
+        0,
+        297.1026468300077
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "jersey_barrier_cp5_1",
+      "assetId": "jersey_barrier",
+      "position": [
+        193.60936636488407,
+        0,
+        295.5144116241476
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "barbed_wire_cp6_-1",
+      "assetId": "barbed_wire",
+      "position": [
+        -3.1498289660903396,
+        0,
+        146.80435316999228
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "jersey_barrier_cp6_-1",
+      "assetId": "jersey_barrier",
+      "position": [
+        -0.9663663648840659,
+        0,
+        148.3925883758524
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "barbed_wire_cp6_1",
+      "assetId": "barbed_wire",
+      "position": [
+        8.17182896609034,
+        0,
+        155.0396468300077
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "jersey_barrier_cp6_1",
+      "assetId": "jersey_barrier",
+      "position": [
+        5.988366364884066,
+        0,
+        153.4514116241476
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "barbed_wire_cp7_-1",
+      "assetId": "barbed_wire",
+      "position": [
+        37.874101477013795,
+        0,
+        -14.695352614296734
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "jersey_barrier_cp7_-1",
+      "assetId": "jersey_barrier",
+      "position": [
+        39.491481181611036,
+        0,
+        -13.518882091437387
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "barbed_wire_cp7_1",
+      "assetId": "barbed_wire",
+      "position": [
+        54.0478985229862,
+        0,
+        -2.930647385703266
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "jersey_barrier_cp7_1",
+      "assetId": "jersey_barrier",
+      "position": [
+        52.43051881838896,
+        0,
+        -4.107117908562613
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "barbed_wire_cp8_-1",
+      "assetId": "barbed_wire",
+      "position": [
+        212.77517103390966,
+        0,
+        -150.0446468300077
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "jersey_barrier_cp8_-1",
+      "assetId": "jersey_barrier",
+      "position": [
+        214.95863363511594,
+        0,
+        -148.4564116241476
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "barbed_wire_cp8_1",
+      "assetId": "barbed_wire",
+      "position": [
+        224.09682896609036,
+        0,
+        -141.80935316999228
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "jersey_barrier_cp8_1",
+      "assetId": "jersey_barrier",
+      "position": [
+        221.91336636488407,
+        0,
+        -143.3975883758524
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "CP3_central_tent",
+      "assetId": "military_tent_24",
+      "position": [
+        -113.093,
+        0,
+        -190.15
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "CP4_central_tent",
+      "assetId": "military_tent_storage",
+      "position": [
+        -80.405,
+        0,
+        -35.088
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    },
+    {
+      "id": "CP8_central_tent",
+      "assetId": "military_tent_command",
+      "position": [
+        45.961,
+        0,
+        -8.813
+      ],
+      "rotationDegrees": [
+        0,
+        -36.03187675652341,
+        0
+      ]
+    }
+  ],
+  "productionCamera": {
+    "location": [
+      0,
+      1.65,
+      0
+    ],
+    "target": [
+      0,
+      1.65,
+      -1
+    ],
+    "verticalFovDegrees": 65
+  }
+}
